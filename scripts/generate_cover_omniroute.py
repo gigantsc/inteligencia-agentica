@@ -208,6 +208,20 @@ TARGETS = {
         "title2": "Fluxos Prontos Sem Código",
         "subtitle": "Agende rotinas, webhooks Stripe e watchdogs com /blueprint",
     },
+    "api-server": {
+        "file": "api-server-hermes-agent-backend-openai-ferramentas-reais.jpg",
+        "prompt": ESTILO_BASE + (
+            "A majestic classical Greco-Roman white marble bust of Hermes with winged helmet at the center "
+            "of a dark obsidian command sanctuary, acting as a radiant central API gateway hub projecting "
+            "glowing electric cyan (#00E5FF) and luminous amber-gold (#DFBA6B) fiber-optic HTTP conduits "
+            "into three floating translucent holographic interface portals (web chat UI, enterprise dashboard, "
+            "and terminal server node), symbolizing an OpenAI-compatible agent backend with real tools."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  API SERVER",
+        "title1": "API Server do Hermes Agent:",
+        "title2": "Open WebUI com Ferramentas Reais",
+        "subtitle": "Endpoint OpenAI na porta 8642, /v1/runs, Idempotency-Key e perfis",
+    },
 }
 
 

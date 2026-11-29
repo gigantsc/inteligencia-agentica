@@ -19,6 +19,12 @@
 - **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
 - **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais
 
+### [API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais](https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais)
+- **Data de Publicação:** 2026-11-29
+- **Tags:** Agentes de IA, API Server, Open WebUI, Hermes Agent, Integração, Negócios
+- **Resumo:** O API Server nativo do Hermes Agent expõe um endpoint HTTP compatível com a API da OpenAI na porta 8642, permitindo conectar Open WebUI, LibreChat, LobeChat ou sistemas internos da empresa a um agente completo com terminal, arquivos, busca web, memória e skills.
+- **URL:** https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais
+
 ### [Automation Blueprints no Hermes Agent: Fluxos Prontos 24/7 Sem Sintaxe Cron](https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent)
 - **Data de Publicação:** 2026-11-28
 - **Tags:** Agentes de IA, Automação, Hermes Agent, Cron Jobs, Webhooks, Negócios

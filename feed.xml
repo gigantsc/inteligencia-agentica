@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Sat, 28 Nov 2026 11:05:01 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 29 Nov 2026 11:09:42 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,148 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-funcionarios-digitais-v2.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais</guid>
+            <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O API Server nativo do Hermes Agent expõe um endpoint HTTP compatível com a API da OpenAI na porta 8642, permitindo conectar Open WebUI, LibreChat, LobeChat ou sistemas internos da empresa a um agente completo com terminal, arquivos, busca web, memória e skills.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> O <strong>API Server</strong> do Hermes Agent (<code>API_SERVER_ENABLED=true</code>, porta padrão <code>8642</code>) transforma o agente em um backend HTTP compatível com o padrão OpenAI (<code>/v1/chat/completions</code>, <code>/v1/responses</code> e <code>/v1/models</code>), além de oferecer rotas próprias para execuções duráveis (<code>/v1/runs</code>) e gestão de sessões (<code>/api/sessions/*</code>).[1] Diferente de um proxy de texto comum, cada requisição aciona o runtime completo do <code>AIAgent</code> no servidor — com terminal, arquivos, busca web, memória persistente e <em>skills</em> — permitindo plugar interfaces como Open WebUI, LobeChat, LibreChat ou portais internos da empresa sem reescrever o frontend.[1][2]</p>
+</blockquote>
+<p>Empresários e gestores de tecnologia frequentemente esbarram em um dilema ao levar IA para a equipe: ou obrigam colaboradores não técnicos a usar o terminal, ou adotam uma interface web amigável (como Open WebUI ou um portal interno) que funciona apenas como um chat passivo, sem acesso a arquivos, bancos de dados ou automações reais.[1][2]</p>
+<p>O <strong>API Server</strong> embutido no <code>hermes gateway</code> resolve essa desconexão pela raiz.[1] Em vez de construir uma interface do zero ou abrir mão das ferramentas do agente, você aponta qualquer cliente compatível com a OpenAI para <code>http://127.0.0.1:8642/v1</code> — e o frontend passa a conversar com um funcionário digital completo.[1]</p>
+<hr>
+<h2 id="como-o-api-server-funciona-runtime-de-agente-vs-proxy-de-llm" class="scroll-mt-24 group flex items-center justify-between">Como o API Server funciona (Runtime de Agente vs. Proxy de LLM) <a href="#como-o-api-server-funciona-runtime-de-agente-vs-proxy-de-llm" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A diferença arquitetural mais importante do API Server do Hermes é que ele <strong>não é um simples repassador de prompts para um LLM</strong>.[2] Para cada requisição autenticada, o servidor instancia ou retoma um <code>AIAgent</code> completo no host onde o gateway está rodando.[1][2]</p>
+<p>Isso significa que, quando um colaborador envia uma pergunta pelo Open WebUI ou quando seu sistema interno dispara uma chamada HTTP, ferramentas como terminal, leitura/escrita de arquivos, navegador, busca web e servidores MCP são executadas <strong>no ambiente seguro do servidor Hermes</strong> (por exemplo, sua VPS), retornando ao frontend a resposta final já consolidada — com indicadores de progresso de ferramentas em tempo real via <em>Server-Sent Events</em> (SSE).[1][2]</p>
+<pre><code>+-----------------------------------------------------------------------+
+<span class="token operator">|</span>               FRONTENDS <span class="token operator">&amp;</span> SISTEMAS DA EMPRESA <span class="token punctuation">(</span>CLIENTES<span class="token punctuation">)</span>              <span class="token operator">|</span>
+<span class="token operator">|</span>  Open WebUI <span class="token punctuation">(</span>126k★<span class="token punctuation">)</span>  <span class="token operator">|</span>  LibreChat / LobeChat  <span class="token operator">|</span>  ERP / CRM / Python   <span class="token operator">|</span>
++-----------------------------------+-----------------------------------+
+                                    <span class="token operator">|</span>
+          HTTP + Bearer Auth <span class="token punctuation">(</span>API_SERVER_KEY<span class="token punctuation">)</span> / Idempotency-Key
+                                    <span class="token function">v</span>
++-----------------------------------------------------------------------+
+<span class="token operator">|</span>            HERMES API SERVER <span class="token punctuation">(</span>hermes gateway — Porta <span class="token number">8642</span><span class="token punctuation">)</span>            <span class="token operator">|</span>
+<span class="token operator">|</span>  • /v1/chat/completions  <span class="token punctuation">(</span>Stateless / OpenAI clássico + SSE tools<span class="token punctuation">)</span>    <span class="token operator">|</span>
+<span class="token operator">|</span>  • /v1/responses         <span class="token punctuation">(</span>Estado no servidor via previous_response_id<span class="token punctuation">)</span><span class="token operator">|</span>
+<span class="token operator">|</span>  • /v1/runs              <span class="token punctuation">(</span>Execução durável, /stop, /approval, /events<span class="token punctuation">)</span><span class="token operator">|</span>
+<span class="token operator">|</span>  • /api/sessions/*       <span class="token punctuation">(</span>Histórico, fork e stream REST<span class="token punctuation">)</span>              <span class="token operator">|</span>
+<span class="token operator">|</span>  • /api/jobs/*           <span class="token punctuation">(</span>CRUD e disparo de <span class="token function">cron</span> <span class="token function">jobs</span> via API<span class="token punctuation">)</span>        <span class="token operator">|</span>
++-----------------------------------+-----------------------------------+
+                                    <span class="token operator">|</span>
+                                    <span class="token function">v</span>
++-----------------------------------------------------------------------+
+<span class="token operator">|</span>                   RUNTIME AIAgent NO HOST / VPS                       <span class="token operator">|</span>
+<span class="token operator">|</span>  Memória Persistente  <span class="token operator">|</span>  Skills  <span class="token operator">|</span>  Terminal  <span class="token operator">|</span>  MCPs  <span class="token operator">|</span>  Subagentes  <span class="token operator">|</span>
++-----------------------------------------------------------------------+
+</code></pre><p>Além disso, quando o frontend envia um <code>system</code> prompt (em Chat Completions) ou o campo <code>instructions</code> (na Responses API), o Hermes <strong>empilha essas regras sobre o seu prompt de sistema principal</strong>, preservando integralmente todas as <em>skills</em>, memórias e ferramentas do agente.[1]</p>
+<hr>
+<h2 id="tres-formas-de-integracao-chat-completions-responses-e-runs-api" class="scroll-mt-24 group flex items-center justify-between">Três formas de integração: Chat Completions, Responses e Runs API <a href="#tres-formas-de-integracao-chat-completions-responses-e-runs-api" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O API Server atende desde interfaces prontas de mercado até orquestradores corporativos críticos por meio de três famílias de endpoints:[1]</p>
+<table>
+<thead>
+<tr>
+<th>Endpoint / Família</th>
+<th>Estilo de Uso</th>
+<th>Melhor Cenário Empresarial</th>
+<th>Diferencial Técnico</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>POST /v1/chat/completions</code></strong></td>
+<td>Padrão clássico da OpenAI (cliente envia histórico)</td>
+<td>Conectar <strong>Open WebUI</strong>, <strong>LobeChat</strong>, <strong>LibreChat</strong>, <strong>AnythingLLM</strong> ou <strong>NextChat</strong> em minutos</td>
+<td>Emite eventos <code>hermes.tool.progress</code> no SSE e suporta raciocínio em <code>reasoning_content</code>[1]</td>
+</tr>
+<tr>
+<td><strong><code>POST /v1/responses</code></strong></td>
+<td>OpenAI Responses API (estado gerenciado no servidor)</td>
+<td>Aplicações que não querem reenviar todo o histórico a cada turno</td>
+<td>Encadeamento via <code>previous_response_id</code> ou parâmetro <code>conversation</code> nomeado[1]</td>
+</tr>
+<tr>
+<td><strong><code>POST /v1/runs</code></strong></td>
+<td>API assíncrona durável orientada a eventos</td>
+<td>Portais internos, automações longas e dashboards com reconexão</td>
+<td>Retorna <code>run_id</code>, aceita <code>Idempotency-Key</code>, suporta <code>/stop</code>, <code>/approval</code> e <code>/clarify</code>[1]</td>
+</tr>
+<tr>
+<td><strong><code>/api/sessions/*</code> e <code>/api/jobs/*</code></strong></td>
+<td>Controle REST completo de sessões e agendamentos</td>
+<td>Painéis administrativos próprios da empresa</td>
+<td>Listar/ramificar sessões (<code>/fork</code>), pausar ou disparar cron jobs remotamente[1]</td>
+</tr>
+<tr>
+<td><strong><code>GET /v1/capabilities</code></strong></td>
+<td>Descoberta automática de recursos</td>
+<td>Sistemas externos que precisam checar suporte antes de agir</td>
+<td>Informa flags de streaming, aprovação humana, raciocínio e endpoints ativos[1]</td>
+</tr>
+</tbody></table>
+<p>Na release estável <strong>v0.23.5</strong>, o ecossistema do gateway também recebeu compactação automática em segundo plano para chats ociosos em todas as rotas e aprimoramentos no controle de sessões e plugins, reforçando a estabilidade para integrações contínuas.[3]</p>
+<hr>
+<h2 id="governanca-corporativa-idempotencia-concorrencia-e-aprovacao-humana" class="scroll-mt-24 group flex items-center justify-between">Governança corporativa: Idempotência, Concorrência e Aprovação Humana <a href="#governanca-corporativa-idempotencia-concorrencia-e-aprovacao-humana" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Colocar um agente com acesso a terminal e APIs atrás de uma interface HTTP exige salvaguardas de produção.[1] O API Server do Hermes traz quatro controles nativos pensados para operação real:</p>
+<ol>
+<li><strong>Prevenção de execução duplicada (<code>Idempotency-Key</code>):</strong> Em redes instáveis ou retentativas automáticas de clientes, enviar o cabeçalho <code>Idempotency-Key</code> faz o Hermes reservar a operação antes de executá-la.[1] Uma retentativa idêntica retorna o mesmo resultado (inclusive após reinício do gateway), enquanto tentar reutilizar a mesma chave com um <em>payload</em> diferente é bloqueado com HTTP <code>409</code> (<code>idempotency_key_conflict</code>).[1]</li>
+<li><strong>Controle de carga (<code>max_concurrent_runs</code>):</strong> O servidor limita quantas execuções simultâneas podem rodar (padrão <strong>10</strong>).[1] Ao atingir o teto, novas requisições recebem HTTP <code>429</code> (<code>Too many concurrent runs</code>), protegendo CPU, memória e orçamento da empresa.[1]</li>
+<li><strong>Aprovação humana via API (<code>/v1/runs/{run_id}/approval</code>):</strong> Se uma ferramenta sensível exigir autorização ou consentimento de confiança MCP (<code>trust: untrusted</code>), a execução pausa em <code>waiting_for_approval</code> e aguarda a decisão explícita do operador antes de prosseguir.[1]</li>
+<li><strong>Isolamento estrito de sessões:</strong> Clientes da API não podem sequestrar ou interferir em sessões ativas do CLI, TUI, Desktop ou Telegram — tentativas de vincular uma sessão de outra superfície são recusadas com HTTP <code>409</code> (<code>permission_denied</code>).[1]</li>
+</ol>
+<hr>
+<h2 id="passo-a-passo-conectando-o-open-webui-em-menos-de-5-minutos" class="scroll-mt-24 group flex items-center justify-between">Passo a passo: conectando o Open WebUI em menos de 5 minutos <a href="#passo-a-passo-conectando-o-open-webui-em-menos-de-5-minutos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <a href="https://github.com/open-webui/open-webui">Open WebUI</a> (mais de 126 mil estrelas no GitHub) é uma das interfaces auto-hospedadas mais populares para equipes.[2] Veja como conectá-lo ao Hermes Agent na mesma máquina ou VPS:[2]</p>
+<h3 id="1-ative-o-api-server-e-defina-a-chave-de-autenticacao" class="scroll-mt-24 group flex items-center justify-between">1. Ative o API Server e defina a chave de autenticação <a href="#1-ative-o-api-server-e-defina-a-chave-de-autenticacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>No terminal da VPS ou máquina onde o Hermes roda, habilite o servidor e configure a <code>API_SERVER_KEY</code> (obrigatória em qualquer implantação, inclusive em <code>127.0.0.1</code>):[1][2]</p>
+<pre><code class="language-bash">hermes config <span class="token builtin class-name">set</span> API_SERVER_ENABLED <span class="token boolean">true</span>
+hermes config <span class="token builtin class-name">set</span> API_SERVER_KEY <span class="token string">"sua-chave-secreta-forte"</span>
+hermes gateway stop <span class="token operator">&amp;&amp;</span> hermes gateway
+</code></pre><p>Quando o gateway subir, você verá a confirmação <code>[API Server] API server listening on http://127.0.0.1:8642</code>.[1][2]</p>
+<h3 id="2-valide-o-endpoint-antes-de-abrir-o-frontend" class="scroll-mt-24 group flex items-center justify-between">2. Valide o endpoint antes de abrir o frontend <a href="#2-valide-o-endpoint-antes-de-abrir-o-frontend" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Confirme se o servidor está respondendo e autenticando corretamente:[2]</p>
+<pre><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-s</span> http://127.0.0.1:8642/health
+<span class="token function">curl</span> <span class="token parameter variable">-s</span> <span class="token parameter variable">-H</span> <span class="token string">"Authorization: Bearer sua-chave-secreta-forte"</span> http://127.0.0.1:8642/v1/models
+</code></pre><p>O segundo comando deve listar o modelo <code>hermes-agent</code> (ou o nome do perfil ativo).[1][2]</p>
+<h3 id="3-suba-o-open-webui-apontando-para-o-hermes" class="scroll-mt-24 group flex items-center justify-between">3. Suba o Open WebUI apontando para o Hermes <a href="#3-suba-o-open-webui-apontando-para-o-hermes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Com Docker, basta apontar <code>OPENAI_API_BASE_URL</code> para a porta <code>8642</code> (usando <code>host.docker.internal</code> no Docker Desktop ou <code>--add-host=host.docker.internal:host-gateway</code> no Linux):[2]</p>
+<pre><code class="language-bash"><span class="token function">docker</span> run <span class="token parameter variable">-d</span> <span class="token parameter variable">-p</span> <span class="token number">3000</span>:8080 <span class="token punctuation">\</span>
+  <span class="token parameter variable">-e</span> <span class="token assign-left variable">OPENAI_API_BASE_URL</span><span class="token operator">=</span>http://host.docker.internal:8642/v1 <span class="token punctuation">\</span>
+  <span class="token parameter variable">-e</span> <span class="token assign-left variable">OPENAI_API_KEY</span><span class="token operator">=</span><span class="token string">"sua-chave-secreta-forte"</span> <span class="token punctuation">\</span>
+  <span class="token parameter variable">-e</span> <span class="token assign-left variable">ENABLE_OLLAMA_API</span><span class="token operator">=</span>false <span class="token punctuation">\</span>
+  --add-host<span class="token operator">=</span>host.docker.internal:host-gateway <span class="token punctuation">\</span>
+  <span class="token parameter variable">-v</span> open-webui:/app/backend/data <span class="token punctuation">\</span>
+  <span class="token parameter variable">--name</span> open-webui <span class="token punctuation">\</span>
+  <span class="token parameter variable">--restart</span> always <span class="token punctuation">\</span>
+  ghcr.io/open-webui/open-webui:main
+</code></pre><p>Acesse <code>http://localhost:3000</code>, crie sua conta de administrador e selecione <code>hermes-agent</code> no menu de modelos.[2] Como o Open WebUI conversa com o Hermes de servidor para servidor, não é necessário abrir CORS no navegador (<code>API_SERVER_CORS_ORIGINS</code> só é usado quando um frontend web chama a porta <code>8642</code> diretamente do browser).[1][2]</p>
+<hr>
+<h2 id="escala-por-departamento-multi-usuario-com-perfis-e-proxy-mode" class="scroll-mt-24 group flex items-center justify-between">Escala por departamento: Multi-Usuário com Perfis e Proxy Mode <a href="#escala-por-departamento-multi-usuario-com-perfis-e-proxy-mode" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando a empresa cresce e precisa dar a cada colaborador ou setor um agente próprio — com memória, <em>skills</em> e permissões separadas — você não precisa contratar uma VPS por pessoa.[1][2]</p>
+<p>Com <strong>Hermes Profiles</strong>, cada perfil cria seu próprio ambiente isolado e sobe em uma porta dedicada (ou sob rotas <code>/p/&lt;profile&gt;/v1/...</code> no modo multiplexado, onde cada perfil exige sua própria <code>API_SERVER_KEY</code> e rejeita a chave do perfil padrão):[1][2]</p>
+<pre><code class="language-bash">hermes profile create financeiro
+hermes profile create comercial
+</code></pre><p>Ao configurar <code>API_SERVER_PORT=8650</code> no <code>.env</code> do perfil <code>financeiro</code> e <code>8651</code> no perfil <code>comercial</code>, basta cadastrar ambas as URLs no painel administrativo do Open WebUI.[2] O seletor exibirá <code>financeiro</code> e <code>comercial</code> como agentes distintos, permitindo restringir o acesso por grupo de usuários.[2]</p>
+<p>Para arquiteturas ainda mais segmentadas, o API Server também funciona como destino do <strong>Gateway Proxy Mode</strong> (<code>GATEWAY_PROXY_URL</code>): um container isolado dedicado a um canal específico (como Matrix E2EE) pode encaminhar todas as mensagens com segurança para o agente central rodando no host.[1]</p>
+<hr>
+<h2 id="limitacoes-conhecidas-que-o-gestor-deve-observar" class="scroll-mt-24 group flex items-center justify-between">Limitações conhecidas que o gestor deve observar <a href="#limitacoes-conhecidas-que-o-gestor-deve-observar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de colocar em produção, vale considerar três limites documentados do API Server:[1]</p>
+<ul>
+<li><strong>Retenção de respostas encadeadas:</strong> O armazenamento em SQLite para <code>previous_response_id</code> mantém até 100 respostas recentes por padrão (política LRU).[1]</li>
+<li><strong>Anexos via API:</strong> Imagens embutidas (<code>image_url</code> ou <code>data:image/...</code>) são suportadas em <code>/v1/chat/completions</code> e <code>/v1/responses</code>, mas upload direto de arquivos genéricos (<code>file</code>, <code>input_file</code>, <code>file_id</code>) retorna erro <code>400 unsupported_content_type</code> — para fluxos com documentos, o ideal é o agente ler arquivos do workspace ou integrações dedicadas.[1]</li>
+<li><strong>Seleção dinâmica de modelo por requisição:</strong> Por segurança, clientes OpenAI genéricos que enviam nomes fixos como <code>gpt-4o</code> sem especificar <code>provider</code> têm esse campo ignorado (usando o modelo padrão do gateway), a menos que você habilite explicitamente <code>gateway.platforms.api_server.direct_model_requests: true</code> ou envie <code>provider</code> + <code>model</code> juntos.[1]</li>
+</ul>
+<hr>
+<h2 id="conclusao-a-interface-muda-o-cerebro-operacional-permanece" class="scroll-mt-24 group flex items-center justify-between">Conclusão: a interface muda, o cérebro operacional permanece <a href="#conclusao-a-interface-muda-o-cerebro-operacional-permanece" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Com o <strong>API Server</strong> do Hermes Agent, sua empresa não fica refém de um único chat ou de uma interface proprietária cara.[1] Você pode oferecer aos colaboradores a experiência familiar do Open WebUI, conectar seu ERP via Python SDK (<code>OpenAI(base_url=&quot;http://localhost:8642/v1&quot;)</code>) e manter toda a inteligência, memória e governança centralizadas em um único runtime auditável.[1][2]</p>
+<p>Quer dominar a arquitetura completa de agentes em produção para reduzir custos operacionais e escalar sua empresa com segurança? Conheça a comunidade <strong>Inteligência Agêntica</strong> em <a href="https://inteligenciaagentica.com.br">https://inteligenciaagentica.com.br</a>.</p>
+<h2 id="sources" class="scroll-mt-24 group flex items-center justify-between">Sources <a href="#sources" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>[1] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server">https://hermes-agent.nousresearch.com/docs/user-guide/features/api-server</a> — API Server | Hermes Agent<br>[2] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging/open-webui">https://hermes-agent.nousresearch.com/docs/user-guide/messaging/open-webui</a> — Open WebUI Integration | Hermes Agent<br>[3] <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5">https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.5</a> — Hermes Agent v0.23.5 Release Notes</p>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/api-server-hermes-agent-backend-openai-ferramentas-reais.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Automation Blueprints no Hermes Agent: Fluxos Prontos 24/7 Sem Sintaxe Cron]]></title>
