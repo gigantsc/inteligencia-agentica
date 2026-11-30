@@ -222,6 +222,20 @@ TARGETS = {
         "title2": "Open WebUI com Ferramentas Reais",
         "subtitle": "Endpoint OpenAI na porta 8642, /v1/runs, Idempotency-Key e perfis",
     },
+    "agent-quality": {
+        "file": "por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical Greco-Roman white marble bust of Hermes with winged helmet at the center "
+            "of a dark obsidian sanctuary, surrounded by glowing electric cyan (#00E5FF) concentric "
+            "crystalline context rings and fragmented holographic data streams being compressed into "
+            "a sharp, luminous amber-gold (#DFBA6B) neural core prism, symbolizing context compression, "
+            "prompt caching, and sharp diagnostic clarity."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  DIAGNÓSTICO & CONTEXTO",
+        "title1": "Por Que Seu Agente Fica Mais Burro?",
+        "title2": "Contexto, Compressão e Cache no Hermes",
+        "subtitle": "Diagnóstico real com /usage, /context, /compress e Prompt Caching",
+    },
 }
 
 

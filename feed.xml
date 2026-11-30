@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Sun, 29 Nov 2026 11:09:42 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 30 Nov 2026 11:07:25 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,151 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-funcionarios-digitais-v2.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Por Que Seu Agente de IA Fica Mais Burro? Compressão de Contexto, Snapshot Congelado e Prompt Caching no Hermes Agent]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes</guid>
+            <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Quando um agente de IA parece mais raso ou esquece instruções no meio da conversa, raramente é falha aleatória do modelo. No Hermes Agent, a degradação costuma vir de sete causas verificáveis: troca silenciosa de modelo, limite de contexto mal detectado, snapshot congelado de memória, compressão dupla (85% e 50%) ou ausência de skills carregadas.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> A perda repentina de qualidade de um agente de IA em sessões longas raramente é &quot;humor do modelo&quot; — quase sempre resulta de uma causa técnica mensurável, como troca silenciosa de modelo na sessão, janela de contexto subestimada (comum em servidores Ollama), compressão automática de histórico ou ausência de <em>skills</em> carregadas.[1][2] No <strong>Hermes Agent</strong>, você diagnostica e resolve esses gargalos em segundos usando <code>/model</code>, <code>/usage</code>, <code>/context</code>, <code>/compress focus</code> e <code>session_search</code>, preservando o <strong>Prompt Caching</strong> e a precisão operacional sem desperdiçar tokens.[1][2][3]</p>
+</blockquote>
+<p>Todo gestor ou operador que coloca um agente de IA em produção já passou pela mesma frustração: na segunda-feira, o funcionário digital entrega análises impecáveis e executa fluxos complexos; na terça-feira à tarde, após dezenas de mensagens no Telegram ou no terminal, ele começa a dar respostas rasas, ignorar regras do projeto ou &quot;esquecer&quot; o que você pediu vinte minutos atrás.[1]</p>
+<p>A reação mais comum é culpar o provedor de LLM ou reiniciar tudo do zero.[1] Na prática, a engenharia do <strong>Hermes Agent</strong> mostra que quase toda queda de desempenho tem uma raiz determinística — e entender como funcionam a <strong>compressão dupla de contexto</strong>, o <strong>snapshot congelado de memória</strong> e as <strong>três camadas de Prompt Caching</strong> transforma um problema misterioso em manutenção de rotina.[1][2][3]</p>
+<hr>
+<h2 id="os-7-motivos-reais-pelos-quais-um-agente-degrada-em-ordem-de-frequencia" class="scroll-mt-24 group flex items-center justify-between">Os 7 motivos reais pelos quais um agente degrada (em ordem de frequência) <a href="#os-7-motivos-reais-pelos-quais-um-agente-degrada-em-ordem-de-frequencia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação oficial de diagnóstico do Hermes ordena as causas exatamente pela frequência com que aparecem em ambientes reais de produção.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Sintoma observado na operação</th>
+<th>Primeiro comando de diagnóstico</th>
+<th>Causa raiz mais provável</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Respostas rasas e queda geral de raciocínio</td>
+<td><code>/model</code> ou <code>/status</code></td>
+<td>A sessão está rodando em um modelo diferente do <code>config.yaml</code>[1]</td>
+</tr>
+<tr>
+<td>Sessão começou forte e foi piorando aos poucos</td>
+<td><code>/usage</code></td>
+<td>Pressão na janela de contexto exigindo compactação ou <code>/new</code>[1]</td>
+</tr>
+<tr>
+<td>Limite de contexto estoura cedo demais</td>
+<td>Linha de boot da CLI / <code>/usage</code></td>
+<td><code>context_length</code> auto-detectado abaixo da janela real (ex.: Ollama)[1]</td>
+</tr>
+<tr>
+<td>&quot;Pedi para lembrar agora e já esqueceu&quot;</td>
+<td>Comportamento por design</td>
+<td><em>Frozen Memory Snapshot</em>: entra no <code>system prompt</code> na próxima sessão[1][3]</td>
+</tr>
+<tr>
+<td>Não lembra de detalhes discutidos semana passada</td>
+<td>Pedir <code>session_search</code></td>
+<td>Memória ativa é curada e limitada (<code>MEMORY.md</code> 2.200 chars), não transcrição[1]</td>
+</tr>
+<tr>
+<td>Faz de forma ingênua algo que dominava ontem</td>
+<td><code>/skills</code>, <code>/tools list</code>, <code>/context all</code></td>
+<td><em>Skill</em> ausente ou <em>toolset</em> desabilitado na sessão[1]</td>
+</tr>
+<tr>
+<td>Perdeu detalhes finos após conversa muito longa</td>
+<td><code>/usage</code> / <code>/context</code></td>
+<td>Compressão resumiu turnos antigos para liberar espaço[1][2]</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="1-a-armadilha-do-modelo-errado-na-sessao-model-vs-global" class="scroll-mt-24 group flex items-center justify-between">1. A armadilha do modelo errado na sessão (<code>/model</code> vs <code>--global</code>) <a href="#1-a-armadilha-do-modelo-errado-na-sessao-model-vs-global" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>No Hermes Agent, executar <code>/model &lt;nome&gt;</code> altera o modelo <strong>apenas na sessão atual</strong> por padrão (a menos que <code>model.persist_switch_by_default: true</code> esteja ativado no <code>config.yaml</code>).[1] Além disso, trocar o modelo principal pela página <em>Models</em> do Web Dashboard aplica-se apenas a <strong>novas sessões</strong> — conversas já abertas no Telegram, Discord ou terminal continuam usando o modelo com o qual começaram.[1]</p>
+<p>Outro ponto crítico para quem busca economia: se você trocou temporariamente para um modelo mais rápido e barato em uma tarefa simples e esqueceu de voltar, o agente executará análises estratégicas com capacidade reduzida.[1] Vale notar também que trocar de modelo no meio de uma sessão longa invalida o <strong>Prompt Caching</strong> daquela conversa, fazendo o próximo turno reler todo o histórico a preço cheio de entrada — muitas vezes é mais barato abrir uma sessão limpa com <code>/new</code> já no modelo correto.[1]</p>
+<hr>
+<h2 id="2-como-funciona-a-compressao-dupla-de-contexto-no-hermes" class="scroll-mt-24 group flex items-center justify-between">2. Como funciona a Compressão Dupla de Contexto no Hermes <a href="#2-como-funciona-a-compressao-dupla-de-contexto-no-hermes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Sessões contínuas acumulam mensagens e saídas gigantescas de ferramentas (logs, arquivos, buscas web).[1] Para impedir que a conversa trave por estouro de janela sem obrigar o operador a gerenciar tokens manualmente, o Hermes opera com um <strong>Sistema de Compressão Dupla</strong> em duas camadas independentes:[2]</p>
+<pre><code>                  Mensagem recebida <span class="token punctuation">(</span>Telegram / Slack / CLI<span class="token punctuation">)</span>
+                                      <span class="token operator">|</span>
+                                      <span class="token function">v</span>
++-------------------------------------------------------------------------+
+<span class="token operator">|</span> CAMADA <span class="token number">1</span>: Gateway Session Hygiene <span class="token punctuation">(</span>gateway/run_turn_hygiene.py<span class="token punctuation">)</span>         <span class="token operator">|</span>
+<span class="token operator">|</span> • Gatilho: <span class="token number">85</span>% da janela de contexto <span class="token punctuation">(</span>estimativa rápida pré-agente<span class="token punctuation">)</span>     <span class="token operator">|</span>
+<span class="token operator">|</span> • Papel: Rede de segurança para evitar falhas de API após acúmulo       <span class="token operator">|</span>
+<span class="token operator">|</span>   noturno ou rajadas de mensagens antes mesmo de o agente iniciar.      <span class="token operator">|</span>
++-------------------------------------+-----------------------------------+
+                                      <span class="token operator">|</span>
+                                      <span class="token function">v</span>
++-------------------------------------------------------------------------+
+<span class="token operator">|</span> CAMADA <span class="token number">2</span>: Agent ContextCompressor <span class="token punctuation">(</span>agent/context_compressor.py<span class="token punctuation">)</span>         <span class="token operator">|</span>
+<span class="token operator">|</span> • Gatilho: <span class="token number">50</span>% da janela de contexto <span class="token punctuation">(</span>padrão configurável<span class="token punctuation">)</span>              <span class="token operator">|</span>
+<span class="token operator">|</span> • Papel: Motor principal dentro <span class="token keyword">do</span> loop de ferramentas, guiado por      <span class="token operator">|</span>
+<span class="token operator">|</span>   contagem real de tokens via Usage Anchor <span class="token punctuation">(</span>agent/usage_anchor.py<span class="token punctuation">)</span>.     <span class="token operator">|</span>
++-------------------------------------------------------------------------+
+</code></pre><p>Por que existem dois limiares diferentes (85% e 50%)? Porque a higiene do gateway atua apenas como rede de segurança pré-turno; quando ambos rodavam a 50%, sessões longas em mensageiros sofriam compressão prematura a cada interação.[2]</p>
+<h3 id="o-que-a-compressao-protege-e-como-nao-perder-detalhes-criticos" class="scroll-mt-24 group flex items-center justify-between">O que a compressão protege — e como não perder detalhes críticos <a href="#o-que-a-compressao-protege-e-como-nao-perder-detalhes-criticos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Quando a compactação dispara, ela não apaga tudo indiscriminadamente.[1]</p>
+<ul>
+<li><strong>Âncoras preservadas:</strong> Por padrão, a abertura da conversa (<code>protect_first_n: 3</code>) e as 20 mensagens mais recentes (<code>protect_last_n: 20</code>) permanecem intactas para que o objetivo original e o contexto imediato não se percam.</li>
+<li><strong>Arquivamento não destrutivo (<code>compression.in_place: true</code>):</strong> No comportamento padrão, a sessão mantém seu ID único e os turnos compactados são arquivados em <em>soft-archive</em> no SQLite — ou seja, continuam pesquisáveis via <code>session_search</code>, não são deletados.</li>
+<li><strong>Compressão cirúrgica sob demanda (<code>/compress focus</code>):</strong> Em vez de esperar o corte automático, você pode rodar <code>/compress here 10</code> (mantém os últimos 10 intercâmbios literais) ou <code>/compress focus &lt;tópico&gt;</code> para instruir o resumidor a preservar os detalhes de um assunto específico (como uma regra fiscal ou refatoração).[1]</li>
+<li><strong>Engines plugáveis (<code>context.engine</code>):</strong> Além do <code>compressor</code> padrão (resumo com perda controlada), o Hermes permite plugar motores alternativos via <code>config.yaml</code>, como <code>context.engine: &quot;lcm&quot;</code> (<em>Lossless Context Management</em>), para cenários que exigem contexto sem perdas.[2]</li>
+</ul>
+<hr>
+<h2 id="3-o-erro-classico-de-contextlength-no-ollama-e-endpoints-locais" class="scroll-mt-24 group flex items-center justify-between">3. O erro clássico de <code>context_length</code> no Ollama e endpoints locais <a href="#3-o-erro-classico-de-contextlength-no-ollama-e-endpoints-locais" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se o seu agente começa a comprimir ou truncar respostas logo nos primeiros minutos de uso, verifique a linha de inicialização na CLI (<code>📊 Context limit: ...</code>) ou rode <code>/usage</code>.[1]</p>
+<p>Um problema recorrente em empresas que rodam modelos locais com <strong>Ollama</strong> é que o endpoint <code>/api/show</code> reporta a janela <em>máxima teórica</em> do modelo, e não o parâmetro <code>num_ctx</code> efetivamente configurado no servidor.[1] A correção é explícita no <code>~/.hermes/config.yaml</code>:[1]</p>
+<pre><code class="language-yaml"><span class="token key atrule">providers</span><span class="token punctuation">:</span>
+  <span class="token key atrule">my-server</span><span class="token punctuation">:</span>
+    <span class="token key atrule">api</span><span class="token punctuation">:</span> <span class="token string">"http://localhost:11434/v1"</span>
+    <span class="token key atrule">models</span><span class="token punctuation">:</span>
+      <span class="token key atrule">qwen3.5:27b</span><span class="token punctuation">:</span>
+        <span class="token key atrule">context_length</span><span class="token punctuation">:</span> <span class="token number">64000</span>
+</code></pre><p>No gateway em execução, ajustes em <code>model.context_length</code> ou nas chaves <code>compression.*</code> passam a valer já na mensagem seguinte, sem necessidade de reiniciar o serviço.[1]</p>
+<hr>
+<h2 id="4-frozen-memory-snapshot-por-que-ele-andquotesqueceandquot-na-mesma-sessao-e-como-o-prompt-caching-e-protegido" class="scroll-mt-24 group flex items-center justify-between">4. <em>Frozen Memory Snapshot</em>: por que ele &quot;esquece&quot; na mesma sessão e como o Prompt Caching é protegido <a href="#4-frozen-memory-snapshot-por-que-ele-andquotesqueceandquot-na-mesma-sessao-e-como-o-prompt-caching-e-protegido" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Muitos operadores estranham quando pedem <em>&quot;lembre-se dessa regra&quot;</em> no meio da conversa, o agente confirma que salvou, mas vinte minutos depois age como se não tivesse aquela regra no <code>system prompt</code>.[1]</p>
+<p>Isso <strong>não é um bug</strong> — é uma escolha arquitetural deliberada para proteger o <strong>Prompt Caching</strong> (cache de prefixo) do provedor de LLM.[1][3] O Hermes monta o <code>system prompt</code> em três camadas ordenadas (<code>stable -&gt; context -&gt; volatile</code>):[3]</p>
+<pre><code>+-------------------------------------------------------------------------+
+<span class="token operator">|</span> <span class="token number">1</span>. CAMADA STABLE                                                        <span class="token operator">|</span>
+<span class="token operator">|</span>    • Identidade <span class="token punctuation">(</span>SOUL.md<span class="token punctuation">)</span>, regras de ferramentas e platform_hints       <span class="token operator">|</span>
++-------------------------------------------------------------------------+
+<span class="token operator">|</span> <span class="token number">2</span>. CAMADA CONTEXT                                                       <span class="token operator">|</span>
+<span class="token operator">|</span>    • Arquivos <span class="token keyword">do</span> projeto <span class="token punctuation">(</span>.hermes.md, AGENTS.md, CLAUDE.md<span class="token punctuation">)</span>             <span class="token operator">|</span>
+<span class="token operator">|</span>    • Snapshot de workspace/worktree                                     <span class="token operator">|</span>
++-------------------------------------------------------------------------+
+<span class="token operator">|</span> <span class="token number">3</span>. CAMADA VOLATILE <span class="token punctuation">(</span>Frozen Snapshot no início da sessão<span class="token punctuation">)</span>                <span class="token operator">|</span>
+<span class="token operator">|</span>    • Índice de skills + MEMORY.md <span class="token punctuation">(</span><span class="token number">2.200</span> chars<span class="token punctuation">)</span> + <span class="token environment constant">USER</span>.md <span class="token punctuation">(</span><span class="token number">1.375</span> chars<span class="token punctuation">)</span> <span class="token operator">|</span>
+<span class="token operator">|</span>    • Timestamp, sessão, modelo e ambiente de execução                   <span class="token operator">|</span>
++-------------------------------------------------------------------------+
+</code></pre><p>Como o cache de prefixo dos provedores (como Claude via OpenRouter com TTL de 1 hora) exige que os bytes iniciais do prompt permaneçam idênticos turno após turno, o Hermes injeta <code>MEMORY.md</code> e <code>USER.md</code> como um <strong>snapshot congelado</strong> na abertura da sessão.[1][2][3] Quando você pede para salvar algo no meio do papo, o comportamento segue três etapas:[1]</p>
+<ul>
+<li>A gravação em disco ocorre <strong>imediatamente</strong>.</li>
+<li>O fato continua visível no histórico da conversa atual (a menos que seja comprimido).</li>
+<li>A injeção automática no <code>system prompt</code> passa a valer <strong>a partir da próxima sessão</strong>.[1]</li>
+</ul>
+<p>Além disso, a memória ativa é propositalmente compacta (2.200 caracteres em <code>MEMORY.md</code> e 1.375 em <code>USER.md</code>) para guardar apenas fatos duráveis e preferências — nunca transcrições inteiras.[1] Para resgatar decisões discutidas semanas atrás, o caminho certo é acionar <code>session_search</code>, que consulta o banco SQLite com busca <em>full-text</em> (FTS5) em todo o histórico passado.[1]</p>
+<hr>
+<h2 id="5-checklist-rapido-de-60-segundos-antes-de-reiniciar-seu-agente" class="scroll-mt-24 group flex items-center justify-between">5. Checklist rápido de 60 segundos antes de reiniciar seu agente <a href="#5-checklist-rapido-de-60-segundos-antes-de-reiniciar-seu-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de descartar uma sessão longa ou trocar de provedor, execute esta sequência diagnóstica.[1]</p>
+<ul>
+<li><strong>Confirme o cérebro ativo:</strong> rode <code>/model</code> e <code>/status</code> para garantir que não está em um modelo menor de sessão.</li>
+<li><strong>Meça a pressão real:</strong> rode <code>/usage</code> e <code>/context all</code> para enxergar quanto espaço está sendo consumido por <em>system prompt</em>, <em>skills</em>, ferramentas MCP e histórico.</li>
+<li><strong>Verifique o ferramental carregado:</strong> rode <code>/skills</code> e <code>/tools list</code> (e <code>/reload-skills</code> se adicionou novas habilidades recentemente).</li>
+<li><strong>Compacte com foco:</strong> em vez de deixar o histórico estourar, use <code>/compress focus &lt;assunto&gt;</code> para manter o que importa.</li>
+<li><strong>Resgate o passado sem poluir o presente:</strong> peça ao agente para buscar decisões antigas via <code>session_search</code> em vez de colar textos gigantescos no chat.[1]</li>
+</ul>
+<hr>
+<h2 id="conclusao-previsibilidade-operacional-acima-de-andquotsorte-no-promptandquot" class="scroll-mt-24 group flex items-center justify-between">Conclusão: previsibilidade operacional acima de &quot;sorte no prompt&quot; <a href="#conclusao-previsibilidade-operacional-acima-de-andquotsorte-no-promptandquot" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Tratar a queda de desempenho de um agente de IA como engenharia de contexto — e não como capricho do modelo — reduz custos de API, evita retrabalho da equipe e mantém o <strong>Prompt Caching</strong> operando com máxima eficiência.[1][2][3] Ao dominar os comandos de inspeção e entender a fronteira entre memória curada, <em>snapshot</em> de sessão e compressão dupla, sua operação ganha estabilidade previsível 24/7.[1][2][3]</p>
+<p>Se você quer estruturar agentes autônomos com governança, memória persistente e arquitetura pronta para produção no mundo real, conheça a comunidade e os materiais do projeto <strong><a href="https://inteligenciaagentica.com.br">Inteligência Agêntica</a></strong>.</p>
+<h2 id="sources" class="scroll-mt-24 group flex items-center justify-between">Sources <a href="#sources" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>[1] <a href="https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent-quality">https://hermes-agent.nousresearch.com/docs/guides/troubleshooting-agent-quality</a> — Troubleshooting: My Agent Feels Dumber | Hermes Agent<br>[2] <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching">https://hermes-agent.nousresearch.com/docs/developer-guide/context-compression-and-caching</a> — Context Compression and Caching | Hermes Agent<br>[3] <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/prompt-assembly">https://hermes-agent.nousresearch.com/docs/developer-guide/prompt-assembly</a> — Prompt Assembly | Hermes Agent</p>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais]]></title>
