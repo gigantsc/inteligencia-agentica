@@ -6,7 +6,7 @@ summary: "Entenda o que é GEO (Otimização para Mecanismos Generativos) e apre
 tags: ["GEO", "SEO", "Inteligência Artificial", "Marketing Digital"]
 keywords: ["GEO", "Generative Engine Optimization", "SEO para IA", "como aparecer no ChatGPT", "Perplexity AI SEO", "otimização para inteligência artificial"]
 author: "Jean Pierre Schramm"
-image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80"
+image: "https://inteligenciaagentica.com.br/static/images/o-que-e-geo-generative-engine-optimization-padrao-novo-20261201.jpg"
 draft: false
 ---
 

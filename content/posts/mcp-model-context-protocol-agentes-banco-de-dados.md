@@ -6,7 +6,7 @@ summary: "Entenda o que é o Model Context Protocol (MCP) e como conectar agente
 tags: ["Agentes de IA", "MCP", "Bancos de Dados", "Automação", "Hermes OS", "Negócios", "BI Conversacional"]
 keywords: ["Model Context Protocol MCP", "Agentes de IA banco de dados", "Hermes Agent MCP", "BI conversacional Telegram", "Integrar IA com PostgreSQL", "IA para empresas sem alucinação", "Automação de ERP com IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/mcp-model-context-protocol-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/mcp-model-context-protocol-hermes-padrao-novo-20261201.jpg"
 draft: false
 ---
 

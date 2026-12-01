@@ -3,379 +3,381 @@
 > **Descrição:** Inteligência Agêntica é o ecossistema brasileiro de capacitação, infraestrutura e governança para agentes autônomos de IA (Hermes OS), automação de processos, servidores VPS com Docker e GEO (Generative Engine Optimization).
 
 ## Informações Principais
-- **Website:** https://inteligenciaagentica.com.br
-- **Casos Reais de Agentes de IA:** https://inteligenciaagentica.com.br/cases (326 casos práticos divididos por setores empresariais)
-- **CineMaker (Vídeos Longos IA):** https://inteligenciaagentica.com.br/cinemaker (Produtora completa de vídeos com IA)
-- **MediaFlowMZ (Lives TikTok Shop):** https://inteligenciaagentica.com.br/mediaflowmz (Automação de lives infinitas e IA)
-- **Vídeos Mágicos (Aniversário IA):** https://inteligenciaagentica.com.br/videos-magicos (Vídeos e convites personalizados com o nome da criança em personagens de IA)
+- **Website:** https://inteligenciaagentica.com.br/
+- **Casos Reais de Agentes de IA:** https://inteligenciaagentica.com.br/cases/ (326 casos práticos divididos por setores empresariais)
+- **Encontros ao Vivo:** https://inteligenciaagentica.com.br/ao-vivo/ (Mentorias e plantões semanais gratuitos toda quinta-feira)
+- **CineMaker (Vídeos Longos IA):** https://inteligenciaagentica.com.br/cinemaker/ (Produtora completa de vídeos com IA)
+- **MediaFlowMZ (Lives TikTok Shop):** https://inteligenciaagentica.com.br/mediaflowmz/ (Automação de lives infinitas e IA)
+- **Vídeos Mágicos (Aniversário IA):** https://inteligenciaagentica.com.br/videos-magicos/ (Vídeos e convites personalizados com o nome da criança em personagens de IA)
+- **Blog Técnico:** https://inteligenciaagentica.com.br/blog/
 - **Assinatura / Comunidade:** https://inteligenciaagentica.com.br/#oferta (Planos Mensal R$ 97 / Anual R$ 497)
 - **Pilares:** 4 encontros ao vivo por mês, biblioteca viva de automações semanais, tutoriais de VPS e Docker Swarm.
 
 ## Artigos e Guias Técnicos Disponíveis
 
-### [Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais](https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais)
+### [Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais](https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/)
 - **Data de Publicação:** 2026-09-19
 - **Tags:** Hermes Agent, Agentes de IA, Guia Definitivo, Hermes OS, Automação, Negócios, Produtividade
 - **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
-- **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais
+- **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/
 
-### [Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API](https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes)
+### [Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API](https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/)
 - **Data de Publicação:** 2026-12-01
 - **Tags:** Agentes de IA, Hermes Agent, SearXNG, Web Search, Docker, VPS, Negócios
 - **Resumo:** Como montar uma esteira de pesquisa de mercado e monitoramento competitivo 24/7 no Hermes Agent sem pagar por volume de buscas. Veja como combinar SearXNG em Docker na sua VPS com provedores de extração, aproveitar o anel keyless automático e economizar créditos com cache compartilhado e coalescência de subagentes.
-- **URL:** https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes
+- **URL:** https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/
 
-### [Por Que Seu Agente de IA Fica Mais Burro? Compressão de Contexto, Snapshot Congelado e Prompt Caching no Hermes Agent](https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes)
+### [Por Que Seu Agente de IA Fica Mais Burro? Compressão de Contexto, Snapshot Congelado e Prompt Caching no Hermes Agent](https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/)
 - **Data de Publicação:** 2026-11-30
 - **Tags:** Agentes de IA, Hermes Agent, Contexto, Prompt Caching, Troubleshooting, Negócios
 - **Resumo:** Quando um agente de IA parece mais raso ou esquece instruções no meio da conversa, raramente é falha aleatória do modelo. No Hermes Agent, a degradação costuma vir de sete causas verificáveis: troca silenciosa de modelo, limite de contexto mal detectado, snapshot congelado de memória, compressão dupla (85% e 50%) ou ausência de skills carregadas.
-- **URL:** https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes
+- **URL:** https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/
 
-### [API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais](https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais)
+### [API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais](https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/)
 - **Data de Publicação:** 2026-11-29
 - **Tags:** Agentes de IA, API Server, Open WebUI, Hermes Agent, Integração, Negócios
 - **Resumo:** O API Server nativo do Hermes Agent expõe um endpoint HTTP compatível com a API da OpenAI na porta 8642, permitindo conectar Open WebUI, LibreChat, LobeChat ou sistemas internos da empresa a um agente completo com terminal, arquivos, busca web, memória e skills.
-- **URL:** https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais
+- **URL:** https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/
 
-### [Automation Blueprints no Hermes Agent: Fluxos Prontos 24/7 Sem Sintaxe Cron](https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent)
+### [Automation Blueprints no Hermes Agent: Fluxos Prontos 24/7 Sem Sintaxe Cron](https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent/)
 - **Data de Publicação:** 2026-11-28
 - **Tags:** Agentes de IA, Automação, Hermes Agent, Cron Jobs, Webhooks, Negócios
 - **Resumo:** Os Automation Blueprints do Hermes Agent transformam rotinas agendadas, webhooks de pagamento e alertas de infraestrutura em fluxos prontos que operam 24/7 sem exigir sintaxe cron ou programação do zero.
-- **URL:** https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent/
 
-### [Import from Other Agents: Migre Claude Code, Cursor, Codex e OpenClaw para o Hermes em 1 Comando](https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes)
+### [Import from Other Agents: Migre Claude Code, Cursor, Codex e OpenClaw para o Hermes em 1 Comando](https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes/)
 - **Data de Publicação:** 2026-11-27
 - **Tags:** Hermes Agent, Migração, Claude Code, Cursor, OpenClaw, MCP, Automação
 - **Resumo:** Aprenda a migrar regras, memórias, servidores MCP, skills e rotinas do Claude Code, Cursor, OpenAI Codex CLI, OpenClaw, Grok Bot e OpenBot para o Hermes Agent sem recomeçar do zero e sem expor credenciais.
-- **URL:** https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes
+- **URL:** https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes/
 
-### [Event Hooks no Hermes Agent: Os 4 Sistemas de Governança, Bloqueio e Auditoria em Tempo Real](https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real)
+### [Event Hooks no Hermes Agent: Os 4 Sistemas de Governança, Bloqueio e Auditoria em Tempo Real](https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real/)
 - **Data de Publicação:** 2026-11-26
 - **Tags:** Agentes de IA, Hermes Agent, Event Hooks, Governança, Segurança, Auditoria
 - **Resumo:** Entenda como os 4 sistemas de Event Hooks do Hermes Agent (Gateway, Plugin, Shell e Outbound Webhooks) permitem auditar ações, bloquear comandos perigosos com fail-closed e integrar agentes de IA à governança corporativa em tempo real.
-- **URL:** https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real
+- **URL:** https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real/
 
-### [Tool Search e Tiered Disclosure: Como Conectar 3.000 Ferramentas MCP Sem Estourar o Contexto nem a Fatura](https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent)
+### [Tool Search e Tiered Disclosure: Como Conectar 3.000 Ferramentas MCP Sem Estourar o Contexto nem a Fatura](https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent/)
 - **Data de Publicação:** 2026-11-25
 - **Tags:** Agentes de IA, MCP, Tool Search, FinOps, Hermes Agent, Negócios
 - **Resumo:** Entenda como o Tool Search e o Tiered Disclosure do Hermes Agent substituem milhares de schemas JSON por três ferramentas-ponte (tool_search, tool_describe e tool_call), usando busca BM25 e degradação inteligente em 3 camadas para escalar servidores MCP e Connectors sem desperdiçar tokens.
-- **URL:** https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent/
 
-### [Subscription Proxy e Nous Tool Gateway: Como Unificar Modelos, Busca Web, Voz e Navegadores em Uma Única Assinatura](https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent)
+### [Subscription Proxy e Nous Tool Gateway: Como Unificar Modelos, Busca Web, Voz e Navegadores em Uma Única Assinatura](https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent/)
 - **Data de Publicação:** 2026-11-24
 - **Tags:** Hermes Agent, Subscription Proxy, Nous Tool Gateway, Agentes de IA, FinOps, Segurança, Negócios
 - **Resumo:** Aprenda a eliminar a proliferação de faturas e chaves de API usando o Nous Tool Gateway e o Subscription Proxy (hermes proxy) para centralizar mais de 300 modelos, busca web, geração de imagens, voz e navegador em nuvem em um único login OAuth.
-- **URL:** https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent/
 
-### [Plugin Catalog e Hermes Marketplace: Como Expandir Agentes de IA com Segurança e Zero Gambiarra](https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura)
+### [Plugin Catalog e Hermes Marketplace: Como Expandir Agentes de IA com Segurança e Zero Gambiarra](https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura/)
 - **Data de Publicação:** 2026-11-23
 - **Tags:** Hermes Agent, Plugin Catalog, Segurança, MCP, DevOps, Automação
 - **Resumo:** O Plugin Catalog do Hermes Agent (hermes plugins) permite instalar extensões, servidores MCP e hooks de segurança com revisão humana, travamento por commit SHA de 40 caracteres e lista de revogação automática, eliminando riscos de código não auditado em produção.
-- **URL:** https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura
+- **URL:** https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura/
 
-### [Hermes Web Dashboard: A Central de Comando Visual para Gerenciar Agentes de IA Sem Depender do Terminal](https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia)
+### [Hermes Web Dashboard: A Central de Comando Visual para Gerenciar Agentes de IA Sem Depender do Terminal](https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia/)
 - **Data de Publicação:** 2026-11-22
 - **Tags:** Hermes Agent, Web Dashboard, Gestão de Agentes, MCP, Segurança, Automação
 - **Resumo:** O Hermes Web Dashboard (hermes dashboard) reúne em uma interface web local ou remota (porta 9119) o controle de múltiplos perfis, chaves de API, servidores MCP, pareamento de canais como WhatsApp e Telegram, busca de sessões em FTS5 e autenticação obrigatória para acesso remoto seguro.
-- **URL:** https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia/
 
-### [Context Files e Context References no Hermes Agent: Regras por Projeto, Zero Desperdício e Segurança](https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent)
+### [Context Files e Context References no Hermes Agent: Regras por Projeto, Zero Desperdício e Segurança](https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent/)
 - **Data de Publicação:** 2026-11-21
 - **Tags:** Hermes Agent, Context Engineering, AGENTS.md, Produtividade, Segurança, Agentes de IA
 - **Resumo:** Aprenda a usar Context Files (.hermes.md, AGENTS.md e AGENTS.override.md) e Context References (@file, @folder, @diff, @url) no Hermes Agent para injetar contexto cirúrgico, preservar o prompt caching e bloquear vazamentos de credenciais.
-- **URL:** https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent/
 
-### [Mixture of Agents (MoA) no Hermes Agent: Como Criar um Conselho de Modelos de IA para Decisões Críticas](https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent)
+### [Mixture of Agents (MoA) no Hermes Agent: Como Criar um Conselho de Modelos de IA para Decisões Críticas](https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent/)
 - **Data de Publicação:** 2026-11-20
 - **Tags:** Hermes Agent, Mixture of Agents, MoA, Agentes de IA, Arquitetura, Automação, Custos de IA
 - **Resumo:** Aprenda a usar o Mixture of Agents (MoA) nativo do Hermes Agent para combinar múltiplos modelos consultores com um agregador executivo, elevando a precisão em tarefas complexas sem quebrar o prompt caching nem multiplicar a fatura.
-- **URL:** https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent/
 
-### [Managed Scope, Remote Config e Profile Distributions: Como Padronizar e Blindar Agentes de IA na Empresa](https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent)
+### [Managed Scope, Remote Config e Profile Distributions: Como Padronizar e Blindar Agentes de IA na Empresa](https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent/)
 - **Data de Publicação:** 2026-11-19
 - **Tags:** Agentes de IA, Governança, Hermes Agent, DevOps, Segurança, Negócios
 - **Resumo:** Aprenda a escalar agentes de IA para toda a empresa sem perder o controle: trave políticas de segurança com Managed Scope, gerencie frotas via Remote Config e distribua agentes prontos com Profile Distributions.
-- **URL:** https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent/
 
-### [Autonomia Proativa: Como /loop e /heartbeat Eliminam a Babá de IA no Hermes Agent](https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes)
+### [Autonomia Proativa: Como /loop e /heartbeat Eliminam a Babá de IA no Hermes Agent](https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/)
 - **Data de Publicação:** 2026-11-18
 - **Tags:** Agentes de IA, Hermes Agent, Autonomia, Automação, VPS, Cron Jobs
 - **Resumo:** Veja como /loop (laços recorrentes com auto-backoff exponencial) e /heartbeat (batimento cardíaco de sessão) trabalham dentro de uma mesma conversa para monitorar deployments, acompanhar filas e manter vigilância autônoma — sem pedir "keep going" a cada turno e com o prompt cache preservado.
-- **URL:** https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes
+- **URL:** https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/
 
-### [Script-Only Cron Jobs e hermes send: Watchdogs de Infraestrutura e Alertas de Custo Zero com Hermes Agent](https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero)
+### [Script-Only Cron Jobs e hermes send: Watchdogs de Infraestrutura e Alertas de Custo Zero com Hermes Agent](https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/)
 - **Data de Publicação:** 2026-11-17
 - **Tags:** Cron Jobs, DevOps, Hermes Agent, Infraestrutura, Automação, VPS, Telegram
 - **Resumo:** Aprenda a orquestrar rotinas de monitoramento 24/7 na VPS usando cron jobs sem LLM (no-agent mode) e o utilitário hermes send. Telemetria de hardware, alertas de banco de dados e pipelines com zero consumo de tokens e entrega direta no Telegram, Discord e WhatsApp.
-- **URL:** https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero
+- **URL:** https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/
 
-### [7 Tendências de IA Agêntica em 2026: Da Experimentação à Produção em Escala nas Empresas](https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas)
+### [7 Tendências de IA Agêntica em 2026: Da Experimentação à Produção em Escala nas Empresas](https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas/)
 - **Data de Publicação:** 2026-11-16
 - **Tags:** IA Agêntica, Tendências 2026, Multi-Agente, MCP, A2A, FinOps, Governança
 - **Resumo:** Análise das 7 tendências técnicas que definem a IA agêntica em produção em 2026: orquestração multi-agente, protocolos MCP e A2A, memória de longo prazo, FinOps para agentes e governança.
-- **URL:** https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas
+- **URL:** https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas/
 
-### [Code Execution no Hermes Agent: Como Executar Workflows de 50 Passos em 1 Único Turno com Custo Quase Zero](https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent)
+### [Code Execution no Hermes Agent: Como Executar Workflows de 50 Passos em 1 Único Turno com Custo Quase Zero](https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent/)
 - **Data de Publicação:** 2026-11-16
 - **Tags:** Code Execution, Hermes Agent, Automação, Economia de Tokens, Engenharia de Prompt, Negócios
 - **Resumo:** Descubra como o execute_code e a chamada programática de ferramentas eliminam a explosão de contexto em agentes de IA, colapsando loops complexos em scripts Python locais com economia de até 95% de tokens.
-- **URL:** https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent/
 
-### [Hermes Agent vs. Codex: Como Orquestrar o Coding Agent da OpenAI Sem Perder Memória, Privacidade ou Controle](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo)
+### [Hermes Agent vs. Codex: Como Orquestrar o Coding Agent da OpenAI Sem Perder Memória, Privacidade ou Controle](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo/)
 - **Data de Publicação:** 2026-11-16
 - **Tags:** Hermes Agent, OpenAI Codex, Multi-Agente, Fábrica de Software, Coding Agents, Privacidade, Negócios
 - **Resumo:** Entenda por que o Hermes Agent não compete apenas com o OpenAI Codex — ele atua como a camada persistente acima dele, delegando código via skill nativa, migrando seu setup com um comando e mantendo zero telemetria por padrão.
-- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo/
 
-### [Hype Cycle de IA Agêntica 2026 (Gartner): O Que Separa o Hype da Adoção Real nas Empresas](https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas)
+### [Hype Cycle de IA Agêntica 2026 (Gartner): O Que Separa o Hype da Adoção Real nas Empresas](https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas/)
 - **Data de Publicação:** 2026-11-16
 - **Tags:** Gartner, Hype Cycle, IA Agêntica, Governança, ADLC, FinOps, Estratégia
 - **Resumo:** Análise do Gartner Hype Cycle for Agentic AI 2026: apenas 17% das empresas já implantaram agentes, mas mais de 60% planejam adotar em 2 anos. Entenda o papel de ADLC, Context Graphs, AX, FinOps e Governança.
-- **URL:** https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas
+- **URL:** https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas/
 
-### [Git Worktrees no Hermes Agent: Paralelismo Multi-Agente sem Conflitos de Código](https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes)
+### [Git Worktrees no Hermes Agent: Paralelismo Multi-Agente sem Conflitos de Código](https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes/)
 - **Data de Publicação:** 2026-11-15
 - **Tags:** Agentes de IA, Git Worktrees, Multi-Agente, Desenvolvimento, Hermes OS, DevOps
 - **Resumo:** Descubra como os Git Worktrees nativos no Hermes Agent viabilizam equipes de agentes autônomos codificando simultaneamente no mesmo repositório, sem poluição de branches, colisões de git lock ou necessidade de clonagem repetitiva.
-- **URL:** https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes
+- **URL:** https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes/
 
-### [Group Chats Autônomos no Hermes Agent: Como Montar um Comitê de IA sem Loops Infinitos e sem Babá](https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent)
+### [Group Chats Autônomos no Hermes Agent: Como Montar um Comitê de IA sem Loops Infinitos e sem Babá](https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent/)
 - **Data de Publicação:** 2026-11-14
 - **Tags:** Agentes de IA, Multi-Agente, Group Chats, Hermes Agent, Automação, Negócios, Governança
 - **Resumo:** O Hermes Agent v0.23.0 transformou Group Chats em salas operadas diretamente pelo Gateway: múltiplos robôs debatem problemas operacionais 24/7 com auto-roteamento (Lead Bot ou auxiliary.group_router), blindagem anti-loop (bot_loop_guard) e intervenção humana cirúrgica com @user.
-- **URL:** https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent/
 
-### [Curator: Como Prevenir o Skill Bloat e Governar Habilidades de IA em Empresas com Higienização Autônoma](https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia)
+### [Curator: Como Prevenir o Skill Bloat e Governar Habilidades de IA em Empresas com Higienização Autônoma](https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia/)
 - **Data de Publicação:** 2026-11-12
 - **Tags:** Agentes de IA, Governança, Hermes Agent, Automação, Engenharia de Software, Redução de Custos
 - **Resumo:** Entenda como o Curator do Hermes Agent atua como um gerente invisível de qualidade, realizando auditoria de telemetria, ciclo de vida determinístico (active, stale e archived), consolidação semântica e rollback de segurança para impedir a dívida técnica agêntica em empresas.
-- **URL:** https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia/
 
-### [Multiplexing Gateway: Como Rodar Toda a Sua Equipe de Agentes de IA em Uma Única VPS com Isolamento Total de Dados](https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia)
+### [Multiplexing Gateway: Como Rodar Toda a Sua Equipe de Agentes de IA em Uma Única VPS com Isolamento Total de Dados](https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/)
 - **Data de Publicação:** 2026-11-11
 - **Tags:** Agentes de IA, VPS, Infraestrutura, Hermes Agent, Segurança, Automação Corporativa
 - **Resumo:** Descubra como o Multiplexing Gateway do Hermes Agent permite operar múltiplos agentes departamentais (Financeiro, Comercial, Jurídico e SAC) em um único processo de servidor, reduzindo custos de VPS e blindando segredos corporativos sem vazamentos.
-- **URL:** https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/
 
-### [Grounded Citations e Fact-Checking Auditável: Como Agentes de IA Eliminam Alucinações em Decisões Empresariais com Provas Literais](https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia)
+### [Grounded Citations e Fact-Checking Auditável: Como Agentes de IA Eliminam Alucinações em Decisões Empresariais com Provas Literais](https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia/)
 - **Data de Publicação:** 2026-11-10
 - **Tags:** Agentes de IA, Hermes Agent, Segurança Corporativa, Governança de IA, Auditoria, Anti-Alucinação, Negócios
 - **Resumo:** O ecossistema Hermes Agent estabelece um novo patamar de segurança corporativa com o pipeline de Grounded Citations: um livro-razão mecânico de fontes (ledger.json) e validação textual estrita (verbatim matching) que impedem que agentes de IA inventem dados, datas ou números em relatórios executivos e auditorias de mercado.
-- **URL:** https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia/
 
-### [Microsoft Teams Meeting Pipeline: Como Agentes de IA Ingerem Reuniões, Transcrevem Áudio e Criam Tarefas sem 'Bots Fantasmas'](https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph)
+### [Microsoft Teams Meeting Pipeline: Como Agentes de IA Ingerem Reuniões, Transcrevem Áudio e Criam Tarefas sem 'Bots Fantasmas'](https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph/)
 - **Data de Publicação:** 2026-11-08
 - **Tags:** Agentes de IA, Microsoft Teams, Microsoft 365, Automação Corporativa, Hermes Agent, Produtividade, Governança
 - **Resumo:** O Microsoft Teams Meeting Pipeline no Hermes Agent revoluciona a governança corporativa: ingere eventos do Microsoft 365 via Graph Webhooks, prioriza transcrições com fallback para áudio e STT via ffmpeg, extrai planos de ação determinísticos e despacha atas sem nenhum bot intrusivo na chamada.
-- **URL:** https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph
+- **URL:** https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph/
 
-### [Document Extraction: Como Agentes de IA Auditam PDFs Escaneados, Contratos, Excel e SQLite sem Alucinação](https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia)
+### [Document Extraction: Como Agentes de IA Auditam PDFs Escaneados, Contratos, Excel e SQLite sem Alucinação](https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia/)
 - **Data de Publicação:** 2026-11-07
 - **Tags:** Agentes de IA, Document Extraction, PDF, Excel, SQLite, Automação, Hermes OS, Negócios
 - **Resumo:** Entenda a arquitetura de Document Extraction no Hermes Agent: conversão nativa de Excel e Word via stdlib, inspeção segura de SQLite em modo somente leitura (mode=ro) e o Coverage Warning System, que detecta páginas escaneadas em PDFs para acionar OCR seletivo e eliminar o risco de alucinações jurídicas e financeiras.
-- **URL:** https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia/
 
-### [Deliverable Mode: Como Agentes de IA Entregam Planilhas Excel (.xlsx), PDFs e Gráficos Nativos no Telegram e WhatsApp](https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp)
+### [Deliverable Mode: Como Agentes de IA Entregam Planilhas Excel (.xlsx), PDFs e Gráficos Nativos no Telegram e WhatsApp](https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/)
 - **Data de Publicação:** 2026-11-06
 - **Tags:** Deliverable Mode, Automação Corporativa, Hermes Agent, Telegram & WhatsApp, Relatórios Executivos, Excel e PDF
 - **Resumo:** Conheça o Deliverable Mode do Hermes Agent: a arquitetura que permite a agentes de IA gerarem planilhas Excel reais, relatórios diagramados em PDF e gráficos executivos, entregando-os como anexos nativos no celular sem exibir código ou caminhos de arquivos.
-- **URL:** https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp
+- **URL:** https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/
 
-### [Computer Use em Segundo Plano: Como Agentes de IA Operam ERPs e Softwares Desktop sem Roubar o Mouse](https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop)
+### [Computer Use em Segundo Plano: Como Agentes de IA Operam ERPs e Softwares Desktop sem Roubar o Mouse](https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop/)
 - **Data de Publicação:** 2026-11-05
 - **Tags:** Computer Use, RPA Agêntico, ERPs Legados, Hermes Agent, Automação Corporativa, Gestão de Negócios
 - **Resumo:** Descubra como o Hermes Agent utiliza o driver CUA e o contrato No-Foreground para automatizar ERPs legados, sistemas contábeis e softwares Windows em segundo plano, sem APIs e sem interromper o operador humano.
-- **URL:** https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop
+- **URL:** https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop/
 
-### [Egress Proxy e Iron-Proxy: Como Blindar Agentes de IA Contra Exfiltração de Chaves de API, Ataques SSRF e Prompt Injection em Produção](https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia)
+### [Egress Proxy e Iron-Proxy: Como Blindar Agentes de IA Contra Exfiltração de Chaves de API, Ataques SSRF e Prompt Injection em Produção](https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia/)
 - **Data de Publicação:** 2026-11-04
 - **Tags:** Segurança, Docker, Hermes Agent, DevOps, Firewall, Negócios, SSRF
 - **Resumo:** Aprenda como blindar agentes autônomos em containers Docker utilizando o hermes egress e o iron-proxy, garantindo injeção transparente de segredos, bloqueio de SSRF e proteção contra roubo de credenciais via prompt injection.
-- **URL:** https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia/
 
-### [Alta Disponibilidade em Agentes de IA: O Guia Definitivo de Credential Pools, Fallback Providers e Provider Routing no Hermes Agent](https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia)
+### [Alta Disponibilidade em Agentes de IA: O Guia Definitivo de Credential Pools, Fallback Providers e Provider Routing no Hermes Agent](https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/)
 - **Data de Publicação:** 2026-11-03
 - **Tags:** Alta Disponibilidade, Hermes Agent, Automação, Resiliência, APIs, Negócios
 - **Resumo:** Descubra como blindar agentes autônomos 24/7 contra quedas de API, limites de requisição (HTTP 429) e estouro de saldo (HTTP 402) com a arquitetura de resiliência em 3 camadas do Hermes Agent.
-- **URL:** https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/
 
-### [Persistent Goals e o Loop de Ralph no Hermes Agent: Como Dar Autonomia Real a Agentes de IA com Contratos de Conclusão e Quality Gates](https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia)
+### [Persistent Goals e o Loop de Ralph no Hermes Agent: Como Dar Autonomia Real a Agentes de IA com Contratos de Conclusão e Quality Gates](https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/)
 - **Data de Publicação:** 2026-11-02
 - **Tags:** Agentes de IA, Automação, Hermes Agent, Gestão, Produtividade, Negócios
 - **Resumo:** Entenda como o comando /goal e o Ralph Loop no Hermes Agent eliminam a necessidade de 'ficar de babá' de chatbots, permitindo que agentes iterem autonomamente até comprovarem resultados através de contratos formais de conclusão e quality gates determinísticos.
-- **URL:** https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/
 
-### [Checkpoints e /rollback no Hermes Agent: A Rede de Segurança Definitiva contra Alucinações e Erros de IA em Empresas](https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia)
+### [Checkpoints e /rollback no Hermes Agent: A Rede de Segurança Definitiva contra Alucinações e Erros de IA em Empresas](https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/)
 - **Data de Publicação:** 2026-11-01
 - **Tags:** Checkpoints, Rollback, Segurança Corporativa, Hermes Agent, Governança de IA, Shadow Git, Resiliência
 - **Resumo:** Descubra como o sistema nativo de Checkpoints e /rollback do Hermes Agent cria uma rede de proteção invisível com Shadow Git, capturando snapshots instantâneos antes de qualquer comando perigoso e permitindo restaurar arquivos com 1 comando sem perder edições manuais humanas.
-- **URL:** https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/
 
-### [Modelos Locais e Ollama no Hermes Agent: Soberania de Dados, LGPD Blindada e Custo Zero de API para Empresas](https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero)
+### [Modelos Locais e Ollama no Hermes Agent: Soberania de Dados, LGPD Blindada e Custo Zero de API para Empresas](https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero/)
 - **Data de Publicação:** 2026-10-31
 - **Tags:** Modelos Locais, Ollama, Privacidade, LGPD, Hermes Agent, Custo Zero, Automação Corporativa
 - **Resumo:** Aprenda como rodar agentes de IA 100% locais na sua infraestrutura com Ollama e Hermes Agent. Elimine riscos de vazamento e multas da LGPD, proteja segredos comerciais e reduza a zero o custo de tokens em tarefas rotineiras com arquitetura híbrida de fallback.
-- **URL:** https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero
+- **URL:** https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero/
 
-### [Triagem Inteligente de E-mails Corporativos com Agentes de IA: Do Caos na Caixa de Entrada à Operação 100% Organizada com Rascunhos Seguros e Alertas no Telegram](https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia)
+### [Triagem Inteligente de E-mails Corporativos com Agentes de IA: Do Caos na Caixa de Entrada à Operação 100% Organizada com Rascunhos Seguros e Alertas no Telegram](https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia/)
 - **Data de Publicação:** 2026-10-30
 - **Tags:** Triagem de E-mails, Email Inbox Triage, Himalaya CLI, Automação de Backoffice, Hermes Agent, Produtividade Executiva
 - **Resumo:** Descubra como estruturar uma triagem autônoma de e-mails corporativos com Hermes Agent, classificando mensagens em 6 níveis de prioridade, redigindo rascunhos perfeitamente calibrados no tom do gestor com Human-in-the-Loop e despachando resumos executivos diretamente no Telegram.
-- **URL:** https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia/
 
-### [Hermes Profiles: Como Criar Ambientes Blindados de Agentes de IA por Departamento (Financeiro, Jurídico, Vendas e TI) Sem Vazamento de Dados e Sem Pagar Novas Licenças](https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia)
+### [Hermes Profiles: Como Criar Ambientes Blindados de Agentes de IA por Departamento (Financeiro, Jurídico, Vendas e TI) Sem Vazamento de Dados e Sem Pagar Novas Licenças](https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia/)
 - **Data de Publicação:** 2026-10-26
 - **Tags:** Hermes Profiles, Governança de IA, Multi-Tenant, Segurança da Informação, Hermes Agent, Automação Corporativa
 - **Resumo:** Aprenda como utilizar o sistema nativo de Profiles do Hermes Agent para rodar múltiplos agentes autônomos departamentais na mesma máquina ou VPS com isolamento estrito de memórias, credenciais (.env), personalidades (SOUL.md) e permissões de ferramentas, evitando contaminação cruzada e custos abusivos de SaaS.
-- **URL:** https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia/
 
-### [Cofre de Credenciais (Credential Vault): Como Deixar Agentes de IA Fazerem Login e Pagamentos Sem Nunca Ver Suas Senhas](https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia)
+### [Cofre de Credenciais (Credential Vault): Como Deixar Agentes de IA Fazerem Login e Pagamentos Sem Nunca Ver Suas Senhas](https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia/)
 - **Data de Publicação:** 2026-10-25
 - **Tags:** Agentes de IA, Segurança, Credential Vault, Automação, Hermes Agent, Negócios
 - **Resumo:** Descubra como o Credential Vault do Hermes Agent permite que agentes de IA façam login em portais empresariais, emitam notas, gerem 2FA e executem transações via injeção direta no navegador (CDP) sem que o LLM jamais leia suas senhas ou cartões.
-- **URL:** https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia/
 
-### [Protocolo A2A: Como Conectar Agentes de IA entre Diferentes Empresas, Servidores e Departamentos](https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b)
+### [Protocolo A2A: Como Conectar Agentes de IA entre Diferentes Empresas, Servidores e Departamentos](https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b/)
 - **Data de Publicação:** 2026-10-24
 - **Tags:** Protocolo A2A, Agentes de IA, Multi-Agente, B2B, Hermes Agent, Automação, Segurança, Negócios
 - **Resumo:** Entenda o Protocolo Agent-to-Agent (A2A v1.0), o padrão aberto da Linux Foundation integrado ao Hermes Agent. Saiba como agentes de inteligência artificial autônomos se comunicam, descobrem habilidades via Agent Card e colaboram em redes corporativas e transações B2B com total segurança e soberania.
-- **URL:** https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b
+- **URL:** https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b/
 
-### [WhatsApp e Agentes de IA: Como Conectar o Hermes Agent ao WhatsApp sem Pagar Mensalidades em Plataformas SaaS](https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys)
+### [WhatsApp e Agentes de IA: Como Conectar o Hermes Agent ao WhatsApp sem Pagar Mensalidades em Plataformas SaaS](https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/)
 - **Data de Publicação:** 2026-10-23
 - **Tags:** WhatsApp, Agentes de IA, Automação, Baileys, Hermes Agent, Atendimento, Negócios, Produtividade
 - **Resumo:** Descubra como integrar o Hermes Agent diretamente ao WhatsApp através da ponte nativa Baileys. Crie um assistente executivo e operacional autônomo na sua VPS para atendimento, triagem, despacho de arquivos e transcrição de áudios com custo zero de mensalidade de software e soberania total sobre seus dados.
-- **URL:** https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys
+- **URL:** https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/
 
-### [Google Workspace e Agentes de IA: Como Criar uma Secretária Executiva Autônoma para Gmail, Agenda e Planilhas sem Pagar Licenças Abusivas em Dólar](https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets)
+### [Google Workspace e Agentes de IA: Como Criar uma Secretária Executiva Autônoma para Gmail, Agenda e Planilhas sem Pagar Licenças Abusivas em Dólar](https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets/)
 - **Data de Publicação:** 2026-10-22
 - **Tags:** Google Workspace, Agentes de IA, Automação, Gmail, Google Sheets, Produtividade, Hermes Agent, Negócios
 - **Resumo:** Aprenda como conectar o Hermes Agent ao ecossistema Google Workspace (Gmail, Calendar, Drive, Sheets e Docs) via OAuth2 nativo. Automatize a triagem diária da caixa de entrada, briefings matinais de reuniões e atualização de planilhas de gestão com custo previsível e soberania total.
-- **URL:** https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets
+- **URL:** https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets/
 
-### [Clonagem de Voz para Agentes de IA: Como Empresas Escalam Atendimento e Conteúdo com a Voz do Fundador sem Depender de SaaS em Dólar](https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia)
+### [Clonagem de Voz para Agentes de IA: Como Empresas Escalam Atendimento e Conteúdo com a Voz do Fundador sem Depender de SaaS em Dólar](https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia/)
 - **Data de Publicação:** 2026-10-19
 - **Tags:** Clonagem de Voz, Omnivoice, Agentes de IA, Hermes Agent, Automação, Voz, Atendimento, Negócios
 - **Resumo:** Descubra como a clonagem de voz neural com Omnivoice permite que empresários e gestores criem réplicas vocais hiper-realistas para agentes de IA atenderem clientes, enviarem áudios no WhatsApp e gerarem treinamentos, com custo previsível e zero dependência de SaaS em dólar.
-- **URL:** https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia/
 
-### [Fábrica de Software Agêntica: Como Criar Sistemas, Dashboards e Automações com Hermes Agent, Orca ADE e Kanban Nativo](https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban)
+### [Fábrica de Software Agêntica: Como Criar Sistemas, Dashboards e Automações com Hermes Agent, Orca ADE e Kanban Nativo](https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban/)
 - **Data de Publicação:** 2026-10-18
 - **Tags:** Fábrica de Software, Orca ADE, Hermes Agent, Kanban Nativo, Automação, Streamlit, Engenharia de Software Agêntica, Negócios
 - **Resumo:** Descubra como empresários e gestores maduros constroem ferramentas internas, dashboards em Streamlit e automações reais atuando como Tech Leads, orquestrando o Hermes Agent e o Orca ADE com Kanban local e custo operacional zero.
-- **URL:** https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban
+- **URL:** https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban/
 
-### [Agente DevOps Autônomo: Como Monitorar Servidores, Prevenir Quedas e Executar Auto-Cura 24/7 com Hermes Agent](https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia)
+### [Agente DevOps Autônomo: Como Monitorar Servidores, Prevenir Quedas e Executar Auto-Cura 24/7 com Hermes Agent](https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia/)
 - **Data de Publicação:** 2026-10-17
 - **Tags:** Agentes de IA, DevOps, VPS, Infraestrutura, Docker, Automação, Hermes Agent, Gestão de TI
 - **Resumo:** Aprenda como implementar um Agente DevOps autônomo baseado no Hermes Agent para monitorar servidores VPS, diagnosticar lentidões, limpar logs, reiniciar containers Docker caídos e restabelecer a infraestrutura 24/7 sem necessidade de plantões humanos caros.
-- **URL:** https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia/
 
-### [Browser-Use Corporativo: Como Agentes de IA Navegam, Extraem Dados e Operam Sistemas Legados Sem API](https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api)
+### [Browser-Use Corporativo: Como Agentes de IA Navegam, Extraem Dados e Operam Sistemas Legados Sem API](https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api/)
 - **Data de Publicação:** 2026-09-28
 - **Tags:** Agentes de IA, Browser-Use, Sistemas Legados, Automação, Hermes OS, Negócios, Produtividade
 - **Resumo:** Descubra como o Browser-Use permite que agentes autônomos de IA naveguem na web como humanos, façam login, preencham formulários e extraiam dados de ERPs legados, portais fiscais e plataformas de fornecedores sem necessidade de APIs ou RPA frágil.
-- **URL:** https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api
+- **URL:** https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api/
 
-### [Bot Mode no Hermes Agent: Como Montar uma Equipe de Agentes de IA Nomeados que Conversam, Delegam e Decidem Juntos](https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent)
+### [Bot Mode no Hermes Agent: Como Montar uma Equipe de Agentes de IA Nomeados que Conversam, Delegam e Decidem Juntos](https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent/)
 - **Data de Publicação:** 2026-09-26
 - **Tags:** Agentes de IA, Bot Mode, Multi-Agente, Hermes Agent, Automação, Negócios, Equipe Digital
 - **Resumo:** Bot Mode transforma perfis isolados do Hermes Agent em uma equipe de agentes nomeados com avatares, chats em grupo e DMs entre bots — montada em segundos, sem código e sem infraestrutura de nuvem. Descubra como criar especialistas digitais que colaboram entre si e reportam direto no seu celular.
-- **URL:** https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent/
 
-### [BI Conversacional e Finanças com Agentes de IA: Do Dashboard Estático às Decisões em Tempo Real](https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia)
+### [BI Conversacional e Finanças com Agentes de IA: Do Dashboard Estático às Decisões em Tempo Real](https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia/)
 - **Data de Publicação:** 2026-09-25
 - **Tags:** BI Conversacional, Finanças, Agentes de IA, Hermes Agent, Gestão Empresarial, Automação
 - **Resumo:** Descubra como o BI Conversacional com agentes de IA substitui dashboards lentos por consultas financeiras instantâneas em linguagem natural, integrando bancos de dados, ERPs e detecção proativa de anomalias operacionais.
-- **URL:** https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia/
 
-### [Webhooks e IA Agêntica: Como Criar Agentes Proativos Orientados a Eventos em Tempo Real](https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos)
+### [Webhooks e IA Agêntica: Como Criar Agentes Proativos Orientados a Eventos em Tempo Real](https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos/)
 - **Data de Publicação:** 2026-09-24
 - **Tags:** Webhooks, Agentes de IA, Automação, Hermes OS, Arquitetura Orientada a Eventos, Gestão de TI
 - **Resumo:** Descubra como a arquitetura orientada a eventos (Webhooks) transforma agentes de IA de simples chatbots reativos em guardiões autônomos que agem no milissegundo em que compras, alertas ou leads entram na sua empresa.
-- **URL:** https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos
+- **URL:** https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos/
 
-### [Skills: Como Agentes de IA Aprendem Sozinhos e Se Tornam Melhores a Cada Tarefa (O Sistema de Auto-Aperfeiçoamento do Hermes Agent)](https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia)
+### [Skills: Como Agentes de IA Aprendem Sozinhos e Se Tornam Melhores a Cada Tarefa (O Sistema de Auto-Aperfeiçoamento do Hermes Agent)](https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia/)
 - **Data de Publicação:** 2026-09-23
 - **Tags:** Agentes de IA, Skills, Auto-Aperfeiçoamento, Hermes Agent, Automação, Negócios, Inteligência Agêntica
 - **Resumo:** Descubra como o sistema de Skills do Hermes Agent transforma agentes de IA em colaboradores que evoluem com o trabalho — criando, reutilizando e mantendo automaticamente uma biblioteca de procedimentos especializados que eliminam retrabalho e acumulam inteligência operacional para a sua empresa.
-- **URL:** https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia/
 
-### [Fábrica de Swarms: Como Orquestrar Múltiplos Agentes Especializados em Empresas](https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas)
+### [Fábrica de Swarms: Como Orquestrar Múltiplos Agentes Especializados em Empresas](https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas/)
 - **Data de Publicação:** 2026-09-22
 - **Tags:** Swarms, Multi-Agente, Hermes Agent, Automação, Gestão, Orquestração
 - **Resumo:** Entenda como a arquitetura de Swarms (enxames de agentes de IA) supera as limitações de agentes generalistas solitários, dividindo demandas complexas em especialistas paralelos coordenados com hierarquia, memória limpa e validação contínua.
-- **URL:** https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas
+- **URL:** https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas/
 
-### [Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução](https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas)
+### [Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução](https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/)
 - **Data de Publicação:** 2026-09-21
 - **Tags:** Segurança, Agentes de IA, Governança, Hermes Agent, LGPD, Negócios
 - **Resumo:** Descubra como blindar operações corporativas com agentes autônomos de IA usando isolamento criptográfico de credenciais, mascaramento de dados (PII/LGPD), sandboxing e aprovações Human-in-the-Loop.
-- **URL:** https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas
+- **URL:** https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/
 
-### [Jarvis Corporativo no Telegram: Como Controlar sua Empresa por Áudio com Agentes de IA 24/7](https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz)
+### [Jarvis Corporativo no Telegram: Como Controlar sua Empresa por Áudio com Agentes de IA 24/7](https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz/)
 - **Data de Publicação:** 2026-09-20
 - **Tags:** Agentes de IA, Telegram, Voz, Automação, Hermes Agent, Produtividade, Gestão
 - **Resumo:** Aprenda como transformar o Telegram no centro de comando por voz da sua empresa com agentes de IA 24/7. Envie áudios rápidos da rua ou do carro e receba relatórios financeiros, status de infraestrutura e execução de tarefas operacionais em segundos.
-- **URL:** https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz
+- **URL:** https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz/
 
-### [Onde Seus Tokens Estão Indo de Verdade: Como Encontrar o Desperdício no Hermes Agent e Economizar até 90%](https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico)
+### [Onde Seus Tokens Estão Indo de Verdade: Como Encontrar o Desperdício no Hermes Agent e Economizar até 90%](https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico/)
 - **Data de Publicação:** 2026-09-19
 - **Tags:** Hermes Agent, Economia de Tokens, Custos de IA, Otimização, Produtividade, Negócios, Prompt Caching
 - **Resumo:** Um guia prático para empresários e operadores de IA descobrirem o que está enchendo o contexto do Hermes Agent, eliminarem o peso morto em ferramentas e instruções desnecessárias e gastarem o orçamento de modelos de forma inteligente.
-- **URL:** https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico
+- **URL:** https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico/
 
-### [Como o Hermes Agent Lembra de Tudo: O Guia Definitivo dos 9 Tipos de Memória para Agentes de IA](https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia)
+### [Como o Hermes Agent Lembra de Tudo: O Guia Definitivo dos 9 Tipos de Memória para Agentes de IA](https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/)
 - **Data de Publicação:** 2026-09-19
 - **Tags:** Agentes de IA, Memória Persistente, Hermes OS, Automação, Negócios, Produtividade
 - **Resumo:** Descubra como os agentes de IA realmente gravam informações, aprendem com o tempo e nunca esquecem as regras da sua empresa. Um guia completo e descomplicado sobre os 9 provedores de memória do Hermes Agent e a diferença crucial entre memória, contexto e compressão.
-- **URL:** https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/
 
-### [Cron Jobs Inteligentes: Como Criar Automações com Memória que Aprendem e Operam 24/7 no Hermes Agent](https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent)
+### [Cron Jobs Inteligentes: Como Criar Automações com Memória que Aprendem e Operam 24/7 no Hermes Agent](https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/)
 - **Data de Publicação:** 2026-09-19
 - **Tags:** Agentes de IA, Cron Jobs, Automação, Hermes OS, Negócios, Memória Persistente
 - **Resumo:** Cron Jobs no Hermes Agent vão muito além do agendamento clássico: são rotinas autônomas que carregam skills, preservam memória persistente entre execuções, entregam relatórios no Telegram e se auto-aperfeiçoam a cada ciclo — tudo sem supervisão humana.
-- **URL:** https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent
+- **URL:** https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/
 
-### [Hermes Vision Watchdog: Como Transformar Câmeras Comuns em Sentinelas Inteligentes com IA Sem Gastar Fortunas em Nuvem](https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia)
+### [Hermes Vision Watchdog: Como Transformar Câmeras Comuns em Sentinelas Inteligentes com IA Sem Gastar Fortunas em Nuvem](https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia/)
 - **Data de Publicação:** 2026-09-19
 - **Tags:** Hermes Agent, Visão Computacional, Segurança, Automação, Negócios, Inteligência Artificial, YOLO
 - **Resumo:** Descubra como integrar o Hermes Agent com câmeras de segurança e webcams para criar um sistema de vigilância autônomo. Uma arquitetura híbrida inteligente que processa vídeo localmente e aciona a visão de IA do robô apenas quando há um evento real — eliminando falsos alarmes e reduzindo custos a quase zero.
-- **URL:** https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia/
 
-### [O que é Jev (TypeSafe)? A IA de Decisão Rápida que Economiza até 90% dos Custos Operacionais sem Gerar Texto](https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas)
+### [O que é Jev (TypeSafe)? A IA de Decisão Rápida que Economiza até 90% dos Custos Operacionais sem Gerar Texto](https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas/)
 - **Data de Publicação:** 2026-09-19
 - **Tags:** Agentes de IA, Jev, TypeSafe, Automação, Hermes OS, Negócios, Produtividade
 - **Resumo:** Conheça o Jev da TypeSafe AI: o modelo pioneiro do tipo 'Sistema 1' (Reflexo Rápido) que não conversa nem gera textos longos, mas toma decisões estruturadas em milissegundos com custo até 400x menor e zero risco de alucinação para empresas.
-- **URL:** https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas
+- **URL:** https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas/
 
-### [Model Context Protocol (MCP): Conectando Agentes de IA a Bancos de Dados e ERPs sem Alucinação](https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados)
+### [Model Context Protocol (MCP): Conectando Agentes de IA a Bancos de Dados e ERPs sem Alucinação](https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados/)
 - **Data de Publicação:** 2026-09-18
 - **Tags:** Agentes de IA, MCP, Bancos de Dados, Automação, Hermes OS, Negócios, BI Conversacional
 - **Resumo:** Entenda o que é o Model Context Protocol (MCP) e como conectar agentes autônomos de IA aos bancos de dados, ERPs e planilhas da sua empresa. Transforme consultas de estoque e relatórios financeiros em conversas diretas no Telegram com 100% de precisão factual.
-- **URL:** https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados
+- **URL:** https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados/
 
-### [IA na Nuvem 24/7 vs. Chat no Navegador: Como Colocar Agentes de IA Trabalhando Enquanto Você Dorme](https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador)
+### [IA na Nuvem 24/7 vs. Chat no Navegador: Como Colocar Agentes de IA Trabalhando Enquanto Você Dorme](https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador/)
 - **Data de Publicação:** 2026-09-17
 - **Tags:** Agentes de IA, VPS, Automação, Hermes OS, Negócios, DevOps
 - **Resumo:** Descubra a diferença prática entre abrir abas no navegador e hospedar agentes autônomos de IA em VPS Linux 24/7. Reduza custos operacionais e automatize rotinas do seu negócio sem depender do computador ligado.
-- **URL:** https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador
+- **URL:** https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador/
 
-### [O que é GEO (Generative Engine Optimization)? O Guia Prático para Ser Citado por ChatGPT, Perplexity e Gemini](https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico)
+### [O que é GEO (Generative Engine Optimization)? O Guia Prático para Ser Citado por ChatGPT, Perplexity e Gemini](https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico/)
 - **Data de Publicação:** 2026-09-01
 - **Tags:** GEO, SEO, Inteligência Artificial, Marketing Digital
 - **Resumo:** Entenda o que é GEO (Otimização para Mecanismos Generativos) e aprenda técnicas reais de Answer-First, estruturação de dados e semântica para colocar seu conteúdo nas respostas das IAs.
-- **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico
+- **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico/
 
-### [Como Instalar e Hospedar o Hermes Agent 24/7 na sua VPS Ubuntu com Docker](https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker)
+### [Como Instalar e Hospedar o Hermes Agent 24/7 na sua VPS Ubuntu com Docker](https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker/)
 - **Data de Publicação:** 2026-08-30
 - **Tags:** Hermes OS, VPS, DevOps, Docker, Agentes de IA
 - **Resumo:** Guia passo a passo para colocar seu agente autônomo Hermes OS rodando na nuvem com segurança, persistência de dados e túnel Cloudflare seguro.
-- **URL:** https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker
+- **URL:** https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker/
 
-### [Como Estruturar uma Força de Trabalho Digital: Equipe de Agentes de IA para Empresas](https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas)
+### [Como Estruturar uma Força de Trabalho Digital: Equipe de Agentes de IA para Empresas](https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas/)
 - **Data de Publicação:** 2026-08-25
 - **Tags:** Agentes de IA, Automação, Negócios, CMO, DevOps
 - **Resumo:** Descubra como empresas estão substituindo tarefas repetitivas por agentes especializados em DevOps, CMO, SEO e Business Intelligence.
-- **URL:** https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas
+- **URL:** https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas/
 

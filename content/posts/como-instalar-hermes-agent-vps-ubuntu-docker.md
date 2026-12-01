@@ -6,7 +6,7 @@ summary: "Guia passo a passo para colocar seu agente autônomo Hermes OS rodando
 tags: ["Hermes OS", "VPS", "DevOps", "Docker", "Agentes de IA"]
 keywords: ["Hermes Agent", "Hermes OS", "como instalar Hermes na VPS", "Docker Swarm agentes de IA", "Cloudflare Tunnel", "Nous Research Hermes"]
 author: "Jean Pierre Schramm"
-image: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80"
+image: "https://inteligenciaagentica.com.br/static/images/como-instalar-hermes-agent-vps-ubuntu-docker-padrao-novo-20261201.jpg"
 draft: false
 ---
 

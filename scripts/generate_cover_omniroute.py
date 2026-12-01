@@ -248,6 +248,211 @@ TARGETS = {
         "title2": "SearXNG e Extração no Hermes",
         "subtitle": "11 provedores, anel keyless, cache compartilhado e privacidade na VPS",
     },
+    "equipe-agentes": {
+        "file": "equipe-de-agentes-autonomos-para-empresas.jpg",
+        "prompt": ESTILO_BASE + (
+            "A council of four classical Greco-Roman white marble busts in a dark obsidian "
+            "colonnade: a central winged-helmet Hermes bust in luminous amber-gold, flanked by "
+            "three specialist busts linked by electric cyan neural filaments, symbolizing a digital "
+            "workforce of DevOps, CMO, SEO and business intelligence agents."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  FORÇA DE TRABALHO DIGITAL",
+        "title1": "Equipe de Agentes de IA:",
+        "title2": "Sua Força de Trabalho Digital",
+        "subtitle": "DevOps, CMO, SEO e BI colaborando sem supervisão contínua",
+    },
+    "instalar-hermes-vps": {
+        "file": "como-instalar-hermes-agent-vps-ubuntu-docker.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical Greco-Roman white marble Hermes deity in winged sandals and caduceus, "
+            "standing atop a luminous cloud-shaped VPS server rack floating in a dark cosmos, "
+            "cyan circuit constellations radiating outward, symbolizing 24/7 autonomous agent hosting."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  VPS & DEPLOY",
+        "title1": "Como Instalar o Hermes",
+        "title2": "Agent 24/7 na VPS Ubuntu",
+        "subtitle": "Docker, Docker Compose e deploy em minutos na sua nuvem",
+    },
+    "geo-guia": {
+        "file": "o-que-e-geo-generative-engine-optimization.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical white marble bust of a wise sage holding an open glowing scroll, "
+            "standing before a vast dark sky with luminous generative AI constellations and search "
+            "engine nodes, cyan starlight forming geometric GEO optimization diagrams."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  GEO",
+        "title1": "GEO: Otimização para",
+        "title2": "Motores Generativos de IA",
+        "subtitle": "Técnicas práticas para aparecer nas respostas do ChatGPT e Perplexity",
+    },
+    "ia-nuvem-vps": {
+        "file": "ia-na-nuvem-vps-vs-chatbot-hermes-final.jpg",
+        "prompt": ESTILO_BASE + (
+            "Two classical marble scenes side by side: left, a small glowing browser window with "
+            "chat bubbles crumbling; right, a grand luminous obsidian server colonnade with a radiant "
+            "Hermes deity holding a caduceus, radiating autonomous AI power 24/7 in eternal golden light."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  INFRAESTRUTURA",
+        "title1": "IA na Nuvem 24/7 vs.",
+        "title2": "Chat no Navegador",
+        "subtitle": "Qual a diferença real entre agentes autônomos e chatbots no navegador",
+    },
+    "mcp-protocol": {
+        "file": "mcp-model-context-protocol-hermes.jpg",
+        "prompt": ESTILO_BASE + (
+            "A majestic classical marble Hermes holding a glowing golden caduceus staff, "
+            "connecting to multiple luminous database pillars via electric cyan data pipelines, "
+            "symbolizing the Model Context Protocol linking agents to data sources in a dark cosmos."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  MCP",
+        "title1": "Model Context Protocol:",
+        "title2": "MCP na Prática",
+        "subtitle": "Conectando agentes de IA a bancos de dados e ferramentas externas",
+    },
+    "economizar-tokens": {
+        "file": "como-economizar-tokens-hermes-agent.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity carefully weighing golden glowing tokens on a luminous "
+            "scale, a dark obsidian vault behind him filled with cascading amber-gold coin stacks, "
+            "cyan spark trails marking efficient token paths in a cosmic void."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  EFICIÊNCIA",
+        "title1": "Onde Seus Tokens",
+        "title2": "Estão Indo de Verdade",
+        "subtitle": "Diagnóstico real com /usage, /context, /compress e Prompt Caching",
+    },
+    "9-tipos-memoria": {
+        "file": "como-o-hermes-agent-lembra-de-tudo-os-9-tipos.jpg",
+        "prompt": ESTILO_BASE + (
+            "A majestic classical marble Hermes holding a glowing amber memory orb, surrounded by "
+            "eight floating luminous cyan orbs of different shapes representing the 9 types of memory, "
+            "all orbiting in a dark obsidian mindscape with golden neural filaments."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  MEMÓRIA",
+        "title1": "Os 9 Tipos de Memória",
+        "title2": "no Hermes Agent",
+        "subtitle": "Descubra como os agentes de IA realmente gravam e recuperam informações",
+    },
+    "cron-jobs": {
+        "file": "cron-jobs-inteligentes-hermes-agent.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity manipulating a giant luminous golden clockwork mechanism, "
+            "cyan gears and automation filaments cascading down, with small autonomous robotic figures "
+            "working at terminals below, all in an elegant dark cosmic atelier."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  AUTOMAÇÃO",
+        "title1": "Cron Jobs Inteligentes:",
+        "title2": "Automações com Memória",
+        "subtitle": "Rotinas autônomas que sobrevivem reinicializações e carregam contexto",
+    },
+    "faq-hermes": {
+        "file": "guia-completo-faq-hermes-agent.jpg",
+        "prompt": ESTILO_BASE + (
+            "A grand classical marble library hall with a majestic Hermes deity holding an open glowing "
+            "scroll, surrounded by floating luminous question marks and cyan light rays, dark obsidian "
+            "walls lined with golden AI knowledge books in a cosmic scholarly chamber."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  FAQ",
+        "title1": "Guia Definitivo Hermes:",
+        "title2": "30 Respostas Essenciais",
+        "subtitle": "Tudo que você precisava saber sobre agentes autônomos de IA",
+    },
+    "hermes-vision": {
+        "file": "hermes-vision-watchdog-cameras-seguranca-ia.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity with multiple luminous cyan all-seeing eyes, "
+            "standing watch over a network of glowing security camera lenses arranged in a circular "
+            "constellation, dark obsidian fortress walls illuminated by electric alert signals."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  VISÃO COMPUTACIONAL",
+        "title1": "Hermes Vision Watchdog:",
+        "title2": "Câmeras com IA",
+        "subtitle": "Transforme webcams comuns em agentes de monitoramento 24/7",
+    },
+    "jev-typesafe": {
+        "file": "jev-typesafe-ia-de-decisao-rapida.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity holding a glowing type-safe golden code scroll, "
+            "surrounded by cascading luminous decision trees and electric cyan logic gates, "
+            "symbolizing fast TypeScript-based AI decision-making in a dark obsidian code cosmos."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  TYPE SAFETY",
+        "title1": "O que é Jev (TypeSafe)?",
+        "title2": "IA de Decisão Rápida",
+        "subtitle": "Como modelos type-safe economizam tokens e aceleram decisões corporativas",
+    },
+    "jarvis-telegram": {
+        "file": "jarvis-corporativo-telegram-agentes-ia.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity speaking into a glowing obsidian Telegram-style "
+            "messaging interface, electric cyan voice waves radiating outward, a golden corporate "
+            "command center backdrop with luminous business data panels and dark cosmic sky."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  TELEGRAM & VOZ",
+        "title1": "Jarvis Corporativo",
+        "title2": "no Telegram com Voz",
+        "subtitle": "Controle sua empresa por voz via Telegram com agentes autônomos",
+    },
+    "bunker-seguranca": {
+        "file": "bunker-de-seguranca-governanca-agentes-ia.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity standing inside a fortified dark obsidian bunker vault, "
+            "golden glowing shield barriers protecting cascading cyan data streams and masked PII symbols, "
+            "symbolizing enterprise AI governance and data privacy in a cosmic fortress."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  SEGURANÇA",
+        "title1": "Bunker de Segurança:",
+        "title2": "Governança e Agentes de IA",
+        "subtitle": "Mascaramento de PII, vault de credenciais e blindagem corporativa",
+    },
+    "fabrica-swarms": {
+        "file": "fabrica-de-swarms-orquestracao-multi-agentes.jpg",
+        "prompt": ESTILO_BASE + (
+            "A grand classical marble factory colonnade with multiple luminous Hermes deity figures "
+            "collaborating on a giant glowing golden production floor, cyan neural swarm filaments "
+            "connecting dozens of marble agent busts in perfect orchestration, dark cosmic backdrop."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  SWARMS",
+        "title1": "Fábrica de Swarms:",
+        "title2": "Orquestração Multi-Agentes",
+        "subtitle": "Como dezenas de agentes especializados superam agentes únicos",
+    },
+    "skills-autoaperfeicoamento": {
+        "file": "skills-sistema-auto-aperfeicoamento-agentes-ia.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity writing on a glowing golden skills upgrade scroll, "
+            "ascending a luminous staircase of cyan knowledge levels, with floating marble books and "
+            "tool icons transforming into pure golden light, dark cosmic learning cosmos."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  SKILLS",
+        "title1": "Skills: Agentes que",
+        "title2": "Aprendem Sozinhos",
+        "subtitle": "Como o sistema de Skills do Hermes Agent transforma agentes em especialistas",
+    },
+    "webhooks-eventos": {
+        "file": "webhooks-agentes-ia-arquitetura-orientada-a-eventos.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity orchestrating a luminous cascade of glowing event "
+            "streams flowing through golden webhook channels, cyan trigger pulses lighting up "
+            "multiple marble agent stations in an elegant dark obsidian control room."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  WEBHOOKS",
+        "title1": "Webhooks: Agentes",
+        "title2": "Proativos Orientados a Eventos",
+        "subtitle": "Arquitetura EDA com agentes que reagem automaticamente a mudanças",
+    },
+    "bi-conversacional": {
+        "file": "bi-conversacional-analise-financeira-agentes-ia.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble Hermes deity holding a glowing golden business intelligence crystal "
+            "ball showing financial charts and data, surrounded by luminous dashboard panels and "
+            "electric cyan analytics streams in a dark obsidian executive boardroom cosmos."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  BI CONVERSACIONAL",
+        "title1": "BI Conversacional:",
+        "title2": "Análise Financeira com IA",
+        "subtitle": "Dashboards inteligentes que respondem perguntas em linguagem natural",
+    },
 }
 
 

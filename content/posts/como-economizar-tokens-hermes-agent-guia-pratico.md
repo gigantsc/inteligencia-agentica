@@ -6,7 +6,7 @@ summary: "Um guia prático para empresários e operadores de IA descobrirem o qu
 tags: ["Hermes Agent", "Economia de Tokens", "Custos de IA", "Otimização", "Produtividade", "Negócios", "Prompt Caching"]
 keywords: ["Como economizar tokens Hermes Agent", "Custo Hermes Agent", "Contexto IA Hermes", "Prompt Caching Nous Research", "Reduzir fatura IA", "Hermes usage context prompt-size"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/como-economizar-tokens-hermes-agent-guia-pratico.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/como-economizar-tokens-hermes-agent-padrao-novo-20261201.jpg"
 featured: false
 draft: false
 ---

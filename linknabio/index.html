@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
   <!-- Google Consent Mode V2 Default -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -17,6 +18,7 @@
     });
     gtag('set', 'ads_data_redaction', false);
     gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
   </script>
 
   <!-- Google Tag Manager -->
@@ -27,22 +29,29 @@
   })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-18FQCREKV5"></script>
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
   <script>
-    gtag('js', new Date());
-    gtag('config', 'G-18FQCREKV5');
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
   </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Jean Pierre Schramm | Inteligência Agêntica — Links Oficiais</title>
   <meta name="description" content="Acesse os links oficiais: Comunidade Inteligência Agêntica, CineMaker (Máquina de Vídeos com IA) e WhatsApp direto com Jean Pierre Schramm.">
-  <link rel="canonical" href="https://inteligenciaagentica.com.br/linknabio">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/linknabio/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
 
   <!-- Open Graph / Social Meta -->
   <meta property="og:type" content="profile">
-  <meta property="og:url" content="https://inteligenciaagentica.com.br/linknabio">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/linknabio/">
   <meta property="og:title" content="Jean Pierre Schramm | Links Oficiais">
   <meta property="og:description" content="Comunidade Inteligência Agêntica, CineMaker (Vídeos com IA) e WhatsApp direto.">
   <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg">
@@ -211,7 +220,7 @@
 
       <!-- BOTÃO 1: CINEMAKER (VÍDEOS COM IA) -->
       <a 
-        href="/cinemaker" 
+        href="/cinemaker/" 
         class="glass rounded-2xl p-4 sm:p-4.5 block border-2 border-magenta/40 bg-gradient-to-r from-magenta/15 via-obsidian-card to-obsidian-card hover:border-magenta shadow-xl pulse-glow group"
       >
         <div class="flex items-center gap-3.5">
@@ -347,7 +356,7 @@
 
       <!-- BOTÃO 4: ENCONTROS AO VIVO (AULAS GRATUITAS) -->
       <a 
-        href="/ao-vivo" 
+        href="/ao-vivo/" 
         class="glass rounded-2xl p-4 sm:p-4.5 block border border-red-500/30 bg-gradient-to-r from-red-950/20 via-obsidian-card to-obsidian-card hover:border-red-500/60 transition-all group"
       >
         <div class="flex items-center gap-3.5">
@@ -373,7 +382,7 @@
 
       <!-- BOTÃO 5: BLOG & ARTIGOS TÉCNICOS -->
       <a 
-        href="/blog" 
+        href="/blog/" 
         class="glass rounded-2xl p-4 sm:p-4.5 block border border-white/10 hover:border-ciano/40 transition-all group"
       >
         <div class="flex items-center gap-3.5">
@@ -417,7 +426,8 @@
       &copy; 2026 Inteligência Agêntica &bull; JePierre Soluções.
     </p>
     <p class="text-[10px] text-gray-600 mt-0.5">
-      Ecossistema Hermes OS &bull; Powered by Nous Research
+      <button type="button" class="cookie-consent-banner-open hover:text-ciano transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">Preferências de Cookies</button>
+      &bull; Ecossistema Hermes OS &bull; Powered by Nous Research
     </p>
   </footer>
 
@@ -434,29 +444,67 @@
     window.addEventListener('load', renderLucideIcons);
     document.addEventListener('DOMContentLoaded', renderLucideIcons);
 
-    // DataLayer Event Tracking para Link na Bio
+    // DataLayer Event Tracking para Link na Bio (delegado com closest)
     window.dataLayer = window.dataLayer || [];
-    document.addEventListener('DOMContentLoaded', () => {
-      document.querySelectorAll('nav a').forEach(link => {
-        link.addEventListener('click', () => {
-          const title = link.querySelector('h2')?.textContent.trim() || link.getAttribute('href');
-          window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({
-            event: 'link_bio_click',
-            event_category: 'Link in Bio',
-            event_action: 'Click Link',
-            event_label: title,
-            link_url: link.getAttribute('href')
-          });
-          if (link.getAttribute('href')?.includes('mediaflowmz.com')) {
-            window.dataLayer.push({
-              event: 'initiate_checkout',
-              product_name: 'MediaFlowMZ Acesso Vitalício',
-              coupon: 'JEPIERREMKT30'
-            });
+    window.dataLayer.push({
+      event: 'link_bio_view',
+      page_path: window.location.pathname,
+      page_url: window.location.href
+    });
+
+    document.addEventListener('click', (ev) => {
+      const link = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+      if (!link || link.classList.contains('cookie-consent-banner-open')) return;
+
+      const href = link.getAttribute('href') || '';
+      const inNav = Boolean(link.closest('nav[aria-label="Links Principais"]'));
+      const title = link.querySelector('h2')?.textContent.trim() || link.getAttribute('title') || (link.innerText || link.textContent || '').trim().substring(0, 60) || href;
+
+      window.dataLayer = window.dataLayer || [];
+      if (inNav) {
+        window.dataLayer.push({
+          event: 'link_bio_click',
+          event_category: 'Link in Bio',
+          event_action: 'Click Link',
+          event_label: title,
+          link_url: href
+        });
+      }
+
+      window.dataLayer.push({
+        event: 'cta_click',
+        event_category: inNav ? 'Link in Bio' : 'Social/Footer',
+        event_action: 'Click CTA',
+        event_label: title,
+        cta_name: title,
+        cta_location: inNav ? 'linknabio_cards' : 'linknabio_social',
+        destination_url: href,
+        page_path: window.location.pathname
+      });
+
+      if (href.includes('mediaflowmz.com')) {
+        window.dataLayer.push({
+          event: 'begin_checkout',
+          event_category: 'Ecommerce',
+          event_action: 'Begin Checkout',
+          event_label: 'MediaFlowMZ Acesso Vitalício',
+          coupon: 'JEPIERREMKT30',
+          ecommerce: {
+            currency: 'BRL',
+            items: [{
+              item_id: 'mediaflowmz-vitalicio',
+              item_name: 'MediaFlowMZ Acesso Vitalício',
+              coupon: 'JEPIERREMKT30',
+              quantity: 1
+            }]
           }
         });
-      });
+        window.dataLayer.push({
+          event: 'initiate_checkout',
+          product_name: 'MediaFlowMZ Acesso Vitalício',
+          coupon: 'JEPIERREMKT30'
+        });
+      }
     });
   </script>
 </body>

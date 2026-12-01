@@ -4,20 +4,20 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Tue, 01 Dec 2026 14:05:17 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 21:00:28 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
         <image>
             <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
-            <url>https://inteligenciaagentica.com.br/static/og-banner.png</url>
+            <url>https://inteligenciaagentica.com.br/static/images/card-agentica-os.png</url>
             <link>https://inteligenciaagentica.com.br/</link>
         </image>
         <copyright>All rights reserved 2026, Inteligência Agêntica</copyright>
         <item>
             <title><![CDATA[Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais</guid>
+            <link>https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/</guid>
             <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -216,12 +216,12 @@
 <p>👉 <strong>Acompanhe nossos encontros ao vivo semanais e transforme a sua empresa com funcionários digitais de verdade.</strong></p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-funcionarios-digitais-v2.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes</guid>
+            <link>https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/</guid>
             <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Como montar uma esteira de pesquisa de mercado e monitoramento competitivo 24/7 no Hermes Agent sem pagar por volume de buscas. Veja como combinar SearXNG em Docker na sua VPS com provedores de extração, aproveitar o anel keyless automático e economizar créditos com cache compartilhado e coalescência de subagentes.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -440,8 +440,8 @@
         </item>
         <item>
             <title><![CDATA[Por Que Seu Agente de IA Fica Mais Burro? Compressão de Contexto, Snapshot Congelado e Prompt Caching no Hermes Agent]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes</guid>
+            <link>https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/</guid>
             <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Quando um agente de IA parece mais raso ou esquece instruções no meio da conversa, raramente é falha aleatória do modelo. No Hermes Agent, a degradação costuma vir de sete causas verificáveis: troca silenciosa de modelo, limite de contexto mal detectado, snapshot congelado de memória, compressão dupla (85% e 50%) ou ausência de skills carregadas.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -585,8 +585,8 @@
         </item>
         <item>
             <title><![CDATA[API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais</guid>
+            <link>https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/</guid>
             <pubDate>Sun, 29 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O API Server nativo do Hermes Agent expõe um endpoint HTTP compatível com a API da OpenAI na porta 8642, permitindo conectar Open WebUI, LibreChat, LobeChat ou sistemas internos da empresa a um agente completo com terminal, arquivos, busca web, memória e skills.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -727,8 +727,8 @@ hermes profile create comercial
         </item>
         <item>
             <title><![CDATA[Automation Blueprints no Hermes Agent: Fluxos Prontos 24/7 Sem Sintaxe Cron]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/automation-blueprints-fluxos-prontos-hermes-agent/</guid>
             <pubDate>Sat, 28 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Os Automation Blueprints do Hermes Agent transformam rotinas agendadas, webhooks de pagamento e alertas de infraestrutura em fluxos prontos que operam 24/7 sem exigir sintaxe cron ou programação do zero.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -928,8 +928,8 @@ For charge.dispute.created:
         </item>
         <item>
             <title><![CDATA[Import from Other Agents: Migre Claude Code, Cursor, Codex e OpenClaw para o Hermes em 1 Comando]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes</guid>
+            <link>https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes/</guid>
             <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda a migrar regras, memórias, servidores MCP, skills e rotinas do Claude Code, Cursor, OpenAI Codex CLI, OpenClaw, Grok Bot e OpenBot para o Hermes Agent sem recomeçar do zero e sem expor credenciais.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -1078,8 +1078,8 @@ hermes import-agent <span class="token parameter variable">--sync</span>
         </item>
         <item>
             <title><![CDATA[Event Hooks no Hermes Agent: Os 4 Sistemas de Governança, Bloqueio e Auditoria em Tempo Real]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real</guid>
+            <link>https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real/</guid>
             <pubDate>Thu, 26 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda como os 4 sistemas de Event Hooks do Hermes Agent (Gateway, Plugin, Shell e Outbound Webhooks) permitem auditar ações, bloquear comandos perigosos com fail-closed e integrar agentes de IA à governança corporativa em tempo real.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -1267,8 +1267,8 @@ hermes import-agent <span class="token parameter variable">--sync</span>
         </item>
         <item>
             <title><![CDATA[Tool Search e Tiered Disclosure: Como Conectar 3.000 Ferramentas MCP Sem Estourar o Contexto nem a Fatura]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/tool-search-tiered-disclosure-mcp-hermes-agent/</guid>
             <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda como o Tool Search e o Tiered Disclosure do Hermes Agent substituem milhares de schemas JSON por três ferramentas-ponte (tool_search, tool_describe e tool_call), usando busca BM25 e degradação inteligente em 3 camadas para escalar servidores MCP e Connectors sem desperdiçar tokens.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -1424,8 +1424,8 @@ hermes import-agent <span class="token parameter variable">--sync</span>
         </item>
         <item>
             <title><![CDATA[Subscription Proxy e Nous Tool Gateway: Como Unificar Modelos, Busca Web, Voz e Navegadores em Uma Única Assinatura]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent/</guid>
             <pubDate>Tue, 24 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda a eliminar a proliferação de faturas e chaves de API usando o Nous Tool Gateway e o Subscription Proxy (hermes proxy) para centralizar mais de 300 modelos, busca web, geração de imagens, voz e navegador em nuvem em um único login OAuth.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -1592,8 +1592,8 @@ hermes proxy start
         </item>
         <item>
             <title><![CDATA[Plugin Catalog e Hermes Marketplace: Como Expandir Agentes de IA com Segurança e Zero Gambiarra]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura</guid>
+            <link>https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura/</guid>
             <pubDate>Mon, 23 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O Plugin Catalog do Hermes Agent (hermes plugins) permite instalar extensões, servidores MCP e hooks de segurança com revisão humana, travamento por commit SHA de 40 caracteres e lista de revogação automática, eliminando riscos de código não auditado em produção.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -1735,8 +1735,8 @@ hermes plugins remove snyk
         </item>
         <item>
             <title><![CDATA[Hermes Web Dashboard: A Central de Comando Visual para Gerenciar Agentes de IA Sem Depender do Terminal]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-web-dashboard-central-comando-agentes-ia/</guid>
             <pubDate>Sun, 22 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O Hermes Web Dashboard (hermes dashboard) reúne em uma interface web local ou remota (porta 9119) o controle de múltiplos perfis, chaves de API, servidores MCP, pareamento de canais como WhatsApp e Telegram, busca de sessões em FTS5 e autenticação obrigatória para acesso remoto seguro.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -1858,8 +1858,8 @@ hermes plugins remove snyk
         </item>
         <item>
             <title><![CDATA[Context Files e Context References no Hermes Agent: Regras por Projeto, Zero Desperdício e Segurança]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/context-files-context-references-hermes-agent/</guid>
             <pubDate>Sat, 21 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda a usar Context Files (.hermes.md, AGENTS.md e AGENTS.override.md) e Context References (@file, @folder, @diff, @url) no Hermes Agent para injetar contexto cirúrgico, preservar o prompt caching e bloquear vazamentos de credenciais.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -2041,8 +2041,8 @@ Explique a organização desta pasta: @folder:automacoes/financeiro
         </item>
         <item>
             <title><![CDATA[Mixture of Agents (MoA) no Hermes Agent: Como Criar um Conselho de Modelos de IA para Decisões Críticas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent/</guid>
             <pubDate>Fri, 20 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda a usar o Mixture of Agents (MoA) nativo do Hermes Agent para combinar múltiplos modelos consultores com um agregador executivo, elevando a precisão em tarefas complexas sem quebrar o prompt caching nem multiplicar a fatura.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -2237,8 +2237,8 @@ Explique a organização desta pasta: @folder:automacoes/financeiro
         </item>
         <item>
             <title><![CDATA[Managed Scope, Remote Config e Profile Distributions: Como Padronizar e Blindar Agentes de IA na Empresa]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent/</guid>
             <pubDate>Thu, 19 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda a escalar agentes de IA para toda a empresa sem perder o controle: trave políticas de segurança com Managed Scope, gerencie frotas via Remote Config e distribua agentes prontos com Profile Distributions.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -2388,8 +2388,8 @@ Cannot <span class="token builtin class-name">set</span> <span class="token stri
         </item>
         <item>
             <title><![CDATA[Autonomia Proativa: Como /loop e /heartbeat Eliminam a Babá de IA no Hermes Agent]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes</guid>
+            <link>https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/</guid>
             <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Veja como /loop (laços recorrentes com auto-backoff exponencial) e /heartbeat (batimento cardíaco de sessão) trabalham dentro de uma mesma conversa para monitorar deployments, acompanhar filas e manter vigilância autônoma — sem pedir "keep going" a cada turno e com o prompt cache preservado.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -2634,8 +2634,8 @@ Cannot <span class="token builtin class-name">set</span> <span class="token stri
         </item>
         <item>
             <title><![CDATA[Script-Only Cron Jobs e hermes send: Watchdogs de Infraestrutura e Alertas de Custo Zero com Hermes Agent]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero</guid>
+            <link>https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/</guid>
             <pubDate>Tue, 17 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda a orquestrar rotinas de monitoramento 24/7 na VPS usando cron jobs sem LLM (no-agent mode) e o utilitário hermes send. Telemetria de hardware, alertas de banco de dados e pipelines com zero consumo de tokens e entrega direta no Telegram, Discord e WhatsApp.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -2954,8 +2954,8 @@ hermes send <span class="token parameter variable">--to</span> telegram <span cl
         </item>
         <item>
             <title><![CDATA[7 Tendências de IA Agêntica em 2026: Da Experimentação à Produção em Escala nas Empresas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas</guid>
+            <link>https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/7-tendencias-ia-agentica-2026-producao-empresas/</guid>
             <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Análise das 7 tendências técnicas que definem a IA agêntica em produção em 2026: orquestração multi-agente, protocolos MCP e A2A, memória de longo prazo, FinOps para agentes e governança.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -3058,8 +3058,8 @@ hermes send <span class="token parameter variable">--to</span> telegram <span cl
         </item>
         <item>
             <title><![CDATA[Code Execution no Hermes Agent: Como Executar Workflows de 50 Passos em 1 Único Turno com Custo Quase Zero]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/code-execution-chamada-programatica-ferramentas-hermes-agent/</guid>
             <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o execute_code e a chamada programática de ferramentas eliminam a explosão de contexto em agentes de IA, colapsando loops complexos em scripts Python locais com economia de até 95% de tokens.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -3312,8 +3312,8 @@ total_modificados <span class="token operator">=</span> <span class="token numbe
         </item>
         <item>
             <title><![CDATA[Hermes Agent vs. Codex: Como Orquestrar o Coding Agent da OpenAI Sem Perder Memória, Privacidade ou Controle]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo</guid>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codex-orquestracao-codigo/</guid>
             <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda por que o Hermes Agent não compete apenas com o OpenAI Codex — ele atua como a camada persistente acima dele, delegando código via skill nativa, migrando seu setup com um comando e mantendo zero telemetria por padrão.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -3431,8 +3431,8 @@ total_modificados <span class="token operator">=</span> <span class="token numbe
         </item>
         <item>
             <title><![CDATA[Hype Cycle de IA Agêntica 2026 (Gartner): O Que Separa o Hype da Adoção Real nas Empresas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas</guid>
+            <link>https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hype-cycle-gartner-2026-ia-agentica-empresas/</guid>
             <pubDate>Mon, 16 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Análise do Gartner Hype Cycle for Agentic AI 2026: apenas 17% das empresas já implantaram agentes, mas mais de 60% planejam adotar em 2 anos. Entenda o papel de ADLC, Context Graphs, AX, FinOps e Governança.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -3500,8 +3500,8 @@ total_modificados <span class="token operator">=</span> <span class="token numbe
         </item>
         <item>
             <title><![CDATA[Git Worktrees no Hermes Agent: Paralelismo Multi-Agente sem Conflitos de Código]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes</guid>
+            <link>https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/git-worktrees-paralelismo-multi-agente-hermes/</guid>
             <pubDate>Sun, 15 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como os Git Worktrees nativos no Hermes Agent viabilizam equipes de agentes autônomos codificando simultaneamente no mesmo repositório, sem poluição de branches, colisões de git lock ou necessidade de clonagem repetitiva.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -3780,8 +3780,8 @@ hermes worktree restore tarefa-api-financeira <span class="token parameter varia
         </item>
         <item>
             <title><![CDATA[Group Chats Autônomos no Hermes Agent: Como Montar um Comitê de IA sem Loops Infinitos e sem Babá]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/group-chats-autonomos-salas-multi-bot-hermes-agent/</guid>
             <pubDate>Sat, 14 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O Hermes Agent v0.23.0 transformou Group Chats em salas operadas diretamente pelo Gateway: múltiplos robôs debatem problemas operacionais 24/7 com auto-roteamento (Lead Bot ou auxiliary.group_router), blindagem anti-loop (bot_loop_guard) e intervenção humana cirúrgica com @user.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -3976,8 +3976,8 @@ hermes <span class="token parameter variable">-p</span> analista-bi chat <span c
         </item>
         <item>
             <title><![CDATA[Curator: Como Prevenir o Skill Bloat e Governar Habilidades de IA em Empresas com Higienização Autônoma]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia/</guid>
             <pubDate>Thu, 12 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda como o Curator do Hermes Agent atua como um gerente invisível de qualidade, realizando auditoria de telemetria, ciclo de vida determinístico (active, stale e archived), consolidação semântica e rollback de segurança para impedir a dívida técnica agêntica em empresas.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -4282,8 +4282,8 @@ hermes curator pin portal-tramontina-pro
         </item>
         <item>
             <title><![CDATA[Multiplexing Gateway: Como Rodar Toda a Sua Equipe de Agentes de IA em Uma Única VPS com Isolamento Total de Dados]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/</guid>
             <pubDate>Wed, 11 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o Multiplexing Gateway do Hermes Agent permite operar múltiplos agentes departamentais (Financeiro, Comercial, Jurídico e SAC) em um único processo de servidor, reduzindo custos de VPS e blindando segredos corporativos sem vazamentos.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -4526,8 +4526,8 @@ hermes doctor
         </item>
         <item>
             <title><![CDATA[Grounded Citations e Fact-Checking Auditável: Como Agentes de IA Eliminam Alucinações em Decisões Empresariais com Provas Literais]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia/</guid>
             <pubDate>Tue, 10 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O ecossistema Hermes Agent estabelece um novo patamar de segurança corporativa com o pipeline de Grounded Citations: um livro-razão mecânico de fontes (ledger.json) e validação textual estrita (verbatim matching) que impedem que agentes de IA inventem dados, datas ou números em relatórios executivos e auditorias de mercado.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -4727,8 +4727,8 @@ python scripts/sources.py render --replace-in relatorio_rascunho.md
         </item>
         <item>
             <title><![CDATA[Microsoft Teams Meeting Pipeline: Como Agentes de IA Ingerem Reuniões, Transcrevem Áudio e Criam Tarefas sem 'Bots Fantasmas']]></title>
-            <link>https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph</guid>
+            <link>https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph/</guid>
             <pubDate>Sun, 08 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[O Microsoft Teams Meeting Pipeline no Hermes Agent revoluciona a governança corporativa: ingere eventos do Microsoft 365 via Graph Webhooks, prioriza transcrições com fallback para áudio e STT via ffmpeg, extrai planos de ação determinísticos e despacha atas sem nenhum bot intrusivo na chamada.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -4976,8 +4976,8 @@ hermes <span class="token function">cron</span> create <span class="token string
         </item>
         <item>
             <title><![CDATA[Document Extraction: Como Agentes de IA Auditam PDFs Escaneados, Contratos, Excel e SQLite sem Alucinação]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia/</guid>
             <pubDate>Sat, 07 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda a arquitetura de Document Extraction no Hermes Agent: conversão nativa de Excel e Word via stdlib, inspeção segura de SQLite em modo somente leitura (mode=ro) e o Coverage Warning System, que detecta páginas escaneadas em PDFs para acionar OCR seletivo e eliminar o risco de alucinações jurídicas e financeiras.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -5227,8 +5227,8 @@ Decide which gaps you actually need — do NOT OCR or render everything.]
         </item>
         <item>
             <title><![CDATA[Deliverable Mode: Como Agentes de IA Entregam Planilhas Excel (.xlsx), PDFs e Gráficos Nativos no Telegram e WhatsApp]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp</guid>
+            <link>https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/</guid>
             <pubDate>Fri, 06 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Conheça o Deliverable Mode do Hermes Agent: a arquitetura que permite a agentes de IA gerarem planilhas Excel reais, relatórios diagramados em PDF e gráficos executivos, entregando-os como anexos nativos no celular sem exibir código ou caminhos de arquivos.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -5456,8 +5456,8 @@ kanban_complete<span class="token punctuation">(</span>
         </item>
         <item>
             <title><![CDATA[Computer Use em Segundo Plano: Como Agentes de IA Operam ERPs e Softwares Desktop sem Roubar o Mouse]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop</guid>
+            <link>https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop/</guid>
             <pubDate>Thu, 05 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o Hermes Agent utiliza o driver CUA e o contrato No-Foreground para automatizar ERPs legados, sistemas contábeis e softwares Windows em segundo plano, sem APIs e sem interromper o operador humano.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -5640,8 +5640,8 @@ Status: OPERATIONAL (Ready for background automation)
         </item>
         <item>
             <title><![CDATA[Egress Proxy e Iron-Proxy: Como Blindar Agentes de IA Contra Exfiltração de Chaves de API, Ataques SSRF e Prompt Injection em Produção]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia/</guid>
             <pubDate>Wed, 04 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda como blindar agentes autônomos em containers Docker utilizando o hermes egress e o iron-proxy, garantindo injeção transparente de segredos, bloqueio de SSRF e proteção contra roubo de credenciais via prompt injection.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -5891,8 +5891,8 @@ hermes egress status
         </item>
         <item>
             <title><![CDATA[Alta Disponibilidade em Agentes de IA: O Guia Definitivo de Credential Pools, Fallback Providers e Provider Routing no Hermes Agent]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/</guid>
             <pubDate>Tue, 03 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como blindar agentes autônomos 24/7 contra quedas de API, limites de requisição (HTTP 429) e estouro de saldo (HTTP 402) com a arquitetura de resiliência em 3 camadas do Hermes Agent.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -6189,8 +6189,8 @@ hermes auth <span class="token function">add</span> openrouter <span class="toke
         </item>
         <item>
             <title><![CDATA[Persistent Goals e o Loop de Ralph no Hermes Agent: Como Dar Autonomia Real a Agentes de IA com Contratos de Conclusão e Quality Gates]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/</guid>
             <pubDate>Mon, 02 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda como o comando /goal e o Ralph Loop no Hermes Agent eliminam a necessidade de 'ficar de babá' de chatbots, permitindo que agentes iterem autonomamente até comprovarem resultados através de contratos formais de conclusão e quality gates determinísticos.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -6487,8 +6487,8 @@ stop when: discrepância acumulada de frete superior a R$ 15.000,00 no lote
         </item>
         <item>
             <title><![CDATA[Checkpoints e /rollback no Hermes Agent: A Rede de Segurança Definitiva contra Alucinações e Erros de IA em Empresas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/</guid>
             <pubDate>Sun, 01 Nov 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o sistema nativo de Checkpoints e /rollback do Hermes Agent cria uma rede de proteção invisível com Shadow Git, capturando snapshots instantâneos antes de qualquer comando perigoso e permitindo restaurar arquivos com 1 comando sem perder edições manuais humanas.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -6726,8 +6726,8 @@ hermes checkpoints <span class="token function">clear</span>
         </item>
         <item>
             <title><![CDATA[Modelos Locais e Ollama no Hermes Agent: Soberania de Dados, LGPD Blindada e Custo Zero de API para Empresas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero</guid>
+            <link>https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero/</guid>
             <pubDate>Sat, 31 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda como rodar agentes de IA 100% locais na sua infraestrutura com Ollama e Hermes Agent. Elimine riscos de vazamento e multas da LGPD, proteja segredos comerciais e reduza a zero o custo de tokens em tarefas rotineiras com arquitetura híbrida de fallback.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -6951,8 +6951,8 @@ ollama create gemma4-64k <span class="token parameter variable">-f</span> Modelf
         </item>
         <item>
             <title><![CDATA[Triagem Inteligente de E-mails Corporativos com Agentes de IA: Do Caos na Caixa de Entrada à Operação 100% Organizada com Rascunhos Seguros e Alertas no Telegram]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/triagem-inteligente-de-emails-corporativos-agentes-ia/</guid>
             <pubDate>Fri, 30 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como estruturar uma triagem autônoma de e-mails corporativos com Hermes Agent, classificando mensagens em 6 níveis de prioridade, redigindo rascunhos perfeitamente calibrados no tom do gestor com Human-in-the-Loop e despachando resumos executivos diretamente no Telegram.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -7213,8 +7213,8 @@ Demais mensagens (39 itens) classificadas como informativo ou ruído comercial e
         </item>
         <item>
             <title><![CDATA[Hermes Profiles: Como Criar Ambientes Blindados de Agentes de IA por Departamento (Financeiro, Jurídico, Vendas e TI) Sem Vazamento de Dados e Sem Pagar Novas Licenças]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-profiles-ambientes-isolados-agentes-ia/</guid>
             <pubDate>Mon, 26 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda como utilizar o sistema nativo de Profiles do Hermes Agent para rodar múltiplos agentes autônomos departamentais na mesma máquina ou VPS com isolamento estrito de memórias, credenciais (.env), personalidades (SOUL.md) e permissões de ferramentas, evitando contaminação cruzada e custos abusivos de SaaS.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -7472,8 +7472,8 @@ hermes profile <span class="token function">import</span> ./financeiro-template.
         </item>
         <item>
             <title><![CDATA[Cofre de Credenciais (Credential Vault): Como Deixar Agentes de IA Fazerem Login e Pagamentos Sem Nunca Ver Suas Senhas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/cofre-de-credenciais-credential-vault-agentes-ia/</guid>
             <pubDate>Sun, 25 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o Credential Vault do Hermes Agent permite que agentes de IA façam login em portais empresariais, emitam notas, gerem 2FA e executem transações via injeção direta no navegador (CDP) sem que o LLM jamais leia suas senhas ou cartões.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -7686,8 +7686,8 @@ hermes vault <span class="token function">add</span>
         </item>
         <item>
             <title><![CDATA[Protocolo A2A: Como Conectar Agentes de IA entre Diferentes Empresas, Servidores e Departamentos]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b</guid>
+            <link>https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b/</guid>
             <pubDate>Sat, 24 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda o Protocolo Agent-to-Agent (A2A v1.0), o padrão aberto da Linux Foundation integrado ao Hermes Agent. Saiba como agentes de inteligência artificial autônomos se comunicam, descobrem habilidades via Agent Card e colaboram em redes corporativas e transações B2B com total segurança e soberania.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -7876,8 +7876,8 @@ hermes vault <span class="token function">add</span>
         </item>
         <item>
             <title><![CDATA[WhatsApp e Agentes de IA: Como Conectar o Hermes Agent ao WhatsApp sem Pagar Mensalidades em Plataformas SaaS]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys</guid>
+            <link>https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/</guid>
             <pubDate>Fri, 23 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como integrar o Hermes Agent diretamente ao WhatsApp através da ponte nativa Baileys. Crie um assistente executivo e operacional autônomo na sua VPS para atendimento, triagem, despacho de arquivos e transcrição de áudios com custo zero de mensalidade de software e soberania total sobre seus dados.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -8070,8 +8070,8 @@ hermes gateway
         </item>
         <item>
             <title><![CDATA[Google Workspace e Agentes de IA: Como Criar uma Secretária Executiva Autônoma para Gmail, Agenda e Planilhas sem Pagar Licenças Abusivas em Dólar]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets</guid>
+            <link>https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets/</guid>
             <pubDate>Thu, 22 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda como conectar o Hermes Agent ao ecossistema Google Workspace (Gmail, Calendar, Drive, Sheets e Docs) via OAuth2 nativo. Automatize a triagem diária da caixa de entrada, briefings matinais de reuniões e atualização de planilhas de gestão com custo previsível e soberania total.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -8275,8 +8275,8 @@ hermes gateway
         </item>
         <item>
             <title><![CDATA[Clonagem de Voz para Agentes de IA: Como Empresas Escalam Atendimento e Conteúdo com a Voz do Fundador sem Depender de SaaS em Dólar]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/clonagem-de-voz-omnivoice-agentes-ia/</guid>
             <pubDate>Mon, 19 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como a clonagem de voz neural com Omnivoice permite que empresários e gestores criem réplicas vocais hiper-realistas para agentes de IA atenderem clientes, enviarem áudios no WhatsApp e gerarem treinamentos, com custo previsível e zero dependência de SaaS em dólar.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -8414,8 +8414,8 @@ hermes gateway
         </item>
         <item>
             <title><![CDATA[Fábrica de Software Agêntica: Como Criar Sistemas, Dashboards e Automações com Hermes Agent, Orca ADE e Kanban Nativo]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban</guid>
+            <link>https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/fabrica-de-software-agentica-hermes-orca-kanban/</guid>
             <pubDate>Sun, 18 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como empresários e gestores maduros constroem ferramentas internas, dashboards em Streamlit e automações reais atuando como Tech Leads, orquestrando o Hermes Agent e o Orca ADE com Kanban local e custo operacional zero.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -8607,8 +8607,8 @@ hermes gateway
         </item>
         <item>
             <title><![CDATA[Agente DevOps Autônomo: Como Monitorar Servidores, Prevenir Quedas e Executar Auto-Cura 24/7 com Hermes Agent]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/agente-devops-auto-recuperacao-infraestrutura-ia/</guid>
             <pubDate>Sat, 17 Oct 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda como implementar um Agente DevOps autônomo baseado no Hermes Agent para monitorar servidores VPS, diagnosticar lentidões, limpar logs, reiniciar containers Docker caídos e restabelecer a infraestrutura 24/7 sem necessidade de plantões humanos caros.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -8764,8 +8764,8 @@ hermes gateway
         </item>
         <item>
             <title><![CDATA[Browser-Use Corporativo: Como Agentes de IA Navegam, Extraem Dados e Operam Sistemas Legados Sem API]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api</guid>
+            <link>https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/browser-use-agentes-ia-sistemas-legados-sem-api/</guid>
             <pubDate>Mon, 28 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o Browser-Use permite que agentes autônomos de IA naveguem na web como humanos, façam login, preencham formulários e extraiam dados de ERPs legados, portais fiscais e plataformas de fornecedores sem necessidade de APIs ou RPA frágil.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -8888,8 +8888,8 @@ hermes gateway
         </item>
         <item>
             <title><![CDATA[Bot Mode no Hermes Agent: Como Montar uma Equipe de Agentes de IA Nomeados que Conversam, Delegam e Decidem Juntos]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/bot-mode-equipe-agentes-nomeados-hermes-agent/</guid>
             <pubDate>Sat, 26 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Bot Mode transforma perfis isolados do Hermes Agent em uma equipe de agentes nomeados com avatares, chats em grupo e DMs entre bots — montada em segundos, sem código e sem infraestrutura de nuvem. Descubra como criar especialistas digitais que colaboram entre si e reportam direto no seu celular.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -9196,12 +9196,12 @@ hermes peer run spark <span class="token string">"analise este log de 50MB"</spa
 <p>[1] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode">https://hermes-agent.nousresearch.com/docs/user-guide/bot-mode</a><br>[2] <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.31">https://github.com/NousResearch/hermes-agent/releases/tag/v2026.8.31</a><br>[3] <a href="https://github.com/NousResearch/Hermes-Bot-Mode">https://github.com/NousResearch/Hermes-Bot-Mode</a><br>[4] <a href="https://runtimewire.com/article/nous-research-hermes-desktop-bot-mode">https://runtimewire.com/article/nous-research-hermes-desktop-bot-mode</a><br>[5] <a href="https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode">https://www.marktechpost.com/2026/08/17/nous-research-hermes-bot-mode</a><br>[6] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/overview">https://hermes-agent.nousresearch.com/docs/user-guide/features/overview</a><br>[7] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/messaging">https://hermes-agent.nousresearch.com/docs/user-guide/messaging</a><br>[8] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/cron">https://hermes-agent.nousresearch.com/docs/user-guide/features/cron</a></p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/bot-mode-equipe-agentes-nomeados-hermes-agent.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/card-agentica-os.png" length="0" type="image/png"/>
         </item>
         <item>
             <title><![CDATA[BI Conversacional e Finanças com Agentes de IA: Do Dashboard Estático às Decisões em Tempo Real]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/bi-conversacional-analise-financeira-agentes-ia/</guid>
             <pubDate>Fri, 25 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o BI Conversacional com agentes de IA substitui dashboards lentos por consultas financeiras instantâneas em linguagem natural, integrando bancos de dados, ERPs e detecção proativa de anomalias operacionais.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -9365,8 +9365,8 @@ hermes peer run spark <span class="token string">"analise este log de 50MB"</spa
         </item>
         <item>
             <title><![CDATA[Webhooks e IA Agêntica: Como Criar Agentes Proativos Orientados a Eventos em Tempo Real]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos</guid>
+            <link>https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos/</guid>
             <pubDate>Thu, 24 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como a arquitetura orientada a eventos (Webhooks) transforma agentes de IA de simples chatbots reativos em guardiões autônomos que agem no milissegundo em que compras, alertas ou leads entram na sua empresa.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -9536,8 +9536,8 @@ hermes peer run spark <span class="token string">"analise este log de 50MB"</spa
         </item>
         <item>
             <title><![CDATA[Skills: Como Agentes de IA Aprendem Sozinhos e Se Tornam Melhores a Cada Tarefa (O Sistema de Auto-Aperfeiçoamento do Hermes Agent)]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/skills-sistema-auto-aperfeicoamento-agentes-ia/</guid>
             <pubDate>Wed, 23 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como o sistema de Skills do Hermes Agent transforma agentes de IA em colaboradores que evoluem com o trabalho — criando, reutilizando e mantendo automaticamente uma biblioteca de procedimentos especializados que eliminam retrabalho e acumulam inteligência operacional para a sua empresa.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -9974,8 +9974,8 @@ hermes curator run --dry-run     <span class="token comment"># simular manutenç
         </item>
         <item>
             <title><![CDATA[Fábrica de Swarms: Como Orquestrar Múltiplos Agentes Especializados em Empresas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas</guid>
+            <link>https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas/</guid>
             <pubDate>Tue, 22 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda como a arquitetura de Swarms (enxames de agentes de IA) supera as limitações de agentes generalistas solitários, dividindo demandas complexas em especialistas paralelos coordenados com hierarquia, memória limpa e validação contínua.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -10122,8 +10122,8 @@ hermes curator run --dry-run     <span class="token comment"># simular manutenç
         </item>
         <item>
             <title><![CDATA[Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas</guid>
+            <link>https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/</guid>
             <pubDate>Mon, 21 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como blindar operações corporativas com agentes autônomos de IA usando isolamento criptográfico de credenciais, mascaramento de dados (PII/LGPD), sandboxing e aprovações Human-in-the-Loop.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -10317,8 +10317,8 @@ hermes curator run --dry-run     <span class="token comment"># simular manutenç
         </item>
         <item>
             <title><![CDATA[Jarvis Corporativo no Telegram: Como Controlar sua Empresa por Áudio com Agentes de IA 24/7]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz</guid>
+            <link>https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/jarvis-corporativo-telegram-agentes-ia-voz/</guid>
             <pubDate>Sun, 20 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Aprenda como transformar o Telegram no centro de comando por voz da sua empresa com agentes de IA 24/7. Envie áudios rápidos da rua ou do carro e receba relatórios financeiros, status de infraestrutura e execução de tarefas operacionais em segundos.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -10513,8 +10513,8 @@ hermes curator run --dry-run     <span class="token comment"># simular manutenç
         </item>
         <item>
             <title><![CDATA[Onde Seus Tokens Estão Indo de Verdade: Como Encontrar o Desperdício no Hermes Agent e Economizar até 90%]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico</guid>
+            <link>https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/como-economizar-tokens-hermes-agent-guia-pratico/</guid>
             <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Um guia prático para empresários e operadores de IA descobrirem o que está enchendo o contexto do Hermes Agent, eliminarem o peso morto em ferramentas e instruções desnecessárias e gastarem o orçamento de modelos de forma inteligente.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -10661,12 +10661,12 @@ hermes curator run --dry-run     <span class="token comment"># simular manutenç
 <p>No curso <strong>Inteligência Agêntica</strong>, nós estruturamos esteiras completas para que sua empresa tenha agentes ultra velozes, inteligentes e com faturas extremamente reduzidas.</p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/como-economizar-tokens-hermes-agent-guia-pratico.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/como-economizar-tokens-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Como o Hermes Agent Lembra de Tudo: O Guia Definitivo dos 9 Tipos de Memória para Agentes de IA]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/</guid>
             <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como os agentes de IA realmente gravam informações, aprendem com o tempo e nunca esquecem as regras da sua empresa. Um guia completo e descomplicado sobre os 9 provedores de memória do Hermes Agent e a diferença crucial entre memória, contexto e compressão.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -10862,12 +10862,12 @@ hermes curator run --dry-run     <span class="token comment"># simular manutenç
 <p>👉 <strong>Acompanhe nossos encontros semanais ao vivo e construa uma equipe digital que nunca esquece como fazer sua empresa crescer.</strong></p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Cron Jobs Inteligentes: Como Criar Automações com Memória que Aprendem e Operam 24/7 no Hermes Agent]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent</guid>
+            <link>https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/</guid>
             <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Cron Jobs no Hermes Agent vão muito além do agendamento clássico: são rotinas autônomas que carregam skills, preservam memória persistente entre execuções, entregam relatórios no Telegram e se auto-aperfeiçoam a cada ciclo — tudo sem supervisão humana.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11205,12 +11205,12 @@ hermes <span class="token function">cron</span> create <span class="token string
 <p><em>Quer ver na prática como configurar cron jobs inteligentes para o seu negócio? Conheça a comunidade <a href="https://inteligenciaagentica.com.br">Inteligência Agêntica</a> — onde empresários e gestores aprendem a construir sua própria equipe de agentes autônomos.</em></p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/cron-jobs-inteligentes-hermes-agent.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/cron-jobs-inteligentes-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes Vision Watchdog: Como Transformar Câmeras Comuns em Sentinelas Inteligentes com IA Sem Gastar Fortunas em Nuvem]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia</guid>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia/</guid>
             <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como integrar o Hermes Agent com câmeras de segurança e webcams para criar um sistema de vigilância autônomo. Uma arquitetura híbrida inteligente que processa vídeo localmente e aciona a visão de IA do robô apenas quando há um evento real — eliminando falsos alarmes e reduzindo custos a quase zero.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11341,8 +11341,8 @@ hermes <span class="token function">cron</span> create <span class="token string
         </item>
         <item>
             <title><![CDATA[O que é Jev (TypeSafe)? A IA de Decisão Rápida que Economiza até 90% dos Custos Operacionais sem Gerar Texto]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas</guid>
+            <link>https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas/</guid>
             <pubDate>Sat, 19 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Conheça o Jev da TypeSafe AI: o modelo pioneiro do tipo 'Sistema 1' (Reflexo Rápido) que não conversa nem gera textos longos, mas toma decisões estruturadas em milissegundos com custo até 400x menor e zero risco de alucinação para empresas.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11498,8 +11498,8 @@ hermes <span class="token function">cron</span> create <span class="token string
         </item>
         <item>
             <title><![CDATA[Model Context Protocol (MCP): Conectando Agentes de IA a Bancos de Dados e ERPs sem Alucinação]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados</guid>
+            <link>https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/mcp-model-context-protocol-agentes-banco-de-dados/</guid>
             <pubDate>Fri, 18 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda o que é o Model Context Protocol (MCP) e como conectar agentes autônomos de IA aos bancos de dados, ERPs e planilhas da sua empresa. Transforme consultas de estoque e relatórios financeiros em conversas diretas no Telegram com 100% de precisão factual.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11621,12 +11621,12 @@ hermes mcp <span class="token function">add</span> postgresql <span class="token
 <p>Se você deseja aprender a estruturar, conectar seus bancos de dados via MCP e orquestrar agentes autônomos de IA 24/7 na prática — com acompanhamento semanal ao vivo e suporte direto —, conheça a comunidade <strong><a href="https://inteligenciaagentica.com.br">Inteligência Agêntica</a></strong>.</p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/mcp-model-context-protocol-hermes.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/mcp-model-context-protocol-hermes-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[IA na Nuvem 24/7 vs. Chat no Navegador: Como Colocar Agentes de IA Trabalhando Enquanto Você Dorme]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador</guid>
+            <link>https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/ia-na-nuvem-vps-vs-chatbot-navegador/</guid>
             <pubDate>Thu, 17 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra a diferença prática entre abrir abas no navegador e hospedar agentes autônomos de IA em VPS Linux 24/7. Reduza custos operacionais e automatize rotinas do seu negócio sem depender do computador ligado.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11724,12 +11724,12 @@ hermes mcp <span class="token function">add</span> postgresql <span class="token
 <p>Se você deseja aprender a estruturar, instalar em VPS e comandar agentes autônomos de IA na prática — com acompanhamento semanal ao vivo e templates prontos para o seu negócio — conheça a comunidade <strong><a href="https://inteligenciaagentica.com.br">Inteligência Agêntica</a></strong>.</p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/ia-na-nuvem-vps-vs-chatbot-hermes-final.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/ia-na-nuvem-vps-vs-chatbot-hermes-final-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[O que é GEO (Generative Engine Optimization)? O Guia Prático para Ser Citado por ChatGPT, Perplexity e Gemini]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico</guid>
+            <link>https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/o-que-e-geo-generative-engine-optimization-guia-pratico/</guid>
             <pubDate>Tue, 01 Sep 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Entenda o que é GEO (Otimização para Mecanismos Generativos) e aprenda técnicas reais de Answer-First, estruturação de dados e semântica para colocar seu conteúdo nas respostas das IAs.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11810,12 +11810,12 @@ hermes mcp <span class="token function">add</span> postgresql <span class="token
 <p>Na comunidade <strong>Inteligência Agêntica</strong>, treinamos você a configurar seu ecossistema de robôs para gerar, monitorar e aplicar estratégias de GEO no piloto automático.</p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" length="0" type="image//photo-1618005182384-a83a8bd57fbe"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-geo-generative-engine-optimization-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Como Instalar e Hospedar o Hermes Agent 24/7 na sua VPS Ubuntu com Docker]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker</guid>
+            <link>https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/como-instalar-hermes-agent-vps-ubuntu-docker/</guid>
             <pubDate>Sun, 30 Aug 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Guia passo a passo para colocar seu agente autônomo Hermes OS rodando na nuvem com segurança, persistência de dados e túnel Cloudflare seguro.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11878,12 +11878,12 @@ hermes mcp <span class="token function">add</span> postgresql <span class="token
 <p>Quer aprender a configurar essa arquitetura completa com acompanhamento ao vivo e suporte técnico? Conheça os planos da comunidade <strong>Inteligência Agêntica</strong>.</p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" length="0" type="image//photo-1558494949-ef010cbdcc31"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/como-instalar-hermes-agent-vps-ubuntu-docker-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Como Estruturar uma Força de Trabalho Digital: Equipe de Agentes de IA para Empresas]]></title>
-            <link>https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas</link>
-            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas</guid>
+            <link>https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas/</guid>
             <pubDate>Tue, 25 Aug 2026 00:00:00 GMT</pubDate>
             <description><![CDATA[Descubra como empresas estão substituindo tarefas repetitivas por agentes especializados em DevOps, CMO, SEO e Business Intelligence.]]></description>
             <content:encoded><![CDATA[<blockquote>
@@ -11937,7 +11937,7 @@ hermes mcp <span class="token function">add</span> postgresql <span class="token
 <p>Você não precisa de uma equipe de 20 engenheiros para implantar esse modelo. Na comunidade <strong>Inteligência Agêntica</strong>, ensinamos empresários de todos os segmentos a construir essa infraestrutura do zero com modelos testados e encontros semanais ao vivo.</p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&amp;fit=crop&amp;w=1200&amp;q=80" length="0" type="image//photo-1531482615713-2afd69097998"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/equipe-de-agentes-autonomos-para-empresas-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
         </item>
     </channel>
 </rss>

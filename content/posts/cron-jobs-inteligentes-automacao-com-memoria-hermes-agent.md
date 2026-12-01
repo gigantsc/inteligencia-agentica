@@ -6,7 +6,7 @@ summary: "Cron Jobs no Hermes Agent vão muito além do agendamento clássico: s
 tags: ["Agentes de IA", "Cron Jobs", "Automação", "Hermes OS", "Negócios", "Memória Persistente"]
 keywords: ["Cron Jobs Inteligentes", "Hermes Agent Cron", "Automação com memória IA", "Agendamento inteligente agentes de IA", "Rotinas autônomas Hermes", "Cron jobs com skills", "Automação 24/7 para empresas"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/cron-jobs-inteligentes-hermes-agent.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/cron-jobs-inteligentes-hermes-agent-padrao-novo-20261201.jpg"
 draft: false
 ---
 

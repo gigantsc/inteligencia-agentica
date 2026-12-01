@@ -6,7 +6,7 @@ summary: "Descubra como empresas estão substituindo tarefas repetitivas por age
 tags: ["Agentes de IA", "Automação", "Negócios", "CMO", "DevOps"]
 keywords: ["equipe de agentes de IA", "funcionários digitais", "agentes autônomos para empresas", "Hermes OS empresas", "automação de marketing com IA"]
 author: "Jean Pierre Schramm"
-image: "https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80"
+image: "https://inteligenciaagentica.com.br/static/images/equipe-de-agentes-autonomos-para-empresas-padrao-novo-20261201.jpg"
 draft: false
 ---
 

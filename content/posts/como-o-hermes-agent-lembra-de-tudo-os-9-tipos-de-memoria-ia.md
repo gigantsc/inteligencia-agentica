@@ -6,7 +6,7 @@ summary: "Descubra como os agentes de IA realmente gravam informações, aprende
 tags: ["Agentes de IA", "Memória Persistente", "Hermes OS", "Automação", "Negócios", "Produtividade"]
 keywords: ["Memória Hermes Agent", "Tipos de memória IA", "Como agentes de IA lembram", "Memória persistente IA", "Hindsight Hermes", "Honcho Hermes", "Mem0 agentes", "Arquitetura de memória agentes autônomos"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-padrao-novo-20261201.jpg"
 draft: false
 ---
 

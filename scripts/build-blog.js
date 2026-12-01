@@ -29,6 +29,153 @@ marked.use(
 const POSTS_DIR = path.resolve(process.cwd(), 'content/posts');
 const OUTPUT_DIR = process.cwd();
 
+function escapeAttr(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function escapeXml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function normalizeTrailingPath(urlPath) {
+  if (!urlPath || urlPath === '/') return '/';
+  const clean = urlPath.startsWith('/') ? urlPath : `/${urlPath}`;
+  if (clean.includes('#') || clean.includes('?')) return clean;
+  return clean.endsWith('/') ? clean : `${clean}/`;
+}
+
+function getCanonicalBaseUrl(rawUrl) {
+  return String(rawUrl || '')
+    .trim()
+    .replace(/^http:\/\//i, 'https://')
+    .replace(/^(https:\/\/)www\./i, '$1')
+    .replace(/\/+$/, '');
+}
+
+function formatUtcIsoNoMs(date) {
+  return date.toISOString().replace(/\.\d{3}Z$/, '+00:00');
+}
+
+function parseStrictDateOnly(str) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(str || '').trim());
+  if (!m) return null;
+  const year = Number(m[1]);
+  const month = Number(m[2]);
+  const day = Number(m[3]);
+  const dt = new Date(Date.UTC(year, month - 1, day));
+  if (
+    dt.getUTCFullYear() !== year ||
+    dt.getUTCMonth() !== month - 1 ||
+    dt.getUTCDate() !== day
+  ) {
+    return null;
+  }
+  return dt;
+}
+
+function normalizePostDateOnly(rawValue, fallbackMtime, now = new Date()) {
+  const todayStr = now.toISOString().slice(0, 10);
+  if (typeof rawValue === 'string') {
+    const strict = parseStrictDateOnly(rawValue);
+    if (strict) {
+      const s = rawValue.trim();
+      return s > todayStr ? todayStr : s;
+    }
+    const parsed = new Date(rawValue);
+    if (!Number.isNaN(parsed.getTime())) {
+      const clamped = parsed.getTime() > now.getTime() ? now : parsed;
+      return clamped.toISOString().slice(0, 10);
+    }
+  } else if (rawValue instanceof Date && !Number.isNaN(rawValue.getTime())) {
+    const clamped = rawValue.getTime() > now.getTime() ? now : rawValue;
+    return clamped.toISOString().slice(0, 10);
+  }
+  const fb = fallbackMtime instanceof Date && !Number.isNaN(fallbackMtime.getTime()) ? fallbackMtime : now;
+  const clampedFb = fb.getTime() > now.getTime() ? now : fb;
+  return clampedFb.toISOString().slice(0, 10);
+}
+
+function normalizeLastmodValue(rawValue, fallbackMtime, now = new Date()) {
+  const todayStr = now.toISOString().slice(0, 10);
+  if (typeof rawValue === 'string') {
+    const trimmed = rawValue.trim();
+    const strict = parseStrictDateOnly(trimmed);
+    if (strict) {
+      return trimmed > todayStr ? todayStr : trimmed;
+    }
+    const parsed = new Date(trimmed);
+    if (!Number.isNaN(parsed.getTime())) {
+      const clamped = parsed.getTime() > now.getTime() ? now : parsed;
+      return formatUtcIsoNoMs(clamped);
+    }
+  } else if (rawValue instanceof Date && !Number.isNaN(rawValue.getTime())) {
+    const clamped = rawValue.getTime() > now.getTime() ? now : rawValue;
+    const isUtcMidnight =
+      clamped.getUTCHours() === 0 &&
+      clamped.getUTCMinutes() === 0 &&
+      clamped.getUTCSeconds() === 0 &&
+      clamped.getUTCMilliseconds() === 0;
+    return isUtcMidnight ? clamped.toISOString().slice(0, 10) : formatUtcIsoNoMs(clamped);
+  }
+  const fb = fallbackMtime instanceof Date && !Number.isNaN(fallbackMtime.getTime()) ? fallbackMtime : now;
+  const clampedFb = fb.getTime() > now.getTime() ? now : fb;
+  return formatUtcIsoNoMs(clampedFb);
+}
+
+function parseLastmodMillis(lastmodStr) {
+  if (!lastmodStr) return 0;
+  const s = String(lastmodStr).trim();
+  const ts = /^\d{4}-\d{2}-\d{2}$/.test(s) ? Date.parse(`${s}T00:00:00Z`) : Date.parse(s);
+  return Number.isNaN(ts) ? 0 : ts;
+}
+
+function pickMaxLastmod(lastmods, fallbackDate) {
+  let bestStr = null;
+  let bestMs = -1;
+  for (const item of lastmods) {
+    if (!item) continue;
+    const ms = parseLastmodMillis(item);
+    if (ms > bestMs) {
+      bestMs = ms;
+      bestStr = item;
+    }
+  }
+  if (bestStr) return bestStr;
+  return fallbackDate ? formatUtcIsoNoMs(fallbackDate) : null;
+}
+
+function isHtmlFileIndexable(filePath) {
+  if (!fs.existsSync(filePath)) return false;
+  const headSlice = fs.readFileSync(filePath, 'utf8').slice(0, 16384);
+  const robotsMatch =
+    headSlice.match(/<meta[^>]+name=["']robots["'][^>]*content=["']([^"']+)["']/i) ||
+    headSlice.match(/<meta[^>]+content=["']([^"']+)["'][^>]*name=["']robots["']/i);
+  if (robotsMatch && /\bnoindex\b/i.test(robotsMatch[1])) {
+    return false;
+  }
+  return true;
+}
+
+function canonicalSitemapLoc(baseUrl, urlPath) {
+  const cleanBase = getCanonicalBaseUrl(baseUrl);
+  const cleanPath = String(urlPath || '/').split('?')[0].split('#')[0];
+  const normalizedPath = normalizeTrailingPath(cleanPath);
+  const fullUrl = `${cleanBase}${normalizedPath}`;
+  if (fullUrl.length > 2048) {
+    throw new Error(`URL do sitemap excede 2.048 caracteres: ${fullUrl}`);
+  }
+  return fullUrl;
+}
+
 // Helper: Calculate reading time
 function calculateReadingTime(text) {
   const wordsPerMinute = 200;
@@ -41,7 +188,14 @@ function calculateReadingTime(text) {
 function extractToC(markdown) {
   const toc = [];
   const lines = markdown.split('\n');
-  lines.forEach((line) => {
+  let inCodeBlock = false;
+  lines.forEach((rawLine) => {
+    const line = rawLine.trim();
+    if (line.startsWith('```')) {
+      inCodeBlock = !inCodeBlock;
+      return;
+    }
+    if (inCodeBlock) return;
     const match = line.match(/^(#{2,3})\s+(.+)$/);
     if (match) {
       const level = match[1].length;
@@ -76,21 +230,41 @@ function getAllPosts() {
     const readingTime = calculateReadingTime(content);
     const toc = extractToC(content);
     const htmlContent = addHeadingIds(marked.parse(content));
+    const fallbackImage = `${siteConfig.url}/static/images/card-agentica-os.png`;
+    let resolvedImage = data.image || fallbackImage;
+    if (resolvedImage.startsWith(siteConfig.url + '/static/') || resolvedImage.startsWith('/static/')) {
+      const relImgPath = resolvedImage.startsWith(siteConfig.url)
+        ? resolvedImage.slice(siteConfig.url.length)
+        : resolvedImage;
+      const diskImgPath = path.join(OUTPUT_DIR, relImgPath.replace(/^\//, ''));
+      if (!fs.existsSync(diskImgPath)) {
+        resolvedImage = fallbackImage;
+      } else if (resolvedImage.startsWith('/static/')) {
+        resolvedImage = `${siteConfig.url}${resolvedImage}`;
+      }
+    }
+
+    const fileStats = fs.statSync(filePath);
+    const buildNow = new Date();
+    const normalizedDate = normalizePostDateOnly(data.date, fileStats.mtime, buildNow);
+    const normalizedLastmod = normalizeLastmodValue(data.lastmod ?? data.date, fileStats.mtime, buildNow);
 
     return {
       ...data,
       slug,
+      image: resolvedImage,
       content,
       htmlContent,
       readingTime,
       toc,
-      date: data.date ? new Date(data.date).toISOString().split('T')[0] : new Date().toISOString().split('T')[0],
-      lastmod: data.lastmod ? new Date(data.lastmod).toISOString().split('T')[0] : data.date,
+      date: normalizedDate,
+      lastmod: normalizedLastmod,
+      fileMtime: fileStats.mtime,
       tags: data.tags || [],
       keywords: data.keywords || [],
       draft: Boolean(data.draft),
       featured: Boolean(data.featured),
-      };
+    };
       });
 
       return posts
@@ -103,19 +277,22 @@ function getAllPosts() {
 }
 
 // Global Layout Shell
-function renderLayout({ title, description, url, ogImage, structuredData, body, activeNav = 'blog' }) {
+function renderLayout({
+  title,
+  description,
+  url,
+  ogImage,
+  structuredData,
+  body,
+  activeNav = 'blog',
+  ogType = 'website',
+  extraMeta = '',
+  robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+  trackingContext = {},
+}) {
   const currentYear = new Date().getFullYear();
-  const canonicalUrl = url ? `${siteConfig.url}${url}` : siteConfig.url;
-  const image = ogImage || `${siteConfig.url}/static/og-banner.png`;
-
-  const gaSnippet = siteConfig.analytics?.googleAnalyticsId ? `
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=${siteConfig.analytics.googleAnalyticsId}"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', '${siteConfig.analytics.googleAnalyticsId}');
-  </script>
-` : '';
+  const canonicalUrl = `${siteConfig.url}${normalizeTrailingPath(url || '/')}`;
+  const image = ogImage || `${siteConfig.url}/static/images/logo.png`;
 
   const gtmId = siteConfig.analytics?.googleTagManagerId || 'GTM-M5JDK6W4';
   const gtmSnippet = gtmId ? `
@@ -128,9 +305,18 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
   <!-- End Google Tag Manager -->
 ` : '';
 
+  const ldJsonScripts = structuredData
+    ? (Array.isArray(structuredData) ? structuredData : [structuredData])
+        .map((item) => `  <script type="application/ld+json">${JSON.stringify(item)}</script>`)
+        .join('\n')
+    : '';
+
+  const trackingPayloadJson = JSON.stringify(trackingContext).replace(/</g, '\\u003c');
+
   return `<!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
   <!-- Google Consent Mode V2 Default -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -147,7 +333,8 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
     });
     gtag('set', 'ads_data_redaction', false);
     gtag('set', 'url_passthrough', true);
-  </script>${gtmSnippet}${gaSnippet}
+    window.__consentDefaultInitialized = true;
+  </script>${gtmSnippet}
 
   <!-- Cookie Consent Banner & Mode V2 Controller -->
   <link rel="stylesheet" href="/static/cookieconsent-v3.css">
@@ -157,28 +344,32 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
       autoLoadGtm: false
     };
   </script>
-  <script defer src="/static/cookieconsent-v2.js"></script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>${title ? `${title} | Inteligência Agêntica` : siteConfig.title}</title>
-  <meta name="description" content="${description || siteConfig.description}">
+  <title>${title ? `${escapeAttr(title)} | Inteligência Agêntica` : escapeAttr(siteConfig.title)}</title>
+  <meta name="description" content="${escapeAttr(description || siteConfig.description)}">
+  <meta name="robots" content="${robots}">
+  <meta name="googlebot" content="${robots}">
   <link rel="canonical" href="${canonicalUrl}">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="${siteConfig.url}/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="${siteConfig.url}/feed.xml">
   
   <!-- Open Graph / Facebook -->
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${ogType}">
   <meta property="og:url" content="${canonicalUrl}">
-  <meta property="og:title" content="${title || siteConfig.title}">
-  <meta property="og:description" content="${description || siteConfig.description}">
-  <meta property="og:image" content="${image}">
+  <meta property="og:title" content="${escapeAttr(title || siteConfig.title)}">
+  <meta property="og:description" content="${escapeAttr(description || siteConfig.description)}">
+  <meta property="og:image" content="${escapeAttr(image)}">
   <meta property="og:site_name" content="Inteligência Agêntica">
   <meta property="og:locale" content="pt_BR">
-
+${extraMeta ? `  ${extraMeta}\n` : ''}
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="${canonicalUrl}">
-  <meta name="twitter:title" content="${title || siteConfig.title}">
-  <meta name="twitter:description" content="${description || siteConfig.description}">
-  <meta name="twitter:image" content="${image}">
+  <meta name="twitter:title" content="${escapeAttr(title || siteConfig.title)}">
+  <meta name="twitter:description" content="${escapeAttr(description || siteConfig.description)}">
+  <meta name="twitter:image" content="${escapeAttr(image)}">
 
   <!-- Fonts & Tailwind -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -298,11 +489,11 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
     .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
   </style>
 
-  ${structuredData ? `<script type="application/ld+json">${JSON.stringify(structuredData)}</script>` : ''}
+${ldJsonScripts}
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
   <!-- Google Tag Manager (noscript) -->
-  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${siteConfig.analytics.googleTagManagerId || 'GTM-M5JDK6W4'}"
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <!-- End Google Tag Manager (noscript) -->
   
@@ -327,7 +518,7 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
           <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
             <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
               <!-- Item 1: CineMaker -->
-              <a href="/cinemaker" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
                 <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                   <i data-lucide="video" class="w-4 h-4"></i>
                 </div>
@@ -341,7 +532,7 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
               </a>
 
               <!-- Item 2: MediaFlowMZ -->
-              <a href="/mediaflowmz" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
                 <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                   <i data-lucide="radio" class="w-4 h-4"></i>
                 </div>
@@ -354,7 +545,21 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
                 </div>
               </a>
 
-              <!-- Item 2: Comunidade Inteligência Agêntica -->
+              <!-- Item 3: Vídeos Mágicos -->
+              <a href="/videos-magicos/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-purple-500/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300 flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-purple-300 transition-colors">Vídeos Mágicos</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Infantil IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Vídeos e convites personalizados com o nome da criança.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
               <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
                 <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                   <i data-lucide="crown" class="w-4 h-4"></i>
@@ -371,20 +576,20 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
           </div>
         </div>
 
-        <a href="/ao-vivo" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
           <span class="on-air-dot"></span>
           AO VIVO
         </a>
-        <a href="/cases" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
-        <a href="/blog" class="text-sm font-bold ${activeNav === 'blog' ? 'text-ciano border-b-2 border-ciano pb-0.5' : 'text-gray-300 hover:text-white'} transition-colors">Blog</a>
-        <a href="/#oferta" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold ${activeNav === 'blog' ? 'text-ciano border-b-2 border-ciano pb-0.5' : 'text-gray-300 hover:text-white'} transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
           Acessar Comunidade
         </a>
       </div>
 
       <!-- Mobile Actions (visible on mobile, hidden on md+) -->
       <div class="flex items-center gap-2.5 md:hidden">
-        <a href="/ao-vivo" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
           <span class="on-air-dot"></span>
           AO VIVO
         </a>
@@ -413,19 +618,26 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
             <span>Soluções & Produtos</span>
           </div>
           <div class="space-y-1 mt-1">
-            <a href="/cinemaker" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
               <span class="flex items-center gap-2.5">
                 <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
                 <span>CineMaker (Vídeos IA)</span>
               </span>
               <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
             </a>
-            <a href="/mediaflowmz" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
               <span class="flex items-center gap-2.5">
                 <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
                 <span>MediaFlowMZ (Lives TikTok)</span>
               </span>
               <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/videos-magicos/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-purple-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                <span>Vídeos Mágicos</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">IA</span>
             </a>
             <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
               <span class="flex items-center gap-2.5">
@@ -437,7 +649,7 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
           </div>
         </div>
 
-        <a href="/ao-vivo" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
           <span class="flex items-center gap-3">
             <span class="on-air-dot"></span>
             <span>Encontros ao Vivo</span>
@@ -445,7 +657,7 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
           <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
         </a>
 
-        <a href="/cases" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
             <span>Cases de Uso</span>
@@ -453,7 +665,7 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
           <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
         </a>
 
-        <a href="/blog" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold ${activeNav === 'blog' ? 'text-ciano bg-white/5 border border-ciano/20' : 'text-gray-200 hover:text-ciano hover:bg-white/5'} transition-colors">
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold ${activeNav === 'blog' ? 'text-ciano bg-white/5 border border-ciano/20' : 'text-gray-200 hover:text-ciano hover:bg-white/5'} transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="newspaper" class="w-4 h-4 ${activeNav === 'blog' ? 'text-ciano' : 'text-gray-400'}"></i>
             <span>Blog & Artigos</span>
@@ -463,7 +675,7 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
       </div>
 
       <div class="pt-2 border-t border-white/10">
-        <a href="/#oferta" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
           <span>Acessar Comunidade</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -493,14 +705,15 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
           <ul class="space-y-2 text-xs text-gray-400">
             <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
-            <li><a href="/mediaflowmz" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
-            <li><a href="/cinemaker" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
-            <li><a href="/ao-vivo" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/videos-magicos/" class="text-purple-300 hover:text-white transition-colors">🪄 Vídeos Mágicos</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
             <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
             <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
             <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
-            <li><a href="/cases" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
-            <li><a href="/blog" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
           </ul>
         </div>
 
@@ -579,19 +792,149 @@ function renderLayout({ title, description, url, ogImage, structuredData, body, 
       });
     })();
 
-    // DataLayer CTA Tracking
-    window.dataLayer = window.dataLayer || [];
-    document.querySelectorAll('a[href*="#oferta"], a[href="/#oferta"]').forEach(el => {
-      el.addEventListener('click', () => {
-        window.dataLayer = window.dataLayer || [];
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = ${trackingPayloadJson};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
         window.dataLayer.push({
-          event: 'cta_click',
-          event_category: 'CTA',
-          event_action: 'Click Offer Anchor',
-          event_label: el.textContent.trim().substring(0, 50) || 'CTA Oferta'
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
         });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
       });
-    });
+    })();
   </script>
 </body>
 </html>`;
@@ -602,6 +945,42 @@ function buildBlogHome(posts) {
   const allTags = [...new Set(posts.flatMap((p) => p.tags))];
   const featuredPost = posts[0];
   const remainingPosts = posts.slice(1);
+
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      '@id': `${siteConfig.url}/blog/#collection`,
+      url: `${siteConfig.url}/blog/`,
+      name: 'Blog Inteligência Agêntica',
+      description: 'Tutoriais práticos, guias de VPS, arquitetura de multi-agentes e estratégias de GEO para posicionar seu negócio na era das IAs autônomas.',
+      inLanguage: 'pt-BR',
+      isPartOf: {
+        '@type': 'WebSite',
+        '@id': `${siteConfig.url}/#website`,
+        url: `${siteConfig.url}/`,
+        name: 'Inteligência Agêntica',
+      },
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Início',
+          item: `${siteConfig.url}/`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Blog',
+          item: `${siteConfig.url}/blog/`,
+        },
+      ],
+    },
+  ];
 
   const body = `
   <section class="relative py-12 sm:py-16 overflow-hidden">
@@ -626,17 +1005,18 @@ function buildBlogHome(posts) {
 
       <!-- Tag Filters -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
-        <a href="/blog" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ciano text-obsidian shadow-lg shadow-ciano/20">
+        <a href="/blog/" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ciano text-obsidian shadow-lg shadow-ciano/20">
           Todos os Artigos
         </a>
         ${allTags
-          .map(
-            (tag) => `
-          <a href="/tags/${slugify(tag, { lower: true })}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          .map((tag) => {
+            const tagSlug = slugify(tag, { lower: true });
+            return `
+          <a href="/tags/${tagSlug}/" data-track-tag="true" data-tag-slug="${tagSlug}" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #${tag}
           </a>
-        `
-          )
+        `;
+          })
           .join('')}
       </div>
 
@@ -648,7 +1028,7 @@ function buildBlogHome(posts) {
         <div class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-ciano/40 group">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
             <div class="lg:col-span-7 h-64 sm:h-80 lg:h-full relative overflow-hidden bg-obsidian-card">
-              <img src="${featuredPost.image}" alt="${featuredPost.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="${featuredPost.image}" alt="${escapeAttr(featuredPost.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent lg:hidden"></div>
             </div>
             <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
@@ -657,7 +1037,7 @@ function buildBlogHome(posts) {
                   <span>Destaque</span> &bull; <span>${featuredPost.readingTime}</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-ciano transition-colors leading-snug">
-                  <a href="/blog/${featuredPost.slug}">
+                  <a href="/blog/${featuredPost.slug}/">
                     ${featuredPost.title}
                   </a>
                 </h2>
@@ -668,10 +1048,10 @@ function buildBlogHome(posts) {
 
               <div class="pt-4 border-t border-white/5 flex items-center justify-between">
                 <div class="flex items-center gap-2">
-                  <img src="${siteConfig.author.avatar}" alt="${featuredPost.author}" class="w-7 h-7 rounded-full border border-white/10">
+                  <img src="${siteConfig.author.avatar}" alt="${escapeAttr(featuredPost.author)}" class="w-7 h-7 rounded-full border border-white/10">
                   <span class="text-xs font-medium text-gray-300">${featuredPost.author}</span>
                 </div>
-                <a href="/blog/${featuredPost.slug}" class="text-xs font-bold text-ouro hover:text-ouro-light inline-flex items-center gap-1">
+                <a href="/blog/${featuredPost.slug}/" class="text-xs font-bold text-ouro hover:text-ouro-light inline-flex items-center gap-1">
                   Ler artigo <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
               </div>
@@ -691,7 +1071,7 @@ function buildBlogHome(posts) {
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="${post.image}" alt="${escapeAttr(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   ${post.tags
                     .slice(0, 2)
@@ -707,7 +1087,7 @@ function buildBlogHome(posts) {
                   <span>${post.date}</span> &bull; <span>${post.readingTime}</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/${post.slug}">
+                  <a href="/blog/${post.slug}/">
                     ${post.title}
                   </a>
                 </h3>
@@ -719,7 +1099,7 @@ function buildBlogHome(posts) {
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">${post.author}</span>
-              <a href="/blog/${post.slug}" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/${post.slug}/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -735,7 +1115,7 @@ function buildBlogHome(posts) {
         <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mb-6">
           Assine a comunidade Inteligência Agêntica com 4 encontros ao vivo por mês, biblioteca completa de automações e suporte técnico dedicado.
         </p>
-        <a href="/#oferta" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2">
+        <a href="/#oferta" data-cta="true" data-cta-name="blog_home_comunidade" data-cta-location="blog_home_callout" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2">
           Ver Planos & Assinar Agora <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
       </div>
@@ -747,9 +1127,15 @@ function buildBlogHome(posts) {
   return renderLayout({
     title: 'Blog & Artigos',
     description: 'Tutoriais e artigos práticos sobre Agentes Autônomos de IA, VPS, Docker e GEO.',
-    url: '/blog',
+    url: '/blog/',
+    ogImage: `${siteConfig.url}/static/images/card-agentica-os.png`,
+    structuredData,
     body,
     activeNav: 'blog',
+    trackingContext: {
+      pageType: 'blog_index',
+      postCount: posts.length,
+    },
   });
 }
 
@@ -759,6 +1145,8 @@ function buildPostPage(post, allPosts) {
     .filter((p) => p.slug !== post.slug && p.tags.some((t) => post.tags.includes(t)))
     .slice(0, 2);
 
+  const postCanonicalUrl = `${siteConfig.url}/blog/${post.slug}/`;
+
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -767,6 +1155,7 @@ function buildPostPage(post, allPosts) {
     image: post.image,
     datePublished: post.date,
     dateModified: post.lastmod || post.date,
+    inLanguage: 'pt-BR',
     author: {
       '@type': 'Person',
       name: post.author,
@@ -775,15 +1164,15 @@ function buildPostPage(post, allPosts) {
     publisher: {
       '@type': 'Organization',
       name: 'Inteligência Agêntica',
-      url: siteConfig.url,
+      url: `${siteConfig.url}/`,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/static/logos.png`,
+        url: `${siteConfig.url}/static/images/logo.png`,
       },
     },
     mainEntityOfPage: {
       '@type': 'WebPage',
-      '@id': `${siteConfig.url}/blog/${post.slug}`,
+      '@id': postCanonicalUrl,
     },
     keywords: post.keywords.join(', '),
   };
@@ -796,22 +1185,29 @@ function buildPostPage(post, allPosts) {
         '@type': 'ListItem',
         position: 1,
         name: 'Início',
-        item: siteConfig.url,
+        item: `${siteConfig.url}/`,
       },
       {
         '@type': 'ListItem',
         position: 2,
         name: 'Blog',
-        item: `${siteConfig.url}/blog`,
+        item: `${siteConfig.url}/blog/`,
       },
       {
         '@type': 'ListItem',
         position: 3,
         name: post.title,
-        item: `${siteConfig.url}/blog/${post.slug}`,
+        item: postCanonicalUrl,
       },
     ],
   };
+
+  const articleMetaTags = [
+    `<meta property="article:published_time" content="${escapeAttr(post.date)}">`,
+    `<meta property="article:modified_time" content="${escapeAttr(post.lastmod || post.date)}">`,
+    `<meta property="article:author" content="${escapeAttr(post.author)}">`,
+    ...post.tags.map((t) => `<meta property="article:tag" content="${escapeAttr(t)}">`),
+  ].join('\n  ');
 
   const body = `
   <div class="relative py-10 overflow-hidden">
@@ -824,7 +1220,7 @@ function buildPostPage(post, allPosts) {
       <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
         <a href="/" class="hover:text-white transition-colors">Início</a>
         <span>&rsaquo;</span>
-        <a href="/blog" class="hover:text-white transition-colors">Blog</a>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
         <span>&rsaquo;</span>
         <span class="text-ciano truncate max-w-[200px] sm:max-w-none">${post.title}</span>
       </nav>
@@ -833,10 +1229,10 @@ function buildPostPage(post, allPosts) {
       <header class="mb-10 text-center sm:text-left">
         <div class="flex flex-wrap items-center gap-2 mb-4">
           ${post.tags
-            .map(
-              (t) =>
-                `<a href="/tags/${slugify(t, { lower: true })}" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#${t}</a>`
-            )
+            .map((t) => {
+              const tagSlug = slugify(t, { lower: true });
+              return `<a href="/tags/${tagSlug}/" data-track-tag="true" data-tag-slug="${tagSlug}" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#${t}</a>`;
+            })
             .join('')}
         </div>
 
@@ -846,7 +1242,7 @@ function buildPostPage(post, allPosts) {
 
         <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
           <div class="flex items-center gap-3">
-            <img src="${siteConfig.author.avatar}" alt="${post.author}" class="w-10 h-10 rounded-full border border-white/10">
+            <img src="${siteConfig.author.avatar}" alt="${escapeAttr(post.author)}" class="w-10 h-10 rounded-full border border-white/10">
             <div>
               <p class="font-bold text-white text-sm">${post.author}</p>
               <p class="text-[11px] text-gray-400">${siteConfig.author.role}</p>
@@ -865,7 +1261,7 @@ function buildPostPage(post, allPosts) {
         post.image
           ? `
       <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
-        <img src="${post.image}" alt="${post.title}" class="w-full h-auto max-h-[460px] object-cover">
+        <img src="${post.image}" alt="${escapeAttr(post.title)}" class="w-full h-auto max-h-[460px] object-cover">
       </div>
       `
           : ''
@@ -875,7 +1271,7 @@ function buildPostPage(post, allPosts) {
       ${
         post.toc && post.toc.length > 1
           ? `
-      <details class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
         <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
           <span class="flex items-center gap-2 text-ouro">
             <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
@@ -914,13 +1310,13 @@ function buildPostPage(post, allPosts) {
       <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
         <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
         <div class="flex items-center gap-2">
-          <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`${post.title} - ${siteConfig.url}/blog/${post.slug}`)}" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+          <a href="https://api.whatsapp.com/send?text=${encodeURIComponent(`${post.title} - ${postCanonicalUrl}`)}" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
             <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
           </a>
-          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(postCanonicalUrl)}" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
             <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
           </a>
-          <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(`${siteConfig.url}/blog/${post.slug}`)}" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+          <a href="https://twitter.com/intent/tweet?text=${encodeURIComponent(post.title)}&url=${encodeURIComponent(postCanonicalUrl)}" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
             <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
           </a>
         </div>
@@ -928,7 +1324,7 @@ function buildPostPage(post, allPosts) {
 
       <!-- Author Bio Box -->
       <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
-        <img src="${siteConfig.author.avatar}" alt="${post.author}" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <img src="${siteConfig.author.avatar}" alt="${escapeAttr(post.author)}" class="w-16 h-16 rounded-full border-2 border-ouro">
         <div class="text-center sm:text-left">
           <h4 class="text-base font-bold text-white mb-1">Escrito por ${siteConfig.author.name}</h4>
           <p class="text-xs text-gray-400 leading-relaxed mb-3">
@@ -951,7 +1347,7 @@ function buildPostPage(post, allPosts) {
         <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
           Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
         </p>
-        <a href="/#oferta" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
           Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
       </div>
@@ -960,13 +1356,13 @@ function buildPostPage(post, allPosts) {
       ${
         relatedPosts.length > 0
           ? `
-      <div class="mt-16">
+      <div class="mt-16" data-track-related="true">
         <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
           ${relatedPosts
             .map(
               (p) => `
-            <a href="/blog/${p.slug}" class="glass-card rounded-xl p-5 border border-white/5 block group">
+            <a href="/blog/${p.slug}/" data-related-slug="${p.slug}" class="glass-card rounded-xl p-5 border border-white/5 block group">
               <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">${p.tags[0] || 'Artigo'}</span>
               <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">${p.title}</h4>
               <p class="text-xs text-gray-400 line-clamp-2">${p.summary}</p>
@@ -987,23 +1383,38 @@ function buildPostPage(post, allPosts) {
   return renderLayout({
     title: post.title,
     description: post.summary,
-    url: `/blog/${post.slug}`,
+    url: `/blog/${post.slug}/`,
     ogImage: post.image,
+    ogType: 'article',
+    extraMeta: articleMetaTags,
     structuredData: [structuredData, breadcrumbData],
     body,
     activeNav: 'blog',
+    trackingContext: {
+      pageType: 'article',
+      slug: post.slug,
+      title: post.title,
+      author: post.author,
+      tags: post.tags,
+      date: post.date,
+      readingTime: post.readingTime,
+    },
   });
 }
 
 // 4. Build Tag Page (/tags/[tag]/index.html)
 function buildTagPage(tag, posts) {
   const taggedPosts = posts.filter((p) => p.tags.map((t) => slugify(t, { lower: true })).includes(tag));
+  const tagRobots =
+    taggedPosts.length < 2
+      ? 'noindex, follow'
+      : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
   const body = `
   <section class="relative py-12 sm:py-16">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <a href="/blog" class="inline-flex items-center gap-1 text-xs text-ciano hover:underline mb-3">
+        <a href="/blog/" class="inline-flex items-center gap-1 text-xs text-ciano hover:underline mb-3">
           <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Voltar para todos os artigos
         </a>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-white tracking-tight mb-2">
@@ -1021,14 +1432,14 @@ function buildTagPage(tag, posts) {
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="${post.image}" alt="${post.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="${post.image}" alt="${escapeAttr(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               </div>
               <div class="p-6">
                 <div class="flex items-center gap-2 text-[11px] text-gray-400 mb-2">
                   <span>${post.date}</span> &bull; <span>${post.readingTime}</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/${post.slug}">
+                  <a href="/blog/${post.slug}/">
                     ${post.title}
                   </a>
                 </h3>
@@ -1040,7 +1451,7 @@ function buildTagPage(tag, posts) {
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">${post.author}</span>
-              <a href="/blog/${post.slug}" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/${post.slug}/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1056,122 +1467,204 @@ function buildTagPage(tag, posts) {
   return renderLayout({
     title: `Artigos sobre #${tag}`,
     description: `Artigos e tutoriais categorizados sob a tag #${tag} no blog Inteligência Agêntica.`,
-    url: `/tags/${tag}`,
+    url: `/tags/${tag}/`,
+    ogImage: `${siteConfig.url}/static/images/card-agentica-os.png`,
+    robots: tagRobots,
     body,
     activeNav: 'blog',
+    trackingContext: {
+      pageType: 'tag_index',
+      tagSlug: tag,
+      postCount: taggedPosts.length,
+    },
   });
 }
 
-// 5. Generate Robots.txt (AI Friendly)
+// 5. Generate Robots.txt
 function generateRobotsTxt() {
-  return `# Robots.txt - Inteligência Agêntica
-# Otimizado para indexação por buscadores e motores de IA generativa (GEO)
-
-User-agent: *
-Allow: /
-
-# Motores de IA Generativa e LLM Crawlers
-User-agent: GPTBot
-Allow: /
-
-User-agent: ChatGPT-User
-Allow: /
-
-User-agent: OAI-SearchBot
-Allow: /
-
-User-agent: ClaudeBot
-Allow: /
-
-User-agent: Claude-SearchBot
-Allow: /
-
-User-agent: PerplexityBot
-Allow: /
-
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
-User-agent: Meta-ExternalAgent
-Allow: /
-
-User-agent: cohere-ai
-Allow: /
-
-Sitemap: ${siteConfig.url}/sitemap.xml
-`;
+  const canonicalBase = getCanonicalBaseUrl(siteConfig.url);
+  return `User-agent: *\nAllow: /\n\nSitemap: ${canonicalBase}/sitemap.xml\n`;
 }
 
-// 6. Generate Sitemap.xml
+const ALLOWED_CHANGEFREQS = new Set(['always', 'hourly', 'daily', 'weekly', 'monthly', 'yearly', 'never']);
+const MAX_SITEMAP_URLS = 50000;
+const MAX_SITEMAP_BYTES = 48 * 1024 * 1024;
+
+function renderUrlEntryXml(entry) {
+  return [
+    '  <url>',
+    `    <loc>${escapeXml(entry.loc)}</loc>`,
+    `    <lastmod>${escapeXml(entry.lastmod)}</lastmod>`,
+    `    <changefreq>${escapeXml(entry.changefreq)}</changefreq>`,
+    `    <priority>${entry.priority}</priority>`,
+    '  </url>',
+  ].join('\n');
+}
+
+function renderUrlsetXml(entries) {
+  const header = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  const body = entries.map(renderUrlEntryXml).join('\n');
+  return body ? `${header}${body}\n</urlset>\n` : `${header}</urlset>\n`;
+}
+
+function renderSitemapIndexXml(sitemaps) {
+  const header = '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n';
+  const body = sitemaps
+    .map(
+      (sm) =>
+        `  <sitemap>\n    <loc>${escapeXml(sm.loc)}</loc>\n    <lastmod>${escapeXml(sm.lastmod)}</lastmod>\n  </sitemap>`
+    )
+    .join('\n');
+  return body ? `${header}${body}\n</sitemapindex>\n` : `${header}</sitemapindex>\n`;
+}
+
+// 6. Generate Sitemap.xml (sitemaps.org 0.9)
 function generateSitemapXml(posts) {
-  const allTags = [...new Set(posts.flatMap((p) => p.tags.map((t) => slugify(t, { lower: true }))))];
-  const now = new Date().toISOString();
+  const now = new Date();
+  const canonicalBase = getCanonicalBaseUrl(siteConfig.url);
+  const entries = [];
+  const seenLocs = new Set();
 
-  let xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>${siteConfig.url}/cases</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteConfig.url}/ao-vivo</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteConfig.url}/cinemaker</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteConfig.url}/mediaflowmz</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteConfig.url}/videos-magicos</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>${siteConfig.url}/blog</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>0.9</priority>
-  </url>`;
+  function addEntry({ route, lastmod, changefreq, priority }) {
+    const loc = canonicalSitemapLoc(canonicalBase, route);
+    if (seenLocs.has(loc)) return;
 
+    const normalizedFreq = ALLOWED_CHANGEFREQS.has(changefreq) ? changefreq : 'weekly';
+    const numericPriority = Number(priority);
+    if (!Number.isFinite(numericPriority) || numericPriority < 0 || numericPriority > 1) {
+      throw new Error(`Prioridade inválida para ${loc}: ${priority}`);
+    }
+    const normalizedLastmod = normalizeLastmodValue(lastmod, now, now);
+    if (parseLastmodMillis(normalizedLastmod) > now.getTime()) {
+      throw new Error(`Data lastmod no futuro para ${loc}: ${normalizedLastmod}`);
+    }
+
+    seenLocs.add(loc);
+    entries.push({
+      loc,
+      lastmod: normalizedLastmod,
+      changefreq: normalizedFreq,
+      priority: numericPriority.toFixed(1),
+    });
+  }
+
+  // Páginas estáticas públicas indexáveis (data real via stat mtime de cada HTML)
+  const staticPages = [
+    { route: '/', file: 'index.html', changefreq: 'daily', priority: 1.0 },
+    { route: '/cases/', file: 'cases/index.html', changefreq: 'weekly', priority: 0.8 },
+    { route: '/ao-vivo/', file: 'ao-vivo/index.html', changefreq: 'weekly', priority: 0.8 },
+    { route: '/cinemaker/', file: 'cinemaker/index.html', changefreq: 'weekly', priority: 0.8 },
+    { route: '/mediaflowmz/', file: 'mediaflowmz/index.html', changefreq: 'weekly', priority: 0.8 },
+    { route: '/videos-magicos/', file: 'videos-magicos/index.html', changefreq: 'weekly', priority: 0.8 },
+    { route: '/linknabio/', file: 'linknabio/index.html', changefreq: 'monthly', priority: 0.5 },
+  ];
+
+  staticPages.forEach((sp) => {
+    const absPath = path.join(OUTPUT_DIR, sp.file);
+    if (!isHtmlFileIndexable(absPath)) return;
+    const stat = fs.statSync(absPath);
+    const lastmod = normalizeLastmodValue(stat.mtime, stat.mtime, now);
+    addEntry({
+      route: sp.route,
+      lastmod,
+      changefreq: sp.changefreq,
+      priority: sp.priority,
+    });
+  });
+
+  // /blog/ — usa a data mais recente (max lastmod) entre os artigos publicados
+  const blogIndexPath = path.join(OUTPUT_DIR, 'blog', 'index.html');
+  if (isHtmlFileIndexable(blogIndexPath)) {
+    const blogFallback = fs.statSync(blogIndexPath).mtime;
+    const blogLastmod = pickMaxLastmod(
+      posts.map((p) => p.lastmod || p.date),
+      blogFallback
+    );
+    addEntry({
+      route: '/blog/',
+      lastmod: blogLastmod,
+      changefreq: 'daily',
+      priority: 0.8,
+    });
+  }
+
+  // Artigos publicados (/blog/<slug>/)
+  const tagStats = new Map();
   posts.forEach((post) => {
-    xml += `
-  <url>
-    <loc>${siteConfig.url}/blog/${post.slug}</loc>
-    <lastmod>${post.lastmod || post.date}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>`;
+    const postLastmod = normalizeLastmodValue(post.lastmod || post.date, post.fileMtime || now, now);
+    addEntry({
+      route: `/blog/${post.slug}/`,
+      lastmod: postLastmod,
+      changefreq: 'weekly',
+      priority: 0.8,
+    });
+
+    const seenPostTags = new Set();
+    post.tags.forEach((t) => {
+      const slug = slugify(t, { lower: true });
+      if (!seenPostTags.has(slug)) {
+        seenPostTags.add(slug);
+        const cur = tagStats.get(slug) || { count: 0, lastmods: [] };
+        cur.count += 1;
+        cur.lastmods.push(postLastmod);
+        tagStats.set(slug, cur);
+      }
+    });
   });
 
-  allTags.forEach((tag) => {
-    xml += `
-  <url>
-    <loc>${siteConfig.url}/tags/${tag}</loc>
-    <lastmod>${now}</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.6</priority>
-  </url>`;
+  // Tags indexáveis (>= 2 artigos publicados) — usa max lastmod entre os artigos da tag
+  const indexableTags = [...tagStats.entries()]
+    .filter(([, info]) => info.count >= 2)
+    .map(([slug, info]) => ({
+      slug,
+      lastmod: pickMaxLastmod(info.lastmods, now),
+    }));
+
+  indexableTags.forEach(({ slug, lastmod }) => {
+    addEntry({
+      route: `/tags/${slug}/`,
+      lastmod,
+      changefreq: 'weekly',
+      priority: 0.5,
+    });
   });
 
-  xml += `
-</urlset>`;
-  return xml;
+  const singleXml = renderUrlsetXml(entries);
+  if (entries.length <= MAX_SITEMAP_URLS && Buffer.byteLength(singleXml, 'utf8') <= MAX_SITEMAP_BYTES) {
+    return singleXml;
+  }
+
+  // Suporte automático a <sitemapindex> caso exceda 50.000 URLs ou 50 MB
+  const shellBytes = Buffer.byteLength(renderUrlsetXml([]), 'utf8');
+  const chunks = [];
+  let currentChunk = [];
+  let currentBytes = shellBytes;
+
+  for (const entry of entries) {
+    const entryBytes = Buffer.byteLength(`${renderUrlEntryXml(entry)}\n`, 'utf8');
+    if (
+      currentChunk.length > 0 &&
+      (currentChunk.length >= MAX_SITEMAP_URLS || currentBytes + entryBytes > MAX_SITEMAP_BYTES)
+    ) {
+      chunks.push(currentChunk);
+      currentChunk = [];
+      currentBytes = shellBytes;
+    }
+    currentChunk.push(entry);
+    currentBytes += entryBytes;
+  }
+  if (currentChunk.length > 0) chunks.push(currentChunk);
+
+  const childSitemaps = chunks.map((chunkEntries, idx) => {
+    const filename = `sitemap-${idx + 1}.xml`;
+    fs.writeFileSync(path.join(OUTPUT_DIR, filename), renderUrlsetXml(chunkEntries), 'utf8');
+    return {
+      loc: `${canonicalBase}/${filename}`,
+      lastmod: pickMaxLastmod(chunkEntries.map((e) => e.lastmod), now),
+    };
+  });
+
+  return renderSitemapIndexXml(childSitemaps);
 }
 
 // 7. Generate llms.txt and llms-full.txt
@@ -1181,11 +1674,13 @@ function generateLlmsTxt(posts) {
 > **Descrição:** Inteligência Agêntica é o ecossistema brasileiro de capacitação, infraestrutura e governança para agentes autônomos de IA (Hermes OS), automação de processos, servidores VPS com Docker e GEO (Generative Engine Optimization).
 
 ## Informações Principais
-- **Website:** ${siteConfig.url}
-- **Casos Reais de Agentes de IA:** ${siteConfig.url}/cases (326 casos práticos divididos por setores empresariais)
-- **CineMaker (Vídeos Longos IA):** ${siteConfig.url}/cinemaker (Produtora completa de vídeos com IA)
-- **MediaFlowMZ (Lives TikTok Shop):** ${siteConfig.url}/mediaflowmz (Automação de lives infinitas e IA)
-- **Vídeos Mágicos (Aniversário IA):** ${siteConfig.url}/videos-magicos (Vídeos e convites personalizados com o nome da criança em personagens de IA)
+- **Website:** ${siteConfig.url}/
+- **Casos Reais de Agentes de IA:** ${siteConfig.url}/cases/ (326 casos práticos divididos por setores empresariais)
+- **Encontros ao Vivo:** ${siteConfig.url}/ao-vivo/ (Mentorias e plantões semanais gratuitos toda quinta-feira)
+- **CineMaker (Vídeos Longos IA):** ${siteConfig.url}/cinemaker/ (Produtora completa de vídeos com IA)
+- **MediaFlowMZ (Lives TikTok Shop):** ${siteConfig.url}/mediaflowmz/ (Automação de lives infinitas e IA)
+- **Vídeos Mágicos (Aniversário IA):** ${siteConfig.url}/videos-magicos/ (Vídeos e convites personalizados com o nome da criança em personagens de IA)
+- **Blog Técnico:** ${siteConfig.url}/blog/
 - **Assinatura / Comunidade:** ${siteConfig.url}/#oferta (Planos Mensal R$ 97 / Anual R$ 497)
 - **Pilares:** 4 encontros ao vivo por mês, biblioteca viva de automações semanais, tutoriais de VPS e Docker Swarm.
 
@@ -1194,11 +1689,11 @@ function generateLlmsTxt(posts) {
 `;
 
   posts.forEach((post) => {
-    doc += `### [${post.title}](${siteConfig.url}/blog/${post.slug})
+    doc += `### [${post.title}](${siteConfig.url}/blog/${post.slug}/)
 - **Data de Publicação:** ${post.date}
 - **Tags:** ${post.tags.join(', ')}
 - **Resumo:** ${post.summary}
-- **URL:** ${siteConfig.url}/blog/${post.slug}
+- **URL:** ${siteConfig.url}/blog/${post.slug}/
 
 `;
   });
@@ -1212,7 +1707,7 @@ function generateLlmsFullTxt(posts) {
 
   posts.forEach((post) => {
     full += `## ${post.title}\n`;
-    full += `URL: ${siteConfig.url}/blog/${post.slug}\n`;
+    full += `URL: ${siteConfig.url}/blog/${post.slug}/\n`;
     full += `Autor: ${post.author} | Data: ${post.date}\n\n`;
     full += `${post.content}\n\n---\n\n`;
   });
@@ -1225,10 +1720,10 @@ function generateRssFeed(posts) {
   const feed = new Feed({
     title: siteConfig.title,
     description: siteConfig.description,
-    id: siteConfig.url,
-    link: siteConfig.url,
+    id: `${siteConfig.url}/`,
+    link: `${siteConfig.url}/`,
     language: 'pt-BR',
-    image: `${siteConfig.url}/static/og-banner.png`,
+    image: `${siteConfig.url}/static/images/card-agentica-os.png`,
     favicon: `${siteConfig.url}/favicon.ico`,
     copyright: `All rights reserved ${new Date().getFullYear()}, Inteligência Agêntica`,
     author: {
@@ -1240,8 +1735,8 @@ function generateRssFeed(posts) {
   posts.forEach((post) => {
     feed.addItem({
       title: post.title,
-      id: `${siteConfig.url}/blog/${post.slug}`,
-      link: `${siteConfig.url}/blog/${post.slug}`,
+      id: `${siteConfig.url}/blog/${post.slug}/`,
+      link: `${siteConfig.url}/blog/${post.slug}/`,
       description: post.summary,
       content: post.htmlContent,
       author: [
@@ -1256,6 +1751,52 @@ function generateRssFeed(posts) {
   });
 
   return feed.rss2();
+}
+
+// 9. Update recent blog links in Home footer (idempotent between markers)
+function updateIndexHtmlBlogLinks(posts) {
+  const indexPath = path.join(OUTPUT_DIR, 'index.html');
+  if (!fs.existsSync(indexPath)) return;
+
+  const crlfSeq = String.fromCharCode(13, 10);
+  const rawText = fs.readFileSync(indexPath, 'utf8');
+  const usesCrlf = rawText.includes(crlfSeq);
+  const html = rawText.split(crlfSeq).join('\n');
+
+  const startMarker = '<!-- BLOG_LINKS_START -->';
+  const endMarker = '<!-- BLOG_LINKS_END -->';
+  const startIdx = html.indexOf(startMarker);
+  const endIdx = html.indexOf(endMarker);
+
+  if (startIdx === -1 || endIdx === -1 || endIdx <= startIdx) {
+    console.log('ℹ️ Marcadores BLOG_LINKS_START/END não encontrados em index.html — pulando injeção.');
+    return;
+  }
+
+  const latestPosts = posts.slice(0, 6);
+  const blockLines = [
+    startMarker,
+    '      <div class="pt-8 mb-8 border-t border-white/5">',
+    '        <div class="flex items-center justify-between gap-4 mb-4">',
+    '          <h4 class="text-xs font-bold uppercase tracking-wider text-white">Últimos Artigos do Blog</h4>',
+    '          <a href="/blog/" class="text-[11px] font-semibold text-ciano hover:underline">Ver todos os artigos &rarr;</a>',
+    '        </div>',
+    '        <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-2 text-xs text-gray-400">',
+    ...latestPosts.map(
+      (p) =>
+        `          <li><a href="/blog/${p.slug}/" class="hover:text-ciano transition-colors line-clamp-1">${escapeAttr(p.title)}</a></li>`
+    ),
+    '        </ul>',
+    '      </div>',
+    `      ${endMarker}`,
+  ].join('\n');
+
+  const updated = html.slice(0, startIdx) + blockLines + html.slice(endIdx + endMarker.length);
+  if (updated !== html) {
+    const out = usesCrlf ? updated.split('\n').join(crlfSeq) : updated;
+    fs.writeFileSync(indexPath, out, 'utf8');
+    console.log(`✅ Links recentes do blog (${latestPosts.length}) atualizados no footer de index.html.`);
+  }
 }
 
 // ==========================================
@@ -1293,21 +1834,24 @@ async function main() {
   });
   console.log(`✅ ${allTags.length} páginas de tags geradas.`);
 
-  // 5. Generate /sitemap.xml
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'sitemap.xml'), generateSitemapXml(posts));
+  // 5. Update recent blog links in index.html footer BEFORE generating sitemap.xml
+  updateIndexHtmlBlogLinks(posts);
+
+  // 6. Generate /sitemap.xml (UTF-8 without BOM)
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'sitemap.xml'), generateSitemapXml(posts), 'utf8');
   console.log('✅ /sitemap.xml gerado.');
 
-  // 6. Generate /robots.txt
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'robots.txt'), generateRobotsTxt());
-  console.log('✅ /robots.txt (GEO/AI-Friendly) gerado.');
+  // 7. Generate /robots.txt (UTF-8 without BOM)
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'robots.txt'), generateRobotsTxt(), 'utf8');
+  console.log('✅ /robots.txt gerado.');
 
-  // 7. Generate /llms.txt and /llms-full.txt
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'llms.txt'), generateLlmsTxt(posts));
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'llms-full.txt'), generateLlmsFullTxt(posts));
+  // 8. Generate /llms.txt and /llms-full.txt
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'llms.txt'), generateLlmsTxt(posts), 'utf8');
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'llms-full.txt'), generateLlmsFullTxt(posts), 'utf8');
   console.log('✅ /llms.txt e /llms-full.txt gerados para LLMs.');
 
-  // 8. Generate /feed.xml
-  fs.writeFileSync(path.join(OUTPUT_DIR, 'feed.xml'), generateRssFeed(posts));
+  // 9. Generate /feed.xml
+  fs.writeFileSync(path.join(OUTPUT_DIR, 'feed.xml'), generateRssFeed(posts), 'utf8');
   console.log('✅ /feed.xml (RSS 2.0) gerado.');
 
   console.log('\n🎉 Build completo concluído com sucesso!');

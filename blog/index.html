@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="scroll-smooth">
 <head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
   <!-- Google Consent Mode V2 Default -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -17,6 +18,7 @@
     });
     gtag('set', 'ads_data_redaction', false);
     gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
   </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -25,13 +27,6 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
   <!-- End Google Tag Manager -->
-
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-18FQCREKV5"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-18FQCREKV5');
-  </script>
 
 
   <!-- Cookie Consent Banner & Mode V2 Controller -->
@@ -42,28 +37,32 @@
       autoLoadGtm: false
     };
   </script>
-  <script defer src="/static/cookieconsent-v2.js"></script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Blog & Artigos | Inteligência Agêntica</title>
+  <title>Blog &amp; Artigos | Inteligência Agêntica</title>
   <meta name="description" content="Tutoriais e artigos práticos sobre Agentes Autônomos de IA, VPS, Docker e GEO.">
-  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
   
   <!-- Open Graph / Facebook -->
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog">
-  <meta property="og:title" content="Blog & Artigos">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/">
+  <meta property="og:title" content="Blog &amp; Artigos">
   <meta property="og:description" content="Tutoriais e artigos práticos sobre Agentes Autônomos de IA, VPS, Docker e GEO.">
-  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/og-banner.png">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/card-agentica-os.png">
   <meta property="og:site_name" content="Inteligência Agêntica">
   <meta property="og:locale" content="pt_BR">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog">
-  <meta name="twitter:title" content="Blog & Artigos">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/">
+  <meta name="twitter:title" content="Blog &amp; Artigos">
   <meta name="twitter:description" content="Tutoriais e artigos práticos sobre Agentes Autônomos de IA, VPS, Docker e GEO.">
-  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/og-banner.png">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/card-agentica-os.png">
 
   <!-- Fonts & Tailwind -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -183,7 +182,8 @@
     .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
   </style>
 
-  
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://inteligenciaagentica.com.br/blog/#collection","url":"https://inteligenciaagentica.com.br/blog/","name":"Blog Inteligência Agêntica","description":"Tutoriais práticos, guias de VPS, arquitetura de multi-agentes e estratégias de GEO para posicionar seu negócio na era das IAs autônomas.","inLanguage":"pt-BR","isPartOf":{"@type":"WebSite","@id":"https://inteligenciaagentica.com.br/#website","url":"https://inteligenciaagentica.com.br/","name":"Inteligência Agêntica"}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"}]}</script>
 </head>
 <body class="antialiased min-h-screen flex flex-col justify-between">
   <!-- Google Tag Manager (noscript) -->
@@ -212,7 +212,7 @@
           <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
             <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
               <!-- Item 1: CineMaker -->
-              <a href="/cinemaker" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
                 <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                   <i data-lucide="video" class="w-4 h-4"></i>
                 </div>
@@ -226,7 +226,7 @@
               </a>
 
               <!-- Item 2: MediaFlowMZ -->
-              <a href="/mediaflowmz" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
                 <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                   <i data-lucide="radio" class="w-4 h-4"></i>
                 </div>
@@ -239,7 +239,21 @@
                 </div>
               </a>
 
-              <!-- Item 2: Comunidade Inteligência Agêntica -->
+              <!-- Item 3: Vídeos Mágicos -->
+              <a href="/videos-magicos/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-purple-500/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300 flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-purple-300 transition-colors">Vídeos Mágicos</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Infantil IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Vídeos e convites personalizados com o nome da criança.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
               <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
                 <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
                   <i data-lucide="crown" class="w-4 h-4"></i>
@@ -256,20 +270,20 @@
           </div>
         </div>
 
-        <a href="/ao-vivo" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
           <span class="on-air-dot"></span>
           AO VIVO
         </a>
-        <a href="/cases" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
-        <a href="/blog" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
-        <a href="/#oferta" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
           Acessar Comunidade
         </a>
       </div>
 
       <!-- Mobile Actions (visible on mobile, hidden on md+) -->
       <div class="flex items-center gap-2.5 md:hidden">
-        <a href="/ao-vivo" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
           <span class="on-air-dot"></span>
           AO VIVO
         </a>
@@ -298,19 +312,26 @@
             <span>Soluções & Produtos</span>
           </div>
           <div class="space-y-1 mt-1">
-            <a href="/cinemaker" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
               <span class="flex items-center gap-2.5">
                 <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
                 <span>CineMaker (Vídeos IA)</span>
               </span>
               <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
             </a>
-            <a href="/mediaflowmz" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
               <span class="flex items-center gap-2.5">
                 <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
                 <span>MediaFlowMZ (Lives TikTok)</span>
               </span>
               <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/videos-magicos/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-purple-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                <span>Vídeos Mágicos</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">IA</span>
             </a>
             <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
               <span class="flex items-center gap-2.5">
@@ -322,7 +343,7 @@
           </div>
         </div>
 
-        <a href="/ao-vivo" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
           <span class="flex items-center gap-3">
             <span class="on-air-dot"></span>
             <span>Encontros ao Vivo</span>
@@ -330,7 +351,7 @@
           <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
         </a>
 
-        <a href="/cases" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
             <span>Cases de Uso</span>
@@ -338,7 +359,7 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
         </a>
 
-        <a href="/blog" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="newspaper" class="w-4 h-4 text-ciano"></i>
             <span>Blog & Artigos</span>
@@ -348,7 +369,7 @@
       </div>
 
       <div class="pt-2 border-t border-white/10">
-        <a href="/#oferta" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
           <span>Acessar Comunidade</span>
           <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
@@ -381,591 +402,591 @@
 
       <!-- Tag Filters -->
       <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
-        <a href="/blog" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ciano text-obsidian shadow-lg shadow-ciano/20">
+        <a href="/blog/" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ciano text-obsidian shadow-lg shadow-ciano/20">
           Todos os Artigos
         </a>
         
-          <a href="/tags/hermes-agent" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Hermes Agent
           </a>
         
-          <a href="/tags/agentes-de-ia" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Agentes de IA
           </a>
         
-          <a href="/tags/guia-definitivo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/guia-definitivo/" data-track-tag="true" data-tag-slug="guia-definitivo" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Guia Definitivo
           </a>
         
-          <a href="/tags/hermes-os" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/hermes-os/" data-track-tag="true" data-tag-slug="hermes-os" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Hermes OS
           </a>
         
-          <a href="/tags/automacao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/automacao/" data-track-tag="true" data-tag-slug="automacao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Automação
           </a>
         
-          <a href="/tags/negocios" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/negocios/" data-track-tag="true" data-tag-slug="negocios" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Negócios
           </a>
         
-          <a href="/tags/produtividade" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/produtividade/" data-track-tag="true" data-tag-slug="produtividade" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Produtividade
           </a>
         
-          <a href="/tags/searxng" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/searxng/" data-track-tag="true" data-tag-slug="searxng" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #SearXNG
           </a>
         
-          <a href="/tags/web-search" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/web-search/" data-track-tag="true" data-tag-slug="web-search" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Web Search
           </a>
         
-          <a href="/tags/docker" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/docker/" data-track-tag="true" data-tag-slug="docker" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Docker
           </a>
         
-          <a href="/tags/vps" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/vps/" data-track-tag="true" data-tag-slug="vps" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #VPS
           </a>
         
-          <a href="/tags/contexto" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/contexto/" data-track-tag="true" data-tag-slug="contexto" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Contexto
           </a>
         
-          <a href="/tags/prompt-caching" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/prompt-caching/" data-track-tag="true" data-tag-slug="prompt-caching" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Prompt Caching
           </a>
         
-          <a href="/tags/troubleshooting" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/troubleshooting/" data-track-tag="true" data-tag-slug="troubleshooting" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Troubleshooting
           </a>
         
-          <a href="/tags/api-server" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/api-server/" data-track-tag="true" data-tag-slug="api-server" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #API Server
           </a>
         
-          <a href="/tags/open-webui" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/open-webui/" data-track-tag="true" data-tag-slug="open-webui" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Open WebUI
           </a>
         
-          <a href="/tags/integracao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/integracao/" data-track-tag="true" data-tag-slug="integracao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Integração
           </a>
         
-          <a href="/tags/cron-jobs" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/cron-jobs/" data-track-tag="true" data-tag-slug="cron-jobs" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Cron Jobs
           </a>
         
-          <a href="/tags/webhooks" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/webhooks/" data-track-tag="true" data-tag-slug="webhooks" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Webhooks
           </a>
         
-          <a href="/tags/migracao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/migracao/" data-track-tag="true" data-tag-slug="migracao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Migração
           </a>
         
-          <a href="/tags/claude-code" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/claude-code/" data-track-tag="true" data-tag-slug="claude-code" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Claude Code
           </a>
         
-          <a href="/tags/cursor" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/cursor/" data-track-tag="true" data-tag-slug="cursor" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Cursor
           </a>
         
-          <a href="/tags/openclaw" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/openclaw/" data-track-tag="true" data-tag-slug="openclaw" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #OpenClaw
           </a>
         
-          <a href="/tags/mcp" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/mcp/" data-track-tag="true" data-tag-slug="mcp" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #MCP
           </a>
         
-          <a href="/tags/event-hooks" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/event-hooks/" data-track-tag="true" data-tag-slug="event-hooks" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Event Hooks
           </a>
         
-          <a href="/tags/governanca" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/governanca/" data-track-tag="true" data-tag-slug="governanca" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Governança
           </a>
         
-          <a href="/tags/seguranca" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/seguranca/" data-track-tag="true" data-tag-slug="seguranca" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Segurança
           </a>
         
-          <a href="/tags/auditoria" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/auditoria/" data-track-tag="true" data-tag-slug="auditoria" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Auditoria
           </a>
         
-          <a href="/tags/tool-search" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/tool-search/" data-track-tag="true" data-tag-slug="tool-search" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Tool Search
           </a>
         
-          <a href="/tags/finops" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/finops/" data-track-tag="true" data-tag-slug="finops" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #FinOps
           </a>
         
-          <a href="/tags/subscription-proxy" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/subscription-proxy/" data-track-tag="true" data-tag-slug="subscription-proxy" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Subscription Proxy
           </a>
         
-          <a href="/tags/nous-tool-gateway" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/nous-tool-gateway/" data-track-tag="true" data-tag-slug="nous-tool-gateway" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Nous Tool Gateway
           </a>
         
-          <a href="/tags/plugin-catalog" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/plugin-catalog/" data-track-tag="true" data-tag-slug="plugin-catalog" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Plugin Catalog
           </a>
         
-          <a href="/tags/devops" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/devops/" data-track-tag="true" data-tag-slug="devops" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #DevOps
           </a>
         
-          <a href="/tags/web-dashboard" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/web-dashboard/" data-track-tag="true" data-tag-slug="web-dashboard" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Web Dashboard
           </a>
         
-          <a href="/tags/gestao-de-agentes" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gestao-de-agentes/" data-track-tag="true" data-tag-slug="gestao-de-agentes" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gestão de Agentes
           </a>
         
-          <a href="/tags/context-engineering" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/context-engineering/" data-track-tag="true" data-tag-slug="context-engineering" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Context Engineering
           </a>
         
-          <a href="/tags/agents.md" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/agents.md/" data-track-tag="true" data-tag-slug="agents.md" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #AGENTS.md
           </a>
         
-          <a href="/tags/mixture-of-agents" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/mixture-of-agents/" data-track-tag="true" data-tag-slug="mixture-of-agents" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Mixture of Agents
           </a>
         
-          <a href="/tags/moa" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/moa/" data-track-tag="true" data-tag-slug="moa" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #MoA
           </a>
         
-          <a href="/tags/arquitetura" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/arquitetura/" data-track-tag="true" data-tag-slug="arquitetura" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Arquitetura
           </a>
         
-          <a href="/tags/custos-de-ia" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/custos-de-ia/" data-track-tag="true" data-tag-slug="custos-de-ia" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Custos de IA
           </a>
         
-          <a href="/tags/autonomia" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/autonomia/" data-track-tag="true" data-tag-slug="autonomia" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Autonomia
           </a>
         
-          <a href="/tags/infraestrutura" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/infraestrutura/" data-track-tag="true" data-tag-slug="infraestrutura" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Infraestrutura
           </a>
         
-          <a href="/tags/telegram" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/telegram/" data-track-tag="true" data-tag-slug="telegram" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Telegram
           </a>
         
-          <a href="/tags/ia-agentica" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/ia-agentica/" data-track-tag="true" data-tag-slug="ia-agentica" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #IA Agêntica
           </a>
         
-          <a href="/tags/tendencias-2026" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/tendencias-2026/" data-track-tag="true" data-tag-slug="tendencias-2026" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Tendências 2026
           </a>
         
-          <a href="/tags/multi-agente" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/multi-agente/" data-track-tag="true" data-tag-slug="multi-agente" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Multi-Agente
           </a>
         
-          <a href="/tags/a2a" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/a2a/" data-track-tag="true" data-tag-slug="a2a" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #A2A
           </a>
         
-          <a href="/tags/code-execution" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/code-execution/" data-track-tag="true" data-tag-slug="code-execution" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Code Execution
           </a>
         
-          <a href="/tags/economia-de-tokens" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/economia-de-tokens/" data-track-tag="true" data-tag-slug="economia-de-tokens" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Economia de Tokens
           </a>
         
-          <a href="/tags/engenharia-de-prompt" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/engenharia-de-prompt/" data-track-tag="true" data-tag-slug="engenharia-de-prompt" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Engenharia de Prompt
           </a>
         
-          <a href="/tags/openai-codex" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/openai-codex/" data-track-tag="true" data-tag-slug="openai-codex" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #OpenAI Codex
           </a>
         
-          <a href="/tags/fabrica-de-software" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/fabrica-de-software/" data-track-tag="true" data-tag-slug="fabrica-de-software" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Fábrica de Software
           </a>
         
-          <a href="/tags/coding-agents" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/coding-agents/" data-track-tag="true" data-tag-slug="coding-agents" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Coding Agents
           </a>
         
-          <a href="/tags/privacidade" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/privacidade/" data-track-tag="true" data-tag-slug="privacidade" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Privacidade
           </a>
         
-          <a href="/tags/gartner" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gartner/" data-track-tag="true" data-tag-slug="gartner" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gartner
           </a>
         
-          <a href="/tags/hype-cycle" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/hype-cycle/" data-track-tag="true" data-tag-slug="hype-cycle" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Hype Cycle
           </a>
         
-          <a href="/tags/adlc" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/adlc/" data-track-tag="true" data-tag-slug="adlc" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #ADLC
           </a>
         
-          <a href="/tags/estrategia" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/estrategia/" data-track-tag="true" data-tag-slug="estrategia" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Estratégia
           </a>
         
-          <a href="/tags/git-worktrees" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/git-worktrees/" data-track-tag="true" data-tag-slug="git-worktrees" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Git Worktrees
           </a>
         
-          <a href="/tags/desenvolvimento" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/desenvolvimento/" data-track-tag="true" data-tag-slug="desenvolvimento" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Desenvolvimento
           </a>
         
-          <a href="/tags/group-chats" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/group-chats/" data-track-tag="true" data-tag-slug="group-chats" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Group Chats
           </a>
         
-          <a href="/tags/engenharia-de-software" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/engenharia-de-software/" data-track-tag="true" data-tag-slug="engenharia-de-software" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Engenharia de Software
           </a>
         
-          <a href="/tags/reducao-de-custos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/reducao-de-custos/" data-track-tag="true" data-tag-slug="reducao-de-custos" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Redução de Custos
           </a>
         
-          <a href="/tags/automacao-corporativa" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/automacao-corporativa/" data-track-tag="true" data-tag-slug="automacao-corporativa" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Automação Corporativa
           </a>
         
-          <a href="/tags/seguranca-corporativa" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/seguranca-corporativa/" data-track-tag="true" data-tag-slug="seguranca-corporativa" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Segurança Corporativa
           </a>
         
-          <a href="/tags/governanca-de-ia" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/governanca-de-ia/" data-track-tag="true" data-tag-slug="governanca-de-ia" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Governança de IA
           </a>
         
-          <a href="/tags/anti-alucinacao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/anti-alucinacao/" data-track-tag="true" data-tag-slug="anti-alucinacao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Anti-Alucinação
           </a>
         
-          <a href="/tags/microsoft-teams" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/microsoft-teams/" data-track-tag="true" data-tag-slug="microsoft-teams" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Microsoft Teams
           </a>
         
-          <a href="/tags/microsoft-365" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/microsoft-365/" data-track-tag="true" data-tag-slug="microsoft-365" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Microsoft 365
           </a>
         
-          <a href="/tags/document-extraction" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/document-extraction/" data-track-tag="true" data-tag-slug="document-extraction" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Document Extraction
           </a>
         
-          <a href="/tags/pdf" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/pdf/" data-track-tag="true" data-tag-slug="pdf" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #PDF
           </a>
         
-          <a href="/tags/excel" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/excel/" data-track-tag="true" data-tag-slug="excel" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Excel
           </a>
         
-          <a href="/tags/sqlite" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/sqlite/" data-track-tag="true" data-tag-slug="sqlite" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #SQLite
           </a>
         
-          <a href="/tags/deliverable-mode" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/deliverable-mode/" data-track-tag="true" data-tag-slug="deliverable-mode" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Deliverable Mode
           </a>
         
-          <a href="/tags/telegram-and-whatsapp" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/telegram-and-whatsapp/" data-track-tag="true" data-tag-slug="telegram-and-whatsapp" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Telegram & WhatsApp
           </a>
         
-          <a href="/tags/relatorios-executivos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/relatorios-executivos/" data-track-tag="true" data-tag-slug="relatorios-executivos" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Relatórios Executivos
           </a>
         
-          <a href="/tags/excel-e-pdf" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/excel-e-pdf/" data-track-tag="true" data-tag-slug="excel-e-pdf" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Excel e PDF
           </a>
         
-          <a href="/tags/computer-use" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/computer-use/" data-track-tag="true" data-tag-slug="computer-use" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Computer Use
           </a>
         
-          <a href="/tags/rpa-agentico" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/rpa-agentico/" data-track-tag="true" data-tag-slug="rpa-agentico" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #RPA Agêntico
           </a>
         
-          <a href="/tags/erps-legados" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/erps-legados/" data-track-tag="true" data-tag-slug="erps-legados" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #ERPs Legados
           </a>
         
-          <a href="/tags/gestao-de-negocios" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gestao-de-negocios/" data-track-tag="true" data-tag-slug="gestao-de-negocios" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gestão de Negócios
           </a>
         
-          <a href="/tags/firewall" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/firewall/" data-track-tag="true" data-tag-slug="firewall" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Firewall
           </a>
         
-          <a href="/tags/ssrf" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/ssrf/" data-track-tag="true" data-tag-slug="ssrf" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #SSRF
           </a>
         
-          <a href="/tags/alta-disponibilidade" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/alta-disponibilidade/" data-track-tag="true" data-tag-slug="alta-disponibilidade" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Alta Disponibilidade
           </a>
         
-          <a href="/tags/resiliencia" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/resiliencia/" data-track-tag="true" data-tag-slug="resiliencia" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Resiliência
           </a>
         
-          <a href="/tags/apis" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/apis/" data-track-tag="true" data-tag-slug="apis" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #APIs
           </a>
         
-          <a href="/tags/gestao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gestao/" data-track-tag="true" data-tag-slug="gestao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gestão
           </a>
         
-          <a href="/tags/checkpoints" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/checkpoints/" data-track-tag="true" data-tag-slug="checkpoints" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Checkpoints
           </a>
         
-          <a href="/tags/rollback" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/rollback/" data-track-tag="true" data-tag-slug="rollback" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Rollback
           </a>
         
-          <a href="/tags/shadow-git" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/shadow-git/" data-track-tag="true" data-tag-slug="shadow-git" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Shadow Git
           </a>
         
-          <a href="/tags/modelos-locais" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/modelos-locais/" data-track-tag="true" data-tag-slug="modelos-locais" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Modelos Locais
           </a>
         
-          <a href="/tags/ollama" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/ollama/" data-track-tag="true" data-tag-slug="ollama" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Ollama
           </a>
         
-          <a href="/tags/lgpd" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/lgpd/" data-track-tag="true" data-tag-slug="lgpd" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #LGPD
           </a>
         
-          <a href="/tags/custo-zero" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/custo-zero/" data-track-tag="true" data-tag-slug="custo-zero" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Custo Zero
           </a>
         
-          <a href="/tags/triagem-de-e-mails" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/triagem-de-e-mails/" data-track-tag="true" data-tag-slug="triagem-de-e-mails" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Triagem de E-mails
           </a>
         
-          <a href="/tags/email-inbox-triage" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/email-inbox-triage/" data-track-tag="true" data-tag-slug="email-inbox-triage" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Email Inbox Triage
           </a>
         
-          <a href="/tags/himalaya-cli" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/himalaya-cli/" data-track-tag="true" data-tag-slug="himalaya-cli" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Himalaya CLI
           </a>
         
-          <a href="/tags/automacao-de-backoffice" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/automacao-de-backoffice/" data-track-tag="true" data-tag-slug="automacao-de-backoffice" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Automação de Backoffice
           </a>
         
-          <a href="/tags/produtividade-executiva" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/produtividade-executiva/" data-track-tag="true" data-tag-slug="produtividade-executiva" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Produtividade Executiva
           </a>
         
-          <a href="/tags/hermes-profiles" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/hermes-profiles/" data-track-tag="true" data-tag-slug="hermes-profiles" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Hermes Profiles
           </a>
         
-          <a href="/tags/multi-tenant" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/multi-tenant/" data-track-tag="true" data-tag-slug="multi-tenant" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Multi-Tenant
           </a>
         
-          <a href="/tags/seguranca-da-informacao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/seguranca-da-informacao/" data-track-tag="true" data-tag-slug="seguranca-da-informacao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Segurança da Informação
           </a>
         
-          <a href="/tags/credential-vault" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/credential-vault/" data-track-tag="true" data-tag-slug="credential-vault" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Credential Vault
           </a>
         
-          <a href="/tags/protocolo-a2a" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/protocolo-a2a/" data-track-tag="true" data-tag-slug="protocolo-a2a" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Protocolo A2A
           </a>
         
-          <a href="/tags/b2b" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/b2b/" data-track-tag="true" data-tag-slug="b2b" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #B2B
           </a>
         
-          <a href="/tags/whatsapp" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/whatsapp/" data-track-tag="true" data-tag-slug="whatsapp" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #WhatsApp
           </a>
         
-          <a href="/tags/baileys" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/baileys/" data-track-tag="true" data-tag-slug="baileys" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Baileys
           </a>
         
-          <a href="/tags/atendimento" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/atendimento/" data-track-tag="true" data-tag-slug="atendimento" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Atendimento
           </a>
         
-          <a href="/tags/google-workspace" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/google-workspace/" data-track-tag="true" data-tag-slug="google-workspace" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Google Workspace
           </a>
         
-          <a href="/tags/gmail" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gmail/" data-track-tag="true" data-tag-slug="gmail" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gmail
           </a>
         
-          <a href="/tags/google-sheets" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/google-sheets/" data-track-tag="true" data-tag-slug="google-sheets" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Google Sheets
           </a>
         
-          <a href="/tags/clonagem-de-voz" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/clonagem-de-voz/" data-track-tag="true" data-tag-slug="clonagem-de-voz" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Clonagem de Voz
           </a>
         
-          <a href="/tags/omnivoice" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/omnivoice/" data-track-tag="true" data-tag-slug="omnivoice" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Omnivoice
           </a>
         
-          <a href="/tags/voz" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/voz/" data-track-tag="true" data-tag-slug="voz" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Voz
           </a>
         
-          <a href="/tags/orca-ade" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/orca-ade/" data-track-tag="true" data-tag-slug="orca-ade" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Orca ADE
           </a>
         
-          <a href="/tags/kanban-nativo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/kanban-nativo/" data-track-tag="true" data-tag-slug="kanban-nativo" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Kanban Nativo
           </a>
         
-          <a href="/tags/streamlit" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/streamlit/" data-track-tag="true" data-tag-slug="streamlit" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Streamlit
           </a>
         
-          <a href="/tags/engenharia-de-software-agentica" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/engenharia-de-software-agentica/" data-track-tag="true" data-tag-slug="engenharia-de-software-agentica" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Engenharia de Software Agêntica
           </a>
         
-          <a href="/tags/gestao-de-ti" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gestao-de-ti/" data-track-tag="true" data-tag-slug="gestao-de-ti" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gestão de TI
           </a>
         
-          <a href="/tags/browser-use" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/browser-use/" data-track-tag="true" data-tag-slug="browser-use" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Browser-Use
           </a>
         
-          <a href="/tags/sistemas-legados" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/sistemas-legados/" data-track-tag="true" data-tag-slug="sistemas-legados" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Sistemas Legados
           </a>
         
-          <a href="/tags/bot-mode" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/bot-mode/" data-track-tag="true" data-tag-slug="bot-mode" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Bot Mode
           </a>
         
-          <a href="/tags/equipe-digital" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/equipe-digital/" data-track-tag="true" data-tag-slug="equipe-digital" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Equipe Digital
           </a>
         
-          <a href="/tags/bi-conversacional" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/bi-conversacional/" data-track-tag="true" data-tag-slug="bi-conversacional" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #BI Conversacional
           </a>
         
-          <a href="/tags/financas" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/financas/" data-track-tag="true" data-tag-slug="financas" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Finanças
           </a>
         
-          <a href="/tags/gestao-empresarial" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/gestao-empresarial/" data-track-tag="true" data-tag-slug="gestao-empresarial" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Gestão Empresarial
           </a>
         
-          <a href="/tags/arquitetura-orientada-a-eventos" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/arquitetura-orientada-a-eventos/" data-track-tag="true" data-tag-slug="arquitetura-orientada-a-eventos" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Arquitetura Orientada a Eventos
           </a>
         
-          <a href="/tags/skills" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/skills/" data-track-tag="true" data-tag-slug="skills" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Skills
           </a>
         
-          <a href="/tags/auto-aperfeicoamento" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/auto-aperfeicoamento/" data-track-tag="true" data-tag-slug="auto-aperfeicoamento" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Auto-Aperfeiçoamento
           </a>
         
-          <a href="/tags/inteligencia-agentica" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/inteligencia-agentica/" data-track-tag="true" data-tag-slug="inteligencia-agentica" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Inteligência Agêntica
           </a>
         
-          <a href="/tags/swarms" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/swarms/" data-track-tag="true" data-tag-slug="swarms" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Swarms
           </a>
         
-          <a href="/tags/orquestracao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/orquestracao/" data-track-tag="true" data-tag-slug="orquestracao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Orquestração
           </a>
         
-          <a href="/tags/otimizacao" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/otimizacao/" data-track-tag="true" data-tag-slug="otimizacao" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Otimização
           </a>
         
-          <a href="/tags/memoria-persistente" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/memoria-persistente/" data-track-tag="true" data-tag-slug="memoria-persistente" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Memória Persistente
           </a>
         
-          <a href="/tags/visao-computacional" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/visao-computacional/" data-track-tag="true" data-tag-slug="visao-computacional" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Visão Computacional
           </a>
         
-          <a href="/tags/inteligencia-artificial" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/inteligencia-artificial/" data-track-tag="true" data-tag-slug="inteligencia-artificial" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Inteligência Artificial
           </a>
         
-          <a href="/tags/yolo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/yolo/" data-track-tag="true" data-tag-slug="yolo" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #YOLO
           </a>
         
-          <a href="/tags/jev" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/jev/" data-track-tag="true" data-tag-slug="jev" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Jev
           </a>
         
-          <a href="/tags/typesafe" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/typesafe/" data-track-tag="true" data-tag-slug="typesafe" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #TypeSafe
           </a>
         
-          <a href="/tags/bancos-de-dados" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/bancos-de-dados/" data-track-tag="true" data-tag-slug="bancos-de-dados" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Bancos de Dados
           </a>
         
-          <a href="/tags/geo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/geo/" data-track-tag="true" data-tag-slug="geo" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #GEO
           </a>
         
-          <a href="/tags/seo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/seo/" data-track-tag="true" data-tag-slug="seo" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #SEO
           </a>
         
-          <a href="/tags/marketing-digital" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/marketing-digital/" data-track-tag="true" data-tag-slug="marketing-digital" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #Marketing Digital
           </a>
         
-          <a href="/tags/cmo" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
+          <a href="/tags/cmo/" data-track-tag="true" data-tag-slug="cmo" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
             #CMO
           </a>
         
@@ -977,7 +998,7 @@
         <div class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-ciano/40 group">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
             <div class="lg:col-span-7 h-64 sm:h-80 lg:h-full relative overflow-hidden bg-obsidian-card">
-              <img src="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-funcionarios-digitais-v2.jpg" alt="Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+              <img src="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg" alt="Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent lg:hidden"></div>
             </div>
             <div class="lg:col-span-5 p-6 sm:p-8 flex flex-col justify-between">
@@ -986,7 +1007,7 @@
                   <span>Destaque</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h2 class="text-xl sm:text-2xl font-bold text-white mb-3 group-hover:text-ciano transition-colors leading-snug">
-                  <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais">
+                  <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/">
                     Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais
                   </a>
                 </h2>
@@ -1000,7 +1021,7 @@
                   <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-7 h-7 rounded-full border border-white/10">
                   <span class="text-xs font-medium text-gray-300">Jean Pierre Schramm</span>
                 </div>
-                <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="text-xs font-bold text-ouro hover:text-ouro-light inline-flex items-center gap-1">
+                <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" class="text-xs font-bold text-ouro hover:text-ouro-light inline-flex items-center gap-1">
                   Ler artigo <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
                 </a>
               </div>
@@ -1016,7 +1037,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/web-search-searxng-inteligencia-competitiva-custo-zero-hermes.jpg" alt="Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/web-search-searxng-inteligencia-competitiva-custo-zero-hermes.jpg" alt="Web Search &amp; Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Hermes Agent</span>
                 </div>
@@ -1026,7 +1047,7 @@
                   <span>2026-12-01</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes">
+                  <a href="/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/">
                     Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API
                   </a>
                 </h3>
@@ -1038,7 +1059,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1057,7 +1078,7 @@
                   <span>2026-11-30</span> &bull; <span>9 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes">
+                  <a href="/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/">
                     Por Que Seu Agente de IA Fica Mais Burro? Compressão de Contexto, Snapshot Congelado e Prompt Caching no Hermes Agent
                   </a>
                 </h3>
@@ -1069,7 +1090,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1088,7 +1109,7 @@
                   <span>2026-11-29</span> &bull; <span>9 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/api-server-hermes-agent-backend-openai-ferramentas-reais">
+                  <a href="/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/">
                     API Server do Hermes Agent: Conecte Open WebUI e Sistemas Internos a um Agente com Ferramentas Reais
                   </a>
                 </h3>
@@ -1100,7 +1121,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/api-server-hermes-agent-backend-openai-ferramentas-reais" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1119,7 +1140,7 @@
                   <span>2026-11-28</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/automation-blueprints-fluxos-prontos-hermes-agent">
+                  <a href="/blog/automation-blueprints-fluxos-prontos-hermes-agent/">
                     Automation Blueprints no Hermes Agent: Fluxos Prontos 24/7 Sem Sintaxe Cron
                   </a>
                 </h3>
@@ -1131,7 +1152,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/automation-blueprints-fluxos-prontos-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/automation-blueprints-fluxos-prontos-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1150,7 +1171,7 @@
                   <span>2026-11-27</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes">
+                  <a href="/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes/">
                     Import from Other Agents: Migre Claude Code, Cursor, Codex e OpenClaw para o Hermes em 1 Comando
                   </a>
                 </h3>
@@ -1162,7 +1183,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1181,7 +1202,7 @@
                   <span>2026-11-26</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real">
+                  <a href="/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real/">
                     Event Hooks no Hermes Agent: Os 4 Sistemas de Governança, Bloqueio e Auditoria em Tempo Real
                   </a>
                 </h3>
@@ -1193,7 +1214,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1212,7 +1233,7 @@
                   <span>2026-11-25</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/tool-search-tiered-disclosure-mcp-hermes-agent">
+                  <a href="/blog/tool-search-tiered-disclosure-mcp-hermes-agent/">
                     Tool Search e Tiered Disclosure: Como Conectar 3.000 Ferramentas MCP Sem Estourar o Contexto nem a Fatura
                   </a>
                 </h3>
@@ -1224,7 +1245,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/tool-search-tiered-disclosure-mcp-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/tool-search-tiered-disclosure-mcp-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1243,7 +1264,7 @@
                   <span>2026-11-24</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent">
+                  <a href="/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent/">
                     Subscription Proxy e Nous Tool Gateway: Como Unificar Modelos, Busca Web, Voz e Navegadores em Uma Única Assinatura
                   </a>
                 </h3>
@@ -1255,7 +1276,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1274,7 +1295,7 @@
                   <span>2026-11-23</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura">
+                  <a href="/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura/">
                     Plugin Catalog e Hermes Marketplace: Como Expandir Agentes de IA com Segurança e Zero Gambiarra
                   </a>
                 </h3>
@@ -1286,7 +1307,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/plugin-catalog-hermes-marketplace-extensibilidade-segura/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1305,7 +1326,7 @@
                   <span>2026-11-22</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/hermes-web-dashboard-central-comando-agentes-ia">
+                  <a href="/blog/hermes-web-dashboard-central-comando-agentes-ia/">
                     Hermes Web Dashboard: A Central de Comando Visual para Gerenciar Agentes de IA Sem Depender do Terminal
                   </a>
                 </h3>
@@ -1317,7 +1338,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/hermes-web-dashboard-central-comando-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/hermes-web-dashboard-central-comando-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1336,7 +1357,7 @@
                   <span>2026-11-21</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/context-files-context-references-hermes-agent">
+                  <a href="/blog/context-files-context-references-hermes-agent/">
                     Context Files e Context References no Hermes Agent: Regras por Projeto, Zero Desperdício e Segurança
                   </a>
                 </h3>
@@ -1348,7 +1369,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/context-files-context-references-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/context-files-context-references-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1367,7 +1388,7 @@
                   <span>2026-11-20</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent">
+                  <a href="/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent/">
                     Mixture of Agents (MoA) no Hermes Agent: Como Criar um Conselho de Modelos de IA para Decisões Críticas
                   </a>
                 </h3>
@@ -1379,7 +1400,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/mixture-of-agents-moa-conselho-modelos-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1398,7 +1419,7 @@
                   <span>2026-11-19</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent">
+                  <a href="/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent/">
                     Managed Scope, Remote Config e Profile Distributions: Como Padronizar e Blindar Agentes de IA na Empresa
                   </a>
                 </h3>
@@ -1410,7 +1431,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/managed-scope-remote-config-profile-distributions-governanca-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1429,7 +1450,7 @@
                   <span>2026-11-18</span> &bull; <span>9 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes">
+                  <a href="/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/">
                     Autonomia Proativa: Como /loop e /heartbeat Eliminam a Babá de IA no Hermes Agent
                   </a>
                 </h3>
@@ -1441,7 +1462,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1460,7 +1481,7 @@
                   <span>2026-11-17</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero">
+                  <a href="/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/">
                     Script-Only Cron Jobs e hermes send: Watchdogs de Infraestrutura e Alertas de Custo Zero com Hermes Agent
                   </a>
                 </h3>
@@ -1472,7 +1493,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1491,7 +1512,7 @@
                   <span>2026-11-16</span> &bull; <span>5 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/7-tendencias-ia-agentica-2026-producao-empresas">
+                  <a href="/blog/7-tendencias-ia-agentica-2026-producao-empresas/">
                     7 Tendências de IA Agêntica em 2026: Da Experimentação à Produção em Escala nas Empresas
                   </a>
                 </h3>
@@ -1503,7 +1524,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/7-tendencias-ia-agentica-2026-producao-empresas" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/7-tendencias-ia-agentica-2026-producao-empresas/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1522,7 +1543,7 @@
                   <span>2026-11-16</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/code-execution-chamada-programatica-ferramentas-hermes-agent">
+                  <a href="/blog/code-execution-chamada-programatica-ferramentas-hermes-agent/">
                     Code Execution no Hermes Agent: Como Executar Workflows de 50 Passos em 1 Único Turno com Custo Quase Zero
                   </a>
                 </h3>
@@ -1534,7 +1555,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/code-execution-chamada-programatica-ferramentas-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/code-execution-chamada-programatica-ferramentas-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1553,7 +1574,7 @@
                   <span>2026-11-16</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/hermes-agent-vs-codex-orquestracao-codigo">
+                  <a href="/blog/hermes-agent-vs-codex-orquestracao-codigo/">
                     Hermes Agent vs. Codex: Como Orquestrar o Coding Agent da OpenAI Sem Perder Memória, Privacidade ou Controle
                   </a>
                 </h3>
@@ -1565,7 +1586,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/hermes-agent-vs-codex-orquestracao-codigo" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/hermes-agent-vs-codex-orquestracao-codigo/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1584,7 +1605,7 @@
                   <span>2026-11-16</span> &bull; <span>4 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/hype-cycle-gartner-2026-ia-agentica-empresas">
+                  <a href="/blog/hype-cycle-gartner-2026-ia-agentica-empresas/">
                     Hype Cycle de IA Agêntica 2026 (Gartner): O Que Separa o Hype da Adoção Real nas Empresas
                   </a>
                 </h3>
@@ -1596,7 +1617,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/hype-cycle-gartner-2026-ia-agentica-empresas" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/hype-cycle-gartner-2026-ia-agentica-empresas/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1615,7 +1636,7 @@
                   <span>2026-11-15</span> &bull; <span>13 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/git-worktrees-paralelismo-multi-agente-hermes">
+                  <a href="/blog/git-worktrees-paralelismo-multi-agente-hermes/">
                     Git Worktrees no Hermes Agent: Paralelismo Multi-Agente sem Conflitos de Código
                   </a>
                 </h3>
@@ -1627,7 +1648,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/git-worktrees-paralelismo-multi-agente-hermes" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/git-worktrees-paralelismo-multi-agente-hermes/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1646,7 +1667,7 @@
                   <span>2026-11-14</span> &bull; <span>10 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/group-chats-autonomos-salas-multi-bot-hermes-agent">
+                  <a href="/blog/group-chats-autonomos-salas-multi-bot-hermes-agent/">
                     Group Chats Autônomos no Hermes Agent: Como Montar um Comitê de IA sem Loops Infinitos e sem Babá
                   </a>
                 </h3>
@@ -1658,7 +1679,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/group-chats-autonomos-salas-multi-bot-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/group-chats-autonomos-salas-multi-bot-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1677,7 +1698,7 @@
                   <span>2026-11-12</span> &bull; <span>15 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia">
+                  <a href="/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia/">
                     Curator: Como Prevenir o Skill Bloat e Governar Habilidades de IA em Empresas com Higienização Autônoma
                   </a>
                 </h3>
@@ -1689,7 +1710,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1708,7 +1729,7 @@
                   <span>2026-11-11</span> &bull; <span>11 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia">
+                  <a href="/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/">
                     Multiplexing Gateway: Como Rodar Toda a Sua Equipe de Agentes de IA em Uma Única VPS com Isolamento Total de Dados
                   </a>
                 </h3>
@@ -1720,7 +1741,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1739,7 +1760,7 @@
                   <span>2026-11-10</span> &bull; <span>11 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia">
+                  <a href="/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia/">
                     Grounded Citations e Fact-Checking Auditável: Como Agentes de IA Eliminam Alucinações em Decisões Empresariais com Provas Literais
                   </a>
                 </h3>
@@ -1751,7 +1772,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1770,7 +1791,7 @@
                   <span>2026-11-08</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph">
+                  <a href="/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph/">
                     Microsoft Teams Meeting Pipeline: Como Agentes de IA Ingerem Reuniões, Transcrevem Áudio e Criam Tarefas sem 'Bots Fantasmas'
                   </a>
                 </h3>
@@ -1782,7 +1803,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1801,7 +1822,7 @@
                   <span>2026-11-07</span> &bull; <span>14 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia">
+                  <a href="/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia/">
                     Document Extraction: Como Agentes de IA Auditam PDFs Escaneados, Contratos, Excel e SQLite sem Alucinação
                   </a>
                 </h3>
@@ -1813,7 +1834,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1832,7 +1853,7 @@
                   <span>2026-11-06</span> &bull; <span>11 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp">
+                  <a href="/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/">
                     Deliverable Mode: Como Agentes de IA Entregam Planilhas Excel (.xlsx), PDFs e Gráficos Nativos no Telegram e WhatsApp
                   </a>
                 </h3>
@@ -1844,7 +1865,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1863,7 +1884,7 @@
                   <span>2026-11-05</span> &bull; <span>10 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop">
+                  <a href="/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop/">
                     Computer Use em Segundo Plano: Como Agentes de IA Operam ERPs e Softwares Desktop sem Roubar o Mouse
                   </a>
                 </h3>
@@ -1875,7 +1896,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1894,7 +1915,7 @@
                   <span>2026-11-04</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia">
+                  <a href="/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia/">
                     Egress Proxy e Iron-Proxy: Como Blindar Agentes de IA Contra Exfiltração de Chaves de API, Ataques SSRF e Prompt Injection em Produção
                   </a>
                 </h3>
@@ -1906,7 +1927,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1925,7 +1946,7 @@
                   <span>2026-11-03</span> &bull; <span>13 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia">
+                  <a href="/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/">
                     Alta Disponibilidade em Agentes de IA: O Guia Definitivo de Credential Pools, Fallback Providers e Provider Routing no Hermes Agent
                   </a>
                 </h3>
@@ -1937,7 +1958,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1956,7 +1977,7 @@
                   <span>2026-11-02</span> &bull; <span>14 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/persistent-goals-ralph-loop-autonomia-agentes-ia">
+                  <a href="/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/">
                     Persistent Goals e o Loop de Ralph no Hermes Agent: Como Dar Autonomia Real a Agentes de IA com Contratos de Conclusão e Quality Gates
                   </a>
                 </h3>
@@ -1968,7 +1989,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/persistent-goals-ralph-loop-autonomia-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -1987,7 +2008,7 @@
                   <span>2026-11-01</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia">
+                  <a href="/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/">
                     Checkpoints e /rollback no Hermes Agent: A Rede de Segurança Definitiva contra Alucinações e Erros de IA em Empresas
                   </a>
                 </h3>
@@ -1999,7 +2020,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2018,7 +2039,7 @@
                   <span>2026-10-31</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero">
+                  <a href="/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero/">
                     Modelos Locais e Ollama no Hermes Agent: Soberania de Dados, LGPD Blindada e Custo Zero de API para Empresas
                   </a>
                 </h3>
@@ -2030,7 +2051,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2049,7 +2070,7 @@
                   <span>2026-10-30</span> &bull; <span>13 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/triagem-inteligente-de-emails-corporativos-agentes-ia">
+                  <a href="/blog/triagem-inteligente-de-emails-corporativos-agentes-ia/">
                     Triagem Inteligente de E-mails Corporativos com Agentes de IA: Do Caos na Caixa de Entrada à Operação 100% Organizada com Rascunhos Seguros e Alertas no Telegram
                   </a>
                 </h3>
@@ -2061,7 +2082,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/triagem-inteligente-de-emails-corporativos-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/triagem-inteligente-de-emails-corporativos-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2080,7 +2101,7 @@
                   <span>2026-10-26</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/hermes-profiles-ambientes-isolados-agentes-ia">
+                  <a href="/blog/hermes-profiles-ambientes-isolados-agentes-ia/">
                     Hermes Profiles: Como Criar Ambientes Blindados de Agentes de IA por Departamento (Financeiro, Jurídico, Vendas e TI) Sem Vazamento de Dados e Sem Pagar Novas Licenças
                   </a>
                 </h3>
@@ -2092,7 +2113,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/hermes-profiles-ambientes-isolados-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/hermes-profiles-ambientes-isolados-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2111,7 +2132,7 @@
                   <span>2026-10-25</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/cofre-de-credenciais-credential-vault-agentes-ia">
+                  <a href="/blog/cofre-de-credenciais-credential-vault-agentes-ia/">
                     Cofre de Credenciais (Credential Vault): Como Deixar Agentes de IA Fazerem Login e Pagamentos Sem Nunca Ver Suas Senhas
                   </a>
                 </h3>
@@ -2123,7 +2144,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/cofre-de-credenciais-credential-vault-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/cofre-de-credenciais-credential-vault-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2142,7 +2163,7 @@
                   <span>2026-10-24</span> &bull; <span>13 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b">
+                  <a href="/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b/">
                     Protocolo A2A: Como Conectar Agentes de IA entre Diferentes Empresas, Servidores e Departamentos
                   </a>
                 </h3>
@@ -2154,7 +2175,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/protocolo-a2a-comunicacao-agente-a-agente-b2b/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2173,7 +2194,7 @@
                   <span>2026-10-23</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys">
+                  <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/">
                     WhatsApp e Agentes de IA: Como Conectar o Hermes Agent ao WhatsApp sem Pagar Mensalidades em Plataformas SaaS
                   </a>
                 </h3>
@@ -2185,7 +2206,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2204,7 +2225,7 @@
                   <span>2026-10-22</span> &bull; <span>12 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets">
+                  <a href="/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets/">
                     Google Workspace e Agentes de IA: Como Criar uma Secretária Executiva Autônoma para Gmail, Agenda e Planilhas sem Pagar Licenças Abusivas em Dólar
                   </a>
                 </h3>
@@ -2216,7 +2237,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2235,7 +2256,7 @@
                   <span>2026-10-19</span> &bull; <span>9 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/clonagem-de-voz-omnivoice-agentes-ia">
+                  <a href="/blog/clonagem-de-voz-omnivoice-agentes-ia/">
                     Clonagem de Voz para Agentes de IA: Como Empresas Escalam Atendimento e Conteúdo com a Voz do Fundador sem Depender de SaaS em Dólar
                   </a>
                 </h3>
@@ -2247,7 +2268,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/clonagem-de-voz-omnivoice-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/clonagem-de-voz-omnivoice-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2266,7 +2287,7 @@
                   <span>2026-10-18</span> &bull; <span>11 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/fabrica-de-software-agentica-hermes-orca-kanban">
+                  <a href="/blog/fabrica-de-software-agentica-hermes-orca-kanban/">
                     Fábrica de Software Agêntica: Como Criar Sistemas, Dashboards e Automações com Hermes Agent, Orca ADE e Kanban Nativo
                   </a>
                 </h3>
@@ -2278,7 +2299,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/fabrica-de-software-agentica-hermes-orca-kanban" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/fabrica-de-software-agentica-hermes-orca-kanban/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2297,7 +2318,7 @@
                   <span>2026-10-17</span> &bull; <span>10 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/agente-devops-auto-recuperacao-infraestrutura-ia">
+                  <a href="/blog/agente-devops-auto-recuperacao-infraestrutura-ia/">
                     Agente DevOps Autônomo: Como Monitorar Servidores, Prevenir Quedas e Executar Auto-Cura 24/7 com Hermes Agent
                   </a>
                 </h3>
@@ -2309,7 +2330,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/agente-devops-auto-recuperacao-infraestrutura-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/agente-devops-auto-recuperacao-infraestrutura-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2328,7 +2349,7 @@
                   <span>2026-09-28</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/browser-use-agentes-ia-sistemas-legados-sem-api">
+                  <a href="/blog/browser-use-agentes-ia-sistemas-legados-sem-api/">
                     Browser-Use Corporativo: Como Agentes de IA Navegam, Extraem Dados e Operam Sistemas Legados Sem API
                   </a>
                 </h3>
@@ -2340,7 +2361,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/browser-use-agentes-ia-sistemas-legados-sem-api" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/browser-use-agentes-ia-sistemas-legados-sem-api/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2349,7 +2370,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/bot-mode-equipe-agentes-nomeados-hermes-agent.jpg" alt="Bot Mode no Hermes Agent: Como Montar uma Equipe de Agentes de IA Nomeados que Conversam, Delegam e Decidem Juntos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/card-agentica-os.png" alt="Bot Mode no Hermes Agent: Como Montar uma Equipe de Agentes de IA Nomeados que Conversam, Delegam e Decidem Juntos" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Bot Mode</span>
                 </div>
@@ -2359,7 +2380,7 @@
                   <span>2026-09-26</span> &bull; <span>10 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/bot-mode-equipe-agentes-nomeados-hermes-agent">
+                  <a href="/blog/bot-mode-equipe-agentes-nomeados-hermes-agent/">
                     Bot Mode no Hermes Agent: Como Montar uma Equipe de Agentes de IA Nomeados que Conversam, Delegam e Decidem Juntos
                   </a>
                 </h3>
@@ -2371,7 +2392,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/bot-mode-equipe-agentes-nomeados-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/bot-mode-equipe-agentes-nomeados-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2390,7 +2411,7 @@
                   <span>2026-09-25</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/bi-conversacional-analise-financeira-agentes-ia">
+                  <a href="/blog/bi-conversacional-analise-financeira-agentes-ia/">
                     BI Conversacional e Finanças com Agentes de IA: Do Dashboard Estático às Decisões em Tempo Real
                   </a>
                 </h3>
@@ -2402,7 +2423,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/bi-conversacional-analise-financeira-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/bi-conversacional-analise-financeira-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2421,7 +2442,7 @@
                   <span>2026-09-24</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos">
+                  <a href="/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos/">
                     Webhooks e IA Agêntica: Como Criar Agentes Proativos Orientados a Eventos em Tempo Real
                   </a>
                 </h3>
@@ -2433,7 +2454,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/webhooks-agentes-ia-arquitetura-orientada-a-eventos/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2452,7 +2473,7 @@
                   <span>2026-09-23</span> &bull; <span>13 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/skills-sistema-auto-aperfeicoamento-agentes-ia">
+                  <a href="/blog/skills-sistema-auto-aperfeicoamento-agentes-ia/">
                     Skills: Como Agentes de IA Aprendem Sozinhos e Se Tornam Melhores a Cada Tarefa (O Sistema de Auto-Aperfeiçoamento do Hermes Agent)
                   </a>
                 </h3>
@@ -2464,7 +2485,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/skills-sistema-auto-aperfeicoamento-agentes-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/skills-sistema-auto-aperfeicoamento-agentes-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2483,7 +2504,7 @@
                   <span>2026-09-22</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas">
+                  <a href="/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas/">
                     Fábrica de Swarms: Como Orquestrar Múltiplos Agentes Especializados em Empresas
                   </a>
                 </h3>
@@ -2495,7 +2516,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/fabrica-de-swarms-orquestracao-multi-agentes-empresas/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2514,7 +2535,7 @@
                   <span>2026-09-21</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/bunker-de-seguranca-governanca-agentes-ia-empresas">
+                  <a href="/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/">
                     Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução
                   </a>
                 </h3>
@@ -2526,7 +2547,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/bunker-de-seguranca-governanca-agentes-ia-empresas" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2545,7 +2566,7 @@
                   <span>2026-09-20</span> &bull; <span>8 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/jarvis-corporativo-telegram-agentes-ia-voz">
+                  <a href="/blog/jarvis-corporativo-telegram-agentes-ia-voz/">
                     Jarvis Corporativo no Telegram: Como Controlar sua Empresa por Áudio com Agentes de IA 24/7
                   </a>
                 </h3>
@@ -2557,7 +2578,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/jarvis-corporativo-telegram-agentes-ia-voz" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/jarvis-corporativo-telegram-agentes-ia-voz/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2566,7 +2587,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/como-economizar-tokens-hermes-agent-guia-pratico.jpg" alt="Onde Seus Tokens Estão Indo de Verdade: Como Encontrar o Desperdício no Hermes Agent e Economizar até 90%" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/como-economizar-tokens-hermes-agent-padrao-novo-20261201.jpg" alt="Onde Seus Tokens Estão Indo de Verdade: Como Encontrar o Desperdício no Hermes Agent e Economizar até 90%" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Hermes Agent</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Economia de Tokens</span>
                 </div>
@@ -2576,7 +2597,7 @@
                   <span>2026-09-19</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/como-economizar-tokens-hermes-agent-guia-pratico">
+                  <a href="/blog/como-economizar-tokens-hermes-agent-guia-pratico/">
                     Onde Seus Tokens Estão Indo de Verdade: Como Encontrar o Desperdício no Hermes Agent e Economizar até 90%
                   </a>
                 </h3>
@@ -2588,7 +2609,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/como-economizar-tokens-hermes-agent-guia-pratico" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/como-economizar-tokens-hermes-agent-guia-pratico/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2597,7 +2618,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia.jpg" alt="Como o Hermes Agent Lembra de Tudo: O Guia Definitivo dos 9 Tipos de Memória para Agentes de IA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-padrao-novo-20261201.jpg" alt="Como o Hermes Agent Lembra de Tudo: O Guia Definitivo dos 9 Tipos de Memória para Agentes de IA" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Memória Persistente</span>
                 </div>
@@ -2607,7 +2628,7 @@
                   <span>2026-09-19</span> &bull; <span>9 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia">
+                  <a href="/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/">
                     Como o Hermes Agent Lembra de Tudo: O Guia Definitivo dos 9 Tipos de Memória para Agentes de IA
                   </a>
                 </h3>
@@ -2619,7 +2640,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2628,7 +2649,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/cron-jobs-inteligentes-hermes-agent.jpg" alt="Cron Jobs Inteligentes: Como Criar Automações com Memória que Aprendem e Operam 24/7 no Hermes Agent" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/cron-jobs-inteligentes-hermes-agent-padrao-novo-20261201.jpg" alt="Cron Jobs Inteligentes: Como Criar Automações com Memória que Aprendem e Operam 24/7 no Hermes Agent" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Cron Jobs</span>
                 </div>
@@ -2638,7 +2659,7 @@
                   <span>2026-09-19</span> &bull; <span>10 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent">
+                  <a href="/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/">
                     Cron Jobs Inteligentes: Como Criar Automações com Memória que Aprendem e Operam 24/7 no Hermes Agent
                   </a>
                 </h3>
@@ -2650,7 +2671,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2669,7 +2690,7 @@
                   <span>2026-09-19</span> &bull; <span>6 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/hermes-vision-watchdog-cameras-seguranca-ia">
+                  <a href="/blog/hermes-vision-watchdog-cameras-seguranca-ia/">
                     Hermes Vision Watchdog: Como Transformar Câmeras Comuns em Sentinelas Inteligentes com IA Sem Gastar Fortunas em Nuvem
                   </a>
                 </h3>
@@ -2681,7 +2702,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/hermes-vision-watchdog-cameras-seguranca-ia" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/hermes-vision-watchdog-cameras-seguranca-ia/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2700,7 +2721,7 @@
                   <span>2026-09-19</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas">
+                  <a href="/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas/">
                     O que é Jev (TypeSafe)? A IA de Decisão Rápida que Economiza até 90% dos Custos Operacionais sem Gerar Texto
                   </a>
                 </h3>
@@ -2712,7 +2733,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/jev-typesafe-ia-de-decisao-rapida-para-empresas/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2721,7 +2742,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/mcp-model-context-protocol-hermes.jpg" alt="Model Context Protocol (MCP): Conectando Agentes de IA a Bancos de Dados e ERPs sem Alucinação" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/mcp-model-context-protocol-hermes-padrao-novo-20261201.jpg" alt="Model Context Protocol (MCP): Conectando Agentes de IA a Bancos de Dados e ERPs sem Alucinação" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">MCP</span>
                 </div>
@@ -2731,7 +2752,7 @@
                   <span>2026-09-18</span> &bull; <span>7 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/mcp-model-context-protocol-agentes-banco-de-dados">
+                  <a href="/blog/mcp-model-context-protocol-agentes-banco-de-dados/">
                     Model Context Protocol (MCP): Conectando Agentes de IA a Bancos de Dados e ERPs sem Alucinação
                   </a>
                 </h3>
@@ -2743,7 +2764,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/mcp-model-context-protocol-agentes-banco-de-dados" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/mcp-model-context-protocol-agentes-banco-de-dados/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2752,7 +2773,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://inteligenciaagentica.com.br/static/images/ia-na-nuvem-vps-vs-chatbot-hermes-final.jpg" alt="IA na Nuvem 24/7 vs. Chat no Navegador: Como Colocar Agentes de IA Trabalhando Enquanto Você Dorme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/ia-na-nuvem-vps-vs-chatbot-hermes-final-padrao-novo-20261201.jpg" alt="IA na Nuvem 24/7 vs. Chat no Navegador: Como Colocar Agentes de IA Trabalhando Enquanto Você Dorme" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">VPS</span>
                 </div>
@@ -2762,7 +2783,7 @@
                   <span>2026-09-17</span> &bull; <span>6 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/ia-na-nuvem-vps-vs-chatbot-navegador">
+                  <a href="/blog/ia-na-nuvem-vps-vs-chatbot-navegador/">
                     IA na Nuvem 24/7 vs. Chat no Navegador: Como Colocar Agentes de IA Trabalhando Enquanto Você Dorme
                   </a>
                 </h3>
@@ -2774,7 +2795,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/ia-na-nuvem-vps-vs-chatbot-navegador" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/ia-na-nuvem-vps-vs-chatbot-navegador/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2783,7 +2804,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1200&q=80" alt="O que é GEO (Generative Engine Optimization)? O Guia Prático para Ser Citado por ChatGPT, Perplexity e Gemini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/o-que-e-geo-generative-engine-optimization-padrao-novo-20261201.jpg" alt="O que é GEO (Generative Engine Optimization)? O Guia Prático para Ser Citado por ChatGPT, Perplexity e Gemini" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">GEO</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">SEO</span>
                 </div>
@@ -2793,7 +2814,7 @@
                   <span>2026-09-01</span> &bull; <span>3 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/o-que-e-geo-generative-engine-optimization-guia-pratico">
+                  <a href="/blog/o-que-e-geo-generative-engine-optimization-guia-pratico/">
                     O que é GEO (Generative Engine Optimization)? O Guia Prático para Ser Citado por ChatGPT, Perplexity e Gemini
                   </a>
                 </h3>
@@ -2805,7 +2826,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/o-que-e-geo-generative-engine-optimization-guia-pratico" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/o-que-e-geo-generative-engine-optimization-guia-pratico/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2814,7 +2835,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?auto=format&fit=crop&w=1200&q=80" alt="Como Instalar e Hospedar o Hermes Agent 24/7 na sua VPS Ubuntu com Docker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/como-instalar-hermes-agent-vps-ubuntu-docker-padrao-novo-20261201.jpg" alt="Como Instalar e Hospedar o Hermes Agent 24/7 na sua VPS Ubuntu com Docker" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Hermes OS</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">VPS</span>
                 </div>
@@ -2824,7 +2845,7 @@
                   <span>2026-08-30</span> &bull; <span>3 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/como-instalar-hermes-agent-vps-ubuntu-docker">
+                  <a href="/blog/como-instalar-hermes-agent-vps-ubuntu-docker/">
                     Como Instalar e Hospedar o Hermes Agent 24/7 na sua VPS Ubuntu com Docker
                   </a>
                 </h3>
@@ -2836,7 +2857,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/como-instalar-hermes-agent-vps-ubuntu-docker" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/como-instalar-hermes-agent-vps-ubuntu-docker/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2845,7 +2866,7 @@
           <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
-                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=1200&q=80" alt="Como Estruturar uma Força de Trabalho Digital: Equipe de Agentes de IA para Empresas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                <img src="https://inteligenciaagentica.com.br/static/images/equipe-de-agentes-autonomos-para-empresas-padrao-novo-20261201.jpg" alt="Como Estruturar uma Força de Trabalho Digital: Equipe de Agentes de IA para Empresas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
                 <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
                   <span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Agentes de IA</span><span class="px-2 py-0.5 rounded-md text-[10px] font-bold uppercase tracking-wider bg-obsidian/80 text-ciano backdrop-blur-md border border-white/10">Automação</span>
                 </div>
@@ -2855,7 +2876,7 @@
                   <span>2026-08-25</span> &bull; <span>2 min de leitura</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
-                  <a href="/blog/equipe-de-agentes-autonomos-para-empresas">
+                  <a href="/blog/equipe-de-agentes-autonomos-para-empresas/">
                     Como Estruturar uma Força de Trabalho Digital: Equipe de Agentes de IA para Empresas
                   </a>
                 </h3>
@@ -2867,7 +2888,7 @@
 
             <div class="p-6 pt-0 border-t border-white/5 mt-4 flex items-center justify-between text-xs">
               <span class="text-gray-400">Jean Pierre Schramm</span>
-              <a href="/blog/equipe-de-agentes-autonomos-para-empresas" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
+              <a href="/blog/equipe-de-agentes-autonomos-para-empresas/" class="text-ouro font-semibold hover:text-ouro-light inline-flex items-center gap-1">
                 Ler <i data-lucide="arrow-right" class="w-3 h-3"></i>
               </a>
             </div>
@@ -2881,7 +2902,7 @@
         <p class="text-xs sm:text-sm text-gray-300 max-w-xl mx-auto mb-6">
           Assine a comunidade Inteligência Agêntica com 4 encontros ao vivo por mês, biblioteca completa de automações e suporte técnico dedicado.
         </p>
-        <a href="/#oferta" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2">
+        <a href="/#oferta" data-cta="true" data-cta-name="blog_home_comunidade" data-cta-location="blog_home_callout" class="btn-gold px-6 py-3 rounded-xl text-xs sm:text-sm font-bold tracking-wide inline-flex items-center gap-2">
           Ver Planos & Assinar Agora <i data-lucide="arrow-right" class="w-4 h-4"></i>
         </a>
       </div>
@@ -2908,14 +2929,15 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
           <ul class="space-y-2 text-xs text-gray-400">
             <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
-            <li><a href="/mediaflowmz" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
-            <li><a href="/cinemaker" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
-            <li><a href="/ao-vivo" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/videos-magicos/" class="text-purple-300 hover:text-white transition-colors">🪄 Vídeos Mágicos</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
             <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
             <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
             <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
-            <li><a href="/cases" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
-            <li><a href="/blog" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
           </ul>
         </div>
 
@@ -2994,19 +3016,149 @@
       });
     })();
 
-    // DataLayer CTA Tracking
-    window.dataLayer = window.dataLayer || [];
-    document.querySelectorAll('a[href*="#oferta"], a[href="/#oferta"]').forEach(el => {
-      el.addEventListener('click', () => {
-        window.dataLayer = window.dataLayer || [];
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"blog_index","postCount":61};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
         window.dataLayer.push({
-          event: 'cta_click',
-          event_category: 'CTA',
-          event_action: 'Click Offer Anchor',
-          event_label: el.textContent.trim().substring(0, 50) || 'CTA Oferta'
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
         });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
       });
-    });
+    })();
   </script>
 </body>
 </html>

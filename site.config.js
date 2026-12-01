@@ -12,7 +12,7 @@ export const siteConfig = {
     linkedin: 'https://linkedin.com/in/jeanpierreschramm',
     twitter: 'https://x.com/jepierresolucoes',
   },
-  socialBanner: '/static/og-banner.png',
+  socialBanner: '/static/images/card-agentica-os.png',
   locale: 'pt-BR',
   language: 'pt-BR',
   navLinks: [
@@ -20,7 +20,7 @@ export const siteConfig = {
     { title: 'Treinamentos', href: '/#cursos' },
     { title: 'Ao Vivo', href: '/#ao-vivo' },
     { title: 'Planos', href: '/#oferta' },
-    { title: 'Blog', href: '/blog' },
+    { title: 'Blog', href: '/blog/' },
   ],
   analytics: {
     googleAnalyticsId: 'G-18FQCREKV5',

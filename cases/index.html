@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR" class="dark scroll-smooth">
 <head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
   <!-- Google Consent Mode V2 Default -->
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -17,6 +18,7 @@
     });
     gtag('set', 'ads_data_redaction', false);
     gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
   </script>
 
   <!-- Google Tag Manager -->
@@ -27,13 +29,6 @@
   })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
   <!-- End Google Tag Manager -->
 
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-18FQCREKV5"></script>
-  <script>
-    gtag('js', new Date());
-    gtag('config', 'G-18FQCREKV5');
-  </script>
-
   <!-- Cookie Consent Banner & Mode V2 Controller -->
   <link rel="stylesheet" href="/static/cookieconsent-v3.css">
   <script>
@@ -42,19 +37,23 @@
       autoLoadGtm: false
     };
   </script>
-  <script defer src="/static/cookieconsent-v2.js"></script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>326 Cases Reais de Agentes de IA em Produção — Inteligência Agêntica</title>
   <meta name="description" content="Explore 326 casos reais de agentes autônomos de IA em produção: DevOps, desenvolvimento, automação, atendimento e gestão de negócios traduzidos para português.">
-  <link rel="canonical" href="https://inteligenciaagentica.com.br/cases">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/cases/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:title" content="326 Cases Reais de Agentes de IA em Produção — Inteligência Agêntica">
   <meta property="og:description" content="Casos práticos de agentes autônomos operando 24 horas por dia em empresas, desenvolvimento, infraestrutura e marketing.">
-  <meta property="og:url" content="https://inteligenciaagentica.com.br/cases">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/cases/">
 
   <!-- Fonts & Tailwind -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -204,14 +203,14 @@
         <a href="/" class="text-sm font-semibold text-gray-300 hover:text-ciano transition-colors">
           Início
         </a>
-        <a href="/ao-vivo" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
           <span class="on-air-dot"></span>
           AO VIVO
         </a>
-        <a href="/cases" class="text-sm font-bold text-ciano transition-colors border-b-2 border-ciano pb-0.5">
+        <a href="/cases/" class="text-sm font-bold text-ciano transition-colors border-b-2 border-ciano pb-0.5">
           Cases
         </a>
-        <a href="/blog" class="text-sm font-semibold text-gray-300 hover:text-ciano transition-colors">
+        <a href="/blog/" class="text-sm font-semibold text-gray-300 hover:text-ciano transition-colors">
           Blog
         </a>
         <a href="/#oferta"
@@ -223,7 +222,7 @@
 
       <!-- Mobile Actions (visible on mobile, hidden on md+) -->
       <div class="flex items-center gap-2.5 md:hidden">
-        <a href="/ao-vivo" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
           <span class="on-air-dot"></span>
           AO VIVO
         </a>
@@ -245,7 +244,7 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
         </a>
 
-        <a href="/ao-vivo" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
           <span class="flex items-center gap-3">
             <span class="on-air-dot"></span>
             <span>Encontros ao Vivo</span>
@@ -253,7 +252,7 @@
           <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
         </a>
 
-        <a href="/cases" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="briefcase" class="w-4 h-4 text-ciano"></i>
             <span>Cases de Uso</span>
@@ -261,7 +260,7 @@
           <i data-lucide="chevron-right" class="w-4 h-4 text-ciano"></i>
         </a>
 
-        <a href="/blog" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
           <span class="flex items-center gap-3">
             <i data-lucide="newspaper" class="w-4 h-4 text-gray-400"></i>
             <span>Blog & Artigos</span>
@@ -419,12 +418,15 @@
           <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
           <ul class="space-y-2 text-xs text-gray-400">
             <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
-            <li><a href="/ao-vivo" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/videos-magicos/" class="text-purple-300 hover:text-white transition-colors">🪄 Vídeos Mágicos</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
             <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
             <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
             <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
-            <li><a href="/cases" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
-            <li><a href="/blog" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
           </ul>
         </div>
 
@@ -458,6 +460,17 @@
     let searchQuery = '';
     let currentPage = 1;
     const ITEMS_PER_PAGE = 18;
+    let searchTrackTimer = null;
+
+    // Suporte a ?q=... para SearchAction JSON-LD
+    try {
+      const initialQ = new URLSearchParams(window.location.search).get('q');
+      if (initialQ) {
+        searchQuery = initialQ;
+        const inp = document.getElementById('searchInput');
+        if (inp) inp.value = initialQ;
+      }
+    } catch (e) {}
 
     const sectorColors = {
       'DevOps & Infraestrutura': 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
@@ -582,6 +595,14 @@
         currentSector = btn.dataset.sector;
         currentPage = 1;
         renderCases();
+
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'case_filter',
+          sector_name: currentSector,
+          result_count: getFilteredCases().length,
+          page_path: window.location.pathname
+        });
       });
     });
 
@@ -590,6 +611,21 @@
       searchQuery = e.target.value;
       currentPage = 1;
       renderCases();
+
+      clearTimeout(searchTrackTimer);
+      const qVal = searchQuery.trim();
+      if (qVal.length >= 2) {
+        searchTrackTimer = setTimeout(() => {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({
+            event: 'case_search',
+            search_term: qVal,
+            sector_name: currentSector,
+            result_count: getFilteredCases().length,
+            page_path: window.location.pathname
+          });
+        }, 600);
+      }
     });
 
     // Modal Handling
@@ -614,6 +650,15 @@
       modal.classList.remove('opacity-0', 'pointer-events-none');
       document.body.style.overflow = 'hidden';
       lucide.createIcons();
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'case_modal_open',
+        case_id: c.id,
+        case_title: c.title,
+        case_sector: c.sector,
+        page_path: window.location.pathname
+      });
     }
 
     function closeModal() {
@@ -681,17 +726,33 @@
       });
     })();
 
-    // DataLayer CTA Tracking
+    // DataLayer Cases & Delegated CTA Tracking
     window.dataLayer = window.dataLayer || [];
-    document.querySelectorAll('a[href*="#oferta"], a[href="/#oferta"]').forEach(el => {
-      el.addEventListener('click', () => {
-        window.dataLayer = window.dataLayer || [];
-        window.dataLayer.push({
-          event: 'cta_click',
-          event_category: 'CTA',
-          event_action: 'Click Offer Anchor',
-          event_label: el.textContent.trim().substring(0, 50) || 'CTA Oferta'
-        });
+    window.dataLayer.push({
+      event: 'cases_view',
+      total_cases: ALL_CASES.length,
+      initial_sector: currentSector,
+      initial_query: searchQuery,
+      page_path: window.location.pathname
+    });
+
+    document.addEventListener('click', (ev) => {
+      const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+      if (!el || el.id === 'mobileMenuBtn' || el.id === 'closeModal' || el.classList.contains('filter-btn') || el.classList.contains('cookie-consent-banner-open')) return;
+      const href = el.getAttribute('href') || '';
+      const isCta = el.classList.contains('btn-gold') || el.classList.contains('on-air-badge') || href.includes('#oferta') || href.startsWith('/ao-vivo') || href.startsWith('/cinemaker') || href.startsWith('/mediaflowmz') || href.startsWith('/videos-magicos');
+      if (!isCta) return;
+
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'cta_click',
+        event_category: 'CTA',
+        event_action: href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA',
+        event_label: (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 60) || 'CTA',
+        cta_name: href || el.id || 'cta',
+        cta_location: el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : 'page_body'),
+        destination_url: href,
+        page_path: window.location.pathname
       });
     });
   </script>
