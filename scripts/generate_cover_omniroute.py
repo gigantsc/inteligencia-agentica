@@ -236,6 +236,18 @@ TARGETS = {
         "title2": "Contexto, Compressão e Cache no Hermes",
         "subtitle": "Diagnóstico real com /usage, /context, /compress e Prompt Caching",
     },
+    "searxng-web-search": {
+        "file": "web-search-searxng-inteligencia-competitiva-custo-zero-hermes.jpg",
+        "prompt": ESTILO_BASE + (
+            "A majestic classical white marble statue of Hermes holding a luminous golden "
+            "holographic armillary sphere astrolabe, scanning an expansive dark obsidian horizon "
+            "filled with glowing cyan fiber-optic data streams and geometric web search nodes."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  WEB SEARCH & SEARXNG",
+        "title1": "Inteligência Web de Custo Zero:",
+        "title2": "SearXNG e Extração no Hermes",
+        "subtitle": "11 provedores, anel keyless, cache compartilhado e privacidade na VPS",
+    },
 }
 
 

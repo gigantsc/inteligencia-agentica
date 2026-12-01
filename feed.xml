@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Mon, 30 Nov 2026 11:07:25 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 01 Dec 2026 14:05:17 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,226 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-funcionarios-digitais-v2.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes</guid>
+            <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Como montar uma esteira de pesquisa de mercado e monitoramento competitivo 24/7 no Hermes Agent sem pagar por volume de buscas. Veja como combinar SearXNG em Docker na sua VPS com provedores de extração, aproveitar o anel keyless automático e economizar créditos com cache compartilhado e coalescência de subagentes.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> No <strong>Hermes Agent</strong>, a busca e a leitura de páginas da web funcionam por meio de duas ferramentas nativas — <code>web_search</code> e <code>web_extract</code> — compatíveis com <strong>11 provedores</strong> diferentes, incluindo <strong>SearXNG self-hosted em Docker</strong> com custo zero de API e sem limites de requisição.[1] Ao separar o motor de busca (<code>web.search_backend: &quot;searxng&quot;</code>) do motor de extração (<code>web.extract_backend: &quot;firecrawl&quot;</code> ou <code>tavily</code>), você opera radares de mercado 24/7 na própria VPS com privacidade total, cache compartilhado entre subagentes e orçamento determinístico de contexto.[1][2]</p>
+</blockquote>
+<p>Empresas que colocam agentes de IA para monitorar concorrentes, acompanhar preços, rastrear editais ou produzir briefings diários esbarram rápido em dois gargalos: <strong>faturas crescentes de APIs de busca</strong> e <strong>alucinações causadas por leituras superficiais de páginas</strong>.</p>
+<p>Quando um agente depende apenas de resumos prontos ou de um único buscador comercial, cada rotina agendada no cron e cada subagente em paralelo multiplica os custos — e, pior, qualquer <em>rate limit</em> ou erro <code>403</code> derruba a operação da manhã. O <strong>Hermes Agent</strong> resolve isso separando a descoberta de links (<code>web_search</code>) da extração limpa em Markdown (<code>web_extract</code>), com roteamento por capacidade, anel de contingência sem chave (<em>keyless</em>) e suporte nativo ao <strong>SearXNG</strong> rodando em container Docker na sua infraestrutura.[1][2][3]</p>
+<hr>
+<h2 id="como-funciona-a-arquitetura-websearch-webextract" class="scroll-mt-24 group flex items-center justify-between">Como funciona a arquitetura <code>web_search</code> + <code>web_extract</code> <a href="#como-funciona-a-arquitetura-websearch-webextract" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Em vez de acoplar o agente a um único fornecedor, o Hermes trata busca e extração como capacidades independentes dentro do toolset <code>web</code>:[1][2][3]</p>
+<pre><code>                 Tarefa <span class="token keyword">do</span> Gestor / Cron Job / Subagente
+                                    │
+                                    ▼
+                        ┌───────────────────────┐
+                        │   tools/web_tools.py  │
+                        └──────────┬────────────┘
+                                   │
+             ┌─────────────────────┴─────────────────────┐
+             ▼                                           ▼
+     <span class="token punctuation">[</span> web_search <span class="token punctuation">]</span>                              <span class="token punctuation">[</span> web_extract <span class="token punctuation">]</span>
+  web.search_backend                          web.extract_backend
+             │                                           │
+             ▼                                           ▼
+  SearXNG <span class="token punctuation">(</span>Docker na VPS<span class="token punctuation">)</span>                  Firecrawl / Tavily / Exa / Parallel
+  <span class="token number">70</span>+ motores • R$ <span class="token number">0</span> / query               Markdown limpo • Orçamento 15k chars
+             │                                           │
+             └──────────────► Fallbacks ◄────────────────┘
+                     Anel Keyless <span class="token punctuation">(</span>Exa, Parallel,
+                       Firecrawl, Keenable<span class="token punctuation">)</span>
+</code></pre><p>A ordem de prioridade para cada ferramenta segue uma hierarquia previsível no <code>~/.hermes/config.yaml</code>: primeiro a chave específica da capacidade (<code>web.search_backend</code> ou <code>web.extract_backend</code>), depois o fallback compartilhado (<code>web.backend</code>) e, por fim, a detecção automática pelas variáveis de ambiente no <code>.env</code>.[1]</p>
+<h3 id="os-11-provedores-suportados-no-hermes-agent" class="scroll-mt-24 group flex items-center justify-between">Os 11 provedores suportados no Hermes Agent <a href="#os-11-provedores-suportados-no-hermes-agent" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Provedor</th>
+<th>Variável no <code>.env</code></th>
+<th><code>web_search</code></th>
+<th><code>web_extract</code></th>
+<th>Nível gratuito / Custo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Firecrawl</strong> (padrão)</td>
+<td><code>FIRECRAWL_API_KEY</code> (ou <code>FIRECRAWL_API_URL</code>)</td>
+<td>✔</td>
+<td>✔</td>
+<td>500 créditos/mês ou self-hosted[1]</td>
+</tr>
+<tr>
+<td><strong>SearXNG</strong></td>
+<td><code>SEARXNG_URL</code></td>
+<td>✔</td>
+<td>—</td>
+<td><strong>100% gratuito (self-hosted)</strong>[1]</td>
+</tr>
+<tr>
+<td><strong>Brave Search</strong></td>
+<td><code>BRAVE_SEARCH_API_KEY</code></td>
+<td>✔</td>
+<td>—</td>
+<td>2.000 queries/mês[1]</td>
+</tr>
+<tr>
+<td><strong>DDGS (DuckDuckGo)</strong></td>
+<td>— (sem chave)</td>
+<td>✔</td>
+<td>—</td>
+<td>Gratuito[1]</td>
+</tr>
+<tr>
+<td><strong>Exa</strong></td>
+<td><code>EXA_API_KEY</code> (opcional)</td>
+<td>✔</td>
+<td>✔</td>
+<td>Anel <em>keyless</em> ou 1.000/mês com chave[1]</td>
+</tr>
+<tr>
+<td><strong>Parallel</strong></td>
+<td><code>PARALLEL_API_KEY</code> (opcional)</td>
+<td>✔</td>
+<td>✔</td>
+<td>Anel <em>keyless</em> ou pago com chave[1]</td>
+</tr>
+<tr>
+<td><strong>Tavily</strong></td>
+<td><code>TAVILY_API_KEY</code> (opcional)</td>
+<td>✔</td>
+<td>✔</td>
+<td><em>Keyless</em> opcional ou pago[1]</td>
+</tr>
+<tr>
+<td><strong>Perplexity</strong></td>
+<td><code>PERPLEXITY_API_KEY</code></td>
+<td>✔</td>
+<td>✔ (trechos)</td>
+<td>Pago por requisição (ou via Nous)[1]</td>
+</tr>
+<tr>
+<td><strong>Keenable</strong></td>
+<td><code>KEENABLE_API_KEY</code> (opcional)</td>
+<td>✔</td>
+<td>✔</td>
+<td>Anel <em>keyless</em> ou pago com chave[1]</td>
+</tr>
+<tr>
+<td><strong>xAI (Grok)</strong></td>
+<td><code>XAI_API_KEY</code> / <code>xai-oauth</code></td>
+<td>✔</td>
+<td>—</td>
+<td>SuperGrok ou por token[1]</td>
+</tr>
+<tr>
+<td><strong>OpenAI Native (Codex)</strong></td>
+<td><code>hermes auth add openai-codex</code></td>
+<td>✔</td>
+<td>—</td>
+<td>Assinatura ChatGPT/Codex[1]</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Atenção operacional para xAI e OpenAI Native:</strong> diferentemente de índices tradicionais (SearXNG, Brave, Tavily, Exa), o modo <code>xai</code> gera resultados pelo próprio modelo na Responses API — o que significa que títulos, descrições e URLs passam por inferência do LLM e devem ser validados antes de serem acessados em fluxos críticos.[1] Já assinantes do <strong>Nous Portal</strong> podem rotear <code>web_search</code> e <code>web_extract</code> diretamente pelo <strong>Tool Gateway</strong> (<code>nous</code>) sem gerenciar chaves extras.[1][3]</p>
+</blockquote>
+<hr>
+<h2 id="anel-keyless-e-resgate-automatico-one-shot-rescue" class="scroll-mt-24 group flex items-center justify-between">Anel Keyless e Resgate Automático (<em>One-Shot Rescue</em>) <a href="#anel-keyless-e-resgate-automatico-one-shot-rescue" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Um diferencial pouco conhecido do Hermes é que uma instalação limpa — <strong>sem nenhuma chave de API configurada</strong> — já sai pesquisando e extraindo páginas da web.[1]</p>
+<ol>
+<li><strong>Rotação <em>round-robin</em>:</strong> sem credenciais, o Hermes distribui as chamadas entre as camadas públicas gratuitas de <strong>Exa, Parallel, Firecrawl e Keenable</strong>, usando apenas um ID de sessão aleatório por processo (sem identificadores do usuário).[1]</li>
+<li><strong>Retentativa <em>multi-hop</em>:</strong> se um provedor do anel retornar bloqueio (<code>401</code>, <code>402</code>, <code>403</code>) ou instabilidade (<code>5xx</code>), a chamada salta automaticamente para o próximo fornecedor disponível até obter resposta.[1]</li>
+<li><strong>Resgate <em>one-shot</em> para backends pagos:</strong> mesmo quando você configura um provedor pago (ou o Nous Tool Gateway), se a cota acabar ou o serviço oscilar, aquela chamada específica é resgatada pelo anel <em>keyless</em> sem alterar sua configuração fixa — na chamada seguinte, o Hermes volta a tentar seu provedor principal.[1] Caso sua política de compliance exija desativar esse fallback público, basta definir <code>web.keyless_fallback: false</code> ou <code>web.keyless_rescue: false</code>.[1]</li>
+</ol>
+<hr>
+<h2 id="passo-a-passo-searxng-self-hosted-em-docker-na-vps" class="scroll-mt-24 group flex items-center justify-between">Passo a passo: SearXNG Self-Hosted em Docker na VPS <a href="#passo-a-passo-searxng-self-hosted-em-docker-na-vps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Instâncias públicas do SearXNG (listadas em <code>searx.space</code>) sofrem com limites de taxa, quedas frequentes e podem desativar a saída JSON sem aviso.[1] Para operações empresariais contínuas, rodar seu próprio container Docker na mesma VPS do Hermes leva cinco minutos e elimina qualquer custo por consulta.[1]</p>
+<h3 id="1-suba-o-container-com-docker-compose" class="scroll-mt-24 group flex items-center justify-between">1. Suba o container com Docker Compose <a href="#1-suba-o-container-com-docker-compose" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Crie um diretório dedicado (<code>~/searxng</code>) e adicione o <code>docker-compose.yml</code>:[1]</p>
+<pre><code class="language-yaml"><span class="token key atrule">services</span><span class="token punctuation">:</span>
+  <span class="token key atrule">searxng</span><span class="token punctuation">:</span>
+    <span class="token key atrule">image</span><span class="token punctuation">:</span> searxng/searxng<span class="token punctuation">:</span>latest
+    <span class="token key atrule">container_name</span><span class="token punctuation">:</span> searxng
+    <span class="token key atrule">ports</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> <span class="token string">"8888:8080"</span>
+    <span class="token key atrule">volumes</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> ./searxng<span class="token punctuation">:</span>/etc/searxng<span class="token punctuation">:</span>rw
+    <span class="token key atrule">environment</span><span class="token punctuation">:</span>
+      <span class="token punctuation">-</span> SEARXNG_BASE_URL=http<span class="token punctuation">:</span>//localhost<span class="token punctuation">:</span>8888/
+    <span class="token key atrule">restart</span><span class="token punctuation">:</span> unless<span class="token punctuation">-</span>stopped
+</code></pre><p>Inicie o serviço com <code>docker compose up -d</code>.[1]</p>
+<h3 id="2-habilite-a-api-json-obrigatorio" class="scroll-mt-24 group flex items-center justify-between">2. Habilite a API JSON (obrigatório) <a href="#2-habilite-a-api-json-obrigatorio" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Por padrão, o SearXNG vem com o formato JSON desabilitado (retornando <code>403 Forbidden</code> para APIs).[1] Copie o <code>settings.yml</code> gerado, adicione <code>json</code> na lista de formatos e reinicie o container:[1]</p>
+<pre><code class="language-yaml"><span class="token key atrule">use_default_settings</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">server</span><span class="token punctuation">:</span>
+  <span class="token key atrule">secret_key</span><span class="token punctuation">:</span> <span class="token string">"sua-chave-secreta-aleatoria"</span>
+  <span class="token key atrule">image_proxy</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>
+<span class="token key atrule">search</span><span class="token punctuation">:</span>
+  <span class="token key atrule">formats</span><span class="token punctuation">:</span>
+    <span class="token punctuation">-</span> html
+    <span class="token punctuation">-</span> json
+</code></pre><p>Valide imediatamente pelo terminal que a instância responde em JSON:[1]</p>
+<pre><code class="language-bash"><span class="token function">curl</span> <span class="token parameter variable">-s</span> <span class="token string">"http://localhost:8888/search?q=test&amp;format=json"</span>
+</code></pre><h3 id="3-conecte-no-hermes-com-divisao-por-capacidade" class="scroll-mt-24 group flex items-center justify-between">3. Conecte no Hermes com divisão por capacidade <a href="#3-conecte-no-hermes-com-divisao-por-capacidade" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Adicione a URL local no <code>~/.hermes/.env</code> e configure a separação entre busca gratuita e extração de alta fidelidade no <code>~/.hermes/config.yaml</code>:[1]</p>
+<pre><code class="language-ini"><span class="token comment"># ~/.hermes/.env</span>
+<span class="token assign-left variable">SEARXNG_URL</span><span class="token operator">=</span>http://localhost:8888
+<span class="token assign-left variable">FIRECRAWL_API_KEY</span><span class="token operator">=</span>fc-sua-chave-opcional
+</code></pre><pre><code class="language-yaml"><span class="token comment"># ~/.hermes/config.yaml</span>
+<span class="token key atrule">web</span><span class="token punctuation">:</span>
+  <span class="token key atrule">search_backend</span><span class="token punctuation">:</span> <span class="token string">"searxng"</span>      <span class="token comment"># usado pelo web_search (custo zero, 70+ motores)</span>
+  <span class="token key atrule">extract_backend</span><span class="token punctuation">:</span> <span class="token string">"firecrawl"</span>   <span class="token comment"># usado pelo web_extract (ou tavily / exa / parallel)</span>
+</code></pre><p>Execute <code>hermes setup</code> (ou <code>python -m tools.web_tools</code> em instalações via código-fonte) para confirmar o status <code>✅ Web Search &amp; Extract (searxng)</code>.[1]</p>
+<hr>
+<h2 id="orcamento-deterministico-de-extracao-por-que-o-hermes-nao-resume-paginas-com-outro-llm" class="scroll-mt-24 group flex items-center justify-between">Orçamento determinístico de extração: por que o Hermes não resume páginas com outro LLM <a href="#orcamento-deterministico-de-extracao-por-que-o-hermes-nao-resume-paginas-com-outro-llm" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Muitos frameworks de agentes passam a página inteira por um modelo secundário para &quot;resumir&quot; o HTML antes de entregar ao agente principal. Esse atalho costuma apagar números de tabelas, preços exatos, datas e cláusulas contratuais.</p>
+<p>O <code>web_extract</code> do Hermes adota um <strong>orçamento determinístico de caracteres</strong> sem sumarização por LLM:[1]</p>
+<table>
+<thead>
+<tr>
+<th>Tamanho da página extraída</th>
+<th>Comportamento do <code>web_extract</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Até 15.000 caracteres</strong> (padrão)</td>
+<td>O Markdown limpo completo é entregue diretamente ao agente.[1]</td>
+</tr>
+<tr>
+<td><strong>Acima de 15.000 caracteres</strong></td>
+<td>Entrega janela <strong>75% início + 25% fim</strong> respeitando quebras de linha, com rodapé <code>[TRUNCATED]</code> apontando o arquivo completo salvo em disco e o comando exato de <code>read_file</code> para paginar o meio.[1]</td>
+</tr>
+<tr>
+<td><strong>Acima de 2.000.000 caracteres</strong></td>
+<td>O arquivo armazenado em disco é limitado a 2 MB.[1]</td>
+</tr>
+</tbody></table>
+<p>Esse teto pode ser ajustado no <code>config.yaml</code> via <code>web.extract_char_limit</code> (entre 2.000 e 500.000) ou por chamada via argumento <code>char_limit</code>, protegido ainda por um timeout configurável (<code>web.extract_timeout: 120</code> segundos) para evitar que um site lento trave toda a execução.[1] Já para páginas altamente dependentes de JavaScript em que o Markdown vier vazio, o fluxo recomendado é acionar <code>browser_exec</code> via CDP sobre o DOM renderizado.[1]</p>
+<hr>
+<h2 id="cache-compartilhado-e-coalescencia-de-subagentes" class="scroll-mt-24 group flex items-center justify-between">Cache compartilhado e coalescência de subagentes <a href="#cache-compartilhado-e-coalescencia-de-subagentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Em operações multi-agente (como uma <em>Fábrica de Swarm</em> com cinco subagentes pesquisando o mesmo concorrente ou um cron job verificando fontes repetidas), o Hermes evita pagar duas vezes pela mesma informação:[1]</p>
+<ul>
+<li><strong><code>web_search</code> em memória:</strong> buscas equivalentes (ignorando maiúsculas e espaços extras) são reutilizadas no processo, com agrupamento de limites (<code>10</code>, <code>20</code>, <code>50</code>, <code>100</code>) para que pedidos como <code>limit=5</code> e <code>limit=8</code> compartilhem o mesmo cache.[1]</li>
+<li><strong>Coalescência simultânea:</strong> se vários subagentes dispararem exatamente a mesma pesquisa no mesmo instante, apenas uma requisição vai ao provedor e todos compartilham o retorno.[1]</li>
+<li><strong><code>web_extract</code> em disco (<code>~/.hermes/cache/web/</code>):</strong> o texto extraído fica disponível entre CLI, Gateway, Cron e subagentes dentro da janela configurável (<code>web.cache_ttl_minutes: 20</code>, de 1 a 1.440 minutos).[1]</li>
+<li><strong>Exceções inteligentes:</strong> endereços locais ou privados (<code>localhost</code>, <code>127.0.0.1</code>, <code>*.local</code>, <code>192.168.*</code>, <code>10.*</code>, <code>172.16-31.*</code>), URLs bloqueadas por <code>security.website_blocklist</code>, falhas e domínios listados em <code>web.cache_exempt_hosts</code> <strong>nunca</strong> são servidos do cache.[1]</li>
+</ul>
+<hr>
+<h2 id="extensibilidade-para-intranets-e-fontes-proprietarias" class="scroll-mt-24 group flex items-center justify-between">Extensibilidade para intranets e fontes proprietárias <a href="#extensibilidade-para-intranets-e-fontes-proprietarias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Para empresas que precisam conectar o agente a um portal interno, repositório documental privado ou buscador comercial customizado, todos os provedores nativos do Hermes seguem a mesma arquitetura de plugins em <code>plugins/web/&lt;nome&gt;/</code>.[2] Ao estender a classe abstrata <code>WebSearchProvider</code> (<code>name</code>, <code>is_available()</code>, <code>supports_search()</code>, <code>supports_extract()</code>, <code>search()</code> e <code>extract()</code>, inclusive de forma assíncrona com <code>async def</code>), o novo conector aparece automaticamente no menu <code>hermes tools</code> com o mesmo contrato de resposta e cache.[2]</p>
+<hr>
+<h2 id="da-teoria-a-operacao-previsivel" class="scroll-mt-24 group flex items-center justify-between">Da teoria à operação previsível <a href="#da-teoria-a-operacao-previsivel" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Combinar <strong>SearXNG em Docker</strong> para busca ilimitada com <strong>extração determinística</strong>, <strong>cache compartilhado</strong> e <strong>anel de contingência <em>keyless</em></strong> transforma pesquisa web de custo variável e frágil em infraestrutura estável para inteligência de mercado, compras e acompanhamento regulatório.[1][2]</p>
+<p>Se você quer estruturar agentes de IA operando 24/7 em VPS com arquitetura profissional, controle de custos e casos reais de negócio, conheça a comunidade <strong>Inteligência Agêntica</strong> em <a href="https://inteligenciaagentica.com.br">inteligenciaagentica.com.br</a>.</p>
+<h2 id="sources" class="scroll-mt-24 group flex items-center justify-between">Sources <a href="#sources" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>[1] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/web-search">https://hermes-agent.nousresearch.com/docs/user-guide/features/web-search</a> — Web Search &amp; Extract | Hermes Agent<br>[2] <a href="https://hermes-agent.nousresearch.com/docs/developer-guide/web-search-provider-plugin">https://hermes-agent.nousresearch.com/docs/developer-guide/web-search-provider-plugin</a> — Building a Web Search Provider Plugin | Hermes Agent<br>[3] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/tools">https://hermes-agent.nousresearch.com/docs/user-guide/features/tools</a> — Tools &amp; Toolsets | Hermes Agent</p>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/web-search-searxng-inteligencia-competitiva-custo-zero-hermes.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Por Que Seu Agente de IA Fica Mais Burro? Compressão de Contexto, Snapshot Congelado e Prompt Caching no Hermes Agent]]></title>
