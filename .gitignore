@@ -5,3 +5,7 @@ Thumbs.db
 node_modules/
 dist/
 .hermes/
+
+# Artefatos de cache do Node/Temp (não versionar)
+%USERP~1/
+node-compile-cache/
