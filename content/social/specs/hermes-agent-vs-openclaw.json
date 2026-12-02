@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-openclaw",
+  "competitor": "OpenClaw",
+  "kicker": "OPENCLAW VS. HERMES AGENT",
+  "title1": "Migrar,",
+  "title2": "ficar ou os dois?",
+  "subtitle": "A pergunta não é qual é melhor. É quanto custa reconstruir o que você já tem funcionando.",
+  "points_kicker": "o que muda de verdade",
+  "points": [
+    { "h": "Um nasce na mensageria", "p": "Agente que vive no chat, com gateway maduro e ecossistema de plugins. Conversa é o centro." },
+    { "h": "O outro nasce na operação", "p": "Cron, webhooks, subagentes, memória em arquivo e execução no servidor. A tarefa é o centro." },
+    { "h": "Migrar é projeto, não clique", "p": "Prompts, integrações, histórico e rotinas precisam ser reconstruídos e testados. Sem plano, vira dois sistemas quebrados." }
+  ],
+  "table_kicker": "antes de decidir",
+  "table_headline": "O que pesa na balança de uma migração",
+  "rows": [
+    ["Setup de mensageria maduro", "Canais + cron + webhooks no mesmo runtime"],
+    ["Ecossistema de plugins", "Habilidades em arquivo, versionáveis"],
+    ["Você já tem rotinas rodando", "Rotinas precisam ser reescritas e testadas"],
+    ["Curva de operação menor", "Curva maior, teto de automação também"],
+    ["Sem custo de migração", "Custo real: dias de trabalho e regressões"]
+  ],
+  "honesty_headline": "Ficar no OpenClaw pode ser a decisão certa.",
+  "honesty_text": "Se o seu uso é atendimento por mensagem, com plugins prontos e equipe acostumada, migrar só para ganhar recursos que você não vai usar é trocar estabilidade por entusiasmo. Migração se justifica por dor concreta, não por curiosidade.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Biblioteca de automações prontas",
+    "Suporte de quem já migrou sem quebrar"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#OpenClaw", "#Automacao", "#IAparaNegocios", "#DevOps"],
+  "ig_hook": "Todo mundo pergunta qual agente é melhor. Quase ninguém pergunta quanto custa migrar o que já funciona.",
+  "ig_body": "OpenClaw nasceu na mensageria: gateway maduro, plugins, conversa no centro. Hermes Agent nasceu na operação: cron, webhooks, subagentes, memória em arquivo.\n\nMigrar significa reconstruir prompts, integrações, histórico e rotinas — e testar tudo de novo. No artigo eu montei o checklist que eu usaria antes de decidir, incluindo os casos em que ficar no OpenClaw é a resposta certa.",
+  "x_post": "Migrar de agente não é clicar em \"import\".\n\nÉ reconstruir prompts, integrações, histórico e rotinas — e testar tudo de novo.\n\nChecklist honesto de migração (e quando ficar onde você está é a decisão certa):\ninteligenciaagentica.com.br"
+}

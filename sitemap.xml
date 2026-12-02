@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://inteligenciaagentica.com.br/</loc>
-    <lastmod>2026-12-01T15:07:45+00:00</lastmod>
+    <lastmod>2026-12-01T23:37:27+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -51,6 +51,78 @@
   <url>
     <loc>https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/</loc>
     <lastmod>2026-09-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-autogpt-autonomia-real/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-chatgpt-chatbot-ou-agente-autonomo/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-claude-chatbot-ou-agente/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-claude-code-sessao-ou-operacao/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-cursor-editor-ou-agente/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-devin-agente-de-codigo/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-gemini-ecossistema-ou-soberania/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-github-copilot-autocomplete-ou-operacao/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-gpt-4-modelo-ou-agente/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openclaw-migrar-ou-ficar/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-perplexity-buscar-ou-executar/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-agent-vs-windsurf-ide-ou-agente/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -434,7 +506,7 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/automacao/</loc>
-    <lastmod>2026-11-28</lastmod>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -447,6 +519,84 @@
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/produtividade/</loc>
     <lastmod>2026-11-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/comparativo/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/infraestrutura/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/mcp/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/claude-code/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/coding-agents/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/operacao/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/cursor/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/agentes-de-codigo/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/desenvolvimento/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/custo/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/google-workspace/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/privacidade/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/openclaw/</loc>
+    <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -477,12 +627,6 @@
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/webhooks/</loc>
     <lastmod>2026-11-28</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/mcp/</loc>
-    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -523,12 +667,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://inteligenciaagentica.com.br/tags/infraestrutura/</loc>
-    <lastmod>2026-11-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://inteligenciaagentica.com.br/tags/telegram/</loc>
     <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -554,12 +692,6 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/fabrica-de-software/</loc>
-    <lastmod>2026-11-16</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/privacidade/</loc>
     <lastmod>2026-11-16</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

@@ -9,3 +9,7 @@ dist/
 # Artefatos de cache do Node/Temp (não versionar)
 %USERP~1/
 node-compile-cache/
+
+# Artefatos de geração de capas/carrosséis
+__pycache__/
+cover_status.json

@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-gpt4",
+  "competitor": "GPT-4",
+  "kicker": "HERMES AGENT VS. GPT-4",
+  "title1": "Modelo",
+  "title2": "ou agente?",
+  "subtitle": "Comparar os dois é comparar uma furadeira com a equipe que executa a obra.",
+  "points_kicker": "o que falta no modelo",
+  "points": [
+    { "h": "API não tem memória", "p": "Cada chamada começa do zero. Quem quer continuidade precisa construir a camada — e mantê-la." },
+    { "h": "Loop de ferramentas é seu", "p": "Definir schema, executar, tratar erro, repetir e controlar contexto: semanas de trabalho antes do primeiro uso real." },
+    { "h": "Custo escala rápido", "p": "Uma tarefa com 10 passos pode consumir dezenas de milhares de tokens. Em volume, a conta aparece." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "O cérebro e o corpo",
+  "rows": [
+    ["Responde a um prompt", "Executa tarefa multi-etapa"],
+    ["Stateless por padrão", "Memória em camadas acoplada"],
+    ["Tool calling por sua conta", "Ferramentas prontas com gate"],
+    ["Custo por token chamado", "Custo por tarefa executada"],
+    ["Você é o agente", "O sistema é o agente"]
+  ],
+  "honesty_headline": "Como modelo, o GPT-4 é excelente.",
+  "honesty_text": "Para raciocínio, código e escrita, é um dos melhores modelos disponíveis. A crítica não é à qualidade dele: é ao mal-entendido de achar que uma API de modelo já é um funcionário digital.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para montar a camada"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#GPT4", "#EngenhariaDeIA", "#Automacao", "#IAparaNegocios"],
+  "ig_hook": "GPT-4 é a furadeira. Comparar com um agente é comparar com a equipe que executa a obra.",
+  "ig_body": "Modelo responde a um prompt. Agente planeja, executa em etapas, usa ferramentas, lembra e entrega.\n\nA diferença não é de inteligência — é de corpo. E construir esse corpo por conta própria (memória, tool calling, retry, contexto) custa semanas.\n\nNo artigo: o que precisa existir antes de chamar um modelo de funcionário digital.",
+  "x_post": "GPT-4 é a furadeira.\n\nComparar com um agente é comparar com a equipe que executa a obra.\n\nModelo responde a um prompt. Agente planeja, executa, lembra e entrega. E o corpo — memória, ferramentas, retry — custa semanas para construir.\n\ninteligenciaagentica.com.br"
+}

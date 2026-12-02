@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-windsurf",
+  "competitor": "Windsurf",
+  "kicker": "HERMES AGENT VS. WINDSURF",
+  "title1": "IDE com IA",
+  "title2": "ou agente fora?",
+  "subtitle": "Um melhora onde você escreve. O outro age onde o código precisa rodar.",
+  "points_kicker": "a fronteira prática",
+  "points": [
+    { "h": "Fluxo de escrita", "p": "IDE com IA ganha em refatoração guiada, contexto visual e velocidade de edição no dia a dia." },
+    { "h": "Fluxo de operação", "p": "Deploy, monitoramento, backup e atendimento não acontecem numa janela de editor." },
+    { "h": "Gatilho diferente", "p": "Um espera você abrir o projeto. O outro aceita horário, evento ou mensagem como início." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Onde cada um é a ferramenta certa",
+  "rows": [
+    ["Edição guiada no editor", "Execução no servidor"],
+    ["Contexto visual do projeto", "Contexto de infraestrutura"],
+    ["Assinatura por assento", "Token por tarefa"],
+    ["Fecha com a janela", "Roda sem janela aberta"],
+    ["Ótimo para refatorar", "Ótimo para operar"]
+  ],
+  "honesty_headline": "Para escrever e refatorar, a IDE ganha.",
+  "honesty_text": "Nenhum agente de servidor entrega a experiência de editar código com sugestão e contexto visual lado a lado. Trocar isso por terminal é perder velocidade — e ninguém deveria fazer por moda.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para o lado de fora do editor"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#Windsurf", "#DesenvolvimentoDeSoftware", "#Automacao", "#DevOps"],
+  "ig_hook": "A IDE com IA melhorou onde você escreve. Não mudou nada onde o código precisa rodar.",
+  "ig_body": "Windsurf é excelente em edição guiada, refatoração e contexto visual do projeto.\n\nO que ele não faz: acordar sozinho, checar produção, rodar backup verificado, avisar o cliente. Isso é runtime, não editor.\n\nNo artigo: a comparação de custo e o arranjo que a maioria dos devs acaba usando.",
+  "x_post": "A IDE com IA melhorou onde você escreve.\n\nNão mudou nada onde o código precisa rodar: deploy, monitor, backup, aviso.\n\nEditor e agente resolvem camadas diferentes. Comparativo com custo dos dois:\ninteligenciaagentica.com.br"
+}

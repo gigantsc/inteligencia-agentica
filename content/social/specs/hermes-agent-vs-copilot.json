@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-copilot",
+  "competitor": "GitHub Copilot",
+  "kicker": "HERMES AGENT VS. COPILOT",
+  "title1": "Autocomplete",
+  "title2": "ou operação?",
+  "subtitle": "Sugerir a próxima linha e cuidar do pipeline inteiro são trabalhos diferentes.",
+  "points_kicker": "o recorte certo",
+  "points": [
+    { "h": "No gesto de escrever", "p": "Copilot entrega a próxima linha, o teste e a função. Milhões de devs usam por um motivo: funciona." },
+    { "h": "Fora do editor", "p": "Rodar CI, revisar PR, fazer deploy e avisar o time não cabe numa sugestão inline." },
+    { "h": "Memória da stack", "p": "Convenções, comandos e armadilhas do projeto podem virar procedimento reutilizável, não sugestão isolada." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Duas camadas do mesmo fluxo",
+  "rows": [
+    ["Sugestão em linha no editor", "Execução fora do editor"],
+    ["Contexto do arquivo aberto", "Contexto do servidor e do histórico"],
+    ["Custo fixo por assento", "Custo variável por tarefa"],
+    ["Ótimo em digitação", "Ótimo em operação e rotina"],
+    ["Não roda sozinho", "Cron, webhook e gateways"]
+  ],
+  "honesty_headline": "Em sugestão de código, o Copilot é referência.",
+  "honesty_text": "Latência baixa, integração profunda no editor e adoção massiva fazem dele o padrão do mercado. Nenhum agente de servidor substitui a fluidez de escrever com sugestão ao lado — e não deveria tentar.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para o pipeline inteiro"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#GitHubCopilot", "#DesenvolvimentoDeSoftware", "#Automacao", "#DevOps"],
+  "ig_hook": "Autocomplete resolve a próxima linha. Quem resolve o pipeline inteiro às 3 da manhã?",
+  "ig_body": "Copilot é referência em sugestão de código: rápido, integrado, no lugar certo.\n\nO pipeline — CI, revisão, deploy, aviso ao time — acontece fora do editor e sem ninguém digitando. É outra camada, com outro gatilho.\n\nNo artigo: o recorte honesto de onde cada um ganha e por que a maioria dos times usa os dois.",
+  "x_post": "Autocomplete resolve a próxima linha.\n\nQuem resolve o pipeline às 3 da manhã, sem ninguém digitando?\n\nSão camadas diferentes do mesmo fluxo — e a maioria dos times usa as duas. Comparativo honesto:\ninteligenciaagentica.com.br"
+}

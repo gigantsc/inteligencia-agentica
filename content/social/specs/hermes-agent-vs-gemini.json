@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-gemini",
+  "competitor": "Gemini",
+  "kicker": "HERMES AGENT VS. GEMINI",
+  "title1": "Ecossistema",
+  "title2": "ou soberania?",
+  "subtitle": "Integração nativa com Workspace é vantagem real. Onde os dados ficam também é.",
+  "points_kicker": "o trade-off honesto",
+  "points": [
+    { "h": "Dentro do Google, nada compete", "p": "Docs, Gmail, Sheets, Search e YouTube com IA nativa. Se sua vida roda no Workspace, isso vale muito." },
+    { "h": "Fora dele, o agente manda", "p": "Servidor, banco, ERP, deploy e rotina agendada não existem no ecossistema de produtividade." },
+    { "h": "A pergunta é o perímetro", "p": "O que pode sair da sua máquina e o que não pode define qual ferramenta usa em cada tarefa." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Ecossistema de produtividade vs operação própria",
+  "rows": [
+    ["Integração nativa com Workspace", "Terminal, arquivos, SSH e banco"],
+    ["Multimodal de origem", "Visão e áudio via ferramentas"],
+    ["Tier gratuito generoso", "Software grátis, token pago"],
+    ["Processa tudo nos servidores Google", "Dados ficam na sua máquina"],
+    ["Responde quando você pede", "Cron, webhook e 24/7"]
+  ],
+  "honesty_headline": "Para o Workspace, o Gemini é insubstituível.",
+  "honesty_text": "Resumir um e-mail, ajustar uma planilha e revisar um documento sem sair do app é vantagem que nenhum agente externo replica. Quem ignora isso está comparando ferramentas por vaidade, não por utilidade.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para separar o que pode sair"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#Gemini", "#PrivacidadeDeDados", "#Automacao", "#IAparaNegocios"],
+  "ig_hook": "Integração nativa com Workspace é vantagem real. Onde os seus dados ficam também é.",
+  "ig_body": "Gemini está dentro do Docs, Gmail, Sheets, Search e YouTube. Para produtividade, isso é imbatível.\n\nAgente roda no seu servidor, fala com banco, ERP e terminal, e executa em horário agendado. Perímetros diferentes.\n\nNo artigo: a comparação de custo, o teste de privacidade que eu uso e por que a resposta certa costuma ser dividir por tipo de dado.",
+  "x_post": "Integração nativa com Workspace é vantagem real do Gemini.\n\nOnde os seus dados ficam também é — e essa parte quase nunca entra no comparativo.\n\nPerímetro de dados, custo e automação, lado a lado:\ninteligenciaagentica.com.br"
+}

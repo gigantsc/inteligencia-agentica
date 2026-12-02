@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-claude",
+  "competitor": "Claude",
+  "kicker": "HERMES AGENT VS. CLAUDE",
+  "title1": "Brilhante",
+  "title2": "mas reinicia?",
+  "subtitle": "O melhor raciocínio do mercado não resolve o problema de explicar tudo de novo amanhã.",
+  "points_kicker": "onde dói a memória",
+  "points": [
+    { "h": "Raciocínio é do Claude", "p": "Em análise, escrita e código complexo, o modelo da Anthropic está entre os melhores. Isso não está em discussão." },
+    { "h": "Continuidade é do agente", "p": "Memória em arquivo, histórico pesquisável e habilidade reaproveitável sobrevivem ao fim da conversa." },
+    { "h": "Não é ou/ou", "p": "Você pode rodar Claude como cérebro dentro do agente: o raciocínio dele, a memória e a agenda do outro." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "O que cada arquitetura guarda",
+  "rows": [
+    ["Sessão e projetos, com limites", "Memória em arquivo, curada"],
+    ["Nada aprendido do seu uso", "Habilidades que reaproveitam processo"],
+    ["Só responde quando você abre", "Cron, webhook e gateways"],
+    ["Melhor raciocínio puro", "Depende do modelo escolhido"],
+    ["Zero setup, ótima interface", "Exige servidor e operação"]
+  ],
+  "honesty_headline": "Em raciocínio puro, o Claude lidera.",
+  "honesty_text": "Para uma análise difícil, um texto delicado ou um código intrincado, a qualidade do modelo decide mais que a arquitetura. Um agente mal configurado com modelo mediano não vence o melhor modelo numa pergunta complexa.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para montar sua memória"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#Claude", "#MemoriaDeIA", "#Automacao", "#IAparaNegocios"],
+  "ig_hook": "Seu assistente é brilhante por alguns minutos. Depois o relógio cognitivo zera.",
+  "ig_body": "Não é falha do modelo. É arquitetura: conversa termina, contexto vai junto.\n\nAgente guarda memória em arquivo, histórico pesquisável e habilidades que sobrevivem ao fim da sessão. E o melhor: dá para usar o Claude como cérebro dentro dele — raciocínio de um, continuidade do outro.\n\nNo artigo: a comparação completa e o roteiro para não perder o que você já configurou.",
+  "x_post": "O melhor raciocínio do mercado não resolve o problema de explicar tudo de novo amanhã.\n\nMemória de sessão vs memória durável é diferença de arquitetura, não de inteligência.\n\nE dá para ter os dois: Claude como cérebro, agente como corpo.\ninteligenciaagentica.com.br"
+}

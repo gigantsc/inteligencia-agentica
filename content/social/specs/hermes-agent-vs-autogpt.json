@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-autogpt",
+  "competitor": "AutoGPT",
+  "kicker": "HERMES AGENT VS. AUTOGPT",
+  "title1": "Autonomia",
+  "title2": "ou loop infinito?",
+  "subtitle": "Agente que não sabe quando parar não é autonomia. É conta de token crescendo.",
+  "points_kicker": "por que o loop falha",
+  "points": [
+    { "h": "Sem critério de parada", "p": "O agente persegue o objetivo indefinidamente, gasta token e entrega um relatório que ninguém pediu." },
+    { "h": "Sem memória durável", "p": "Terminou a execução, o aprendizado vai embora. Na próxima vez, começa do zero outra vez." },
+    { "h": "Sem verificação", "p": "Autonomia útil exige checar o resultado — rodar o teste, ler o output, confirmar antes de dizer pronto." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Autonomia que entrega vs autonomia que gira",
+  "rows": [
+    ["Loop aberto por objetivo", "Tarefa com critério de conclusão"],
+    ["Estado descartado ao final", "Memória e habilidades persistentes"],
+    ["Sem confirmação de ações", "Gate humano para ação destrutiva"],
+    ["Custo imprevisível", "Custo medido por execução"],
+    ["Ótimo para experimentar", "Feito para rodar em produção"]
+  ],
+  "honesty_headline": "O AutoGPT abriu o caminho — e isso vale.",
+  "honesty_text": "Para pesquisa aberta, protótipo de ideia e exploração sem dono, o loop livre ainda é útil e barato de tentar. O problema aparece quando alguém tenta colocar isso em produção sem verificação, sem teto de custo e sem trilha de auditoria.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para sair do protótipo"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#AutoGPT", "#Automacao", "#IAparaNegocios", "#EngenhariaDeIA"],
+  "ig_hook": "Autonomia sem critério de parada não é inteligência. É fatura de token.",
+  "ig_body": "O AutoGPT provou que um modelo pode agir em loop. O problema é o que falta nesse loop: critério de conclusão, memória que sobrevive à execução e verificação do resultado.\n\nSem essas três coisas, o agente gira, gasta e entrega um relatório que ninguém pediu. No artigo eu mostro quando o loop livre ainda faz sentido e o que precisa existir para ele virar operação.",
+  "x_post": "Autonomia sem critério de parada não é inteligência.\n\nÉ loop infinito pagando token.\n\nO que separa um agente de produção de uma demo bonita: memória durável, verificação do resultado e gate humano antes de ação destrutiva.\n\ninteligenciaagentica.com.br"
+}

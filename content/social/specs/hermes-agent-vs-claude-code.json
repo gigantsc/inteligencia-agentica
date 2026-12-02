@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-claude-code",
+  "competitor": "Claude Code",
+  "kicker": "HERMES AGENT VS. CLAUDE CODE",
+  "title1": "Sessão",
+  "title2": "ou operação?",
+  "subtitle": "Excelente quando você está no terminal. O que acontece quando você sai dele?",
+  "points_kicker": "a diferença de continuidade",
+  "points": [
+    { "h": "Código profundo é dele", "p": "Leitura de codebase grande, refatoração coerente e multi-arquivo: hoje é a melhor experiência disponível." },
+    { "h": "Continuidade é do agente", "p": "Memória, cron, gateways e webhooks mantêm o trabalho vivo depois que a sessão de terminal fecha." },
+    { "h": "Revisão não é detalhe", "p": "Trabalho que continua exige portão de qualidade: teste, diff revisado e rastro do que foi feito." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Duas formas de trabalhar com o mesmo modelo",
+  "rows": [
+    ["Sessão de terminal conduzida", "Runtime que roda sem sessão"],
+    ["Melhor leitura de codebase", "Memória e histórico entre projetos"],
+    ["Assinatura por plano", "Multi-provedor, inclusive local"],
+    ["Foco em código", "Código + operação + atendimento"],
+    ["Você inicia cada tarefa", "Cron e webhook iniciam também"]
+  ],
+  "honesty_headline": "Em coding, o Claude Code está na frente.",
+  "honesty_text": "Coerência em refatoração grande e entendimento de repositório complexo são vantagem concreta. Quem precisa resolver um problema de código agora, num projeto grande, ganha tempo indo direto nele.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte para a parte que continua"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#ClaudeCode", "#EngenhariaDeSoftware", "#Automacao", "#DevOps"],
+  "ig_hook": "Claude Code é excelente — enquanto a sessão de terminal está aberta.",
+  "ig_body": "Leitura de codebase grande, refatoração coerente, contexto profundo: é o melhor do mercado nisso.\n\nO que fica de fora: rodar de madrugada, checar produção, responder no Telegram, manter memória entre projetos. É continuidade, não inteligência.\n\nNo artigo: onde cada um ganha e como combinar os dois sem duplicar custo.",
+  "x_post": "Claude Code é excelente enquanto a sessão de terminal está aberta.\n\nDepois dela: quem roda o deploy de madrugada, guarda a memória do projeto e te avisa no Telegram?\n\nSessão vs operação — comparativo honesto:\ninteligenciaagentica.com.br"
+}

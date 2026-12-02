@@ -441,6 +441,19 @@ TARGETS = {
         "title2": "Proativos Orientados a Eventos",
         "subtitle": "Arquitetura EDA com agentes que reagem automaticamente a mudanças",
     },
+    "vs-chatgpt": {
+        "file": "hermes-agent-vs-chatgpt-chatbot-ou-agente-autonomo.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical Greco-Roman white marble bust of Hermes with winged helmet on the left, "
+            "radiating electric cyan (#00E5FF) neural filaments across a dark obsidian void toward "
+            "a floating translucent glass chat pane on the right, whose luminous bubbles fade and "
+            "dissolve into emptiness, symbolizing a stateless chatbot opposed to a persistent agent."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  COMPARATIVO",
+        "title1": "Hermes Agent vs. ChatGPT:",
+        "title2": "Chatbot ou Agente 24/7?",
+        "subtitle": "Memória, ferramentas reais e o custo de cada caminho",
+    },
     "bi-conversacional": {
         "file": "bi-conversacional-analise-financeira-agentes-ia.jpg",
         "prompt": ESTILO_BASE + (

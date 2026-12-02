@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-cursor",
+  "competitor": "Cursor",
+  "kicker": "HERMES AGENT VS. CURSOR",
+  "title1": "Editor",
+  "title2": "ou agente 24/7?",
+  "subtitle": "Um ajuda enquanto você digita. O outro continua quando você fecha o notebook.",
+  "points_kicker": "a fronteira",
+  "points": [
+    { "h": "Contexto de código", "p": "Cursor entende o arquivo aberto, o repositório e a intenção imediata. É imbatível no gesto de escrever." },
+    { "h": "Contexto de operação", "p": "O agente entende servidor, deploy, agenda, cliente e histórico. Isso não cabe na aba de um editor." },
+    { "h": "O gatilho é o que muda", "p": "Editor espera você. Agente aceita cron, webhook e mensagem como ponto de partida." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Dois centros de gravidade diferentes",
+  "rows": [
+    ["Começa com você digitando", "Começa com tempo, evento ou mensagem"],
+    ["Vê o repositório", "Vê o servidor, o banco e a fila"],
+    ["Assinatura previsível", "Token variável por tarefa"],
+    ["Refatoração guiada é forte", "Operação contínua é o ponto"],
+    ["Fecha quando você fecha", "Roda sem interface aberta"]
+  ],
+  "honesty_headline": "Para escrever código, o Cursor ganha.",
+  "honesty_text": "Autocomplete de alto nível, edição multi-arquivo e feedback visual imediato fazem dele a melhor bancada para programar. Quem troca o editor por terminal só para \"usar agente\" perde velocidade e ganha atrito.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte de quem usa os dois"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#Cursor", "#DesenvolvimentoDeSoftware", "#Automacao", "#DevOps"],
+  "ig_hook": "Seu editor de IA é excelente — enquanto você está lá, digitando.",
+  "ig_body": "Cursor é a melhor bancada para escrever código: contexto do repositório, edição multi-arquivo, feedback na hora.\n\nO que ele não faz é acordar às 6h, checar o servidor, resumir o PR e te mandar no Telegram. Isso é outro centro de gravidade: o gatilho deixa de ser você.\n\nNo artigo: onde cada um ganha e por que a maioria dos times usa os dois.",
+  "x_post": "Seu editor de IA é excelente — enquanto você está lá, digitando.\n\nQuem checa o servidor às 6h, resume o PR e te manda no Telegram? Outro tipo de agente: o que aceita cron como gatilho.\n\nEditor vs agente 24/7, sem torcida:\ninteligenciaagentica.com.br"
+}

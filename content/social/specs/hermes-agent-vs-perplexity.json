@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-perplexity",
+  "competitor": "Perplexity",
+  "kicker": "HERMES AGENT VS. PERPLEXITY",
+  "title1": "Buscar",
+  "title2": "ou executar?",
+  "subtitle": "Saber não é o mesmo que fazer. Entre a resposta e o resultado existe trabalho.",
+  "points_kicker": "a diferença de categoria",
+  "points": [
+    { "h": "Fonte visível é vantagem", "p": "Perplexity entrega resposta citada em tempo real. Para fato pontual, é mais rápido e mais confiável." },
+    { "h": "Ação é outra camada", "p": "Compilar, comparar com o histórico, salvar arquivo, abrir issue e avisar no Telegram não é busca." },
+    { "h": "Pesquisa com memória", "p": "Acompanhar um tema por meses exige lembrar o que já foi encontrado. Busca avulsa recomeça sempre." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Informação e ação são ferramentas diferentes",
+  "rows": [
+    ["Resposta citada em tempo real", "Executa e entrega artefato"],
+    ["Sem memória entre consultas", "Histórico e preferências acumulados"],
+    ["Uma pergunta por vez", "Pesquisa agendada sem você pedir"],
+    ["Interface limpa e rápida", "Terminal, arquivos, mensageria"],
+    ["Melhor para fato pontual", "Melhor para fluxo multi-etapa"]
+  ],
+  "honesty_headline": "Para checar um fato agora, o Perplexity é melhor.",
+  "honesty_text": "Fonte visível, resposta curta e velocidade não se replicam com um agente genérico. Em jornalismo, pesquisa acadêmica e verificação rápida, a citação é o produto — e ali ele ganha com folga.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Rotinas de pesquisa prontas",
+    "Suporte para montar a sua"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#Perplexity", "#PesquisaComIA", "#Automacao", "#IAparaNegocios"],
+  "ig_hook": "A resposta com fonte é o começo do trabalho. Não o fim.",
+  "ig_body": "Perplexity resolve \"o que é/qual é\" com citação e velocidade. É a melhor ferramenta de busca com IA.\n\nO que ele não faz: compilar isso num documento, comparar com o que você já pesquisou, salvar no lugar certo e te avisar no Telegram toda segunda.\n\nNo artigo: onde cada um ganha e como montar pesquisa agendada com memória.",
+  "x_post": "A resposta com fonte é o começo do trabalho, não o fim.\n\nDepois dela vem: compilar, comparar com o histórico, salvar, avisar. Isso é camada de ação, não de busca.\n\nBuscar vs executar, com honestidade:\ninteligenciaagentica.com.br"
+}

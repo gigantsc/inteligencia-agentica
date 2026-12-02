@@ -1,0 +1,34 @@
+{
+  "slug": "hermes-agent-vs-devin",
+  "competitor": "Devin",
+  "kicker": "HERMES AGENT VS. DEVIN",
+  "title1": "Quem entrega",
+  "title2": "código de verdade?",
+  "subtitle": "Sandbox remoto cobrado por uso vs runtime na sua máquina. A conta muda mais que o preço.",
+  "points_kicker": "onde a diferença aparece",
+  "points": [
+    { "h": "Ambiente limpo, dono outro", "p": "Devin trabalha numa VM do fornecedor. Zero setup, mas o ambiente não é seu e o acesso é por contrato." },
+    { "h": "Máquina própria, trabalho seu", "p": "No modelo local você provisiona, instala e mantém — e ganha teto de custo e acesso total ao sistema real." },
+    { "h": "Tarefa mal definida custa caro", "p": "Cobrança por tempo de agente transforma ambiguidade em fatura. Definir escopo vira disciplina financeira." }
+  ],
+  "table_kicker": "lado a lado",
+  "table_headline": "Onde o código roda e quem responde por ele",
+  "rows": [
+    ["VM gerenciada pelo fornecedor", "Sua VPS, container ou máquina"],
+    ["Cobrança por uso do agente", "Custo variável de token"],
+    ["Revisão por pull request", "PR, CI, deploy e monitoramento"],
+    ["Foco em tarefa de código", "Código + operação + atendimento"],
+    ["Zero manutenção de ambiente", "Você opera o ambiente"]
+  ],
+  "honesty_headline": "Para código isolado, o Devin resolve.",
+  "honesty_text": "Se a demanda é tarefa de engenharia bem delimitada, sem operação envolvida, e você não quer manter infraestrutura, um agente remoto especializado entrega com menos atrito. O custo alto compra conveniência — e conveniência tem valor real.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Automações prontas para copiar",
+    "Suporte de quem opera 24/7"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#Devin", "#EngenhariaDeSoftware", "#IAparaNegocios", "#DevOps"],
+  "ig_hook": "Agente de código remoto não é caro só pelo preço. É caro porque a ambiguidade da tarefa vira fatura.",
+  "ig_body": "Devin roda numa VM do fornecedor e cobra por uso. Hermes Agent roda na sua máquina e cobra token.\n\nO primeiro poupa manutenção e cobra conveniência. O segundo exige operação e entrega teto de custo, acesso ao sistema real e continuidade fora do código.\n\nNo artigo: a tabela de custo dos dois modelos e o critério que eu uso para escolher.",
+  "x_post": "Agente de código remoto não é caro só pelo preço. É caro porque tarefa mal definida vira fatura.\n\nSandbox gerenciado compra conveniência. Runtime próprio compra teto de custo e acesso real.\n\nComparativo com a conta dos dois modelos:\ninteligenciaagentica.com.br"
+}

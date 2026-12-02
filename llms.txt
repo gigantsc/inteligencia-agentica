@@ -21,6 +21,78 @@
 - **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
 - **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/
 
+### [Hermes Agent vs AutoGPT: Autonomia de Verdade ou Loop Infinito?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-autogpt-autonomia-real/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, AutoGPT, Agentes Autônomos, Automação, Custo de Tokens, Infraestrutura
+- **Resumo:** O AutoGPT de 2023 ficou famoso por girar em círculos caros. O de hoje é um construtor visual de fluxos. Comparamos os dois modelos — loop puro e agente com estado durável — e mostramos por que autonomia sem critério de parada, verificação e memória é apenas desperdício automatizado.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-autogpt-autonomia-real/
+
+### [Hermes Agent vs ChatGPT: Chatbot ou Agente Autônomo? A Comparação Honesta](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-chatgpt-chatbot-ou-agente-autonomo/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, ChatGPT, Agentes de IA, Automação, Infraestrutura, Negócios
+- **Resumo:** ChatGPT responde quando você abre a aba. Um agente autônomo executa quando você fecha o notebook. Comparamos memória, ferramentas, automação agendada, canais de mensageria, custo real e limites dos dois caminhos — sem promessa de mágica e sem vender ilusão de substituição.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-chatgpt-chatbot-ou-agente-autonomo/
+
+### [Hermes Agent vs Claude: Chatbot Brilhante ou Agente que Continua?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-claude-chatbot-ou-agente/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Claude, Agentes de IA, Memória, MCP, Automação, Infraestrutura
+- **Resumo:** O Claude está entre os melhores lugares para pensar junto; o Hermes Agent é onde o trabalho continua depois que você fecha a aba. Comparamos raciocínio, memória, MCP, automação 24/7, privacidade e custo — e explicamos por que a escolha mais comum não é escolher.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-claude-chatbot-ou-agente/
+
+### [Hermes Agent vs Claude Code: Sessão de Terminal ou Operação Contínua?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-claude-code-sessao-ou-operacao/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Claude Code, Coding Agents, Agentes de IA, Operação, Automação
+- **Resumo:** Claude Code é excelente em código profundo dentro de uma sessão. Hermes Agent é a camada que continua operando quando a sessão acaba — memória, cron, gateways, webhooks. Comparamos escopo, qualidade de código, custo e o arranjo em que os dois trabalham juntos.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-claude-code-sessao-ou-operacao/
+
+### [Hermes Agent vs Cursor: Editor Inteligente ou Agente 24/7?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-cursor-editor-ou-agente/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Cursor, Agentes de Código, Desenvolvimento, Automação, Ferramentas
+- **Resumo:** Cursor é o melhor lugar para escrever código com assistência: contexto do repositório, edição multiarquivo e agentes em nuvem. Hermes Agent é um runtime que continua operando quando o editor está fechado. Comparamos escopo, contexto, custo e por que os dois juntos é o arranjo mais comum.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-cursor-editor-ou-agente/
+
+### [Hermes Agent vs Devin: Quem Realmente Entrega Código?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-devin-agente-de-codigo/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Devin, Agentes de Código, Desenvolvimento, Custo, Operação
+- **Resumo:** Devin é um engenheiro de software remoto, em sandbox gerenciado, cobrado por uso. Hermes Agent é um runtime na sua máquina, que também faz deploy, monitoramento e atendimento. Comparamos custo, contexto, revisão por PR e os limites de cada modelo — sem prometer que um substitui o outro.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-devin-agente-de-codigo/
+
+### [Hermes Agent vs Gemini: Ecossistema Google ou Soberania dos Dados?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-gemini-ecossistema-ou-soberania/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Gemini, Google Workspace, Agentes de IA, Privacidade, Automação
+- **Resumo:** O Gemini é a porta de entrada mais natural para quem vive no Workspace; o Hermes Agent é a camada que executa fora dele, com memória própria e escolha de modelo. Comparamos integração, multimodalidade, custo, privacidade e o arranjo em que os dois convivem.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-gemini-ecossistema-ou-soberania/
+
+### [Hermes Agent vs GitHub Copilot: Autocomplete ou Operação?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-github-copilot-autocomplete-ou-operacao/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, GitHub Copilot, Desenvolvimento, CI/CD, Agentes de IA, Custo
+- **Resumo:** O Copilot sugere a próxima linha dentro do editor; o Hermes Agent executa o trabalho que começa depois do commit. Comparamos escopo, PR e CI, memória de convenções, custo por assento vs token e por que a maioria dos times usa os dois.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-github-copilot-autocomplete-ou-operacao/
+
+### [Hermes Agent vs GPT-4: Modelo Bruto ou Agente Pronto?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-gpt-4-modelo-ou-agente/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, GPT-4, API de IA, Agentes de IA, Tool Calling, Custo de IA
+- **Resumo:** GPT-4 é um modelo: recebe contexto e devolve texto. Hermes Agent é a camada que transforma esse texto em ação — ferramentas, memória, agendamento e canais. Comparamos o que cada um entrega, o custo real de construir o loop sozinho e quando a API crua ainda é a escolha certa.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-gpt-4-modelo-ou-agente/
+
+### [OpenClaw ou Hermes Agent: Migrar, Ficar ou Rodar os Dois?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openclaw-migrar-ou-ficar/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, OpenClaw, Agentes de IA, Automação, Mensageria, Infraestrutura
+- **Resumo:** OpenClaw é um gateway que coloca o assistente dentro da sua mensageria. Hermes Agent é um runtime que executa tarefas, rotinas e operações. Comparamos os dois sem caricatura: o que muda na memória, nas habilidades, no custo e — principalmente — o que dói de verdade numa migração.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openclaw-migrar-ou-ficar/
+
+### [Hermes Agent vs Perplexity: Buscar Informação ou Executar Trabalho?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-perplexity-buscar-ou-executar/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Perplexity, Pesquisa com IA, Agentes de IA, Automação, Fontes
+- **Resumo:** O Perplexity responde com fontes; o Hermes Agent age sobre a informação. Comparamos memória de pesquisa, rotinas agendadas, confiabilidade das citações e custo — e mostramos por que os dois resolvem problemas diferentes.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-perplexity-buscar-ou-executar/
+
+### [Hermes Agent vs Windsurf: IDE com IA ou Agente Fora do Editor?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-windsurf-ide-ou-agente/)
+- **Data de Publicação:** 2026-12-01
+- **Tags:** Comparativo, Hermes Agent, Windsurf, IDE com IA, Agentes de IA, Automação, Infraestrutura
+- **Resumo:** Windsurf melhora o que acontece enquanto você escreve código. Hermes Agent executa o que precisa acontecer quando o editor está fechado. Comparamos escopo, memória, automação e custo dos dois caminhos — sem tratar IDE e runtime como a mesma categoria.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-windsurf-ide-ou-agente/
+
 ### [Web Search & Extract no Hermes Agent: Inteligência Competitiva com SearXNG Self-Hosted e Custo Zero de API](https://inteligenciaagentica.com.br/blog/web-search-searxng-inteligencia-competitiva-custo-zero-hermes/)
 - **Data de Publicação:** 2026-12-01
 - **Tags:** Agentes de IA, Hermes Agent, SearXNG, Web Search, Docker, VPS, Negócios

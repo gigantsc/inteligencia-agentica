@@ -1,0 +1,44 @@
+{
+  "slug": "hermes-agent-vs-chatgpt",
+  "competitor": "ChatGPT",
+  "kicker": "HERMES AGENT VS. CHATGPT",
+  "title1": "Chatbot",
+  "title2": "ou agente 24/7?",
+  "subtitle": "A diferença não é o modelo. É quem continua trabalhando quando você fecha o notebook.",
+  "points_kicker": "a pergunta certa",
+  "points": [
+    {
+      "h": "Chatbot responde",
+      "p": "A unidade de trabalho é a conversa. Você abre, pergunta, recebe, fecha. O trabalho para ali."
+    },
+    {
+      "h": "Agente executa",
+      "p": "A unidade de trabalho é a tarefa concluída: memória, ferramentas, agendamento e entrega no seu Telegram."
+    },
+    {
+      "h": "A conta muda de lugar",
+      "p": "Agente gasta mais token por tarefa. Só compensa quando a alternativa é você fazendo o trabalho."
+    }
+  ],
+  "table_kicker": "diferença estrutural",
+  "table_headline": "O que existe de um lado e não existe do outro",
+  "rows": [
+    ["Só responde quando você abre", "Roda em servidor, 24 horas"],
+    ["Memória opcional, sem curadoria", "Memória em arquivo, curada por você"],
+    ["Sandbox isolado", "Terminal, arquivos, SSH e banco"],
+    ["Sem tarefa agendada", "Cron com entrega por mensagem"],
+    ["Um único provedor", "Qualquer modelo, inclusive local"],
+    ["Assinatura por assento", "Licença MIT: zero de software"]
+  ],
+  "honesty_headline": "O ChatGPT ainda ganha — e vai continuar.",
+  "honesty_text": "Zero setup, interface impecável, voz, apps móveis e o modelo mais forte no instante em que sai. Para pergunta pontual e raciocínio isolado, ele é mais rápido e mais barato. Quem diz que um agente substitui isso está vendendo curso, não solução.",
+  "cta_bullets": [
+    "Encontros ao vivo toda semana",
+    "Biblioteca de automações prontas",
+    "Suporte de quem já roda em produção"
+  ],
+  "hashtags": ["#AgentesDeIA", "#InteligenciaAgentica", "#HermesAgent", "#Automacao", "#IAparaNegocios", "#DevOps"],
+  "ig_hook": "Seu ChatGPT esquece tudo quando você fecha a aba. Isso não é defeito — é categoria de produto.",
+  "ig_body": "Chatbot é interface. Agente é camada de execução: roda no seu servidor, mantém memória entre sessões, usa terminal e SSH, agenda rotinas e responde no Telegram sem você pedir.\n\nNo comparativo completo eu mostro a tabela de custo real dos dois caminhos, onde o agente gasta mais, e a seção que quase ninguém escreve: onde o ChatGPT continua ganhando.",
+  "x_post": "Seu ChatGPT esquece tudo quando você fecha a aba.\n\nUm agente não. Ele roda no servidor, guarda memória, usa terminal e agenda rotinas — e te entrega no Telegram.\n\nComparativo honesto, com tabela de custo e onde o chatbot ainda ganha:\ninteligenciaagentica.com.br"
+}
