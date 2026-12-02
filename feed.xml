@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Wed, 02 Dec 2026 02:49:41 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 02 Dec 2026 12:09:36 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,342 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/</guid>
+            <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Edge, Brave, Vivaldi) via extensão MV3 e relay MCP, permitindo que o agente clique, digite, role e leia páginas com suas credenciais — enquanto você assiste e pode parar tudo a qualquer momento.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> O hermes-tabs é uma extensão MV3 para Chromium (Chrome, Edge, Brave, Vivaldi) desenvolvida pela comunidade, conectada ao Hermes Agent via relay MCP. Permite que o agente opere abas do seu navegador real — com seus logins, cookies e sessões — visivelmente, sob aprovação por site e com botão de Stop. É a camada de &quot;computer use&quot; definitiva para sites sem API ou atrás de login, sem precisar entregar credenciais ao LLM.</p>
+</blockquote>
+<hr>
+<h2 id="o-problema-agentes-ciegos-diante-de-sites-reais" class="scroll-mt-24 group flex items-center justify-between">O Problema: Agentes Ciegos Diante de Sites Reais <a href="#o-problema-agentes-ciegos-diante-de-sites-reais" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Todo empresário que automatizou um agente de IA esbarra no mesmo muro: os sistemas mais importantes da empresa não têm API. O sistema de课时 da contadora roda num portal web desatualizado. O ERP da fábrica só aceita interação via navegador. O CRM do time comercial exige login e MFA a cada acesso.</p>
+<p>As soluções tradicionais de <em>browser use</em> têm trade-offs dolorosos:</p>
+<ul>
+<li><strong>Navegador isolado com perfil próprio:</strong> o agente não vê suas sessões ativas, precisa fazer login do zero e não herda cookies de MFA.</li>
+<li><strong>Screenshot → LLM → ação:</strong> lambatíssimo, caro, e propenso a erros de координации entre leitura e clique.</li>
+<li><strong>Conceder credenciais ao agente:</strong> risco gravíssimo de exfiltração de dados, surtout com injeção de prompt em páginas externas.</li>
+</ul>
+<p>O hermes-tabs resolve os três ao trabalhar <em>dentro</em> do seu navegador real — não um navegador separado, não screenshots, não credenciais compartilhadas.</p>
+<hr>
+<h2 id="arquitetura-tres-pecas-que-encapsulam-a-confianca" class="scroll-mt-24 group flex items-center justify-between">Arquitetura: Três Peças que Encapsulam a Confiança <a href="#arquitetura-tres-pecas-que-encapsulam-a-confianca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                    hermes-tabs Architecture                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   ┌──────────────────┐       ┌────────────────────────────┐     │
+│   │   Chromium +      │       │     relay.py  <span class="token punctuation">(</span>:8766<span class="token punctuation">)</span>       │     │
+│   │   extensão MV3    │──────▶│  WebSocket  │  /ext        │     │
+│   │  <span class="token punctuation">(</span>chrome.debugger<span class="token punctuation">)</span>│       │  HTTP MCP   │  /mcp        │     │
+│   │                   │◀──────│             │  /admin      │     │
+│   └──────────────────┘       └─────────────┬──────────────┘     │
+│                                              │                    │
+│                                              │ MCP <span class="token punctuation">(</span>streamable    │
+│                                              │ HTTP, stateless<span class="token punctuation">)</span>   │
+│                                              ▼                    │
+│                                     ┌──────────────────┐         │
+│                                     │  Hermes Agent    │         │
+│                                     │  <span class="token punctuation">(</span>MCP client<span class="token punctuation">)</span>    │         │
+│                                     └──────────────────┘         │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre><p><strong>Modelo de segurança:</strong> a extensão abre a conexão <em>para fora</em> (WebSocket do navegador → relay). O relay então conversa com o agente via MCP. Isso significa que a máquina do navegador <strong>não precisa ter nenhuma porta aberta</strong> — nem o relay precisa estar acessível da internet para o navegador.</p>
+<hr>
+<h2 id="como-funciona-o-ciclo-completo" class="scroll-mt-24 group flex items-center justify-between">Como Funciona: O Ciclo Completo <a href="#como-funciona-o-ciclo-completo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="1-instalacao-do-relay-python-311" class="scroll-mt-24 group flex items-center justify-between">1. Instalação do Relay (Python 3.11+) <a href="#1-instalacao-do-relay-python-311" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash"><span class="token function">git</span> clone https://github.com/ai-ag2026/hermes-tabs.git
+<span class="token builtin class-name">cd</span> hermes-tabs
+uv <span class="token function">sync</span>
+
+<span class="token comment"># Gerar token criptográfico forte</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">HERMES_TABS_TOKEN</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>python3 <span class="token parameter variable">-c</span> 'import secrets<span class="token punctuation">;</span> print<span class="token punctuation">(</span>secrets.token_urlsafe<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span><span class="token variable">)</span></span>')"</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"Token: <span class="token variable">$HERMES_TABS_TOKEN</span>"</span>
+
+<span class="token comment"># Iniciar relay (escuta em 127.0.0.1:8766)</span>
+uv run python relay.py
+</code></pre><p>O token é o único segredo. Sem ele, nem o agente nem a extensão podem se conectar ao relay.</p>
+<h3 id="2-extensao-no-navegador-chrome-edge-brave-vivaldi" class="scroll-mt-24 group flex items-center justify-between">2. Extensão no Navegador (Chrome, Edge, Brave, Vivaldi) <a href="#2-extensao-no-navegador-chrome-edge-brave-vivaldi" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ol>
+<li>Abra <code>chrome://extensions</code> e ative <strong>Modo do desenvolvedor</strong>.</li>
+<li>Escolha <strong>Carregar expandido</strong> e selecione a pasta <code>extension/</code> do repositório.</li>
+<li>Abra as opções da extensão: cole o endereço do relay (<code>ws://127.0.0.1:8766/ext</code>) e o token, depois <strong>Save and connect</strong>.</li>
+<li>O ícone na barra de ferramentas mostra um badge enquanto desconectado; uma vez conectado, o badge some.</li>
+</ol>
+<blockquote>
+<p>A extensão não está na Chrome Web Store porque a permissão <code>debugger</code> não é aceita lá — precisa ser carregada como extensão de desenvolvedor.</p>
+</blockquote>
+<h3 id="3-conectar-ao-hermes-agent" class="scroll-mt-24 group flex items-center justify-between">3. Conectar ao Hermes Agent <a href="#3-conectar-ao-hermes-agent" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash"><span class="token comment"># config.yaml</span>
+mcp_servers:
+  tabs:
+    url: http://127.0.0.1:8766/mcp
+    headers:
+      Authorization: Bearer <span class="token variable">${HERMES_TABS_TOKEN}</span>
+    transport: http
+</code></pre><p>Reinicie o gateway:</p>
+<pre><code class="language-bash">hermes gateway restart
+</code></pre><p>Pronto. O agente agora tem.tools chamadas <code>mcp__tabs__*</code> disponíveis.</p>
+<hr>
+<h2 id="ferramentas-disponiveis-no-contexto-do-navegador" class="scroll-mt-24 group flex items-center justify-between">Ferramentas Disponíveis no Contexto do Navegador <a href="#ferramentas-disponiveis-no-contexto-do-navegador" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tabs_context</code>, <code>tabs_create</code>, <code>tabs_close</code></td>
+<td>Listar abas compartilhadas, abrir e fechar abas do agente</td>
+</tr>
+<tr>
+<td><code>list_connected_browsers</code>, <code>select_browser</code></td>
+<td>Escolher qual navegador (desktop/laptop) controlar</td>
+</tr>
+<tr>
+<td><code>navigate</code></td>
+<td>Ir para URL, <code>back</code> / <code>forward</code></td>
+</tr>
+<tr>
+<td><code>read_page</code></td>
+<td>Árvore de acessibilidade com <code>ref_N</code> — elementos clicáveis, texto, formulários</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>Encontrar elementos por texto (inglês e alemão)</td>
+</tr>
+<tr>
+<td><code>form_input</code></td>
+<td>Preencher campos, checkboxes, selects por <code>ref</code> (senhas desabilitadas por padrão)</td>
+</tr>
+<tr>
+<td><code>computer</code></td>
+<td><code>left_click</code>, <code>right_click</code>, <code>double_click</code>, <code>hover</code>, <code>scroll</code>, <code>screenshot</code>, <code>type</code>, <code>key</code></td>
+</tr>
+<tr>
+<td><code>get_page_text</code></td>
+<td>Texto da página, conteúdo principal preferido</td>
+</tr>
+<tr>
+<td><code>javascript</code></td>
+<td>Executar JS na página (estilo REPL, <code>await</code> funciona)</td>
+</tr>
+<tr>
+<td><code>read_console_messages</code>, <code>read_network_requests</code></td>
+<td>Logs do console e requisições de rede (credenciais em URLs censuradas)</td>
+</tr>
+<tr>
+<td><code>file_upload</code>, <code>upload_image</code></td>
+<td>Enviar arquivos ou screenshots para campos de upload</td>
+</tr>
+<tr>
+<td><code>resize_window</code></td>
+<td>Redimensionar janela</td>
+</tr>
+<tr>
+<td><code>gif_creator</code></td>
+<td>Gravar sessão como GIF animado</td>
+</tr>
+<tr>
+<td><code>browser_batch</code></td>
+<td>Agrupar várias chamadas em uma etapa</td>
+</tr>
+<tr>
+<td><code>handle_dialog</code></td>
+<td>Responder <code>alert</code> / <code>confirm</code> / <code>prompt</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="modelo-de-permissoes-voce-no-controle-total" class="scroll-mt-24 group flex items-center justify-between">Modelo de Permissões: Você no Controle Total <a href="#modelo-de-permissoes-voce-no-controle-total" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O hermes-tabs implementa segurança em camadas:</p>
+<h3 id="camada-1-permissao-por-site" class="scroll-mt-24 group flex items-center justify-between">Camada 1 — Permissão por Site <a href="#camada-1-permissao-por-site" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Ao tentar operar um site pela primeira vez, o agente <strong>para e pergunta</strong>:</p>
+<blockquote>
+<p><em>&quot;Posso clicar neste site?&quot;</em></p>
+</blockquote>
+<p>Aparece um overlay visual com borda colorida, ponteiro do mouse animado, barra inferior com botão <strong>Stop</strong> e uma mensagem clara do que o agente pretende fazer. Você Approva, Recusa ou Para.</p>
+<p>O Stop retira a permissão da aba, remove-a do grupo de abas do agente e desanexa o debugger. A página não pode simular um clique de aprovação — botões só reagem a cliques reais do mouse.</p>
+<h3 id="camada-2-niveis-de-seguranca" class="scroll-mt-24 group flex items-center justify-between">Camada 2 — Níveis de Segurança <a href="#camada-2-niveis-de-seguranca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O plugin Hermes (desktop half) permite configurar quatro níveis:</p>
+<table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>O que permite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read</code></td>
+<td>Só ler páginas e texto</td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>Ler + navegar + clicar em links e botões</td>
+</tr>
+<tr>
+<td><code>extended</code></td>
+<td>Standard + preencher formulários</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>Tudo exceto senhas</td>
+</tr>
+</tbody></table>
+<p>Além dos níveis globais, cada сайт individually pode ser Allowed, Blocked ou Asked.</p>
+<h3 id="camada-3-bloqueio-de-hosts-proprios" class="scroll-mt-24 group flex items-center justify-between">Camada 3 — Bloqueio de Hosts Próprios <a href="#camada-3-bloqueio-de-hosts-proprios" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-yaml"><span class="token comment"># ~/.hermes/.env</span>
+HERMES_TABS_OWN_HOSTS=localhost<span class="token punctuation">,</span>127.0.0.1
+</code></pre><p>Hosts da própria interface do agente nunca são operados via extensão — impedindo que o agente se conceda permissões através do navegador.</p>
+<h3 id="camada-4-protecoes-tecnicas" class="scroll-mt-24 group flex items-center justify-between">Camada 4 — Proteções Técnicas <a href="#camada-4-protecoes-tecnicas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li><strong>Proteção contra escrita de scripts:</strong> em sites não-approved, requisições <code>POST</code> feitas por JavaScript (<code>fetch</code>, <code>XMLHttpRequest</code>) são bloqueadas até o próximo page load.</li>
+<li><strong>Senhases não-digitadas por padrão:</strong> senhas só são aceitas se você explicitamente permitir campo a campo.</li>
+<li><strong>Nenhum CAPTCHAs:</strong> sites que exigem CAPTCHA precisam ser resolvidos por você.</li>
+<li><strong>Overlays e notificações:</strong> se uma página tenta remover o overlay, a extensão luta de volta (até um limite), notifica por desktop e avisa o agente até sair do site.</li>
+</ul>
+<hr>
+<h2 id="casos-de-uso-empresariais-concretos" class="scroll-mt-24 group flex items-center justify-between">Casos de Uso Empresariais Concretos <a href="#casos-de-uso-empresariais-concretos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="1-preenchimento-automatico-de-contratos" class="scroll-mt-24 group flex items-center justify-between">1. Preenchimento Automático de Contratos <a href="#1-preenchimento-automatico-de-contratos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O contador passa a noite preenchendo o mesmo formulário de imposto de renda de 47 clientes. O agente entra no portal com sua sessão, preenche os campos um a um e salva — ele assite cada ação, aprova os cliques finais.</p>
+<h3 id="2-extracao-de-dados-de-portais-sem-api" class="scroll-mt-24 group flex items-center justify-between">2. Extração de Dados de Portais sem API <a href="#2-extracao-de-dados-de-portais-sem-api" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O portal de课时 do governo não tem API de consulta. O agente consulta cada CNPJ, captura a tela e extrai os dados via OCR ou leitura do HTML.</p>
+<h3 id="3-monitoramento-de-precos-em-tempo-real" class="scroll-mt-24 group flex items-center justify-between">3. Monitoramento de Preços em Tempo Real <a href="#3-monitoramento-de-precos-em-tempo-real" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um agente 24/7 na VPS consulta sites de concorrentes, extrai preços de produtos e gera planilha no Google Sheets — tudo via navegador real, sem precisar de browser headless.</p>
+<h3 id="4-preenchimento-de-crm-a-partir-de-e-mails" class="scroll-mt-24 group flex items-center justify-between">4. Preenchimento de CRM a Partir de E-mails <a href="#4-preenchimento-de-crm-a-partir-de-e-mails" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um agente monitora a caixa de entrada, detecta Leads novos, abre o CRM no navegador, cria o registro com os dados do e-mail e notifica o vendedor por Telegram.</p>
+<hr>
+<h2 id="hermes-tabs-vs-browserexec-vs-browsercdp-qual-usar" class="scroll-mt-24 group flex items-center justify-between">hermes-tabs vs. browser_exec vs. browser_cdp: Qual Usar? <a href="#hermes-tabs-vs-browserexec-vs-browsercdp-qual-usar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>hermes-tabs</th>
+<th>browser_exec</th>
+<th>browser_cdp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Navegador</td>
+<td>Seu navegador real (com seus logins)</td>
+<td>Navegador isolado próprio do agente</td>
+<td>Browser automatizado</td>
+</tr>
+<tr>
+<td>Permissão visual por site</td>
+<td>✅ Sim, com Stop</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Vê suas sessões ativas</td>
+<td>✅ Sim</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Funciona com MFA</td>
+<td>✅ Sim (você faz login uma vez)</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Requer extensão instalada</td>
+<td>✅ Sim</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Para sites sem API ou login</td>
+<td>✅ Ideal</td>
+<td>🟡 Possível</td>
+<td>🟡 Possível</td>
+</tr>
+<tr>
+<td>Custo por operação</td>
+<td>Zero (local)</td>
+<td>Zero (local)</td>
+<td>Zero (local)</td>
+</tr>
+</tbody></table>
+<p><strong>Recomendação:</strong> Use hermes-tabs como camada primária para automações que exigem login; use <code>browser_exec</code> como fallback para páginas públicas onde você não quer instalar extensão.</p>
+<hr>
+<h2 id="instalacao-rapida-em-10-minutos" class="scroll-mt-24 group flex items-center justify-between">Instalação Rápida em 10 Minutos <a href="#instalacao-rapida-em-10-minutos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code class="language-bash"><span class="token comment"># 1. Relay (máquina onde roda o Hermes)</span>
+<span class="token builtin class-name">cd</span> ~
+<span class="token function">git</span> clone https://github.com/ai-ag2026/hermes-tabs.git
+<span class="token builtin class-name">cd</span> hermes-tabs
+uv <span class="token function">sync</span>
+
+<span class="token assign-left variable">HERMES_TABS_TOKEN</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>python3 <span class="token parameter variable">-c</span> 'import secrets<span class="token punctuation">;</span> print<span class="token punctuation">(</span>secrets.token_urlsafe<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span><span class="token variable">)</span></span>')"</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"Guarde este token: <span class="token variable">$HERMES_TABS_TOKEN</span>"</span>
+
+uv run python relay.py <span class="token operator">&amp;</span>
+<span class="token function">sleep</span> <span class="token number">2</span>
+
+<span class="token comment"># 2. Extensão (máquina com navegador Chrome/Edge)</span>
+<span class="token comment"># Abra chrome://extensions → Modo desenvolvedor → Carregar expandido → selecione extension/</span>
+<span class="token comment"># Abra opções da extensão → cole ws://127.0.0.1:8766/ext + o token</span>
+
+<span class="token comment"># 3. Hermes (máquina do relay)</span>
+<span class="token comment"># ~/.hermes/.env</span>
+<span class="token builtin class-name">echo</span> <span class="token assign-left variable">HERMES_TABS_TOKEN</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$HERMES_TABS_TOKEN</span>"</span> <span class="token operator">>></span> ~/.hermes/.env
+
+<span class="token comment"># config.yaml</span>
+<span class="token comment"># mcp_servers:</span>
+<span class="token comment">#   tabs:</span>
+<span class="token comment">#     url: http://127.0.0.1:8766/mcp</span>
+<span class="token comment">#     headers:</span>
+<span class="token comment">#       Authorization: Bearer ${HERMES_TABS_TOKEN}</span>
+<span class="token comment">#     transport: http</span>
+
+hermes gateway restart
+</code></pre><hr>
+<h2 id="plugin-desktop-opcional-mas-recomendado" class="scroll-mt-24 group flex items-center justify-between">Plugin Desktop (Opcional mas Recomendado) <a href="#plugin-desktop-opcional-mas-recomendado" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O plugin adiciona configurações visuais ao desktop Hermes:</p>
+<pre><code class="language-bash"><span class="token comment"># 1. Copie os arquivos do plugin</span>
+<span class="token function">cp</span> <span class="token parameter variable">-r</span> hermes-tabs/hermes-plugin ~/.hermes/plugins/hermes-tabs/
+<span class="token function">cp</span> <span class="token parameter variable">-r</span> hermes-tabs/desktop/plugin.js ~/.hermes/desktop-plugins/hermes-tabs/
+
+<span class="token comment"># 2. Ative no config.yaml</span>
+<span class="token comment"># plugins:</span>
+<span class="token comment">#   enabled:</span>
+<span class="token comment">#     - hermes-tabs</span>
+
+<span class="token comment"># 3. Reinicie</span>
+hermes gateway restart
+</code></pre><p>O plugin adiciona em <strong>Settings → Plugins → Hermes in the Browser</strong>:</p>
+<ul>
+<li>Seleção visual de qual navegador conectado controlar</li>
+<li>Master switch global</li>
+<li>Níveis de segurança configuráveis por interface</li>
+<li>Lista de sites permitidos e bloqueados</li>
+<li>Switch &quot;Also block for Hermes&#39; other web tools&quot;</li>
+</ul>
+<hr>
+<h2 id="consideracoes-de-seguranca" class="scroll-mt-24 group flex items-center justify-between">Considerações de Segurança <a href="#consideracoes-de-seguranca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><strong>Não coloque dados sensíveis em topics ntfy públicos.</strong> Use ntfy.self-hosted ou token para topics privados.</li>
+<li><strong>O relay escuta em localhost por padrão.</strong> Para rodar em rede, use proxy TLS.</li>
+<li><strong>O agente trabalha com seus logins.</strong> Em abas compartilhadas ele pode fazer tudo que você pode — aprovações por site são obrigatórias.</li>
+<li><strong>Screenshots brevemente trazem a aba para frente</strong> (navegadores não renderizam abas em background). A aba anterior volta ativa depois.</li>
+<li><strong>Gerenciador de senhas:</strong> popups de autofill podem desanexar o debugger — a extensão reanexa automaticamente.</li>
+</ul>
+<hr>
+<h2 id="integracao-com-cron-jobs-e-agentes-247" class="scroll-mt-24 group flex items-center justify-between">Integração com Cron Jobs e Agentes 24/7 <a href="#integracao-com-cron-jobs-e-agentes-247" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Um agente na VPS pode operar o navegador na sua máquina local via relay exposto na rede (com TLS). Isso abre o caso de uso mais poderoso:</p>
+<blockquote>
+<p><strong>Seu laptop desligado, seu agente na VPS automatizando seu navegador pessoal.</strong></p>
+</blockquote>
+<p>Configure o relay com <code>--host 0.0.0.0</code> atrás de um proxy Nginx com TLS e exponha a URL segura. O agente na VPS se conecta ao relay e opera o Chrome do seu desktop — com você aprovando cada site antes da primeira ação.</p>
+<hr>
+<p>Junte-se à comunidade <strong>Inteligência Agêntica</strong> para acompanhar os desenvolvimentos mais recentes em automação de agentes e browser use corporativo:</p>
+<p>🔗 <a href="https://inteligenciaagentica.com.br">https://inteligenciaagentica.com.br</a></p>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes Agent vs AutoGPT: Autonomia de Verdade ou Loop Infinito?]]></title>

@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução | Inteligência Agêntica</title>
+  <meta name="description" content="Descubra como blindar operações corporativas com agentes autônomos de IA usando isolamento criptográfico de credenciais, mascaramento de dados (PII/LGPD), sandboxing e aprovações Human-in-the-Loop.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/">
+  <meta property="og:title" content="Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução">
+  <meta property="og:description" content="Descubra como blindar operações corporativas com agentes autônomos de IA usando isolamento criptográfico de credenciais, mascaramento de dados (PII/LGPD), sandboxing e aprovações Human-in-the-Loop.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/bunker-de-seguranca-governanca-agentes-ia-padrao-novo-20261201.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-09-21">
+  <meta property="article:modified_time" content="2026-09-21">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Segurança">
+  <meta property="article:tag" content="Agentes de IA">
+  <meta property="article:tag" content="Governança">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="LGPD">
+  <meta property="article:tag" content="Negócios">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/">
+  <meta name="twitter:title" content="Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução">
+  <meta name="twitter:description" content="Descubra como blindar operações corporativas com agentes autônomos de IA usando isolamento criptográfico de credenciais, mascaramento de dados (PII/LGPD), sandboxing e aprovações Human-in-the-Loop.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/bunker-de-seguranca-governanca-agentes-ia-padrao-novo-20261201.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    .top-bar { background: rgba(7, 7, 10, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Placa Estúdio ON AIR / AO VIVO */
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      background: #7f1d1d;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5), inset 0 0 8px rgba(239, 68, 68, 0.3);
+      color: #fee2e2;
+      font-size: 0.6875rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: onAirPulse 1.8s infinite ease-in-out;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .on-air-badge:hover {
+      transform: scale(1.05);
+    }
+    .on-air-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444, 0 0 14px #ef4444;
+      animation: onAirDot 1.8s infinite ease-in-out;
+    }
+    @keyframes onAirPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.4), inset 0 0 6px rgba(239, 68, 68, 0.3);
+        border-color: #ef4444;
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(239, 68, 68, 0.6);
+        border-color: #f87171;
+      }
+    }
+    @keyframes onAirDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução","description":"Descubra como blindar operações corporativas com agentes autônomos de IA usando isolamento criptográfico de credenciais, mascaramento de dados (PII/LGPD), sandboxing e aprovações Human-in-the-Loop.","image":"https://inteligenciaagentica.com.br/static/images/bunker-de-seguranca-governanca-agentes-ia-padrao-novo-20261201.jpg","datePublished":"2026-09-21","dateModified":"2026-09-21","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/"},"keywords":"segurança agentes de IA, bunker de segurança IA, redação de segredos Hermes Agent, mascaramento PII IA, governança de IA corporativa, human-in-the-loop"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução","item":"https://inteligenciaagentica.com.br/blog/bunker-de-seguranca-governanca-agentes-ia-empresas/"}]}</script>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+  <nav class="top-bar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+      <a href="/" class="flex items-center group cursor-pointer" title="Voltar para a Página Inicial">
+        <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-11 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-5 lg:gap-6">
+        <a href="/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Início</a>
+
+        <!-- Dropdown Soluções -->
+        <div class="relative group">
+          <button type="button" class="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors flex items-center gap-1.5 py-2 focus:outline-none cursor-pointer">
+            <span>Soluções</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:text-ciano group-hover:rotate-180 transition-transform duration-200"></i>
+          </button>
+          
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
+            <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
+              <!-- Item 1: CineMaker -->
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-magenta-300 transition-colors">CineMaker</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Máquina de criar vídeos longos com IA em 1 clique sem assinatura no Flow.</p>
+                </div>
+              </a>
+
+              <!-- Item 2: MediaFlowMZ -->
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ciano transition-colors">MediaFlowMZ</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Lives & IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Sua live no TikTok Shop e vídeos com IA rodando no automático.</p>
+                </div>
+              </a>
+
+              <!-- Item 3: Vídeos Mágicos -->
+              <a href="/videos-magicos/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-purple-500/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300 flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-purple-300 transition-colors">Vídeos Mágicos</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Infantil IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Vídeos e convites personalizados com o nome da criança.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
+              <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ouro-light transition-colors">Comunidade Agêntica</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ciano/20 text-ciano border border-ciano/30">Ecossistema</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">4 encontros semanais ao vivo, códigos prontos e bunker de agentes 24/7.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+          Acessar Comunidade
+        </a>
+      </div>
+
+      <!-- Mobile Actions (visible on mobile, hidden on md+) -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <button id="mobileMenuBtn" type="button" class="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-xl focus:outline-none transition-colors border border-white/10" aria-label="Abrir menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6 block menu-open-icon"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden menu-close-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian-card/95 backdrop-blur-2xl px-5 py-6 space-y-4 shadow-2xl transition-all">
+      <div class="flex flex-col space-y-2">
+        <a href="/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
+            <span>Início</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <!-- Bloco Soluções Mobile -->
+        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-2">
+          <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-ciano"></i>
+            <span>Soluções & Produtos</span>
+          </div>
+          <div class="space-y-1 mt-1">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
+                <span>CineMaker (Vídeos IA)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+            </a>
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
+                <span>MediaFlowMZ (Lives TikTok)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/videos-magicos/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-purple-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                <span>Vídeos Mágicos</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">IA</span>
+            </a>
+            <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
+                <span>Comunidade Inteligência Agêntica</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ciano/20 text-ciano border border-ciano/30">Membros</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="on-air-dot"></span>
+            <span>Encontros ao Vivo</span>
+          </span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
+        </a>
+
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
+            <span>Cases de Uso</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="newspaper" class="w-4 h-4 text-ciano"></i>
+            <span>Blog & Artigos</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-ciano"></i>
+        </a>
+      </div>
+
+      <div class="pt-2 border-t border-white/10">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+          <span>Acessar Comunidade</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <a href="/tags/seguranca/" data-track-tag="true" data-tag-slug="seguranca" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Segurança</a><a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Agentes de IA</a><a href="/tags/governanca/" data-track-tag="true" data-tag-slug="governanca" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Governança</a><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Hermes Agent</a><a href="/tags/lgpd/" data-track-tag="true" data-tag-slug="lgpd" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#LGPD</a><a href="/tags/negocios/" data-track-tag="true" data-tag-slug="negocios" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Negócios</a>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 2026-09-21</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 8 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/bunker-de-seguranca-governanca-agentes-ia-padrao-novo-20261201.jpg" alt="Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (9)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-dilema-do-gestor-produtividade-agentica-vs-risco-operacional" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Dilema do Gestor: Produtividade Agêntica vs. Risco Operacional
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-4-pilares-da-blindagem-operacional" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os 4 Pilares da Blindagem Operacional
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#1-separacao-de-segredos-e-redacao-ativa-secret-redaction" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 1. Separação de Segredos e Redação Ativa (Secret Redaction)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#2-sanitizacao-de-pii-personally-identifiable-information-e-lgpd" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 2. Sanitização de PII (Personally Identifiable Information) e LGPD
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#3-modos-de-aprovacao-granular-human-in-the-loop" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 3. Modos de Aprovação Granular (Human-in-the-Loop)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#4-sandboxing-e-conteineres-isolados-na-vps" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 4. Sandboxing e Contêineres Isolados na VPS
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#comparativo-abordagem-amadora-vs-bunker-agentico-corporativo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Comparativo: Abordagem Amadora vs. Bunker Agêntico Corporativo
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#caso-real-automacao-financeira-sem-risco-de-fraude-ou-erro" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Caso Real: Automação Financeira sem Risco de Fraude ou Erro
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#como-comecar-a-blindar-a-operacao-da-sua-empresa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Como Começar a Blindar a Operação da Sua Empresa
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong><br>Implementar agentes autônomos em empresas sem risco de vazamentos ou falhas críticas exige uma <strong>arquitetura de bunker em quatro camadas</strong>: (1) <strong>Isolamento de Credenciais e Redação Ativa</strong>, onde chaves de API e senhas ficam em arquivos criptografados e são automaticamente expurgadas do fluxo de contexto antes de qualquer envio a LLMs externos; (2) <strong>Sanitização de Dados Pessoais (PII/LGPD)</strong>, mascarando CPFs, telefones e e-mails de clientes na camada de ingestão; (3) <strong>Políticas Granulares de Aprovação (Human-in-the-Loop)</strong>, bloqueando execuções destrutivas no sistema operacional ou banco de dados sem a chancela explícita de um gestor; e (4) <strong>Sandboxing de Ferramentas</strong>, limitando o raio de ação das ferramentas em ambientes controlados na VPS. No ecossistema <strong>Hermes Agent</strong>, esses mecanismos são nativos e garantem conformidade e auditoria em tempo real.</p>
+</blockquote>
+<hr>
+<h2 id="o-dilema-do-gestor-produtividade-agentica-vs-risco-operacional" class="scroll-mt-24 group flex items-center justify-between">O Dilema do Gestor: Produtividade Agêntica vs. Risco Operacional <a href="#o-dilema-do-gestor-produtividade-agentica-vs-risco-operacional" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O maior receio de empresários e diretores de TI ao avaliarem agentes autônomos de inteligência artificial não é a capacidade técnica do modelo, mas sim o <strong>risco de controle</strong>:</p>
+<ul>
+<li><em>&quot;E se o agente apagar acidentalmente uma tabela de clientes no banco de dados?&quot;</em></li>
+<li><em>&quot;E se as credenciais bancárias ou chaves de API forem vazadas no prompt para a nuvem?&quot;</em></li>
+<li><em>&quot;Como garantir conformidade com a LGPD quando a IA lê relatórios operacionais contendo dados sensíveis?&quot;</em></li>
+</ul>
+<p>Essas preocupações são 100% legítimas quando se utilizam chatbots convencionais ou scripts amadores. No entanto, a verdadeira <strong>Inteligência Agêntica Corporativa</strong> não opera como uma &quot;caixa-preta aberta&quot;. Ela se apoia em uma arquitetura de governança e segurança defensiva — o que chamamos de <strong>Bunker Agêntico</strong>.</p>
+<pre><code>+-------------------------------------------------------------------------+
+<span class="token operator">|</span>                  ARQUITETURA DO BUNKER AGÊNTICO CORPORATIVO             <span class="token operator">|</span>
++-------------------------------------------------------------------------+
+<span class="token operator">|</span>                                                                         <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token punctuation">[</span> ENTRADA DO USUÁRIO / GATILHO <span class="token punctuation">(</span>Webhook, Telegram, Cron Job, ERP<span class="token punctuation">)</span> <span class="token punctuation">]</span>    <span class="token operator">|</span>
+<span class="token operator">|</span>                                    │                                    <span class="token operator">|</span>
+<span class="token operator">|</span>                                    ▼                                    <span class="token operator">|</span>
+<span class="token operator">|</span>  +───────────────────────────────────────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> CAMADA <span class="token number">1</span>: SANITIZADOR DE CONTEXTO <span class="token operator">&amp;</span> MASCARAMENTO PII <span class="token punctuation">(</span>LGPD<span class="token punctuation">)</span>       <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> <span class="token punctuation">(</span>Detecta e ofusca CPFs, cartões, e-mails e nomes antes <span class="token keyword">do</span> LLM<span class="token punctuation">)</span>    <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  +──────────────────────────────────┬────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>                                     │                                   <span class="token operator">|</span>
+<span class="token operator">|</span>                                     ▼                                   <span class="token operator">|</span>
+<span class="token operator">|</span>  +───────────────────────────────────────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> CAMADA <span class="token number">2</span>: FILTRO DE REDAÇÃO DE SEGREDOS <span class="token punctuation">(</span>Secret Redaction<span class="token punctuation">)</span>        <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> <span class="token punctuation">(</span>Intercepta tokens, chaves .env e senhas no histórico de prompt<span class="token punctuation">)</span>  <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  +──────────────────────────────────┬────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>                                     │                                   <span class="token operator">|</span>
+<span class="token operator">|</span>                                     ▼                                   <span class="token operator">|</span>
+<span class="token operator">|</span>  +───────────────────────────────────────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> CAMADA <span class="token number">3</span>: CÉREBRO AGÊNTICO <span class="token punctuation">(</span>LLM Provider / Raciocínio Seguro<span class="token punctuation">)</span>     <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> <span class="token punctuation">(</span>Planeja chamadas de ferramentas sem nunca ver dados confidenciais<span class="token punctuation">)</span><span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  +──────────────────────────────────┬────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>                                     │                                   <span class="token operator">|</span>
+<span class="token operator">|</span>                                     ▼                                   <span class="token operator">|</span>
+<span class="token operator">|</span>  +───────────────────────────────────────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> CAMADA <span class="token number">4</span>: MATRIZ DE APROVAÇÃO <span class="token operator">&amp;</span> SANDBOX <span class="token punctuation">(</span>Human-in-the-Loop<span class="token punctuation">)</span>       <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> ├── Leitura / Consulta: Execução Imediata Segura                  <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token operator">|</span> └── Escrita / Shell Crítico: Pausa + Autorização <span class="token keyword">do</span> Gestor        <span class="token operator">|</span>  <span class="token operator">|</span>
+<span class="token operator">|</span>  +──────────────────────────────────┬────────────────────────────────+  <span class="token operator">|</span>
+<span class="token operator">|</span>                                     │                                   <span class="token operator">|</span>
+<span class="token operator">|</span>                                     ▼                                   <span class="token operator">|</span>
+<span class="token operator">|</span>  <span class="token punctuation">[</span> EXECUÇÃO CONTROLADA NO BANCO DE DADOS, VPS OU SISTEMAS INTERNOS <span class="token punctuation">]</span>    <span class="token operator">|</span>
++-------------------------------------------------------------------------+
+</code></pre><hr>
+<h2 id="os-4-pilares-da-blindagem-operacional" class="scroll-mt-24 group flex items-center justify-between">Os 4 Pilares da Blindagem Operacional <a href="#os-4-pilares-da-blindagem-operacional" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="1-separacao-de-segredos-e-redacao-ativa-secret-redaction" class="scroll-mt-24 group flex items-center justify-between">1. Separação de Segredos e Redação Ativa (Secret Redaction) <a href="#1-separacao-de-segredos-e-redacao-ativa-secret-redaction" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Em ambientes profissionais, configurações comportamentais nunca se misturam com credenciais de acesso.</p>
+<p>No Hermes Agent, as diretrizes de configuração vivem em arquivos como <code>config.yaml</code>, enquanto chaves de API, credenciais de banco e tokens OAuth ficam estritamente isolados em <code>.env</code> e no cofre do sistema (<code>auth.json</code>).</p>
+<p>Além do isolamento físico, o mecanismo de <strong>Secret Redaction</strong> monitora continuamente todas as variáveis de ambiente e padrões de chaves criptográficas (como tokens Bearer, chaves OpenAI/Anthropic e strings de conexão PostgreSQL). Caso o agente leia um arquivo de configuração interno durante uma tarefa técnica, o filtro de redação substitui automaticamente a chave real por uma máscara antes que o texto saia da sua VPS:</p>
+<pre><code><span class="token punctuation">[</span>Texto Interno Lido<span class="token punctuation">]</span>: <span class="token assign-left variable">DB_PASSWORD</span><span class="token operator">=</span>prod_secr3t_9918273645
+<span class="token punctuation">[</span>Enviado para o LLM<span class="token punctuation">]</span>: <span class="token assign-left variable">DB_PASSWORD</span><span class="token operator">=</span><span class="token punctuation">[</span>REDACTED_SECRET_8F2A<span class="token punctuation">]</span>
+</code></pre><p>Dessa forma, mesmo que um modelo em nuvem seja utilizado para raciocínio, seus dados confidenciais nunca deixam a sua infraestrutura.</p>
+<hr>
+<h3 id="2-sanitizacao-de-pii-personally-identifiable-information-e-lgpd" class="scroll-mt-24 group flex items-center justify-between">2. Sanitização de PII (Personally Identifiable Information) e LGPD <a href="#2-sanitizacao-de-pii-personally-identifiable-information-e-lgpd" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Para empresas que lidam com clientes finais — consultórios médicos, financeiras, e-commerces e prestadores de serviços —, alimentar dados brutos em modelos de IA sem filtro prévio pode violar a LGPD (Lei Geral de Proteção de Dados).</p>
+<p>A camada de higienização de dados opera por meio de regex semântico e reconhecimento de entidades nomeadas (NER) locais:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de Dado</th>
+<th>Dado Original</th>
+<th>Dado Sanitizado no Contexto do Agente</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CPF</strong></td>
+<td><code>123.456.789-00</code></td>
+<td><code>[CPF_CLIENTE_1]</code></td>
+</tr>
+<tr>
+<td><strong>E-mail Corporativo</strong></td>
+<td><code>diretoria@empresa.com.br</code></td>
+<td><code>[EMAIL_REF_A]</code></td>
+</tr>
+<tr>
+<td><strong>Cartão de Crédito</strong></td>
+<td><code>4532 8901 2345 6789</code></td>
+<td><code>[CARTAO_MASCARADO_6789]</code></td>
+</tr>
+<tr>
+<td><strong>Valor de Contrato</strong></td>
+<td><code>R$ 450.000,00</code></td>
+<td><code>[VALOR_CONFIDENCIAL_1]</code></td>
+</tr>
+</tbody></table>
+<p>O agente raciocina sobre a estrutura lógica do problema (ex: <em>“emitir fatura de [VALOR_CONFIDENCIAL_1] para [CPF_CLIENTE_1]”</em>), e a ferramenta final no ambiente local reatribui os valores reais diretamente na chamada de API privada do ERP, sem expor as informações aos servidores externos.</p>
+<hr>
+<h3 id="3-modos-de-aprovacao-granular-human-in-the-loop" class="scroll-mt-24 group flex items-center justify-between">3. Modos de Aprovação Granular (Human-in-the-Loop) <a href="#3-modos-de-aprovacao-granular-human-in-the-loop" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um agente autônomo não deve ter um &quot;cheque em branco&quot; para executar qualquer comando. A governança corporativa exige uma <strong>Matriz de Privilégios</strong>:</p>
+<pre><code class="language-yaml"><span class="token comment"># Exemplo de configuração de políticas de aprovação (Hermes Agent)</span>
+<span class="token key atrule">approvals</span><span class="token punctuation">:</span>
+  <span class="token key atrule">mode</span><span class="token punctuation">:</span> selective
+  <span class="token key atrule">rules</span><span class="token punctuation">:</span>
+    <span class="token comment"># Ações automáticas seguras (leitura, pesquisa, relatórios)</span>
+    <span class="token punctuation">-</span> <span class="token key atrule">action</span><span class="token punctuation">:</span> read_file
+      <span class="token key atrule">policy</span><span class="token punctuation">:</span> allow
+    <span class="token punctuation">-</span> <span class="token key atrule">action</span><span class="token punctuation">:</span> web_search
+      <span class="token key atrule">policy</span><span class="token punctuation">:</span> allow
+    <span class="token punctuation">-</span> <span class="token key atrule">action</span><span class="token punctuation">:</span> mcp_query_readonly
+      <span class="token key atrule">policy</span><span class="token punctuation">:</span> allow
+      
+    <span class="token comment"># Ações críticas que exigem confirmação do gestor</span>
+    <span class="token punctuation">-</span> <span class="token key atrule">action</span><span class="token punctuation">:</span> write_file
+      <span class="token key atrule">pattern</span><span class="token punctuation">:</span> <span class="token string">"/etc/*"</span>
+      <span class="token key atrule">policy</span><span class="token punctuation">:</span> ask_human
+    <span class="token punctuation">-</span> <span class="token key atrule">action</span><span class="token punctuation">:</span> terminal_command
+      <span class="token key atrule">pattern</span><span class="token punctuation">:</span> <span class="token string">"rm *|DROP TABLE|DELETE FROM|sudo *"</span>
+      <span class="token key atrule">policy</span><span class="token punctuation">:</span> ask_human
+    <span class="token punctuation">-</span> <span class="token key atrule">action</span><span class="token punctuation">:</span> financial_transfer
+      <span class="token key atrule">policy</span><span class="token punctuation">:</span> ask_human
+</code></pre><p>Quando o agente detecta a necessidade de uma ação crítica, ele gera um payload estruturado e notifica o gestor através do canal seguro de preferência (como uma mensagem de confirmação com botões <code>[Aprovar / Recusar]</code> no Telegram).</p>
+<hr>
+<h3 id="4-sandboxing-e-conteineres-isolados-na-vps" class="scroll-mt-24 group flex items-center justify-between">4. Sandboxing e Contêineres Isolados na VPS <a href="#4-sandboxing-e-conteineres-isolados-na-vps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Agentes que executam tarefas complexas — como análise de código, compilação de relatórios e automações de infraestrutura — devem rodar dentro de contêineres Docker com volumes restritos.</p>
+<p>Ao isolar o processo do agente em um contêiner:</p>
+<ul>
+<li>O agente tem acesso apenas ao diretório do projeto atribuído.</li>
+<li>As portas de rede não utilizadas são bloqueadas no firewall (UFW/IPTables).</li>
+<li>Mesmo em caso de alucinação severa em um script, o sistema operacional da VPS hospedeira permanece intocado.</li>
+</ul>
+<hr>
+<h2 id="comparativo-abordagem-amadora-vs-bunker-agentico-corporativo" class="scroll-mt-24 group flex items-center justify-between">Comparativo: Abordagem Amadora vs. Bunker Agêntico Corporativo <a href="#comparativo-abordagem-amadora-vs-bunker-agentico-corporativo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Abordagem Amadora (Chatbots / Scripts)</th>
+<th>Bunker Agêntico (Hermes OS Corporativo)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Armazenamento de Chaves</strong></td>
+<td>Hardcoded em código ou coladas no chat</td>
+<td>Vault criptografado (<code>.env</code> / <code>auth.json</code>)</td>
+</tr>
+<tr>
+<td><strong>Filtro de Segredos</strong></td>
+<td>Nenhum (vazamento no histórico de prompt)</td>
+<td>Redação ativa automática antes do envio ao LLM</td>
+</tr>
+<tr>
+<td><strong>Privacidade (LGPD)</strong></td>
+<td>Dados de clientes expostos nos servidores da IA</td>
+<td>Sanitização e mascaramento de PII na ingestão</td>
+</tr>
+<tr>
+<td><strong>Ações no Sistema</strong></td>
+<td>Acesso cego total ou travamento engessado</td>
+<td>Aprovações granulares Human-in-the-Loop</td>
+</tr>
+<tr>
+<td><strong>Auditoria e Logs</strong></td>
+<td>Nenhuma rastreabilidade de decisões</td>
+<td>Logs estruturados em SQLite (<code>state.db</code>) com replay</td>
+</tr>
+<tr>
+<td><strong>Ambiente de Execução</strong></td>
+<td>Máquina local desprotegida</td>
+<td>VPS blindada com Docker e firewall dedicado</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="caso-real-automacao-financeira-sem-risco-de-fraude-ou-erro" class="scroll-mt-24 group flex items-center justify-between">Caso Real: Automação Financeira sem Risco de Fraude ou Erro <a href="#caso-real-automacao-financeira-sem-risco-de-fraude-ou-erro" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Considere uma empresa de logística com faturamento mensal de R$ 3 milhões. A diretoria implementou um agente para <strong>conciliação bancária e cobrança de inadimplentes</strong>:</p>
+<ol>
+<li><strong>Leitura Segura:</strong> Às 07:00, via Cron Job, o agente conecta ao banco de dados via servidor MCP somente leitura para extrair a lista de títulos vencidos.</li>
+<li><strong>Mascaramento:</strong> Os dados de contato dos clientes são processados e os históricos de pagamento são analisados logicamente.</li>
+<li><strong>Pausa de Governança:</strong> Para títulos acima de R$ 10.000,00 que necessitam de renegociação ou envio para protesto, o agente prepara a minuta do acordo e envia um resumo executivo no Telegram do Diretor Financeiro.</li>
+<li><strong>Execução Autorizada:</strong> O diretor clica em &quot;Autorizar&quot;, e o agente dispara a mensagem formal e registra o protocolo no ERP.</li>
+</ol>
+<p><strong>Resultado:</strong> Redução de 85% no tempo manual da equipe financeira, com <strong>zero risco</strong> de disparos incorretos ou alterações indevidas no sistema contábil.</p>
+<hr>
+<h2 id="como-comecar-a-blindar-a-operacao-da-sua-empresa" class="scroll-mt-24 group flex items-center justify-between">Como Começar a Blindar a Operação da Sua Empresa <a href="#como-comecar-a-blindar-a-operacao-da-sua-empresa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A segurança em inteligência artificial não é um freio para a inovação — ela é a fundação que permite à sua empresa acelerar automações com tranquilidade e escala.</p>
+<p>Para implementar agentes seguros na sua infraestrutura:</p>
+<ol>
+<li><strong>Audite seus pontos de entrada:</strong> Nunca utilize agentes conectados a bancos de produção sem credenciais com privilégios restritos (Princípio do Menor Privilégio).</li>
+<li><strong>Ative políticas de aprovação:</strong> Mantenha a chancela humana para movimentações financeiras, alterações contratuais e modificações de infraestrutura.</li>
+<li><strong>Monitore e audite:</strong> Centralize o histórico de execuções para manter total conformidade regulatória.</li>
+</ol>
+<hr>
+<p>Quer aprender o passo a passo prático para configurar VPS blindadas, governança de agentes, servidores MCP seguros e automações empresariais resilientes? Conheça o ecossistema e os treinamentos práticos da comunidade <strong><a href="https://inteligenciaagentica.com.br">Inteligência Agêntica</a></strong>.</p>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Bunker%20de%20Seguran%C3%A7a%20para%20Agentes%20de%20IA%3A%20Mascaramento%20de%20PII%2C%20Reda%C3%A7%C3%A3o%20de%20Segredos%20e%20Controle%20de%20Execu%C3%A7%C3%A3o%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fbunker-de-seguranca-governanca-agentes-ia-empresas%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fbunker-de-seguranca-governanca-agentes-ia-empresas%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Bunker%20de%20Seguran%C3%A7a%20para%20Agentes%20de%20IA%3A%20Mascaramento%20de%20PII%2C%20Reda%C3%A7%C3%A3o%20de%20Segredos%20e%20Controle%20de%20Execu%C3%A7%C3%A3o&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fbunker-de-seguranca-governanca-agentes-ia-empresas%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-tabs-navegador-real-agente-ia/" data-related-slug="hermes-tabs-navegador-real-agente-ia" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Edge, Brave, Vivaldi) via extensão MV3 e relay MCP, permitindo que o agente clique, digite, role e leia páginas com suas credenciais — enquanto você assiste e pode parar tudo a qualquer momento.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12 bg-obsidian-light/50 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="md:col-span-2">
+          <a href="/" class="flex items-center mb-3 group cursor-pointer" title="Voltar para a Página Inicial">
+            <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+          </a>
+          <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
+            O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/videos-magicos/" class="text-purple-300 hover:text-white transition-colors">🪄 Vídeos Mágicos</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
+            <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
+            <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Recursos & IA</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/sitemap.xml" class="hover:text-ciano transition-colors">Sitemap XML</a></li>
+            <li><a href="/robots.txt" class="hover:text-ciano transition-colors">Robots.txt (AI Friendly)</a></li>
+            <li><a href="/llms.txt" class="hover:text-ciano transition-colors">LLMs.txt (Índice IA)</a></li>
+            <li><a href="/feed.xml" class="hover:text-ciano transition-colors">RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-gray-500">&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-3 text-[11px] text-gray-500">
+          <button type="button" class="cookie-consent-banner-open hover:text-ciano transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">Preferências de Cookies</button>
+          <span>&bull;</span>
+          <span class="text-[10px]">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Mobile Menu Controller
+    (() => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileBtn || !mobileMenu) return;
+
+      const openIcon = mobileBtn.querySelector('.menu-open-icon');
+      const closeIcon = mobileBtn.querySelector('.menu-close-icon');
+
+      function toggleMenu(forceOpen) {
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceOpen !== undefined ? forceOpen : !isCurrentlyOpen;
+
+        if (shouldOpen) {
+          mobileMenu.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+    })();
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"bunker-de-seguranca-governanca-agentes-ia-empresas","title":"Bunker de Segurança para Agentes de IA: Mascaramento de PII, Redação de Segredos e Controle de Execução","author":"Jean Pierre Schramm","tags":["Segurança","Agentes de IA","Governança","Hermes Agent","LGPD","Negócios"],"date":"2026-09-21","readingTime":"8 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site | Inteligência Agêntica</title>
+  <meta name="description" content="O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Edge, Brave, Vivaldi) via extensão MV3 e relay MCP, permitindo que o agente clique, digite, role e leia páginas com suas credenciais — enquanto você assiste e pode parar tudo a qualquer momento.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/">
+  <meta property="og:title" content="Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site">
+  <meta property="og:description" content="O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Edge, Brave, Vivaldi) via extensão MV3 e relay MCP, permitindo que o agente clique, digite, role e leia páginas com suas credenciais — enquanto você assiste e pode parar tudo a qualquer momento.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Agentes de IA">
+  <meta property="article:tag" content="Browser Use">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Segurança">
+  <meta property="article:tag" content="Hermes OS">
+  <meta property="article:tag" content="Negócios">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/">
+  <meta name="twitter:title" content="Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site">
+  <meta name="twitter:description" content="O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Edge, Brave, Vivaldi) via extensão MV3 e relay MCP, permitindo que o agente clique, digite, role e leia páginas com suas credenciais — enquanto você assiste e pode parar tudo a qualquer momento.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    .top-bar { background: rgba(7, 7, 10, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Placa Estúdio ON AIR / AO VIVO */
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      background: #7f1d1d;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5), inset 0 0 8px rgba(239, 68, 68, 0.3);
+      color: #fee2e2;
+      font-size: 0.6875rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: onAirPulse 1.8s infinite ease-in-out;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .on-air-badge:hover {
+      transform: scale(1.05);
+    }
+    .on-air-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444, 0 0 14px #ef4444;
+      animation: onAirDot 1.8s infinite ease-in-out;
+    }
+    @keyframes onAirPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.4), inset 0 0 6px rgba(239, 68, 68, 0.3);
+        border-color: #ef4444;
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(239, 68, 68, 0.6);
+        border-color: #f87171;
+      }
+    }
+    @keyframes onAirDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site","description":"O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Edge, Brave, Vivaldi) via extensão MV3 e relay MCP, permitindo que o agente clique, digite, role e leia páginas com suas credenciais — enquanto você assiste e pode parar tudo a qualquer momento.","image":"https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia.jpg","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/"},"keywords":"hermes-tabs, browser extension, hermes agent, computer use, MCP relay, chrome debugger, automacao navegador"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site","item":"https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/"}]}</script>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+  <nav class="top-bar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+      <a href="/" class="flex items-center group cursor-pointer" title="Voltar para a Página Inicial">
+        <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-11 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-5 lg:gap-6">
+        <a href="/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Início</a>
+
+        <!-- Dropdown Soluções -->
+        <div class="relative group">
+          <button type="button" class="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors flex items-center gap-1.5 py-2 focus:outline-none cursor-pointer">
+            <span>Soluções</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:text-ciano group-hover:rotate-180 transition-transform duration-200"></i>
+          </button>
+          
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
+            <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
+              <!-- Item 1: CineMaker -->
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-magenta-300 transition-colors">CineMaker</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Máquina de criar vídeos longos com IA em 1 clique sem assinatura no Flow.</p>
+                </div>
+              </a>
+
+              <!-- Item 2: MediaFlowMZ -->
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ciano transition-colors">MediaFlowMZ</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Lives & IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Sua live no TikTok Shop e vídeos com IA rodando no automático.</p>
+                </div>
+              </a>
+
+              <!-- Item 3: Vídeos Mágicos -->
+              <a href="/videos-magicos/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-purple-500/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-purple-500/15 border border-purple-500/30 flex items-center justify-center text-purple-300 flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="sparkles" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-purple-300 transition-colors">Vídeos Mágicos</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">Infantil IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Vídeos e convites personalizados com o nome da criança.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
+              <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ouro-light transition-colors">Comunidade Agêntica</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ciano/20 text-ciano border border-ciano/30">Ecossistema</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">4 encontros semanais ao vivo, códigos prontos e bunker de agentes 24/7.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+          Acessar Comunidade
+        </a>
+      </div>
+
+      <!-- Mobile Actions (visible on mobile, hidden on md+) -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <button id="mobileMenuBtn" type="button" class="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-xl focus:outline-none transition-colors border border-white/10" aria-label="Abrir menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6 block menu-open-icon"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden menu-close-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian-card/95 backdrop-blur-2xl px-5 py-6 space-y-4 shadow-2xl transition-all">
+      <div class="flex flex-col space-y-2">
+        <a href="/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
+            <span>Início</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <!-- Bloco Soluções Mobile -->
+        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-2">
+          <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-ciano"></i>
+            <span>Soluções & Produtos</span>
+          </div>
+          <div class="space-y-1 mt-1">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
+                <span>CineMaker (Vídeos IA)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+            </a>
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
+                <span>MediaFlowMZ (Lives TikTok)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/videos-magicos/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-purple-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-purple-400"></i>
+                <span>Vídeos Mágicos</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-purple-500/20 text-purple-300 border border-purple-500/30">IA</span>
+            </a>
+            <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
+                <span>Comunidade Inteligência Agêntica</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ciano/20 text-ciano border border-ciano/30">Membros</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="on-air-dot"></span>
+            <span>Encontros ao Vivo</span>
+          </span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
+        </a>
+
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
+            <span>Cases de Uso</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="newspaper" class="w-4 h-4 text-ciano"></i>
+            <span>Blog & Artigos</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-ciano"></i>
+        </a>
+      </div>
+
+      <div class="pt-2 border-t border-white/10">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+          <span>Acessar Comunidade</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Agentes de IA</a><a href="/tags/browser-use/" data-track-tag="true" data-tag-slug="browser-use" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Browser Use</a><a href="/tags/mcp/" data-track-tag="true" data-tag-slug="mcp" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#MCP</a><a href="/tags/seguranca/" data-track-tag="true" data-tag-slug="seguranca" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Segurança</a><a href="/tags/hermes-os/" data-track-tag="true" data-tag-slug="hermes-os" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Hermes OS</a><a href="/tags/negocios/" data-track-tag="true" data-tag-slug="negocios" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#Negócios</a>
+        </div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 2026-12-02</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 9 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia.jpg" alt="Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (22)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-problema-agentes-ciegos-diante-de-sites-reais" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Problema: Agentes Ciegos Diante de Sites Reais
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#arquitetura-tres-pecas-que-encapsulam-a-confianca" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Arquitetura: Três Peças que Encapsulam a Confiança
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#como-funciona-o-ciclo-completo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Como Funciona: O Ciclo Completo
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#1-instalacao-do-relay-python-311" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 1. Instalação do Relay (Python 3.11+)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#2-extensao-no-navegador-chrome-edge-brave-vivaldi" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 2. Extensão no Navegador (Chrome, Edge, Brave, Vivaldi)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#3-conectar-ao-hermes-agent" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 3. Conectar ao Hermes Agent
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#ferramentas-disponiveis-no-contexto-do-navegador" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Ferramentas Disponíveis no Contexto do Navegador
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#modelo-de-permissoes-voce-no-controle-total" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Modelo de Permissões: Você no Controle Total
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#camada-1-permissao-por-site" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Camada 1 — Permissão por Site
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#camada-2-niveis-de-seguranca" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Camada 2 — Níveis de Segurança
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#camada-3-bloqueio-de-hosts-proprios" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Camada 3 — Bloqueio de Hosts Próprios
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#camada-4-protecoes-tecnicas" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Camada 4 — Proteções Técnicas
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#casos-de-uso-empresariais-concretos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Casos de Uso Empresariais Concretos
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#1-preenchimento-automatico-de-contratos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 1. Preenchimento Automático de Contratos
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#2-extracao-de-dados-de-portais-sem-api" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 2. Extração de Dados de Portais sem API
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#3-monitoramento-de-precos-em-tempo-real" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 3. Monitoramento de Preços em Tempo Real
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#4-preenchimento-de-crm-a-partir-de-e-mails" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 4. Preenchimento de CRM a Partir de E-mails
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#hermes-tabs-vs-browserexec-vs-browsercdp-qual-usar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> hermes-tabs vs. browser_exec vs. browser_cdp: Qual Usar?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#instalacao-rapida-em-10-minutos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Instalação Rápida em 10 Minutos
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#plugin-desktop-opcional-mas-recomendado" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Plugin Desktop (Opcional mas Recomendado)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#consideracoes-de-seguranca" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Considerações de Segurança
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#integracao-com-cron-jobs-e-agentes-247" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Integração com Cron Jobs e Agentes 24/7
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> O hermes-tabs é uma extensão MV3 para Chromium (Chrome, Edge, Brave, Vivaldi) desenvolvida pela comunidade, conectada ao Hermes Agent via relay MCP. Permite que o agente opere abas do seu navegador real — com seus logins, cookies e sessões — visivelmente, sob aprovação por site e com botão de Stop. É a camada de &quot;computer use&quot; definitiva para sites sem API ou atrás de login, sem precisar entregar credenciais ao LLM.</p>
+</blockquote>
+<hr>
+<h2 id="o-problema-agentes-ciegos-diante-de-sites-reais" class="scroll-mt-24 group flex items-center justify-between">O Problema: Agentes Ciegos Diante de Sites Reais <a href="#o-problema-agentes-ciegos-diante-de-sites-reais" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Todo empresário que automatizou um agente de IA esbarra no mesmo muro: os sistemas mais importantes da empresa não têm API. O sistema de课时 da contadora roda num portal web desatualizado. O ERP da fábrica só aceita interação via navegador. O CRM do time comercial exige login e MFA a cada acesso.</p>
+<p>As soluções tradicionais de <em>browser use</em> têm trade-offs dolorosos:</p>
+<ul>
+<li><strong>Navegador isolado com perfil próprio:</strong> o agente não vê suas sessões ativas, precisa fazer login do zero e não herda cookies de MFA.</li>
+<li><strong>Screenshot → LLM → ação:</strong> lambatíssimo, caro, e propenso a erros de координации entre leitura e clique.</li>
+<li><strong>Conceder credenciais ao agente:</strong> risco gravíssimo de exfiltração de dados, surtout com injeção de prompt em páginas externas.</li>
+</ul>
+<p>O hermes-tabs resolve os três ao trabalhar <em>dentro</em> do seu navegador real — não um navegador separado, não screenshots, não credenciais compartilhadas.</p>
+<hr>
+<h2 id="arquitetura-tres-pecas-que-encapsulam-a-confianca" class="scroll-mt-24 group flex items-center justify-between">Arquitetura: Três Peças que Encapsulam a Confiança <a href="#arquitetura-tres-pecas-que-encapsulam-a-confianca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                    hermes-tabs Architecture                      │
+├─────────────────────────────────────────────────────────────────┤
+│                                                                  │
+│   ┌──────────────────┐       ┌────────────────────────────┐     │
+│   │   Chromium +      │       │     relay.py  <span class="token punctuation">(</span>:8766<span class="token punctuation">)</span>       │     │
+│   │   extensão MV3    │──────▶│  WebSocket  │  /ext        │     │
+│   │  <span class="token punctuation">(</span>chrome.debugger<span class="token punctuation">)</span>│       │  HTTP MCP   │  /mcp        │     │
+│   │                   │◀──────│             │  /admin      │     │
+│   └──────────────────┘       └─────────────┬──────────────┘     │
+│                                              │                    │
+│                                              │ MCP <span class="token punctuation">(</span>streamable    │
+│                                              │ HTTP, stateless<span class="token punctuation">)</span>   │
+│                                              ▼                    │
+│                                     ┌──────────────────┐         │
+│                                     │  Hermes Agent    │         │
+│                                     │  <span class="token punctuation">(</span>MCP client<span class="token punctuation">)</span>    │         │
+│                                     └──────────────────┘         │
+│                                                                  │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre><p><strong>Modelo de segurança:</strong> a extensão abre a conexão <em>para fora</em> (WebSocket do navegador → relay). O relay então conversa com o agente via MCP. Isso significa que a máquina do navegador <strong>não precisa ter nenhuma porta aberta</strong> — nem o relay precisa estar acessível da internet para o navegador.</p>
+<hr>
+<h2 id="como-funciona-o-ciclo-completo" class="scroll-mt-24 group flex items-center justify-between">Como Funciona: O Ciclo Completo <a href="#como-funciona-o-ciclo-completo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="1-instalacao-do-relay-python-311" class="scroll-mt-24 group flex items-center justify-between">1. Instalação do Relay (Python 3.11+) <a href="#1-instalacao-do-relay-python-311" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash"><span class="token function">git</span> clone https://github.com/ai-ag2026/hermes-tabs.git
+<span class="token builtin class-name">cd</span> hermes-tabs
+uv <span class="token function">sync</span>
+
+<span class="token comment"># Gerar token criptográfico forte</span>
+<span class="token builtin class-name">export</span> <span class="token assign-left variable">HERMES_TABS_TOKEN</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>python3 <span class="token parameter variable">-c</span> 'import secrets<span class="token punctuation">;</span> print<span class="token punctuation">(</span>secrets.token_urlsafe<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span><span class="token variable">)</span></span>')"</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"Token: <span class="token variable">$HERMES_TABS_TOKEN</span>"</span>
+
+<span class="token comment"># Iniciar relay (escuta em 127.0.0.1:8766)</span>
+uv run python relay.py
+</code></pre><p>O token é o único segredo. Sem ele, nem o agente nem a extensão podem se conectar ao relay.</p>
+<h3 id="2-extensao-no-navegador-chrome-edge-brave-vivaldi" class="scroll-mt-24 group flex items-center justify-between">2. Extensão no Navegador (Chrome, Edge, Brave, Vivaldi) <a href="#2-extensao-no-navegador-chrome-edge-brave-vivaldi" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ol>
+<li>Abra <code>chrome://extensions</code> e ative <strong>Modo do desenvolvedor</strong>.</li>
+<li>Escolha <strong>Carregar expandido</strong> e selecione a pasta <code>extension/</code> do repositório.</li>
+<li>Abra as opções da extensão: cole o endereço do relay (<code>ws://127.0.0.1:8766/ext</code>) e o token, depois <strong>Save and connect</strong>.</li>
+<li>O ícone na barra de ferramentas mostra um badge enquanto desconectado; uma vez conectado, o badge some.</li>
+</ol>
+<blockquote>
+<p>A extensão não está na Chrome Web Store porque a permissão <code>debugger</code> não é aceita lá — precisa ser carregada como extensão de desenvolvedor.</p>
+</blockquote>
+<h3 id="3-conectar-ao-hermes-agent" class="scroll-mt-24 group flex items-center justify-between">3. Conectar ao Hermes Agent <a href="#3-conectar-ao-hermes-agent" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash"><span class="token comment"># config.yaml</span>
+mcp_servers:
+  tabs:
+    url: http://127.0.0.1:8766/mcp
+    headers:
+      Authorization: Bearer <span class="token variable">${HERMES_TABS_TOKEN}</span>
+    transport: http
+</code></pre><p>Reinicie o gateway:</p>
+<pre><code class="language-bash">hermes gateway restart
+</code></pre><p>Pronto. O agente agora tem.tools chamadas <code>mcp__tabs__*</code> disponíveis.</p>
+<hr>
+<h2 id="ferramentas-disponiveis-no-contexto-do-navegador" class="scroll-mt-24 group flex items-center justify-between">Ferramentas Disponíveis no Contexto do Navegador <a href="#ferramentas-disponiveis-no-contexto-do-navegador" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Ferramenta</th>
+<th>Função</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tabs_context</code>, <code>tabs_create</code>, <code>tabs_close</code></td>
+<td>Listar abas compartilhadas, abrir e fechar abas do agente</td>
+</tr>
+<tr>
+<td><code>list_connected_browsers</code>, <code>select_browser</code></td>
+<td>Escolher qual navegador (desktop/laptop) controlar</td>
+</tr>
+<tr>
+<td><code>navigate</code></td>
+<td>Ir para URL, <code>back</code> / <code>forward</code></td>
+</tr>
+<tr>
+<td><code>read_page</code></td>
+<td>Árvore de acessibilidade com <code>ref_N</code> — elementos clicáveis, texto, formulários</td>
+</tr>
+<tr>
+<td><code>find</code></td>
+<td>Encontrar elementos por texto (inglês e alemão)</td>
+</tr>
+<tr>
+<td><code>form_input</code></td>
+<td>Preencher campos, checkboxes, selects por <code>ref</code> (senhas desabilitadas por padrão)</td>
+</tr>
+<tr>
+<td><code>computer</code></td>
+<td><code>left_click</code>, <code>right_click</code>, <code>double_click</code>, <code>hover</code>, <code>scroll</code>, <code>screenshot</code>, <code>type</code>, <code>key</code></td>
+</tr>
+<tr>
+<td><code>get_page_text</code></td>
+<td>Texto da página, conteúdo principal preferido</td>
+</tr>
+<tr>
+<td><code>javascript</code></td>
+<td>Executar JS na página (estilo REPL, <code>await</code> funciona)</td>
+</tr>
+<tr>
+<td><code>read_console_messages</code>, <code>read_network_requests</code></td>
+<td>Logs do console e requisições de rede (credenciais em URLs censuradas)</td>
+</tr>
+<tr>
+<td><code>file_upload</code>, <code>upload_image</code></td>
+<td>Enviar arquivos ou screenshots para campos de upload</td>
+</tr>
+<tr>
+<td><code>resize_window</code></td>
+<td>Redimensionar janela</td>
+</tr>
+<tr>
+<td><code>gif_creator</code></td>
+<td>Gravar sessão como GIF animado</td>
+</tr>
+<tr>
+<td><code>browser_batch</code></td>
+<td>Agrupar várias chamadas em uma etapa</td>
+</tr>
+<tr>
+<td><code>handle_dialog</code></td>
+<td>Responder <code>alert</code> / <code>confirm</code> / <code>prompt</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="modelo-de-permissoes-voce-no-controle-total" class="scroll-mt-24 group flex items-center justify-between">Modelo de Permissões: Você no Controle Total <a href="#modelo-de-permissoes-voce-no-controle-total" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O hermes-tabs implementa segurança em camadas:</p>
+<h3 id="camada-1-permissao-por-site" class="scroll-mt-24 group flex items-center justify-between">Camada 1 — Permissão por Site <a href="#camada-1-permissao-por-site" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Ao tentar operar um site pela primeira vez, o agente <strong>para e pergunta</strong>:</p>
+<blockquote>
+<p><em>&quot;Posso clicar neste site?&quot;</em></p>
+</blockquote>
+<p>Aparece um overlay visual com borda colorida, ponteiro do mouse animado, barra inferior com botão <strong>Stop</strong> e uma mensagem clara do que o agente pretende fazer. Você Approva, Recusa ou Para.</p>
+<p>O Stop retira a permissão da aba, remove-a do grupo de abas do agente e desanexa o debugger. A página não pode simular um clique de aprovação — botões só reagem a cliques reais do mouse.</p>
+<h3 id="camada-2-niveis-de-seguranca" class="scroll-mt-24 group flex items-center justify-between">Camada 2 — Níveis de Segurança <a href="#camada-2-niveis-de-seguranca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O plugin Hermes (desktop half) permite configurar quatro níveis:</p>
+<table>
+<thead>
+<tr>
+<th>Nível</th>
+<th>O que permite</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>read</code></td>
+<td>Só ler páginas e texto</td>
+</tr>
+<tr>
+<td><code>standard</code></td>
+<td>Ler + navegar + clicar em links e botões</td>
+</tr>
+<tr>
+<td><code>extended</code></td>
+<td>Standard + preencher formulários</td>
+</tr>
+<tr>
+<td><code>full</code></td>
+<td>Tudo exceto senhas</td>
+</tr>
+</tbody></table>
+<p>Além dos níveis globais, cada сайт individually pode ser Allowed, Blocked ou Asked.</p>
+<h3 id="camada-3-bloqueio-de-hosts-proprios" class="scroll-mt-24 group flex items-center justify-between">Camada 3 — Bloqueio de Hosts Próprios <a href="#camada-3-bloqueio-de-hosts-proprios" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-yaml"><span class="token comment"># ~/.hermes/.env</span>
+HERMES_TABS_OWN_HOSTS=localhost<span class="token punctuation">,</span>127.0.0.1
+</code></pre><p>Hosts da própria interface do agente nunca são operados via extensão — impedindo que o agente se conceda permissões através do navegador.</p>
+<h3 id="camada-4-protecoes-tecnicas" class="scroll-mt-24 group flex items-center justify-between">Camada 4 — Proteções Técnicas <a href="#camada-4-protecoes-tecnicas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li><strong>Proteção contra escrita de scripts:</strong> em sites não-approved, requisições <code>POST</code> feitas por JavaScript (<code>fetch</code>, <code>XMLHttpRequest</code>) são bloqueadas até o próximo page load.</li>
+<li><strong>Senhases não-digitadas por padrão:</strong> senhas só são aceitas se você explicitamente permitir campo a campo.</li>
+<li><strong>Nenhum CAPTCHAs:</strong> sites que exigem CAPTCHA precisam ser resolvidos por você.</li>
+<li><strong>Overlays e notificações:</strong> se uma página tenta remover o overlay, a extensão luta de volta (até um limite), notifica por desktop e avisa o agente até sair do site.</li>
+</ul>
+<hr>
+<h2 id="casos-de-uso-empresariais-concretos" class="scroll-mt-24 group flex items-center justify-between">Casos de Uso Empresariais Concretos <a href="#casos-de-uso-empresariais-concretos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="1-preenchimento-automatico-de-contratos" class="scroll-mt-24 group flex items-center justify-between">1. Preenchimento Automático de Contratos <a href="#1-preenchimento-automatico-de-contratos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O contador passa a noite preenchendo o mesmo formulário de imposto de renda de 47 clientes. O agente entra no portal com sua sessão, preenche os campos um a um e salva — ele assite cada ação, aprova os cliques finais.</p>
+<h3 id="2-extracao-de-dados-de-portais-sem-api" class="scroll-mt-24 group flex items-center justify-between">2. Extração de Dados de Portais sem API <a href="#2-extracao-de-dados-de-portais-sem-api" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O portal de课时 do governo não tem API de consulta. O agente consulta cada CNPJ, captura a tela e extrai os dados via OCR ou leitura do HTML.</p>
+<h3 id="3-monitoramento-de-precos-em-tempo-real" class="scroll-mt-24 group flex items-center justify-between">3. Monitoramento de Preços em Tempo Real <a href="#3-monitoramento-de-precos-em-tempo-real" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um agente 24/7 na VPS consulta sites de concorrentes, extrai preços de produtos e gera planilha no Google Sheets — tudo via navegador real, sem precisar de browser headless.</p>
+<h3 id="4-preenchimento-de-crm-a-partir-de-e-mails" class="scroll-mt-24 group flex items-center justify-between">4. Preenchimento de CRM a Partir de E-mails <a href="#4-preenchimento-de-crm-a-partir-de-e-mails" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um agente monitora a caixa de entrada, detecta Leads novos, abre o CRM no navegador, cria o registro com os dados do e-mail e notifica o vendedor por Telegram.</p>
+<hr>
+<h2 id="hermes-tabs-vs-browserexec-vs-browsercdp-qual-usar" class="scroll-mt-24 group flex items-center justify-between">hermes-tabs vs. browser_exec vs. browser_cdp: Qual Usar? <a href="#hermes-tabs-vs-browserexec-vs-browsercdp-qual-usar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>hermes-tabs</th>
+<th>browser_exec</th>
+<th>browser_cdp</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Navegador</td>
+<td>Seu navegador real (com seus logins)</td>
+<td>Navegador isolado próprio do agente</td>
+<td>Browser automatizado</td>
+</tr>
+<tr>
+<td>Permissão visual por site</td>
+<td>✅ Sim, com Stop</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Vê suas sessões ativas</td>
+<td>✅ Sim</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Funciona com MFA</td>
+<td>✅ Sim (você faz login uma vez)</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Requer extensão instalada</td>
+<td>✅ Sim</td>
+<td>❌ Não</td>
+<td>❌ Não</td>
+</tr>
+<tr>
+<td>Para sites sem API ou login</td>
+<td>✅ Ideal</td>
+<td>🟡 Possível</td>
+<td>🟡 Possível</td>
+</tr>
+<tr>
+<td>Custo por operação</td>
+<td>Zero (local)</td>
+<td>Zero (local)</td>
+<td>Zero (local)</td>
+</tr>
+</tbody></table>
+<p><strong>Recomendação:</strong> Use hermes-tabs como camada primária para automações que exigem login; use <code>browser_exec</code> como fallback para páginas públicas onde você não quer instalar extensão.</p>
+<hr>
+<h2 id="instalacao-rapida-em-10-minutos" class="scroll-mt-24 group flex items-center justify-between">Instalação Rápida em 10 Minutos <a href="#instalacao-rapida-em-10-minutos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code class="language-bash"><span class="token comment"># 1. Relay (máquina onde roda o Hermes)</span>
+<span class="token builtin class-name">cd</span> ~
+<span class="token function">git</span> clone https://github.com/ai-ag2026/hermes-tabs.git
+<span class="token builtin class-name">cd</span> hermes-tabs
+uv <span class="token function">sync</span>
+
+<span class="token assign-left variable">HERMES_TABS_TOKEN</span><span class="token operator">=</span><span class="token string">"<span class="token variable"><span class="token variable">$(</span>python3 <span class="token parameter variable">-c</span> 'import secrets<span class="token punctuation">;</span> print<span class="token punctuation">(</span>secrets.token_urlsafe<span class="token punctuation">(</span><span class="token number">32</span><span class="token punctuation">)</span><span class="token variable">)</span></span>')"</span>
+<span class="token builtin class-name">echo</span> <span class="token string">"Guarde este token: <span class="token variable">$HERMES_TABS_TOKEN</span>"</span>
+
+uv run python relay.py <span class="token operator">&amp;</span>
+<span class="token function">sleep</span> <span class="token number">2</span>
+
+<span class="token comment"># 2. Extensão (máquina com navegador Chrome/Edge)</span>
+<span class="token comment"># Abra chrome://extensions → Modo desenvolvedor → Carregar expandido → selecione extension/</span>
+<span class="token comment"># Abra opções da extensão → cole ws://127.0.0.1:8766/ext + o token</span>
+
+<span class="token comment"># 3. Hermes (máquina do relay)</span>
+<span class="token comment"># ~/.hermes/.env</span>
+<span class="token builtin class-name">echo</span> <span class="token assign-left variable">HERMES_TABS_TOKEN</span><span class="token operator">=</span><span class="token string">"<span class="token variable">$HERMES_TABS_TOKEN</span>"</span> <span class="token operator">>></span> ~/.hermes/.env
+
+<span class="token comment"># config.yaml</span>
+<span class="token comment"># mcp_servers:</span>
+<span class="token comment">#   tabs:</span>
+<span class="token comment">#     url: http://127.0.0.1:8766/mcp</span>
+<span class="token comment">#     headers:</span>
+<span class="token comment">#       Authorization: Bearer ${HERMES_TABS_TOKEN}</span>
+<span class="token comment">#     transport: http</span>
+
+hermes gateway restart
+</code></pre><hr>
+<h2 id="plugin-desktop-opcional-mas-recomendado" class="scroll-mt-24 group flex items-center justify-between">Plugin Desktop (Opcional mas Recomendado) <a href="#plugin-desktop-opcional-mas-recomendado" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O plugin adiciona configurações visuais ao desktop Hermes:</p>
+<pre><code class="language-bash"><span class="token comment"># 1. Copie os arquivos do plugin</span>
+<span class="token function">cp</span> <span class="token parameter variable">-r</span> hermes-tabs/hermes-plugin ~/.hermes/plugins/hermes-tabs/
+<span class="token function">cp</span> <span class="token parameter variable">-r</span> hermes-tabs/desktop/plugin.js ~/.hermes/desktop-plugins/hermes-tabs/
+
+<span class="token comment"># 2. Ative no config.yaml</span>
+<span class="token comment"># plugins:</span>
+<span class="token comment">#   enabled:</span>
+<span class="token comment">#     - hermes-tabs</span>
+
+<span class="token comment"># 3. Reinicie</span>
+hermes gateway restart
+</code></pre><p>O plugin adiciona em <strong>Settings → Plugins → Hermes in the Browser</strong>:</p>
+<ul>
+<li>Seleção visual de qual navegador conectado controlar</li>
+<li>Master switch global</li>
+<li>Níveis de segurança configuráveis por interface</li>
+<li>Lista de sites permitidos e bloqueados</li>
+<li>Switch &quot;Also block for Hermes&#39; other web tools&quot;</li>
+</ul>
+<hr>
+<h2 id="consideracoes-de-seguranca" class="scroll-mt-24 group flex items-center justify-between">Considerações de Segurança <a href="#consideracoes-de-seguranca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><strong>Não coloque dados sensíveis em topics ntfy públicos.</strong> Use ntfy.self-hosted ou token para topics privados.</li>
+<li><strong>O relay escuta em localhost por padrão.</strong> Para rodar em rede, use proxy TLS.</li>
+<li><strong>O agente trabalha com seus logins.</strong> Em abas compartilhadas ele pode fazer tudo que você pode — aprovações por site são obrigatórias.</li>
+<li><strong>Screenshots brevemente trazem a aba para frente</strong> (navegadores não renderizam abas em background). A aba anterior volta ativa depois.</li>
+<li><strong>Gerenciador de senhas:</strong> popups de autofill podem desanexar o debugger — a extensão reanexa automaticamente.</li>
+</ul>
+<hr>
+<h2 id="integracao-com-cron-jobs-e-agentes-247" class="scroll-mt-24 group flex items-center justify-between">Integração com Cron Jobs e Agentes 24/7 <a href="#integracao-com-cron-jobs-e-agentes-247" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Um agente na VPS pode operar o navegador na sua máquina local via relay exposto na rede (com TLS). Isso abre o caso de uso mais poderoso:</p>
+<blockquote>
+<p><strong>Seu laptop desligado, seu agente na VPS automatizando seu navegador pessoal.</strong></p>
+</blockquote>
+<p>Configure o relay com <code>--host 0.0.0.0</code> atrás de um proxy Nginx com TLS e exponha a URL segura. O agente na VPS se conecta ao relay e opera o Chrome do seu desktop — com você aprovando cada site antes da primeira ação.</p>
+<hr>
+<p>Junte-se à comunidade <strong>Inteligência Agêntica</strong> para acompanhar os desenvolvimentos mais recentes em automação de agentes e browser use corporativo:</p>
+<p>🔗 <a href="https://inteligenciaagentica.com.br">https://inteligenciaagentica.com.br</a></p>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20Tabs%3A%20Agent%20de%20IA%20Operando%20Seu%20Navegador%20Real%20com%20Permiss%C3%B5es%20por%20Site%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-tabs-navegador-real-agente-ia%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-tabs-navegador-real-agente-ia%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20Tabs%3A%20Agent%20de%20IA%20Operando%20Seu%20Navegador%20Real%20com%20Permiss%C3%B5es%20por%20Site&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-tabs-navegador-real-agente-ia%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-agent-vs-chatgpt-chatbot-ou-agente-autonomo/" data-related-slug="hermes-agent-vs-chatgpt-chatbot-ou-agente-autonomo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Comparativo</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Agent vs ChatGPT: Chatbot ou Agente Autônomo? A Comparação Honesta</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">ChatGPT responde quando você abre a aba. Um agente autônomo executa quando você fecha o notebook. Comparamos memória, ferramentas, automação agendada, canais de mensageria, custo real e limites dos dois caminhos — sem promessa de mágica e sem vender ilusão de substituição.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12 bg-obsidian-light/50 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="md:col-span-2">
+          <a href="/" class="flex items-center mb-3 group cursor-pointer" title="Voltar para a Página Inicial">
+            <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+          </a>
+          <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
+            O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/videos-magicos/" class="text-purple-300 hover:text-white transition-colors">🪄 Vídeos Mágicos</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
+            <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
+            <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Recursos & IA</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/sitemap.xml" class="hover:text-ciano transition-colors">Sitemap XML</a></li>
+            <li><a href="/robots.txt" class="hover:text-ciano transition-colors">Robots.txt (AI Friendly)</a></li>
+            <li><a href="/llms.txt" class="hover:text-ciano transition-colors">LLMs.txt (Índice IA)</a></li>
+            <li><a href="/feed.xml" class="hover:text-ciano transition-colors">RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-gray-500">&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-3 text-[11px] text-gray-500">
+          <button type="button" class="cookie-consent-banner-open hover:text-ciano transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">Preferências de Cookies</button>
+          <span>&bull;</span>
+          <span class="text-[10px]">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Mobile Menu Controller
+    (() => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileBtn || !mobileMenu) return;
+
+      const openIcon = mobileBtn.querySelector('.menu-open-icon');
+      const closeIcon = mobileBtn.querySelector('.menu-close-icon');
+
+      function toggleMenu(forceOpen) {
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceOpen !== undefined ? forceOpen : !isCurrentlyOpen;
+
+        if (shouldOpen) {
+          mobileMenu.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+    })();
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-tabs-navegador-real-agente-ia","title":"Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site","author":"Jean Pierre Schramm","tags":["Agentes de IA","Browser Use","MCP","Segurança","Hermes OS","Negócios"],"date":"2026-12-02","readingTime":"9 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
