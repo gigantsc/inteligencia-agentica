@@ -6,7 +6,7 @@ summary: "Descubra como o sistema de Skills do Hermes Agent transforma agentes d
 tags: ["Agentes de IA", "Skills", "Auto-Aperfeiçoamento", "Hermes Agent", "Automação", "Negócios", "Inteligência Agêntica"]
 keywords: ["skills agente de IA", "auto-aperfeiçoamento agentes autônomos", "hermes agent skills system", "agente que aprende sozinho", "automação com aprendizado", "learn command hermes", "curator hermes agent"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/skills-sistema-auto-aperfeicoamento-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/skills-sistema-auto-aperfeicoamento-agentes-ia-padrao-novo-20261201.jpg"
 draft: false
 ---
 
