@@ -75,15 +75,52 @@
         "description": "Vídeos e convites infantis personalizados com o nome da criança em personagens originais criados com IA pela Inteligência Agêntica. Inclui convite animado, recado personalizado e cartão bônus.",
         "brand": {
           "@type": "Brand",
+          "@id": "https://inteligenciaagentica.com.br/#brand",
           "name": "Inteligência Agêntica"
         },
         "offers": {
           "@type": "Offer",
           "price": "47.00",
           "priceCurrency": "BRL",
+          "validFrom": "2026-11-01T00:00:00-03:00",
           "priceValidUntil": "2026-12-31",
           "availability": "https://schema.org/InStock",
-          "url": "https://inteligenciaagentica.com.br/videos-magicos/#oferta"
+          "itemCondition": "https://schema.org/NewCondition",
+          "url": "https://inteligenciaagentica.com.br/videos-magicos/#oferta",
+          "shippingDetails": {
+            "@type": "OfferShippingDetails",
+            "shippingRate": {
+              "@type": "MonetaryAmount",
+              "value": "0",
+              "currency": "BRL"
+            },
+            "shippingDestination": {
+              "@type": "DefinedRegion",
+              "addressCountry": "BR"
+            },
+            "deliveryTime": {
+              "@type": "ShippingDeliveryTime",
+              "handlingTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 1,
+                "unitCode": "DAY"
+              },
+              "transitTime": {
+                "@type": "QuantitativeValue",
+                "minValue": 0,
+                "maxValue": 2,
+                "unitCode": "DAY"
+              }
+            }
+          },
+          "hasMerchantReturnPolicy": {
+            "@type": "MerchantReturnPolicy",
+            "applicableCountry": "BR",
+            "returnPolicyCategory": "https://schema.org/MerchantReturnFiniteReturnWindow",
+            "merchantReturnDays": 7,
+            "returnFees": "https://schema.org/FreeReturn"
+          }
         }
       },
       {
