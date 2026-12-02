@@ -1,0 +1,64 @@
+{
+ "slug": "hermes-agent-vs-openmausbot",
+ "competitor": "OpenMausBot",
+ "kicker": "HERMES AGENT VS. OPENMAUSBOT",
+ "title1": "Local-first",
+ "title2": "e depois?",
+ "subtitle": "Rodar na sua máquina é o começo. O que acontece quando ela dorme?",
+ "points_kicker": "o que muda fora do desktop",
+ "points": [
+  {
+   "h": "Chat com roster de bots",
+   "p": "OpenMausBot trata agentes como contatos: personalidade, modelo e memória por bot. Simples e open source."
+  },
+  {
+   "h": "Fora da janela",
+   "p": "Sem desktop aberto, só runtime de servidor entrega cron, webhook e canal de mensageria."
+  },
+  {
+   "h": "Dependência do CLI",
+   "p": "Rodar sobre claude/codex/grok aproveita assinatura — e herda as limitações de cada CLI."
+  }
+ ],
+ "table_kicker": "lado a lado",
+ "table_headline": "Local-first em dois sentidos",
+ "rows": [
+  [
+   "Bots como contatos de chat",
+   "Perfis, subagentes e cron"
+  ],
+  [
+   "Roda sobre CLIs de terceiros",
+   "Runtime próprio multi-provedor"
+  ],
+  [
+   "Dados em ~/.openmausbot",
+   "Memória em arquivo versionável"
+  ],
+  [
+   "Foco em uso pessoal",
+   "Operação multicanal e multi-cliente"
+  ],
+  [
+   "Desktop aberto",
+   "Servidor headless"
+  ]
+ ],
+ "honesty_headline": "Para conversar com seus bots, ele é mais simples.",
+ "honesty_text": "Abrir o app e falar com um bot pelo nome, sem configurar infraestrutura, é uma experiência que muitas pessoas querem. Simplicidade não é defeito — é escolha de produto.",
+ "cta_bullets": [
+  "Encontros ao vivo toda semana",
+  "Automações prontas para copiar",
+  "Suporte para rodar sem desktop"
+ ],
+ "hashtags": [
+  "#AgentesDeIA",
+  "#InteligenciaAgentica",
+  "#OpenSource",
+  "#LocalFirst",
+  "#Automacao"
+ ],
+ "ig_hook": "Local-first resolve privacidade. Não resolve o que acontece quando o notebook dorme.",
+ "ig_body": "OpenMausBot é honesto no que promete: bots locais, como contatos de chat, rodando nos CLIs que você já paga.\n\nO que fica de fora é a camada de operação: cron, webhook, canal de mensageria e subagentes rodando num host que não dorme.\n\nNo artigo: a comparação de licença, custo e o teste que mostra a diferença na prática.",
+ "x_post": "Local-first resolve privacidade.\n\nNão resolve o que acontece quando o notebook dorme.\n\nChat com bots no desktop vs runtime que aceita cron e webhook: são camadas diferentes, e o comparativo mostra onde cada uma ganha.\ninteligenciaagentica.com.br"
+}

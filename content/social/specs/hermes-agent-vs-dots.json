@@ -1,0 +1,64 @@
+{
+ "slug": "hermes-agent-vs-dots",
+ "competitor": "Dots",
+ "kicker": "HERMES AGENT VS. DOTS (OPENAI)",
+ "title1": "Adivinhar",
+ "title2": "ou executar?",
+ "subtitle": "Agente que antecipa é útil. Agente que aceita ordem agendada é operação.",
+ "points_kicker": "antecipação vs gatilho",
+ "points": [
+  {
+   "h": "Ele tenta prever",
+   "p": "Dots age de forma antecipatória com base no seu histórico, com auto-revisão antes de cada passo."
+  },
+  {
+   "h": "Você define o gatilho",
+   "p": "Cron, webhook e mensagem são determinísticos: o trabalho começa porque alguém definiu, não porque o modelo achou."
+  },
+  {
+   "h": "Escopo real",
+   "p": "Apps conectados resolvem muito; terminal, SSH, banco e deploy resolvem o resto."
+  }
+ ],
+ "table_kicker": "lado a lado",
+ "table_headline": "Duas formas de iniciar trabalho",
+ "rows": [
+  [
+   "Iniciativa do modelo",
+   "Gatilho definido por você"
+  ],
+  [
+   "Apps conectados",
+   "Sistema real: shell, banco, deploy"
+  ],
+  [
+   "Nuvem do fornecedor",
+   "Sua VPS ou máquina"
+  ],
+  [
+   "Um modelo proprietário",
+   "Multi-provedor ou local"
+  ],
+  [
+   "Zero operação",
+   "Backup e operação por sua conta"
+  ]
+ ],
+ "honesty_headline": "Em antecipação, ele está na frente.",
+ "honesty_text": "Um agente que percebe o que você precisa antes de pedir é vantagem real para profissionais soterrados de tarefas pequenas. Prever bem exige produto, dados e segurança — e isso não se replica com um prompt.",
+ "cta_bullets": [
+  "Encontros ao vivo toda semana",
+  "Automações prontas para copiar",
+  "Suporte para definir seus gatilhos"
+ ],
+ "hashtags": [
+  "#AgentesDeIA",
+  "#InteligenciaAgentica",
+  "#OpenAI",
+  "#Automacao",
+  "#IApessoal"
+ ],
+ "ig_hook": "Um agente que adivinha seu próximo passo é útil. Um que começa o trabalho às 6h porque você mandou é operação.",
+ "ig_body": "Dots aposta em antecipação: observa o histórico e age antes do pedido, com auto-revisão a cada etapa.\n\nDo outro lado, o gatilho é explícito: cron, webhook, mensagem. Você decide o que roda, quando e com qual critério de sucesso.\n\nNo artigo: escopo, dados e custo dos dois caminhos — e por que eles se complementam.",
+ "x_post": "Agente que adivinha seu próximo passo é útil.\n\nAgente que começa às 6h porque você mandou é operação.\n\nAntecipação e gatilho explícito resolvem coisas diferentes — comparativo sem torcida:\ninteligenciaagentica.com.br"
+}

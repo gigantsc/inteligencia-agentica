@@ -1,0 +1,64 @@
+{
+ "slug": "hermes-agent-vs-codync",
+ "competitor": "Codync",
+ "kicker": "HERMES AGENT VS. CODYNC",
+ "title1": "Bots no celular",
+ "title2": "ou no servidor?",
+ "subtitle": "Codync é a melhor interface remota para agentes de código. Não é a mesma camada de um runtime.",
+ "points_kicker": "interface vs runtime",
+ "points": [
+  {
+   "h": "Interface impecável",
+   "p": "App nativo, threads com worktree próprio, tela remota e voz. Do iPhone, é o melhor comando de agentes."
+  },
+  {
+   "h": "Runtime é outra coisa",
+   "p": "Cron, webhook, memória em arquivo, habilidades e MCP vivem no agente, não na interface."
+  },
+  {
+   "h": "Eles se conectam",
+   "p": "Codync lista o Hermes Agent como backend suportado via ACP. Não é briga: é encaixe."
+  }
+ ],
+ "table_kicker": "lado a lado",
+ "table_headline": "Quem faz o quê",
+ "rows": [
+  [
+   "App iOS nativo e tela remota",
+   "Canais e cron no servidor"
+  ],
+  [
+   "Orquestra CLIs existentes",
+   "Runtime multi-provedor próprio"
+  ],
+  [
+   "Threads com git worktree",
+   "Subagentes e perfis isolados"
+  ],
+  [
+   "Gratuito e open source",
+   "Gratuito e open source"
+  ],
+  [
+   "Interface remota",
+   "Motor de execução"
+  ]
+ ],
+ "honesty_headline": "Como interface remota, o Codync é superior.",
+ "honesty_text": "Nenhum gateway de mensagem entrega a experiência de um app nativo com aprovação em cartão, tela remota e voz. Se a dor é comandar do celular, ele resolve melhor que qualquer alternativa.",
+ "cta_bullets": [
+  "Encontros ao vivo toda semana",
+  "Automações prontas para copiar",
+  "Suporte para plugar as duas camadas"
+ ],
+ "hashtags": [
+  "#AgentesDeIA",
+  "#InteligenciaAgentica",
+  "#Codync",
+  "#OpenSource",
+  "#DevOps"
+ ],
+ "ig_hook": "Codync é a melhor interface remota para seus agentes. Isso não o torna o motor deles.",
+ "ig_body": "Codync transforma os agentes de código que você já tem em bots que respondem no iPhone: threads, worktrees, aprovação, tela remota e voz.\n\nO motor — cron, memória, habilidades, MCP, canais — é outra camada. E as duas se encaixam: Codync lista o Hermes Agent como backend via ACP.\n\nNo artigo: quem faz o quê e como combinar sem duplicar custo.",
+ "x_post": "Codync é a melhor interface remota para seus agentes.\n\nIsso não o torna o motor deles. Cron, memória, habilidades e MCP vivem no runtime — e o Codync inclusive lista o Hermes Agent como backend via ACP.\n\nInterface vs motor:\ninteligenciaagentica.com.br"
+}

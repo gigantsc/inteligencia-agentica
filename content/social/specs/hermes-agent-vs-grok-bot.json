@@ -1,0 +1,64 @@
+{
+ "slug": "hermes-agent-vs-grok-bot",
+ "competitor": "Grok Bot",
+ "kicker": "HERMES AGENT VS. GROK BOT",
+ "title1": "Nuvem",
+ "title2": "de quem?",
+ "subtitle": "A promessa é parecida. A pergunta é onde ficam a máquina, os logins e o seu contexto.",
+ "points_kicker": "mesma ideia, dono diferente",
+ "points": [
+  {
+   "h": "Computador persistente",
+   "p": "Grok Bot dá uma máquina em nuvem com navegador, arquivos e terminal. Continua rodando com o notebook fechado."
+  },
+  {
+   "h": "Do fornecedor ou sua",
+   "p": "A mesma capacidade, quando é sua, significa VPS, backup e responsabilidade — e controle total do dado."
+  },
+  {
+   "h": "Um modelo ou vários",
+   "p": "Assinatura embutida de um lado; multi-provedor, incluindo modelo local, do outro."
+  }
+ ],
+ "table_kicker": "lado a lado",
+ "table_headline": "Persistência com dois donos",
+ "rows": [
+  [
+   "Máquina em nuvem do fornecedor",
+   "VPS sua, com root"
+  ],
+  [
+   "Login nos seus apps pelo fornecedor",
+   "Credenciais na sua máquina"
+  ],
+  [
+   "Modelo do fornecedor",
+   "Qualquer provedor ou local"
+  ],
+  [
+   "Assinatura inclusa",
+   "Token + infraestrutura"
+  ],
+  [
+   "Zero operação",
+   "Você opera e faz backup"
+  ]
+ ],
+ "honesty_headline": "Zero operação é uma vantagem real.",
+ "honesty_text": "Não provisionar VPS, não cuidar de backup e ter app móvel polido desde o dia um vale dinheiro. Para quem não quer administrar nada, a nuvem gerenciada é a resposta honesta.",
+ "cta_bullets": [
+  "Encontros ao vivo toda semana",
+  "Automações prontas para copiar",
+  "Suporte para sair da nuvem alheia"
+ ],
+ "hashtags": [
+  "#AgentesDeIA",
+  "#InteligenciaAgentica",
+  "#GrokBot",
+  "#SoberaniaDeDados",
+  "#DevOps"
+ ],
+ "ig_hook": "Todo agente que \"continua com o notebook fechado\" precisa de uma máquina. A pergunta é de quem ela é.",
+ "ig_body": "Grok Bot entrega um computador em nuvem persistente com navegador, arquivos e terminal — e zero operação para você.\n\nA versão self-hosted entrega a mesma persistência com dono diferente: sua VPS, suas credenciais, seu backup.\n\nNo artigo: custo dos dois modelos, o que muda em dados e logins, e quando a nuvem gerenciada é a escolha certa.",
+ "x_post": "Todo agente que \"continua com o notebook fechado\" precisa de uma máquina.\n\nA pergunta é de quem ela é: nuvem do fornecedor ou VPS sua.\n\nO que muda em dados, logins e custo:\ninteligenciaagentica.com.br"
+}

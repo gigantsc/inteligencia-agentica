@@ -1,0 +1,64 @@
+{
+ "slug": "hermes-agent-vs-openbot",
+ "competitor": "OpenBot",
+ "kicker": "HERMES AGENT VS. OPENBOT",
+ "title1": "Equipe",
+ "title2": "ou operação?",
+ "subtitle": "Um organiza agentes na sua mesa. O outro aceita cron, webhook e mensagem como gatilho.",
+ "points_kicker": "o eixo da diferença",
+ "points": [
+  {
+   "h": "Equipe com handoff",
+   "p": "OpenBot é forte em agentes que conversam entre si, dividem arquivos e pedem aprovação — no desktop."
+  },
+  {
+   "h": "Gatilho e persistência",
+   "p": "Sem desktop aberto, quem inicia o trabalho é cron, webhook ou mensagem. Isso é runtime de servidor."
+  },
+  {
+   "h": "Licença muda o jogo",
+   "p": "PolyForm Noncommercial para uso pessoal vs MIT: se o agente trabalha na sua empresa, isso pesa."
+  }
+ ],
+ "table_kicker": "lado a lado",
+ "table_headline": "Dois jeitos de coordenar agentes",
+ "rows": [
+  [
+   "Equipe no desktop",
+   "Runtime headless em VPS"
+  ],
+  [
+   "Handoff e aprovação visual",
+   "Cron, webhook e gateways"
+  ],
+  [
+   "Licença noncommercial",
+   "MIT, inclusive comercial"
+  ],
+  [
+   "Roda no plano que você paga",
+   "Token por tarefa + VPS"
+  ],
+  [
+   "Multiplayer com humanos",
+   "Multi-perfil e multi-cliente"
+  ]
+ ],
+ "honesty_headline": "Para trabalhar ao lado do time, o OpenBot ganha.",
+ "honesty_text": "Interface desktop com aprovacão visual, agentes que se falam na tela e modo multiplayer com humanos resolvem algo que terminal nenhum resolve. Quem quer ver o trabalho acontecer, escolhe ele.",
+ "cta_bullets": [
+  "Encontros ao vivo toda semana",
+  "Biblioteca de automações prontas",
+  "Suporte de quem roda 24/7"
+ ],
+ "hashtags": [
+  "#AgentesDeIA",
+  "#InteligenciaAgentica",
+  "#OpenBot",
+  "#Automacao",
+  "#DevOps"
+ ],
+ "ig_hook": "Ter uma equipe de agentes na mesa é diferente de ter operação rodando às 3 da manhã.",
+ "ig_body": "OpenBot organiza agentes como colegas: nome, workspace, handoff, aprovação na tela.\n\nO que ele não faz é começar sozinho quando você fecha o notebook. Gatilho por cron, webhook e mensagem é outra camada — e é onde o trabalho continua.\n\nNo artigo: licença, custo e a tabela de quando cada um ganha.",
+ "x_post": "Ter uma equipe de agentes na mesa não é o mesmo que ter operação às 3 da manhã.\n\nOpenBot brilha no handoff visual. Cron, webhook e mensagem são outra camada.\n\nComparativo honesto, com a parte da licença que ninguém lê:\ninteligenciaagentica.com.br"
+}

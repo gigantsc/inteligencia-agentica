@@ -18,10 +18,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 import generate_cover_omniroute as G  # noqa: E402
 
-SPEC_PATH = os.path.join(ROOT, "content", "covers", "lote-20261202.json")
-POSTS_DIR = os.path.join(ROOT, "content", "posts")
-STATE_PATH = os.path.join(ROOT, "content", "covers", "lote-20261202.state.json")
-LOG_PATH = os.path.join(ROOT, "content", "covers", "lote-20261202.log")
+SPEC_PATH = os.environ.get(
+    "COVER_SPEC", os.path.join(ROOT, "content", "covers", "lote-20261202.json")
+)
+STATE_PATH = SPEC_PATH.replace(".json", ".state.json")
+LOG_PATH = SPEC_PATH.replace(".json", ".log")
 DEPLOY_EVERY = int(os.environ.get("DEPLOY_EVERY", "4"))
 
 RESET_RE = re.compile(r"reset after (\d+)h(\d+)m(\d+)s")

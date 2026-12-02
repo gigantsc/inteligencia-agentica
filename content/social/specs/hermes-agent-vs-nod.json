@@ -1,0 +1,64 @@
+{
+ "slug": "hermes-agent-vs-nod",
+ "competitor": "Nod",
+ "kicker": "HERMES AGENT VS. NOD (N8N LABS)",
+ "title1": "Pessoal",
+ "title2": "ou empresarial?",
+ "subtitle": "Nod é excelente com um dono e um recibo por tarefa. Operação é outra categoria.",
+ "points_kicker": "a unidade de trabalho",
+ "points": [
+  {
+   "h": "Um dono, tarefas suas",
+   "p": "Nod foi desenhado para uma pessoa: suas contas, suas tarefas, sua memória. Simples por definição."
+  },
+  {
+   "h": "Governança de custo forte",
+   "p": "Recibo por tarefa, limite mensal e aviso ao passar de um valor. Isso o Hermes não faz tão bem."
+  },
+  {
+   "h": "Multi-canal e multi-cliente",
+   "p": "Perfis isolados, vários bots e gateways é o que separa uso pessoal de operação."
+  }
+ ],
+ "table_kicker": "lado a lado",
+ "table_headline": "Pessoa física vs operação",
+ "rows": [
+  [
+   "Um dono por instalação",
+   "Perfis e múltiplos clientes"
+  ],
+  [
+   "Recibo de custo por tarefa",
+   "Medição por sessão e modelo"
+  ],
+  [
+   "Para quando o note dorme",
+   "24/7 em VPS"
+  ],
+  [
+   "Integração com n8n",
+   "MCP, cron e webhooks"
+  ],
+  [
+   "Research preview",
+   "Runtime estável"
+  ]
+ ],
+ "honesty_headline": "Em controle de custo, o Nod dá aula.",
+ "honesty_text": "Recibo por tarefa, teto mensal e check-in antes de gastar mais é governança que muita ferramenta séria não tem. Se previsibilidade de gasto é sua dor, comece por ele.",
+ "cta_bullets": [
+  "Encontros ao vivo toda semana",
+  "Automações prontas para copiar",
+  "Suporte para operar multiusuário"
+ ],
+ "hashtags": [
+  "#AgentesDeIA",
+  "#InteligenciaAgentica",
+  "#n8n",
+  "#Automacao",
+  "#CustoDeIA"
+ ],
+ "ig_hook": "Recibo por tarefa e teto de gasto: o Nod resolve algo que quase ninguém resolve.",
+ "ig_body": "Nod é agente pessoal do n8n Labs: computador próprio, apps conectados, memória longa e um recibo do que cada tarefa custou.\n\nOperação multi-cliente é outro esforço: perfis isolados, vários canais, cron e webhook num host que não dorme.\n\nNo artigo: onde cada um ganha, incluindo a parte em que o Nod é melhor.",
+ "x_post": "Recibo por tarefa e teto de gasto: o Nod resolve algo que quase ninguém resolve. Concedo.\n\nMas um dono por instalação e parar quando o note dorme é outra categoria de problema.\n\nPessoal vs operação, com honestidade:\ninteligenciaagentica.com.br"
+}
