@@ -3,7 +3,7 @@ title: "Hermes Agent vs Claude Code: Sessão de Terminal ou Operação Contínua
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "Claude Code é excelente em código profundo dentro de uma sessão. Hermes Agent é a camada que continua operando quando a sessão acaba — memória, cron, gateways, webhooks. Comparamos escopo, qualidade de código, custo e o arranjo em que os dois trabalham juntos."
-tags: ["Comparativo", "Hermes Agent", "Claude Code", "Coding Agents", "Agentes de IA", "Operação", "Automação"]
+tags: ["Comparativo", "Hermes Agent", "Claude Code", "Operação"]
 keywords: ["hermes agent vs claude code", "claude code terminal", "coding agent comparativo", "agente de codigo continuo", "operacao com agentes ia", "revisao por pr com ia", "multi-provedor llm", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-claude-code.jpg"

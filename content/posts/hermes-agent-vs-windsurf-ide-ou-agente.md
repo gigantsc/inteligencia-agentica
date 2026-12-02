@@ -3,7 +3,7 @@ title: "Hermes Agent vs Windsurf: IDE com IA ou Agente Fora do Editor?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "Windsurf melhora o que acontece enquanto você escreve código. Hermes Agent executa o que precisa acontecer quando o editor está fechado. Comparamos escopo, memória, automação e custo dos dois caminhos — sem tratar IDE e runtime como a mesma categoria."
-tags: ["Comparativo", "Hermes Agent", "Windsurf", "IDE com IA", "Agentes de IA", "Automação", "Infraestrutura"]
+tags: ["Comparativo", "Hermes Agent", "Windsurf", "IDE com IA"]
 keywords: ["hermes agent vs windsurf", "windsurf ide ia", "agente fora do editor", "ide com ia ou agente", "agente autonomo servidor", "automacao de codigo com ia", "hermes agent comparativo", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-windsurf.jpg"

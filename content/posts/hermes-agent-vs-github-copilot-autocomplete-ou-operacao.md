@@ -3,7 +3,7 @@ title: "Hermes Agent vs GitHub Copilot: Autocomplete ou Operação?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "O Copilot sugere a próxima linha dentro do editor; o Hermes Agent executa o trabalho que começa depois do commit. Comparamos escopo, PR e CI, memória de convenções, custo por assento vs token e por que a maioria dos times usa os dois."
-tags: ["Comparativo", "Hermes Agent", "GitHub Copilot", "Desenvolvimento", "CI/CD", "Agentes de IA", "Custo"]
+tags: ["Comparativo", "Hermes Agent", "GitHub Copilot", "CI/CD"]
 keywords: ["hermes agent vs github copilot", "copilot autocomplete", "agente de codigo vs copilot", "automacao de pr e deploy", "memoria de stack ia", "custo por assento vs token", "agente devops", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-copilot.jpg"

@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://inteligenciaagentica.com.br/</loc>
-    <lastmod>2026-12-02T11:52:15+00:00</lastmod>
+    <lastmod>2026-12-02T12:18:59+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
@@ -553,25 +553,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://inteligenciaagentica.com.br/tags/infraestrutura/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://inteligenciaagentica.com.br/tags/claude-code/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/coding-agents/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/operacao/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -583,25 +565,7 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://inteligenciaagentica.com.br/tags/agentes-de-codigo/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://inteligenciaagentica.com.br/tags/desenvolvimento/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/custo/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/google-workspace/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -614,6 +578,12 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/openclaw/</loc>
+    <lastmod>2026-12-01</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/migracao/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -675,6 +645,12 @@
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/custos-de-ia/</loc>
     <lastmod>2026-11-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/infraestrutura/</loc>
+    <lastmod>2026-11-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

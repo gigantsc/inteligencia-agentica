@@ -3,7 +3,7 @@ title: "Hermes Agent vs Gemini: Ecossistema Google ou Soberania dos Dados?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "O Gemini é a porta de entrada mais natural para quem vive no Workspace; o Hermes Agent é a camada que executa fora dele, com memória própria e escolha de modelo. Comparamos integração, multimodalidade, custo, privacidade e o arranjo em que os dois convivem."
-tags: ["Comparativo", "Hermes Agent", "Gemini", "Google Workspace", "Agentes de IA", "Privacidade", "Automação"]
+tags: ["Comparativo", "Hermes Agent", "Gemini", "Privacidade"]
 keywords: ["hermes agent vs gemini", "gemini workspace integracao", "agente de ia com gemini", "gemini flash backend", "soberania de dados ia", "agente autonomo vs chatbot", "custo de agente de ia", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-gemini.jpg"

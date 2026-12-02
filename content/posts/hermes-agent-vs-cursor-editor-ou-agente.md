@@ -3,7 +3,7 @@ title: "Hermes Agent vs Cursor: Editor Inteligente ou Agente 24/7?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "Cursor é o melhor lugar para escrever código com assistência: contexto do repositório, edição multiarquivo e agentes em nuvem. Hermes Agent é um runtime que continua operando quando o editor está fechado. Comparamos escopo, contexto, custo e por que os dois juntos é o arranjo mais comum."
-tags: ["Comparativo", "Hermes Agent", "Cursor", "Agentes de Código", "Desenvolvimento", "Automação", "Ferramentas"]
+tags: ["Comparativo", "Hermes Agent", "Cursor", "Desenvolvimento"]
 keywords: ["hermes agent vs cursor", "cursor ide agentes", "cursor alternativa agente 24 7", "agente de codigo no editor", "cursor preco", "agente fora do editor", "automacao pos deploy", "hermes agent coding"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-cursor.jpg"

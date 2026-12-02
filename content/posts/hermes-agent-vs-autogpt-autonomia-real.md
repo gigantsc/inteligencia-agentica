@@ -3,7 +3,7 @@ title: "Hermes Agent vs AutoGPT: Autonomia de Verdade ou Loop Infinito?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "O AutoGPT de 2023 ficou famoso por girar em círculos caros. O de hoje é um construtor visual de fluxos. Comparamos os dois modelos — loop puro e agente com estado durável — e mostramos por que autonomia sem critério de parada, verificação e memória é apenas desperdício automatizado."
-tags: ["Comparativo", "Hermes Agent", "AutoGPT", "Agentes Autônomos", "Automação", "Custo de Tokens", "Infraestrutura"]
+tags: ["Comparativo", "Hermes Agent", "AutoGPT", "Agentes Autônomos"]
 keywords: ["hermes agent vs autogpt", "autogpt loop infinito", "agente autonomo de verdade", "autogpt alternativa", "memoria de agente ia", "custo de tokens agente", "loop autonomo ia", "agente com criterio de parada"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-autogpt.jpg"

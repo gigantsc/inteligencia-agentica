@@ -3,7 +3,7 @@ title: "Hermes Agent vs Claude: Chatbot Brilhante ou Agente que Continua?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "O Claude está entre os melhores lugares para pensar junto; o Hermes Agent é onde o trabalho continua depois que você fecha a aba. Comparamos raciocínio, memória, MCP, automação 24/7, privacidade e custo — e explicamos por que a escolha mais comum não é escolher."
-tags: ["Comparativo", "Hermes Agent", "Claude", "Agentes de IA", "Memória", "MCP", "Automação", "Infraestrutura"]
+tags: ["Comparativo", "Hermes Agent", "Claude", "Memória"]
 keywords: ["hermes agent vs claude", "claude chatbot ou agente", "agente de ia com memoria", "claude mcp", "agente autonomo 24 horas", "claude como modelo de agente", "memoria duravel ia", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-claude.jpg"

@@ -3,7 +3,7 @@ title: "OpenClaw ou Hermes Agent: Migrar, Ficar ou Rodar os Dois?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "OpenClaw é um gateway que coloca o assistente dentro da sua mensageria. Hermes Agent é um runtime que executa tarefas, rotinas e operações. Comparamos os dois sem caricatura: o que muda na memória, nas habilidades, no custo e — principalmente — o que dói de verdade numa migração."
-tags: ["Comparativo", "Hermes Agent", "OpenClaw", "Agentes de IA", "Automação", "Mensageria", "Infraestrutura"]
+tags: ["Comparativo", "Hermes Agent", "OpenClaw", "Migração"]
 keywords: ["openclaw ou hermes agent", "migrar do openclaw", "openclaw vs hermes", "agente de ia no whatsapp", "agente autonomo com cron", "gateway de mensageria ia", "openclaw alternativa", "hermes agent comparativo"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-openclaw.jpg"

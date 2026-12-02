@@ -3,7 +3,7 @@ title: "Hermes Agent vs Perplexity: Buscar Informação ou Executar Trabalho?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "O Perplexity responde com fontes; o Hermes Agent age sobre a informação. Comparamos memória de pesquisa, rotinas agendadas, confiabilidade das citações e custo — e mostramos por que os dois resolvem problemas diferentes."
-tags: ["Comparativo", "Hermes Agent", "Perplexity", "Pesquisa com IA", "Agentes de IA", "Automação", "Fontes"]
+tags: ["Comparativo", "Hermes Agent", "Perplexity", "Pesquisa com IA"]
 keywords: ["hermes agent vs perplexity", "perplexity com citacoes", "agente de pesquisa com memoria", "pesquisa agendada ia", "buscar ou executar", "confiabilidade de citacoes", "agente autonomo pesquisa", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-perplexity.jpg"

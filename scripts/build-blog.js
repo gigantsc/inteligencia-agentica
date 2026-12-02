@@ -943,6 +943,9 @@ ${ldJsonScripts}
 // 2. Build Blog Home (/blog/index.html)
 function buildBlogHome(posts) {
   const allTags = [...new Set(posts.flatMap((p) => p.tags))];
+  const tagCountMap = new Map();
+  posts.forEach((p) => p.tags.forEach((t) => tagCountMap.set(t, (tagCountMap.get(t) || 0) + 1)));
+  const tagCounts = [...tagCountMap.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   const featuredPost = posts[0];
   const remainingPosts = posts.slice(1);
 
@@ -1003,28 +1006,38 @@ function buildBlogHome(posts) {
         </p>
       </div>
 
-      <!-- Tag Filters -->
-      <div class="flex flex-wrap items-center justify-center gap-2 mb-12">
-        <a href="/blog/" class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-ciano text-obsidian shadow-lg shadow-ciano/20">
-          Todos os Artigos
-        </a>
-        ${allTags
-          .map((tag) => {
-            const tagSlug = slugify(tag, { lower: true });
-            return `
-          <a href="/tags/${tagSlug}/" data-track-tag="true" data-tag-slug="${tagSlug}" data-tag-location="blog_header" class="px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white/[0.04] text-gray-300 hover:text-white hover:bg-white/[0.08] border border-white/5 transition-colors">
-            #${tag}
-          </a>
-        `;
-          })
-          .join('')}
+      <!-- Busca e filtro por tema -->
+      <div class="mb-12 max-w-3xl mx-auto">
+        <div class="flex flex-col sm:flex-row items-stretch gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-gray-500 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="blog-search" type="search" autocomplete="off" placeholder="Buscar por título, tema ou tag…"
+              class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-white placeholder:text-gray-500 focus:outline-none focus:border-ciano/50 focus:bg-white/[0.06] transition-colors">
+          </div>
+          <select id="blog-tag" aria-label="Filtrar por tema"
+            class="px-3.5 py-2.5 rounded-xl bg-white/[0.04] border border-white/10 text-sm text-gray-300 focus:outline-none focus:border-ciano/50 sm:w-64 transition-colors">
+            <option value="" class="bg-obsidian text-white">Todos os temas</option>
+            ${tagCounts
+              .slice(0, 24)
+              .map(
+                ([tag, n]) =>
+                  `<option value="${escapeAttr(slugify(tag, { lower: true }))}" class="bg-obsidian text-white">${tag} (${n})</option>`
+              )
+              .join('')}
+          </select>
+          <button type="button" id="blog-reset"
+            class="px-4 py-2.5 rounded-xl text-xs font-bold text-ciano border border-ciano/25 hover:bg-ciano/10 transition-colors">
+            Limpar
+          </button>
+        </div>
+        <p id="blog-count" class="text-center text-[11px] text-gray-500 mt-3"></p>
       </div>
 
       <!-- Featured Post -->
       ${
         featuredPost
           ? `
-      <div class="mb-14">
+      <div class="mb-14" data-post-card data-search="${escapeAttr(featuredPost.title + ' ' + (featuredPost.summary || '') + ' ' + (featuredPost.tags || []).join(' '))}" data-tags="${escapeAttr((featuredPost.tags || []).map((t) => slugify(t, { lower: true })).join(' '))}">
         <div class="glass-card rounded-2xl overflow-hidden border border-white/10 hover:border-ciano/40 group">
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
             <div class="lg:col-span-7 h-64 sm:h-80 lg:h-full relative overflow-hidden bg-obsidian-card">
@@ -1068,7 +1081,7 @@ function buildBlogHome(posts) {
         ${remainingPosts
           .map(
             (post) => `
-          <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group">
+          <article class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between group" data-post-card data-search="${escapeAttr(post.title + ' ' + (post.summary || '') + ' ' + (post.tags || []).join(' '))}" data-tags="${escapeAttr((post.tags || []).map((t) => slugify(t, { lower: true })).join(' '))}">
             <div>
               <div class="h-48 overflow-hidden relative bg-obsidian-card">
                 <img src="${post.image}" alt="${escapeAttr(post.title)}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
@@ -1108,6 +1121,48 @@ function buildBlogHome(posts) {
           )
           .join('')}
       </div>
+
+      <script>
+      (function () {
+        var input = document.getElementById('blog-search');
+        var select = document.getElementById('blog-tag');
+        var reset = document.getElementById('blog-reset');
+        var counter = document.getElementById('blog-count');
+        if (!input || !select) return;
+        var cards = Array.prototype.slice.call(document.querySelectorAll('[data-post-card]'));
+        var norm = function (s) {
+          return (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+        };
+        function apply() {
+          var term = norm(input.value.trim());
+          var tag = select.value;
+          var shown = 0;
+          cards.forEach(function (card) {
+            var hay = norm(card.getAttribute('data-search'));
+            var tags = ' ' + (card.getAttribute('data-tags') || '') + ' ';
+            var match = (!term || hay.indexOf(term) !== -1) && (!tag || tags.indexOf(' ' + tag + ' ') !== -1);
+            card.style.display = match ? '' : 'none';
+            if (match) shown += 1;
+          });
+          if (counter) {
+            counter.textContent = shown === cards.length
+              ? cards.length + ' artigos'
+              : shown + ' de ' + cards.length + ' artigos';
+          }
+        }
+        input.addEventListener('input', apply);
+        select.addEventListener('change', apply);
+        if (reset) {
+          reset.addEventListener('click', function () {
+            input.value = '';
+            select.value = '';
+            apply();
+            input.focus();
+          });
+        }
+        apply();
+      })();
+      </script>
 
       <!-- Bottom Community Callout -->
       <div class="mt-16 glass rounded-2xl p-8 text-center border border-ouro/20 bg-gradient-to-br from-ouro/5 to-transparent">
@@ -1227,14 +1282,19 @@ function buildPostPage(post, allPosts) {
 
       <!-- Post Header -->
       <header class="mb-10 text-center sm:text-left">
-        <div class="flex flex-wrap items-center gap-2 mb-4">
-          ${post.tags
-            .map((t) => {
+        ${(() => {
+          const tagLinks = post.tags
+            .map((t, i) => {
               const tagSlug = slugify(t, { lower: true });
-              return `<a href="/tags/${tagSlug}/" data-track-tag="true" data-tag-slug="${tagSlug}" data-tag-location="article_header" class="px-3 py-1 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ciano/10 text-ciano border border-ciano/20 hover:bg-ciano/20 transition-colors">#${t}</a>`;
+              const cls =
+                i === 0
+                  ? 'text-ciano hover:text-white transition-colors'
+                  : 'hover:text-ciano transition-colors';
+              return `<a href="/tags/${tagSlug}/" data-track-tag="true" data-tag-slug="${tagSlug}" data-tag-location="article_header" class="${cls}">#${t}</a>`;
             })
-            .join('')}
-        </div>
+            .join('<span class="text-white/15 px-1">/</span>');
+          return `<div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500">${tagLinks}</div>`;
+        })()}
 
         <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
           ${post.title}

@@ -3,7 +3,7 @@ title: "Hermes Agent vs GPT-4: Modelo Bruto ou Agente Pronto?"
 date: "2026-12-01"
 lastmod: "2026-12-01"
 summary: "GPT-4 é um modelo: recebe contexto e devolve texto. Hermes Agent é a camada que transforma esse texto em ação — ferramentas, memória, agendamento e canais. Comparamos o que cada um entrega, o custo real de construir o loop sozinho e quando a API crua ainda é a escolha certa."
-tags: ["Comparativo", "Hermes Agent", "GPT-4", "API de IA", "Agentes de IA", "Tool Calling", "Custo de IA"]
+tags: ["Comparativo", "Hermes Agent", "GPT-4", "Tool Calling"]
 keywords: ["hermes agent vs gpt-4", "gpt-4 api", "modelo ou agente", "tool calling implementar", "agente com gpt-4", "custo por token agente", "memoria de agente ia", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-gpt4.jpg"
