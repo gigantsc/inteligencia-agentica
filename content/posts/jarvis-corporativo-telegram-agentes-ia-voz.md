@@ -6,7 +6,7 @@ summary: "Aprenda como transformar o Telegram no centro de comando por voz da su
 tags: ["Agentes de IA", "Telegram", "Voz", "Automação", "Hermes Agent", "Produtividade", "Gestão"]
 keywords: ["jarvis corporativo telegram", "agente de ia por voz telegram", "hermes agent voice", "comando por voz empresas", "automacao executiva audio", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/jarvis-corporativo-telegram-agentes-ia-voz.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/jarvis-corporativo-telegram-agentes-ia-padrao-novo-20261201.jpg"
 draft: false
 ---
 

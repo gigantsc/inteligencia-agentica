@@ -6,7 +6,7 @@ summary: "Descubra como integrar o Hermes Agent com câmeras de segurança e web
 tags: ["Hermes Agent", "Visão Computacional", "Segurança", "Automação", "Negócios", "Inteligência Artificial", "YOLO"]
 keywords: ["Hermes Vision Watchdog", "Câmeras de segurança IA", "Visão computacional empresas", "Automação com câmeras Hermes", "Detecção de fumaça IA", "Segurança patrimonial IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-vision-watchdog-cameras-seguranca-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-vision-watchdog-cameras-seguranca-ia-padrao-novo-20261201.jpg"
 featured: false
 draft: false
 ---

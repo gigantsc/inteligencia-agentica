@@ -6,7 +6,7 @@ summary: "Conheça o Jev da TypeSafe AI: o modelo pioneiro do tipo 'Sistema 1' (
 tags: ["Agentes de IA", "Jev", "TypeSafe", "Automação", "Hermes OS", "Negócios", "Produtividade"]
 keywords: ["Jev TypeSafe", "O que é Jev", "IA de decisão rápida", "TypeSafe AI Jev", "Modelos Sistema 1 IA", "Automação sem alucinação", "Hermes Agent e Jev", "Triagem automática IA WhatsApp"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/jev-typesafe-ia-de-decisao-rapida-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/jev-typesafe-ia-de-decisao-rapida-padrao-novo-20261201.jpg"
 draft: false
 ---
 

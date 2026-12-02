@@ -6,7 +6,7 @@ summary: "Descubra como blindar operações corporativas com agentes autônomos 
 tags: ["Segurança", "Agentes de IA", "Governança", "Hermes Agent", "LGPD", "Negócios"]
 keywords: ["segurança agentes de IA", "bunker de segurança IA", "redação de segredos Hermes Agent", "mascaramento PII IA", "governança de IA corporativa", "human-in-the-loop"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/bunker-de-seguranca-governanca-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/bunker-de-seguranca-governanca-agentes-ia-padrao-novo-20261201.jpg"
 draft: false
 ---
 
