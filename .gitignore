@@ -13,3 +13,5 @@ node-compile-cache/
 # Artefatos de geração de capas/carrosséis
 __pycache__/
 cover_status.json
+content/covers/*.state.json
+content/covers/*.log
