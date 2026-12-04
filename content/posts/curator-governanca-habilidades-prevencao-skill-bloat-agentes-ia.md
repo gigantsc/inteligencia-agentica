@@ -6,7 +6,7 @@ summary: "Entenda como o Curator do Hermes Agent atua como um gerente invisível
 tags: ["Agentes de IA", "Governança", "Hermes Agent", "Automação", "Engenharia de Software", "Redução de Custos"]
 keywords: ["curator hermes agent", "skill bloat", "governança de agentes ia", "manutenção de habilidades ia", "auto-aperfeiçoamento de agentes", "automação empresarial"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/curator-governanca-habilidades-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/curator-governanca-habilidades-prevencao-skill-bloat-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

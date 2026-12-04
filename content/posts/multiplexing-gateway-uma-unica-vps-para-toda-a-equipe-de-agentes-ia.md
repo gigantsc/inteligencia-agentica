@@ -6,7 +6,7 @@ summary: "Descubra como o Multiplexing Gateway do Hermes Agent permite operar m�
 tags: ["Agentes de IA", "VPS", "Infraestrutura", "Hermes Agent", "Segurança", "Automação Corporativa"]
 keywords: ["multiplexing gateway", "hermes agent", "multi-agent vps", "isolamento de perfis", "automação corporativa", "gestão de agentes ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/multiplexing-gateway-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

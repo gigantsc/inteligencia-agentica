@@ -6,7 +6,7 @@ summary: "Descubra como a clonagem de voz neural com Omnivoice permite que empre
 tags: ["Clonagem de Voz", "Omnivoice", "Agentes de IA", "Hermes Agent", "Automação", "Voz", "Atendimento", "Negócios"]
 keywords: ["clonagem de voz para empresas", "omnivoice clonagem de voz", "como clonar voz do fundador para agentes", "sintese de voz neural agentes ia", "hermes agent clonagem de voz", "alternativa elevenlabs empresas", "inteligencia agentica voz"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/clonagem-de-voz-omnivoice-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/clonagem-de-voz-omnivoice-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

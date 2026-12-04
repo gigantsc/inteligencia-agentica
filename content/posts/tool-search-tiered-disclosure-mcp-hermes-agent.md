@@ -6,7 +6,7 @@ summary: "Entenda como o Tool Search e o Tiered Disclosure do Hermes Agent subst
 tags: ["Agentes de IA", "MCP", "Tool Search", "FinOps", "Hermes Agent", "Negócios"]
 keywords: ["tool search hermes agent", "tiered disclosure mcp", "reduzir tokens mcp", "tool_search tool_describe tool_call", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/tool-search-tiered-disclosure-mcp-hermes-agent.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/tool-search-tiered-disclosure-mcp-hermes-agent-padrao-novo-20261202.jpg"
 draft: false
 ---
 

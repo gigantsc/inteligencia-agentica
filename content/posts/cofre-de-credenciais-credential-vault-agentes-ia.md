@@ -6,7 +6,7 @@ summary: "Descubra como o Credential Vault do Hermes Agent permite que agentes d
 tags: ["Agentes de IA", "Segurança", "Credential Vault", "Automação", "Hermes Agent", "Negócios"]
 keywords: ["cofre de credenciais agentes de IA", "credential vault hermes agent", "segurança de senhas IA", "fazer login com agente de IA sem expor senha", "bitwarden 1password agentes ia", "automação de pagamentos com agentes"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/cofre-de-credenciais-credential-vault-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/cofre-de-credenciais-credential-vault-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

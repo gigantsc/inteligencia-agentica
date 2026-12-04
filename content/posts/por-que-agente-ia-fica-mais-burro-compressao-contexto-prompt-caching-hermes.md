@@ -6,7 +6,7 @@ summary: "Quando um agente de IA parece mais raso ou esquece instruções no mei
 tags: ["Agentes de IA", "Hermes Agent", "Contexto", "Prompt Caching", "Troubleshooting", "Negócios"]
 keywords: ["agente de IA fica mais burro", "compressão de contexto Hermes Agent", "prompt caching agentes IA", "ContextCompressor", "frozen memory snapshot", "troubleshooting agentes IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes-padrao-novo-20261202.jpg"
 draft: false
 ---
 

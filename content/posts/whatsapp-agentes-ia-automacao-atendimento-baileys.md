@@ -6,7 +6,7 @@ summary: "Descubra como integrar o Hermes Agent diretamente ao WhatsApp através
 tags: ["WhatsApp", "Agentes de IA", "Automação", "Baileys", "Hermes Agent", "Atendimento", "Negócios", "Produtividade"]
 keywords: ["whatsapp agentes de ia", "hermes agent whatsapp", "baileys bridge hermes", "automacao whatsapp sem api oficial", "atendimento autonomo whatsapp", "bot whatsapp vps", "ia no whatsapp empresas", "inteligencia agentica whatsapp"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/whatsapp-agentes-ia-automacao-atendimento-baileys.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/whatsapp-agentes-ia-automacao-atendimento-baileys-padrao-novo-20261202.jpg"
 draft: false
 ---
 

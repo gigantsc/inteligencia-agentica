@@ -6,7 +6,7 @@ summary: "Aprenda como blindar agentes autônomos em containers Docker utilizand
 tags: ["Segurança", "Docker", "Hermes Agent", "DevOps", "Firewall", "Negócios", "SSRF"]
 keywords: ["hermes egress proxy", "iron-proxy hermes agent", "segurança agentes de ia", "anti exfiltração chaves api", "proteção prompt injection docker", "ssrf metadados nuvem imds", "firewall de saída agentes ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/egress-proxy-iron-proxy-seguranca.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/egress-proxy-iron-proxy-seguranca-anti-exfiltracao-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

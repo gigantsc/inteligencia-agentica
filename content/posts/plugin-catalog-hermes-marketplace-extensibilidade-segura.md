@@ -6,7 +6,7 @@ summary: "O Plugin Catalog do Hermes Agent (hermes plugins) permite instalar ext
 tags: ["Hermes Agent", "Plugin Catalog", "Segurança", "MCP", "DevOps", "Automação"]
 keywords: ["hermes plugins", "plugin catalog hermes agent", "hermes marketplace", "extensibilidade segura agentes ia", "security-guidance disk-cleanup"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/plugin-catalog-hermes-marketplace-extensibilidade-segura.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/plugin-catalog-hermes-marketplace-extensibilidade-segura-padrao-novo-20261202.jpg"
 draft: false
 ---
 

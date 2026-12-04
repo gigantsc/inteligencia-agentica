@@ -6,7 +6,7 @@ summary: "Descubra como estruturar uma triagem autônoma de e-mails corporativos
 tags: ["Triagem de E-mails", "Email Inbox Triage", "Himalaya CLI", "Automação de Backoffice", "Hermes Agent", "Produtividade Executiva"]
 keywords: ["triagem de email com ia", "email inbox triage hermes agent", "automação de email corporativo", "agentes de ia para backoffice", "himalaya cli imap smtp ia", "human in the loop email ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/triagem-inteligente-de-emails-corporativos-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/triagem-inteligente-de-emails-corporativos-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

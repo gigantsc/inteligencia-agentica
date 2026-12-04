@@ -6,7 +6,7 @@ summary: "O Microsoft Teams Meeting Pipeline no Hermes Agent revoluciona a gover
 tags: ["Agentes de IA", "Microsoft Teams", "Microsoft 365", "Automação Corporativa", "Hermes Agent", "Produtividade", "Governança"]
 keywords: ["Microsoft Teams Meeting Pipeline", "Hermes Agent Teams", "Microsoft Graph Webhooks", "Transcrição de reuniões corporativas IA", "Atas automáticas de reunião", "Automação Microsoft 365", "Extração de compromissos e tarefas", "IA para reuniões corporativas sem bot"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/teams-meeting-pipeline-microsoft-graph.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/teams-meeting-pipeline-transcricao-atas-automacao-microsoft-graph-padrao-novo-20261202.jpg"
 draft: false
 ---
 

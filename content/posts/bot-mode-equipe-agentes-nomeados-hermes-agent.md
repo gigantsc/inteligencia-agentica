@@ -6,7 +6,7 @@ summary: "Bot Mode transforma perfis isolados do Hermes Agent em uma equipe de a
 tags: ["Agentes de IA", "Bot Mode", "Multi-Agente", "Hermes Agent", "Automação", "Negócios", "Equipe Digital"]
 keywords: ["bot mode hermes agent", "equipe de agentes de IA", "multi-agente empresarial", "agentes nomeados hermes", "chat em grupo agentes IA", "hermes peer", "automação multi-agente"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/bot-mode-equipe-agentes-nomeados-hermes-agent.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/bot-mode-equipe-agentes-nomeados-hermes-agent-padrao-novo-20261202.jpg"
 draft: false
 ---
 

@@ -6,7 +6,7 @@ summary: "OpenBot e Hermes Agent defendem a mesma tese — uma equipe de agentes
 tags: ["Comparativo", "Hermes Agent", "OpenBot", "Agentes de IA"]
 keywords: ["hermes agent vs openbot", "equipe de agentes de ia", "openbot equipe de agentes", "agente com handoff", "agente 24 7 em vps", "licenca polyform noncommercial", "automacao com agentes de ia", "openbot alternativa"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-openbot.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-openbot-equipe-de-agentes-padrao-novo-20261202.jpg"
 featured: false
 draft: false
 ---

@@ -6,7 +6,7 @@ summary: "Entenda como o comando /goal e o Ralph Loop no Hermes Agent eliminam a
 tags: ["Agentes de IA", "Automação", "Hermes Agent", "Gestão", "Produtividade", "Negócios"]
 keywords: ["persistent goals hermes agent", "ralph loop agentes de ia", "autonomia agentes de ia", "quality gates ia", "completion contracts agentes", "hermes goal command"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/persistent-goals-ralph-loop-autonomia-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/persistent-goals-ralph-loop-autonomia-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

@@ -6,7 +6,7 @@ summary: "Descubra como o Browser-Use permite que agentes autônomos de IA naveg
 tags: ["Agentes de IA", "Browser-Use", "Sistemas Legados", "Automação", "Hermes OS", "Negócios", "Produtividade"]
 keywords: ["Browser-Use agentes de IA", "IA para sistemas legados", "Automação web com agentes autônomos", "Hermes Agent browser navigation", "Substituir RPA por IA", "Extração de dados sem API", "Automação de portais governamentais com IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/browser-use-agentes-ia-sistemas-legados-sem-api.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/browser-use-agentes-ia-sistemas-legados-sem-api-padrao-novo-20261202.jpg"
 draft: false
 ---
 

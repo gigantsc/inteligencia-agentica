@@ -6,7 +6,7 @@ summary: "Aprenda a usar Context Files (.hermes.md, AGENTS.md e AGENTS.override.
 tags: ["Hermes Agent", "Context Engineering", "AGENTS.md", "Produtividade", "Segurança", "Agentes de IA"]
 keywords: ["context files hermes agent", "context references @file", "AGENTS.md hermes", ".hermes.md", "prompt caching ia", "governança agentes ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/context-files-context-references-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/context-files-context-references-hermes-agent-padrao-novo-20261202.jpg"
 draft: false
 ---
 

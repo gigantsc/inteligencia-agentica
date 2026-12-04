@@ -6,7 +6,7 @@ summary: "Aprenda como implementar um Agente DevOps autônomo baseado no Hermes 
 tags: ["Agentes de IA", "DevOps", "VPS", "Infraestrutura", "Docker", "Automação", "Hermes Agent", "Gestão de TI"]
 keywords: ["Agente DevOps com IA", "Auto-cura de servidores com IA", "Monitoramento autônomo de infraestrutura", "Hermes Agent DevOps template", "Self-healing infrastructure AI", "Automação Docker com agentes de IA", "Redução de custos de TI com agentes"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/agente-devops-auto-recuperacao-infraestrutura.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/agente-devops-auto-recuperacao-infraestrutura-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

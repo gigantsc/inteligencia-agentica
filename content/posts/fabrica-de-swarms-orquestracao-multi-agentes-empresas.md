@@ -6,7 +6,7 @@ summary: "Entenda como a arquitetura de Swarms (enxames de agentes de IA) supera
 tags: ["Swarms", "Multi-Agente", "Hermes Agent", "Automação", "Gestão", "Orquestração"]
 keywords: ["swarm de agentes ia", "multi agente ia empresas", "orquestracao agentes autonomos", "hermes agent swarm", "delegacao a2a", "arquitetura multiagente"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/fabrica-de-swarms-orquestracao-multi-agentes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/fabrica-de-swarms-orquestracao-multi-agentes-empresas-padrao-novo-20261202.jpg"
 draft: false
 ---
 

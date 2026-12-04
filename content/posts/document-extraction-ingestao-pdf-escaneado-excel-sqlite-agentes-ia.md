@@ -6,7 +6,7 @@ summary: "Entenda a arquitetura de Document Extraction no Hermes Agent: convers�
 tags: ["Agentes de IA", "Document Extraction", "PDF", "Excel", "SQLite", "Automação", "Hermes OS", "Negócios"]
 keywords: ["Document Extraction agentes de IA", "PDF escaneado inteligência artificial", "Hermes Agent read_file", "auditoria de contratos com IA", "ingestão de planilhas Excel IA", "inspeção SQLite agente IA", "Coverage Warning System PDF", "OCR seletivo agentes de IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/document-extraction-ingestao-pdf-excel-sqlite.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/document-extraction-ingestao-pdf-escaneado-excel-sqlite-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

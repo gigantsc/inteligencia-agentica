@@ -6,7 +6,7 @@ summary: "Como montar uma esteira de pesquisa de mercado e monitoramento competi
 tags: ["Agentes de IA", "Hermes Agent", "SearXNG", "Web Search", "Docker", "VPS", "Negócios"]
 keywords: ["SearXNG Hermes Agent", "web_search web_extract Hermes", "pesquisa de mercado IA custo zero", "Docker SearXNG VPS", "inteligência competitiva agentes IA", "cache web agentes IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/web-search-searxng-inteligencia-competitiva-custo-zero-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/web-search-searxng-inteligencia-competitiva-custo-zero-hermes-padrao-novo-20261202.jpg"
 draft: false
 ---
 

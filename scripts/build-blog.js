@@ -82,6 +82,18 @@ function parseStrictDateOnly(str) {
   return dt;
 }
 
+function formatDateBR(value) {
+  if (!value) return '';
+  const raw = String(value).trim();
+  const match = raw.match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (match) return `${match[3]}/${match[2]}/${match[1]}`;
+  const parsed = new Date(raw);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  const dd = String(parsed.getUTCDate()).padStart(2, '0');
+  const mm = String(parsed.getUTCMonth() + 1).padStart(2, '0');
+  return `${dd}/${mm}/${parsed.getUTCFullYear()}`;
+}
+
 function normalizePostDateOnly(rawValue, fallbackMtime, now = new Date()) {
   const todayStr = now.toISOString().slice(0, 10);
   if (typeof rawValue === 'string') {
@@ -1075,7 +1087,7 @@ function buildBlogHome(posts) {
               </div>
               <div class="p-6">
                 <div class="flex items-center gap-2 text-[11px] text-gray-400 mb-2">
-                  <span>${post.date}</span> &bull; <span>${post.readingTime}</span>
+                  <span>${formatDateBR(post.date)}</span> &bull; <span>${post.readingTime}</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
                   <a href="/blog/${post.slug}/">
@@ -1288,7 +1300,7 @@ function buildPostPage(post, allPosts) {
           </div>
 
           <div class="flex items-center gap-4 text-xs">
-            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> ${post.date}</span>
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> ${formatDateBR(post.date)}</span>
             <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> ${post.readingTime}</span>
           </div>
         </div>
@@ -1474,7 +1486,7 @@ function buildTagPage(tag, posts) {
               </div>
               <div class="p-6">
                 <div class="flex items-center gap-2 text-[11px] text-gray-400 mb-2">
-                  <span>${post.date}</span> &bull; <span>${post.readingTime}</span>
+                  <span>${formatDateBR(post.date)}</span> &bull; <span>${post.readingTime}</span>
                 </div>
                 <h3 class="text-base font-bold text-white group-hover:text-ciano transition-colors mb-2 leading-snug">
                   <a href="/blog/${post.slug}/">

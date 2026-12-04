@@ -6,7 +6,7 @@ summary: "Descubra como blindar agentes autônomos 24/7 contra quedas de API, li
 tags: ["Alta Disponibilidade", "Hermes Agent", "Automação", "Resiliência", "APIs", "Negócios"]
 keywords: ["credential pools hermes agent", "fallback providers ia", "provider routing openrouter", "alta disponibilidade agentes ia", "resiliência agentes 24/7", "hermes auth"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

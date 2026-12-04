@@ -6,7 +6,7 @@ summary: "Aprenda a migrar regras, memórias, servidores MCP, skills e rotinas d
 tags: ["Hermes Agent", "Migração", "Claude Code", "Cursor", "OpenClaw", "MCP", "Automação"]
 keywords: ["hermes import-agent", "migrar claude code para hermes", "migrar cursor para hermes", "migrar openclaw", "agent-importers", "sincronização agentes ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/import-from-other-agents-migracao-claude-code-cursor-codex-openclaw-hermes-padrao-novo-20261202.jpg"
 draft: false
 ---
 

@@ -6,7 +6,7 @@ summary: "Aprenda como utilizar o sistema nativo de Profiles do Hermes Agent par
 tags: ["Hermes Profiles", "Governança de IA", "Multi-Tenant", "Segurança da Informação", "Hermes Agent", "Automação Corporativa"]
 keywords: ["hermes profiles", "perfis hermes agent", "governança agentes de ia", "isolamento de memória ia", "agentes de ia para empresas", "multi-tenant agentes ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-profiles-ambientes-isolados-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-profiles-ambientes-isolados-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

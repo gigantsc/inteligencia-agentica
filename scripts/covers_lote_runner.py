@@ -21,6 +21,7 @@ import generate_cover_omniroute as G  # noqa: E402
 SPEC_PATH = os.environ.get(
     "COVER_SPEC", os.path.join(ROOT, "content", "covers", "lote-20261202.json")
 )
+POSTS_DIR = os.path.join(ROOT, "content", "posts")
 STATE_PATH = SPEC_PATH.replace(".json", ".state.json")
 LOG_PATH = SPEC_PATH.replace(".json", ".log")
 DEPLOY_EVERY = int(os.environ.get("DEPLOY_EVERY", "4"))

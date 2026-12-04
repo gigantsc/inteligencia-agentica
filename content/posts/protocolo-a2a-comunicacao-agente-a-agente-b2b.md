@@ -6,7 +6,7 @@ summary: "Entenda o Protocolo Agent-to-Agent (A2A v1.0), o padrão aberto da Lin
 tags: ["Protocolo A2A", "Agentes de IA", "Multi-Agente", "B2B", "Hermes Agent", "Automação", "Segurança", "Negócios"]
 keywords: ["protocolo a2a", "agent to agent protocol", "hermes agent a2a", "comunicacao entre agentes de ia", "ia agentica b2b", "agent card json", "redes de agentes autonomos", "orquestracao multi-agente distribuida"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/protocolo-a2a-comunicacao-agente-a-agente-b2b.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/protocolo-a2a-comunicacao-agente-a-agente-b2b-padrao-novo-20261202.jpg"
 draft: false
 ---
 

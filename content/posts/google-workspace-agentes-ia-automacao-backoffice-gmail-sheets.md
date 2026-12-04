@@ -6,7 +6,7 @@ summary: "Aprenda como conectar o Hermes Agent ao ecossistema Google Workspace (
 tags: ["Google Workspace", "Agentes de IA", "Automação", "Gmail", "Google Sheets", "Produtividade", "Hermes Agent", "Negócios"]
 keywords: ["google workspace agentes de ia", "hermes agent google workspace", "secretaria executiva ia", "automacao gmail agentes ia", "integracao google sheets agentes", "google calendar ia automacao", "daily briefing ia", "inteligencia agentica backoffice"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/google-workspace-agentes-ia-automacao-backoffice-gmail-sheets-padrao-novo-20261202.jpg"
 draft: false
 ---
 

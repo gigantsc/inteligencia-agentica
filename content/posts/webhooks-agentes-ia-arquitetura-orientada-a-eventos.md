@@ -6,7 +6,7 @@ summary: "Descubra como a arquitetura orientada a eventos (Webhooks) transforma 
 tags: ["Webhooks", "Agentes de IA", "Automação", "Hermes OS", "Arquitetura Orientada a Eventos", "Gestão de TI"]
 keywords: ["webhooks agentes de ia", "event-driven ai agents", "hermes agent webhooks", "automação orientada a eventos", "ia proativa empresas"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/webhooks-agentes-ia-arquitetura-orientada-a-eventos.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/webhooks-agentes-ia-arquitetura-orientada-a-eventos-padrao-novo-20261202.jpg"
 draft: false
 ---
 

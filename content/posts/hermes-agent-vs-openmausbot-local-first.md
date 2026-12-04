@@ -6,7 +6,7 @@ summary: "OpenMausBot e Hermes Agent são local-first, open source e rodam na su
 tags: ["Comparativo", "Hermes Agent", "OpenMausBot", "Local-First"]
 keywords: ["hermes agent vs openmausbot", "openmausbot local first", "agente local open source", "openmausbot apache 2.0", "agente que roda no desktop", "agente 24 7 headless", "alternativa openmausbot", "agente com cron e webhook"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-openmausbot.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-openmausbot-local-first-padrao-novo-20261202.jpg"
 featured: false
 draft: false
 ---

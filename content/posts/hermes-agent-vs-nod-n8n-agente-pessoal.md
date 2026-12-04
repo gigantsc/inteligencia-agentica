@@ -6,7 +6,7 @@ summary: "O Nod é o agente pessoal open source do n8n Labs, com computador pró
 tags: ["Comparativo", "Hermes Agent", "Nod", "Agentes Autônomos"]
 keywords: ["hermes agent vs nod", "nod n8n agente pessoal", "agente pessoal open source", "agente de ia para empresas", "agente com memoria longa", "controle de custo de agente ia", "agente 24 horas vps", "n8n agente autonomo"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-nod.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-nod-n8n-agente-pessoal-padrao-novo-20261202.jpg"
 featured: false
 draft: false
 ---

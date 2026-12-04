@@ -1,50 +1,56 @@
 {
  "hermes-agent-vs-openbot": {
-  "file": "hermes-agent-vs-openbot.jpg",
+  "file": "hermes-agent-vs-openbot-equipe-de-agentes-padrao-novo-20261202.jpg",
   "prompt": "Dark cyber-classicism cover art, no text, no letters. Obsidian #07070A, cyan #00E5FF and gold #DFBA6B light. white marble bust of Hermes with winged helmet overseeing a ring of smaller marble agent heads passing glowing cyan task tokens between them inside a dark control room. Chiaroscuro, photorealistic 8k.",
   "kicker": "INTELIGÊNCIA AGÊNTICA  •  EQUIPES",
   "title1": "Hermes Agent vs. OpenBot:",
   "title2": "Equipe ou Operação?",
-  "subtitle": "Handoff entre agentes vs gatilho por evento"
+  "subtitle": "Handoff entre agentes vs gatilho por evento",
+  "post": "hermes-agent-vs-openbot-equipe-de-agentes"
  },
  "hermes-agent-vs-grok-bot": {
-  "file": "hermes-agent-vs-grok-bot.jpg",
+  "file": "hermes-agent-vs-grok-bot-nuvem-ou-servidor-padrao-novo-20261202.jpg",
   "prompt": "Dark cyber-classicism cover art, no text, no letters. Obsidian #07070A, cyan #00E5FF and gold #DFBA6B light. white marble bust of Hermes with winged helmet standing between a distant glowing cloud fortress and a small obsidian server at his feet, cyan light choosing the server. Chiaroscuro, photorealistic 8k.",
   "kicker": "INTELIGÊNCIA AGÊNTICA  •  NUVEM",
   "title1": "Hermes Agent vs. Grok Bot:",
   "title2": "Nuvem Alheia?",
-  "subtitle": "Computador persistente: do fornecedor ou seu"
+  "subtitle": "Computador persistente: do fornecedor ou seu",
+  "post": "hermes-agent-vs-grok-bot-nuvem-ou-servidor"
  },
  "hermes-agent-vs-openmausbot": {
-  "file": "hermes-agent-vs-openmausbot.jpg",
+  "file": "hermes-agent-vs-openmausbot-local-first-padrao-novo-20261202.jpg",
   "prompt": "Dark cyber-classicism cover art, no text, no letters. Obsidian #07070A, cyan #00E5FF and gold #DFBA6B light. white marble bust of Hermes with winged helmet inside a glass desktop case full of chat bubbles, while a cyan cable runs out of the case into a dark headless server. Chiaroscuro, photorealistic 8k.",
   "kicker": "INTELIGÊNCIA AGÊNTICA  •  LOCAL-FIRST",
   "title1": "Hermes Agent vs. OpenMausBot:",
   "title2": "Local-First e Depois?",
-  "subtitle": "Chat local vs runtime que roda sem desktop"
+  "subtitle": "Chat local vs runtime que roda sem desktop",
+  "post": "hermes-agent-vs-openmausbot-local-first"
  },
  "hermes-agent-vs-dots": {
-  "file": "hermes-agent-vs-dots.jpg",
+  "file": "hermes-agent-vs-dots-openai-agente-pessoal-padrao-novo-20261202.jpg",
   "prompt": "Dark cyber-classicism cover art, no text, no letters. Obsidian #07070A, cyan #00E5FF and gold #DFBA6B light. white marble bust of Hermes with winged helmet watching a small orbiting gold dot that guesses his next move, while a cyan clock and event hooks glow behind. Chiaroscuro, photorealistic 8k.",
   "kicker": "INTELIGÊNCIA AGÊNTICA  •  AGENTES PESSOAIS",
   "title1": "Hermes Agent vs. Dots:",
   "title2": "Adivinha ou Executa?",
-  "subtitle": "Agente antecipatório vs operação definida"
+  "subtitle": "Agente antecipatório vs operação definida",
+  "post": "hermes-agent-vs-dots-openai-agente-pessoal"
  },
  "hermes-agent-vs-nod": {
-  "file": "hermes-agent-vs-nod.jpg",
+  "file": "hermes-agent-vs-nod-n8n-agente-pessoal-padrao-novo-20261202.jpg",
   "prompt": "Dark cyber-classicism cover art, no text, no letters. Obsidian #07070A, cyan #00E5FF and gold #DFBA6B light. white marble bust of Hermes with winged helmet holding a gold receipt in one hand and a cluster of cyan messaging channels in the other. Chiaroscuro, photorealistic 8k.",
   "kicker": "INTELIGÊNCIA AGÊNTICA  •  AGENTES",
   "title1": "Hermes Agent vs. Nod:",
   "title2": "Pessoal ou Empresa?",
-  "subtitle": "Um dono com recibo vs operação multicanal"
+  "subtitle": "Um dono com recibo vs operação multicanal",
+  "post": "hermes-agent-vs-nod-n8n-agente-pessoal"
  },
  "hermes-agent-vs-codync": {
-  "file": "hermes-agent-vs-codync.jpg",
+  "file": "hermes-agent-vs-codync-bots-do-celular-padrao-novo-20261202.jpg",
   "prompt": "Dark cyber-classicism cover art, no text, no letters. Obsidian #07070A, cyan #00E5FF and gold #DFBA6B light. white marble bust of Hermes with winged helmet holding a glowing phone while cyan threads run from it to a distant dark server tower with a clock face. Chiaroscuro, photorealistic 8k.",
   "kicker": "INTELIGÊNCIA AGÊNTICA  •  INTERFACES",
   "title1": "Hermes Agent vs. Codync:",
   "title2": "Bots no Celular?",
-  "subtitle": "Interface remota vs runtime com cron e webhooks"
+  "subtitle": "Interface remota vs runtime com cron e webhooks",
+  "post": "hermes-agent-vs-codync-bots-do-celular"
  }
 }

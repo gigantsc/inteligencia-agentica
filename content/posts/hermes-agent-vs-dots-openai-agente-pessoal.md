@@ -6,7 +6,7 @@ summary: "O Dots transforma cada assinante pagante em dono de um agente sempre a
 tags: ["Comparativo", "Hermes Agent", "Dots", "Agentes Autônomos"]
 keywords: ["hermes agent vs dots", "dots openai agente pessoal", "agente pessoal antecipatorio", "agente autonomo vs operacao", "agente de ia com cron e webhook", "agente em vps propria", "lock-in de modelo em agente de ia", "custo de tokens por tarefa"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-dots.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-dots-openai-agente-pessoal-padrao-novo-20261202.jpg"
 featured: false
 draft: false
 ---

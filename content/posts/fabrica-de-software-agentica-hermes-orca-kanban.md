@@ -6,7 +6,7 @@ summary: "Descubra como empresários e gestores maduros constroem ferramentas in
 tags: ["Fábrica de Software", "Orca ADE", "Hermes Agent", "Kanban Nativo", "Automação", "Streamlit", "Engenharia de Software Agêntica", "Negócios"]
 keywords: ["Fábrica de software agêntica", "Hermes Agent Orca ADE", "Orquestração de agentes programadores", "Kanban nativo para agentes de IA", "Como não programador cria software com IA", "Automação de desenvolvimento com IA", "Streamlit dashboards com agentes autônomos"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/fabrica-de-software-agentica-hermes-orca-kanban.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/fabrica-de-software-agentica-hermes-orca-kanban-padrao-novo-20261202.jpg"
 draft: false
 ---
 

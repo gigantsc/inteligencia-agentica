@@ -6,7 +6,7 @@ summary: "Grok Bot e Hermes Agent prometem a mesma continuidade — o agente seg
 tags: ["Comparativo", "Hermes Agent", "Grok Bot", "Agentes de IA"]
 keywords: ["hermes agent vs grok bot", "grok bot nuvem", "agente que trabalha com notebook fechado", "agente persistente em nuvem", "agente em vps propria", "grok bot beta", "agente multi provedor", "soberania de dados agente ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-grok-bot.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-grok-bot-nuvem-ou-servidor-padrao-novo-20261202.jpg"
 featured: false
 draft: false
 ---

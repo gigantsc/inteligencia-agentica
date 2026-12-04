@@ -6,7 +6,7 @@ summary: "Descubra como o BI Conversacional com agentes de IA substitui dashboar
 tags: ["BI Conversacional", "Finanças", "Agentes de IA", "Hermes Agent", "Gestão Empresarial", "Automação"]
 keywords: ["bi conversacional ia", "agentes de ia para financas", "analise financeira autonoma", "hermes agent sql", "dashboard vs agente ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/bi-conversacional-analise-financeira-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/bi-conversacional-analise-financeira-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

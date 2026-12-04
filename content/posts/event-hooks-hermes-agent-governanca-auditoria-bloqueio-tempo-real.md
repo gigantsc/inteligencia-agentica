@@ -6,7 +6,7 @@ summary: "Entenda como os 4 sistemas de Event Hooks do Hermes Agent (Gateway, Pl
 tags: ["Agentes de IA", "Hermes Agent", "Event Hooks", "Governança", "Segurança", "Auditoria"]
 keywords: ["Event Hooks Hermes Agent", "Shell Hooks pre_tool_call", "fail-closed IA", "Outbound Webhooks HMAC", "governança agentes de IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/event-hooks-hermes-agent-governanca-auditoria-bloqueio-tempo-real-padrao-novo-20261202.jpg"
 draft: false
 ---
 

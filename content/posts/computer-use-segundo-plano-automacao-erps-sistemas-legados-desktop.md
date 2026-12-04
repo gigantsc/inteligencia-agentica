@@ -6,7 +6,7 @@ summary: "Descubra como o Hermes Agent utiliza o driver CUA e o contrato No-Fore
 tags: ["Computer Use", "RPA Agêntico", "ERPs Legados", "Hermes Agent", "Automação Corporativa", "Gestão de Negócios"]
 keywords: ["computer use agentes ia", "automacao erp sem api", "rpa agentico hermes", "cua driver segundo plano", "no foreground contract", "automacao windows legada"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/computer-use-segundo-plano-automacao-desktop.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/computer-use-segundo-plano-automacao-erps-sistemas-legados-desktop-padrao-novo-20261202.jpg"
 draft: false
 ---
 

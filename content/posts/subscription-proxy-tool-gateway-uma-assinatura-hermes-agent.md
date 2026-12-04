@@ -6,7 +6,7 @@ summary: "Aprenda a eliminar a proliferação de faturas e chaves de API usando 
 tags: ["Hermes Agent", "Subscription Proxy", "Nous Tool Gateway", "Agentes de IA", "FinOps", "Segurança", "Negócios"]
 keywords: ["hermes proxy", "nous tool gateway", "subscription proxy", "nous portal", "centralizar chaves api ia", "hermes agent v0.23.4"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/subscription-proxy-tool-gateway-uma-assinatura-hermes-agent-padrao-novo-20261202.jpg"
 draft: false
 ---
 

@@ -6,7 +6,7 @@ summary: "O Codync transforma agentes de código já instalados em bots persiste
 tags: ["Comparativo", "Hermes Agent", "Codync", "Agentes Autônomos"]
 keywords: ["hermes agent vs codync", "codync bots celular", "agente de codigo no iphone", "agente remoto open source", "hermes agent backend acp", "agente com cron e webhook", "bot de codigo persistente", "agente de ia no servidor"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-codync.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-codync-bots-do-celular-padrao-novo-20261202.jpg"
 featured: false
 draft: false
 ---

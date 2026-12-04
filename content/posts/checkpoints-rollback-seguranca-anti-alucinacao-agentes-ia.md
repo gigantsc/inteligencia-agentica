@@ -6,7 +6,7 @@ summary: "Descubra como o sistema nativo de Checkpoints e /rollback do Hermes Ag
 tags: ["Checkpoints", "Rollback", "Segurança Corporativa", "Hermes Agent", "Governança de IA", "Shadow Git", "Resiliência"]
 keywords: ["checkpoints hermes agent", "rollback agente de ia", "segurança contra alucinação de ia", "shadow git agentes", "governança de ia empresas", "como recuperar arquivos deletados por ia", "resiliência de agentes autônomos"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

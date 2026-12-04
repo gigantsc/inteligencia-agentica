@@ -6,7 +6,7 @@ summary: "O Hermes Web Dashboard (hermes dashboard) reúne em uma interface web 
 tags: ["Hermes Agent", "Web Dashboard", "Gestão de Agentes", "MCP", "Segurança", "Automação"]
 keywords: ["hermes dashboard", "painel web agentes de IA", "gerenciamento multi-perfil hermes", "oauth nous portal", "tailscale agente ia"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-web-dashboard-central-comando-agentes-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-web-dashboard-central-comando-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

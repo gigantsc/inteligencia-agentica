@@ -6,7 +6,7 @@ summary: "Aprenda como rodar agentes de IA 100% locais na sua infraestrutura com
 tags: ["Modelos Locais", "Ollama", "Privacidade", "LGPD", "Hermes Agent", "Custo Zero", "Automação Corporativa"]
 keywords: ["modelos locais ia", "ollama hermes agent", "ia soberana empresas", "agentes de ia locais", "lgpd e inteligência artificial", "custo zero api llm", "arquitetura híbrida ia", "llama cpp agentes"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/modelos-locais-ollama-agentes-ia-soberania-privacidade-custo-zero-padrao-novo-20261202.jpg"
 draft: false
 ---
 

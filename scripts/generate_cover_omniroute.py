@@ -345,6 +345,31 @@ TARGETS = {
         "title2": "Automações com Memória",
         "subtitle": "Rotinas autônomas que sobrevivem reinicializações e carregam contexto",
     },
+    "cron-inbox": {
+        "file": "cron-jobs-inteligentes-inbox-de-cron.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble bust of Hermes in contemplative pose, with a luminous holographic inbox floating beside it, open showing glowing golden scrolls of scheduled tasks, connected by cyan and gold neural filaments to classical marble columns."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  INBOX",
+        "title1": "Inbox de Cron:",
+        "title2": "Continue Onde Parou",
+        "subtitle": "Continuidade e memória em automação",
+    },
+    "backup-dr": {
+        "file": "backup-disaster-recovery-agentes-ia-hermes.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical Greco-Roman white marble bust of Hermes with winged helmet on the left, lit in "
+            "electric cyan (#00E5FF), placing a luminous memory crystal into an ornate golden (#DFBA6B) "
+            "reliquary vault chest on the right; from the bust a stream of glowing scrolls, skill tablets "
+            "and tiny clockwork gears flows into the vault, and a faint translucent twin of the bust is being "
+            "reconstructed from cyan particles above a second marble pedestal, symbolizing full agent backup, "
+            "disaster recovery and restoration on a new server, dark obsidian temple with broken column fragments."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  CONTINUIDADE",
+        "title1": "Backup do Seu Agente de IA:",
+        "title2": "Memória e Skills a Salvo",
+        "subtitle": "hermes backup, hermes import e transferência com botão de desfazer",
+    },
     "faq-hermes": {
         "file": "guia-completo-faq-hermes-agent.jpg",
         "prompt": ESTILO_BASE + (

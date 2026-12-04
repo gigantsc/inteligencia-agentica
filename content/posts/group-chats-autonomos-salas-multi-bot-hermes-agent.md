@@ -6,7 +6,7 @@ summary: "O Hermes Agent v0.23.0 transformou Group Chats em salas operadas diret
 tags: ["Agentes de IA", "Multi-Agente", "Group Chats", "Hermes Agent", "Automação", "Negócios", "Governança"]
 keywords: ["group chats hermes agent", "salas multi-bot ia", "comitê de agentes autônomos", "bot loop guard", "lead bot roteamento ia", "multi-agente empresarial"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/group-chats-autonomos-salas-multi-bot-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/group-chats-autonomos-salas-multi-bot-hermes-agent-padrao-novo-20261202.jpg"
 draft: false
 ---
 

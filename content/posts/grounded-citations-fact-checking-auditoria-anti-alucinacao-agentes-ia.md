@@ -6,7 +6,7 @@ summary: "O ecossistema Hermes Agent estabelece um novo patamar de segurança co
 tags: ["Agentes de IA", "Hermes Agent", "Segurança Corporativa", "Governança de IA", "Auditoria", "Anti-Alucinação", "Negócios"]
 keywords: ["Grounded Citations IA", "Fact-checking com inteligência artificial", "Eliminar alucinações em agentes de IA", "Hermes Agent citations ledger", "Auditoria de dados para executivos", "Governança e conformidade em IA", "Relatórios executivos com IA sem erros", "Perplexity corporativo on-premise"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/grounded-citations-fact-checking-hermes.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/grounded-citations-fact-checking-auditoria-anti-alucinacao-agentes-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 

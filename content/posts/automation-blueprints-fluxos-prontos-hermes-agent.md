@@ -6,7 +6,7 @@ summary: "Os Automation Blueprints do Hermes Agent transformam rotinas agendadas
 tags: ["Agentes de IA", "Automação", "Hermes Agent", "Cron Jobs", "Webhooks", "Negócios"]
 keywords: ["Automation Blueprints Hermes Agent", "comando blueprint Hermes", "automação empresarial sem código", "webhooks Stripe agente IA", "cron jobs inteligentes"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/automation-blueprints-fluxos-prontos-hermes-agent.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/automation-blueprints-fluxos-prontos-hermes-agent-padrao-novo-20261202.jpg"
 draft: false
 ---
 

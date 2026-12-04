@@ -6,7 +6,7 @@ summary: "O API Server nativo do Hermes Agent expõe um endpoint HTTP compatíve
 tags: ["Agentes de IA", "API Server", "Open WebUI", "Hermes Agent", "Integração", "Negócios"]
 keywords: ["API Server Hermes Agent", "OpenAI compatible agent backend", "Open WebUI Hermes Agent", "integrar agente IA ERP CRM", "Idempotency-Key agentes IA"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/api-server-hermes-agent-backend-openai-ferramentas-reais.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/api-server-hermes-agent-backend-openai-ferramentas-reais-padrao-novo-20261202.jpg"
 draft: false
 ---
 

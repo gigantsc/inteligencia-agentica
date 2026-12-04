@@ -6,7 +6,7 @@ summary: "Conheça o Deliverable Mode do Hermes Agent: a arquitetura que permite
 tags: ["Deliverable Mode", "Automação Corporativa", "Hermes Agent", "Telegram & WhatsApp", "Relatórios Executivos", "Excel e PDF"]
 keywords: ["deliverable mode hermes agent", "enviar planilha excel telegram ia", "relatorios pdf whatsapp agentes ia", "artefatos nativos chat ia", "automacao backoffice sem codigo", "hermes gateway attachments"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/deliverable-mode-artefatos-chat-planilhas-pdf.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp-padrao-novo-20261202.jpg"
 draft: false
 ---
 

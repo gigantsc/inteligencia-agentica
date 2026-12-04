@@ -6,7 +6,7 @@ summary: "O hermes-tabs conecta o Hermes Agent ao seu navegador real (Chrome, Ed
 tags: ["Agentes de IA", "Browser Use", "MCP", "Segurança", "Hermes OS", "Negócios"]
 keywords: ["hermes-tabs", "browser extension", "hermes agent", "computer use", "MCP relay", "chrome debugger", "automacao navegador"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-tabs-navegador-real-agente-ia-padrao-novo-20261202.jpg"
 draft: false
 ---
 
