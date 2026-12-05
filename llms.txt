@@ -21,6 +21,66 @@
 - **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
 - **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/
 
+### [Hermes Desktop Redesenho Completo: A Nova Interface que Mudou Tudo em Dezembro de 2026](https://inteligenciaagentica.com.br/blog/hermes-desktop-interface-redesenho-2026/)
+- **Data de Publicação:** 2026-12-05
+- **Tags:** Hermes Desktop, Interface, GUI, Nous Research, Automação, Empresas
+- **Resumo:** Nous Research lançou um redesenho completo do Hermes Desktop em 2 de dezembro de 2026: home screen nova, trilho de ícones, hubs por agente, workspaces isolados e temas claro/escuro — o guia prático completo para empresas aproveitarem a nova interface.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-desktop-interface-redesenho-2026/
+
+### [Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas](https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/)
+- **Data de Publicação:** 2026-12-04
+- **Tags:** Agentes de IA, Backup, Disaster Recovery, VPS, Hermes OS, Negócios
+- **Resumo:** Um agente de IA maduro acumula memória, skills, conversas e cron jobs que valem meses de trabalho. Com hermes backup e hermes import você salva o agente inteiro em um único zip, restaura em outra máquina ou VPS e até transfere para o Hermes Cloud com ponto de desfazer automático.
+- **URL:** https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/
+
+### [Hermes Agent vs. Muse: Agente da Meta ou o Seu?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-muse-agente-da-meta-ou-o-seu/)
+- **Data de Publicação:** 2026-12-03
+- **Tags:** Comparativo, Hermes Agent, Muse, Agentes Autônomos
+- **Resumo:** O Muse é o agente pessoal da Meta: recebe uma tarefa do dia a dia e executa dentro de uma máquina virtual na nuvem da empresa. O Hermes Agent é um runtime que roda na sua máquina ou no seu servidor, com o modelo e as ferramentas que você escolher. A diferença estrutural é quem é dono do computador.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-muse-agente-da-meta-ou-o-seu/
+
+### [Hermes Agent vs. OpenChat: Conversar ou Executar?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openchat-mensageria-ou-operacao/)
+- **Data de Publicação:** 2026-12-03
+- **Tags:** Comparativo, Hermes Agent, OpenChat, Mensageria
+- **Resumo:** O OpenChat é uma rede de mensageria on-chain no Internet Computer, com identidade soberana, criptografia ponta a ponta e carteira dentro da conversa. O Hermes Agent é um runtime que executa trabalho por canais, com memória, ferramentas, cron e webhook. Comparamos a fronteira real entre conversar e executar.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openchat-mensageria-ou-operacao/
+
+### [Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/)
+- **Data de Publicação:** 2026-12-02
+- **Tags:** Comparativo, Hermes Agent, Codync, Agentes Autônomos
+- **Resumo:** O Codync transforma agentes de código já instalados em bots persistentes acionados pelo celular, com tela remota, voz e worktree por thread. O Hermes Agent é um runtime com cron, webhook, memória em arquivo e canais próprios. Comparamos as camadas, a interoperabilidade e onde cada um ganha.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/
+
+### [Hermes Agent vs Dots (OpenAI): Agente Pessoal ou Operação?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-dots-openai-agente-pessoal/)
+- **Data de Publicação:** 2026-12-02
+- **Tags:** Comparativo, Hermes Agent, Dots, Agentes Autônomos
+- **Resumo:** O Dots transforma cada assinante pagante em dono de um agente sempre ativo na nuvem da OpenAI, que age por antecipação. O Hermes Agent é um runtime que você opera no seu servidor. Comparamos gatilho, escopo de acesso, propriedade, lock-in de modelo e custo — e dizemos em que caso cada um ganha.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-dots-openai-agente-pessoal/
+
+### [Hermes Agent vs Grok Bot: Nuvem do Fornecedor ou Seu Servidor?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-grok-bot-nuvem-ou-servidor/)
+- **Data de Publicação:** 2026-12-02
+- **Tags:** Comparativo, Hermes Agent, Grok Bot, Agentes de IA
+- **Resumo:** Grok Bot e Hermes Agent prometem a mesma continuidade — o agente segue trabalhando com o notebook fechado — mas o dono do computador é diferente. Comparamos dados, credenciais, dependência de assinatura, custo e os casos em que a nuvem do fornecedor é a resposta certa.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-grok-bot-nuvem-ou-servidor/
+
+### [Hermes Agent vs Nod (n8n Labs): Pessoal ou Empresarial?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-nod-n8n-agente-pessoal/)
+- **Data de Publicação:** 2026-12-02
+- **Tags:** Comparativo, Hermes Agent, Nod, Agentes Autônomos
+- **Resumo:** O Nod é o agente pessoal open source do n8n Labs, com computador próprio, memória longa e controle de custo por tarefa. O Hermes Agent é um runtime de operação, com perfis separados, canais múltiplos e agenda em servidor. Comparamos a unidade de trabalho, o paralelismo, a governança de gasto e a continuidade.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-nod-n8n-agente-pessoal/
+
+### [Hermes Agent vs OpenBot: Equipe de Agentes ou Operação 24/7?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openbot-equipe-de-agentes/)
+- **Data de Publicação:** 2026-12-02
+- **Tags:** Comparativo, Hermes Agent, OpenBot, Agentes de IA
+- **Resumo:** OpenBot e Hermes Agent defendem a mesma tese — uma equipe de agentes com papéis, workspace e handoff — mas resolvem problemas diferentes. Comparamos gatilho, persistência, licença e custo, e dizemos em que caso o aplicativo de desktop é a escolha mais sensata.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openbot-equipe-de-agentes/
+
+### [Hermes Agent vs OpenMausBot: Local-First é Suficiente?](https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openmausbot-local-first/)
+- **Data de Publicação:** 2026-12-02
+- **Tags:** Comparativo, Hermes Agent, OpenMausBot, Local-First
+- **Resumo:** OpenMausBot e Hermes Agent são local-first, open source e rodam na sua máquina — mas um é um app de chat com agentes, o outro é um runtime de operação. Comparamos o que cada um cobre, a dependência dos CLIs de terceiros, licença e custo.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-vs-openmausbot-local-first/
+
 ### [Hermes Tabs: Agent de IA Operando Seu Navegador Real com Permissões por Site](https://inteligenciaagentica.com.br/blog/hermes-tabs-navegador-real-agente-ia/)
 - **Data de Publicação:** 2026-12-02
 - **Tags:** Agentes de IA, Browser Use, MCP, Segurança, Hermes OS, Negócios

@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas | Inteligência Agêntica</title>
+  <meta name="description" content="Um agente de IA maduro acumula memória, skills, conversas e cron jobs que valem meses de trabalho. Com hermes backup e hermes import você salva o agente inteiro em um único zip, restaura em outra máquina ou VPS e até transfere para o Hermes Cloud com ponto de desfazer automático.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/">
+  <meta property="og:title" content="Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas">
+  <meta property="og:description" content="Um agente de IA maduro acumula memória, skills, conversas e cron jobs que valem meses de trabalho. Com hermes backup e hermes import você salva o agente inteiro em um único zip, restaura em outra máquina ou VPS e até transfere para o Hermes Cloud com ponto de desfazer automático.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/backup-disaster-recovery-agentes-ia-hermes.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-04">
+  <meta property="article:modified_time" content="2026-12-04">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Agentes de IA">
+  <meta property="article:tag" content="Backup">
+  <meta property="article:tag" content="Disaster Recovery">
+  <meta property="article:tag" content="VPS">
+  <meta property="article:tag" content="Hermes OS">
+  <meta property="article:tag" content="Negócios">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/">
+  <meta name="twitter:title" content="Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas">
+  <meta name="twitter:description" content="Um agente de IA maduro acumula memória, skills, conversas e cron jobs que valem meses de trabalho. Com hermes backup e hermes import você salva o agente inteiro em um único zip, restaura em outra máquina ou VPS e até transfere para o Hermes Cloud com ponto de desfazer automático.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/backup-disaster-recovery-agentes-ia-hermes.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    .top-bar { background: rgba(7, 7, 10, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Placa Estúdio ON AIR / AO VIVO */
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      background: #7f1d1d;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5), inset 0 0 8px rgba(239, 68, 68, 0.3);
+      color: #fee2e2;
+      font-size: 0.6875rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: onAirPulse 1.8s infinite ease-in-out;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .on-air-badge:hover {
+      transform: scale(1.05);
+    }
+    .on-air-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444, 0 0 14px #ef4444;
+      animation: onAirDot 1.8s infinite ease-in-out;
+    }
+    @keyframes onAirPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.4), inset 0 0 6px rgba(239, 68, 68, 0.3);
+        border-color: #ef4444;
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(239, 68, 68, 0.6);
+        border-color: #f87171;
+      }
+    }
+    @keyframes onAirDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas","description":"Um agente de IA maduro acumula memória, skills, conversas e cron jobs que valem meses de trabalho. Com hermes backup e hermes import você salva o agente inteiro em um único zip, restaura em outra máquina ou VPS e até transfere para o Hermes Cloud com ponto de desfazer automático.","image":"https://inteligenciaagentica.com.br/static/images/backup-disaster-recovery-agentes-ia-hermes.jpg","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/"},"keywords":"backup agente de ia, hermes backup, hermes import, disaster recovery ia, migrar agente de servidor, hermes cloud transfer, continuidade de negócios ia"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas","item":"https://inteligenciaagentica.com.br/blog/backup-disaster-recovery-agentes-ia-hermes-backup-import/"}]}</script>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+  <nav class="top-bar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+      <a href="/" class="flex items-center group cursor-pointer" title="Voltar para a Página Inicial">
+        <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-11 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-5 lg:gap-6">
+        <a href="/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Início</a>
+
+        <!-- Dropdown Soluções -->
+        <div class="relative group">
+          <button type="button" class="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors flex items-center gap-1.5 py-2 focus:outline-none cursor-pointer">
+            <span>Soluções</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:text-ciano group-hover:rotate-180 transition-transform duration-200"></i>
+          </button>
+          
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
+            <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
+              <!-- Item 1: CineMaker -->
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-magenta-300 transition-colors">CineMaker</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Máquina de criar vídeos longos com IA em 1 clique sem assinatura no Flow.</p>
+                </div>
+              </a>
+
+              <!-- Item 2: MediaFlowMZ -->
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ciano transition-colors">MediaFlowMZ</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Lives & IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Sua live no TikTok Shop e vídeos com IA rodando no automático.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
+              <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ouro-light transition-colors">Comunidade Agêntica</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ciano/20 text-ciano border border-ciano/30">Ecossistema</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">4 encontros semanais ao vivo, códigos prontos e bunker de agentes 24/7.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+          Acessar Comunidade
+        </a>
+      </div>
+
+      <!-- Mobile Actions (visible on mobile, hidden on md+) -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <button id="mobileMenuBtn" type="button" class="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-xl focus:outline-none transition-colors border border-white/10" aria-label="Abrir menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6 block menu-open-icon"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden menu-close-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian-card/95 backdrop-blur-2xl px-5 py-6 space-y-4 shadow-2xl transition-all">
+      <div class="flex flex-col space-y-2">
+        <a href="/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
+            <span>Início</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <!-- Bloco Soluções Mobile -->
+        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-2">
+          <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-ciano"></i>
+            <span>Soluções & Produtos</span>
+          </div>
+          <div class="space-y-1 mt-1">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
+                <span>CineMaker (Vídeos IA)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+            </a>
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
+                <span>MediaFlowMZ (Lives TikTok)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
+                <span>Comunidade Inteligência Agêntica</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ciano/20 text-ciano border border-ciano/30">Membros</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="on-air-dot"></span>
+            <span>Encontros ao Vivo</span>
+          </span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
+        </a>
+
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
+            <span>Cases de Uso</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="newspaper" class="w-4 h-4 text-ciano"></i>
+            <span>Blog & Artigos</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-ciano"></i>
+        </a>
+      </div>
+
+      <div class="pt-2 border-t border-white/10">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+          <span>Acessar Comunidade</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Agentes de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/backup/" data-track-tag="true" data-tag-slug="backup" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Backup</a><span class="text-white/15 px-1">/</span><a href="/tags/disaster-recovery/" data-track-tag="true" data-tag-slug="disaster-recovery" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Disaster Recovery</a><span class="text-white/15 px-1">/</span><a href="/tags/vps/" data-track-tag="true" data-tag-slug="vps" data-tag-location="article_header" class="hover:text-ciano transition-colors">#VPS</a><span class="text-white/15 px-1">/</span><a href="/tags/hermes-os/" data-track-tag="true" data-tag-slug="hermes-os" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Hermes OS</a><span class="text-white/15 px-1">/</span><a href="/tags/negocios/" data-track-tag="true" data-tag-slug="negocios" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Negócios</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 04/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 11 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/backup-disaster-recovery-agentes-ia-hermes.jpg" alt="Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (16)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-problema-que-ninguem-planeja-o-dia-em-que-a-vps-some" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O problema que ninguém planeja: o dia em que a VPS some
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-hermes-backup-salva-e-o-que-ele-deixa-de-fora-de-proposito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que o hermes backup salva (e o que ele deixa de fora de propósito)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#funciona-com-o-agente-rodando" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Funciona com o agente rodando
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-comandos-essenciais" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os comandos essenciais
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#codigos-de-saida-pensados-para-automacao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Códigos de saída pensados para automação
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#restaurando-hermes-import" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Restaurando: hermes import
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#arquitetura-de-continuidade-o-fluxo-completo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Arquitetura de continuidade: o fluxo completo
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#transferencia-para-o-hermes-cloud-com-botao-de-desfazer" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Transferência para o Hermes Cloud com botão de desfazer
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-que-vem-e-o-que-fica" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que vem e o que fica
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#pela-linha-de-comando" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Pela linha de comando
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#backup-automatico-antes-de-cada-atualizacao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Backup automático antes de cada atualização
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#receita-pratica-para-empresas-politica-3-2-1-para-o-seu-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Receita prática para empresas: política 3-2-1 para o seu agente
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#cuidados-de-seguranca" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Cuidados de segurança
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#comparativo-sem-estrategia-vs-com-hermes-backup" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Comparativo: sem estratégia vs. com hermes backup
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#conclusao-trate-seu-agente-como-patrimonio" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Conclusão: trate seu agente como patrimônio
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#sources" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Sources
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> O ativo mais valioso de um agente de IA não é o modelo — é o que ele aprendeu: memória, persona (SOUL.md), skills, conversas, rotinas agendadas e as chaves que conectam tudo. No Hermes Agent, <code>hermes backup</code> empacota tudo isso em um único arquivo <code>.zip</code>, com cópia segura do banco de dados mesmo com o agente rodando, e <code>hermes import</code> restaura em qualquer máquina. Para quem vai migrar para a nuvem, o fluxo <strong>Backup &amp; Transfer</strong> substitui um agente do Hermes Cloud pelo seu, com ponto de desfazer automático e bots de mensagem chegando desligados para não haver conflito.</p>
+</blockquote>
+<hr>
+<h2 id="o-problema-que-ninguem-planeja-o-dia-em-que-a-vps-some" class="scroll-mt-24 group flex items-center justify-between">O problema que ninguém planeja: o dia em que a VPS some <a href="#o-problema-que-ninguem-planeja-o-dia-em-que-a-vps-some" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Todo empresário que já operou servidor conhece a cena: disco corrompido, provedor que encerra o plano, atualização que dá errado, um <code>rm</code> infeliz. Com um site, você restaura o backup do banco e segue. Com um <strong>agente de IA que trabalha há seis meses na sua operação</strong>, a perda é de outra natureza.</p>
+<p>Pense no que um agente acumula com o tempo:</p>
+<ul>
+<li><strong>Memória</strong> sobre clientes, preferências, fornecedores e decisões passadas.</li>
+<li><strong>Skills</strong> — procedimentos que ele aprendeu e refinou (como fechar o caixa, como montar o relatório semanal, como triar e-mails).</li>
+<li><strong>Rotinas agendadas</strong> (cron jobs) que rodam sozinhas toda manhã.</li>
+<li><strong>Persona</strong> (SOUL.md) ajustada ao tom da empresa.</li>
+<li><strong>Conversas</strong> com histórico pesquisável.</li>
+<li><strong>Chaves e logins</strong> que ligam o agente a Telegram, WhatsApp, Google, provedores de modelo.</li>
+</ul>
+<p>Perder isso é como perder um funcionário experiente e ter que contratar e treinar outro do zero. A boa notícia: o Hermes Agent trata esse conjunto como <strong>uma unidade só</strong>, que cabe em um arquivo.</p>
+<hr>
+<h2 id="o-que-o-hermes-backup-salva-e-o-que-ele-deixa-de-fora-de-proposito" class="scroll-mt-24 group flex items-center justify-between">O que o <code>hermes backup</code> salva (e o que ele deixa de fora de propósito) <a href="#o-que-o-hermes-backup-salva-e-o-que-ele-deixa-de-fora-de-proposito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Segundo a referência oficial de comandos, <code>hermes backup</code> cria um arquivo zip com configuração, skills, sessões e dados do Hermes — sem incluir o código do próprio hermes-agent, porque é um backup de dados do usuário, não um snapshot do repositório.[2] A página de Backup &amp; Transfer detalha que o zip contém a pasta Hermes inteira: todos os perfis, memória, persona, skills, conversas, tarefas agendadas, configurações e também suas chaves e logins (<code>.env</code>, <code>auth.json</code>) — por isso a própria documentação avisa: <strong>guarde-o em local privado</strong>.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Entra no backup</th>
+<th>Fica de fora (de propósito)</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Todos os perfis (Financeiro, Vendas, RH…)</td>
+<td>Código do hermes-agent</td>
+<td>É reinstalável; backup é de dados do usuário[2]</td>
+</tr>
+<tr>
+<td>Memória e persona (SOUL.md)</td>
+<td>Sidecars do SQLite (<code>*.db-wal</code>, <code>*.db-shm</code>)</td>
+<td>O <code>.db</code> já recebe cópia consistente; os sidecars poderiam restaurar estado pela metade[2]</td>
+</tr>
+<tr>
+<td>Skills e conversas</td>
+<td><code>checkpoints/</code></td>
+<td>Caches por sessão que não se transportam para outra instalação[2]</td>
+</tr>
+<tr>
+<td>Cron jobs e configurações</td>
+<td><code>models/</code>, <code>runtimes/</code>, <code>node/</code> na raiz</td>
+<td>Downloads regeneráveis, muitas vezes dezenas de GB[2]</td>
+</tr>
+<tr>
+<td><code>.env</code> e <code>auth.json</code> (chaves e logins)</td>
+<td>Perfis de navegador (cookies, Login Data)</td>
+<td>Credenciais de navegador nunca devem entrar em arquivo; são regeneradas[2]</td>
+</tr>
+<tr>
+<td>Mídias entregues (<code>cache/images</code>, <code>cache/documents</code>…) e o livro-razão de citações</td>
+<td>Caches regeneráveis (catálogos, stamps)</td>
+<td>Mantém o que é durável, descarta o que é recriável[2]</td>
+</tr>
+</tbody></table>
+<h3 id="funciona-com-o-agente-rodando" class="scroll-mt-24 group flex items-center justify-between">Funciona com o agente rodando <a href="#funciona-com-o-agente-rodando" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um detalhe técnico que faz toda diferença na operação 24/7: o backup usa a API <code>backup()</code> do SQLite para copiar com segurança, então funciona corretamente <strong>mesmo com o Hermes em execução</strong> (seguro em modo WAL).[2] Você não precisa parar o agente que atende clientes no WhatsApp para fazer a cópia.</p>
+<hr>
+<h2 id="os-comandos-essenciais" class="scroll-mt-24 group flex items-center justify-between">Os comandos essenciais <a href="#os-comandos-essenciais" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code class="language-bash"><span class="token comment"># Backup completo (gera ~/hermes-backup-&lt;timestamp>.zip)</span>
+hermes backup
+
+<span class="token comment"># Backup completo em local específico</span>
+hermes backup <span class="token parameter variable">-o</span> ~/backups/hermes.zip
+
+<span class="token comment"># Snapshot rápido: só o estado crítico</span>
+hermes backup <span class="token parameter variable">--quick</span>
+
+<span class="token comment"># Snapshot rápido com rótulo (antes de mexer em algo)</span>
+hermes backup <span class="token parameter variable">--quick</span> <span class="token parameter variable">--label</span> <span class="token string">"pre-upgrade"</span>
+</code></pre><p>Esses quatro exemplos estão na documentação oficial.[2] As opções principais:</p>
+<table>
+<thead>
+<tr>
+<th>Opção</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>-o, --output &lt;caminho&gt;</code></td>
+<td>Define onde salvar o zip (padrão: <code>~/hermes-backup-&lt;timestamp&gt;.zip</code>)[2]</td>
+</tr>
+<tr>
+<td><code>-q, --quick</code></td>
+<td>Snapshot rápido só com arquivos críticos: <code>config.yaml</code>, <code>state.db</code>, <code>.env</code>, auth e cron jobs — bem mais veloz que o completo[2]</td>
+</tr>
+<tr>
+<td><code>-l, --label &lt;nome&gt;</code></td>
+<td>Rótulo do snapshot (só com <code>--quick</code>)[2]</td>
+</tr>
+<tr>
+<td><code>-k, --keep &lt;N&gt;</code></td>
+<td>Após backup completo, apaga zips <code>hermes-backup-*.zip</code> antigos além dos N mais recentes (padrão 3; <code>0</code> mantém tudo). Zips com nome personalizado nunca são tocados[2]</td>
+</tr>
+</tbody></table>
+<h3 id="codigos-de-saida-pensados-para-automacao" class="scroll-mt-24 group flex items-center justify-between">Códigos de saída pensados para automação <a href="#codigos-de-saida-pensados-para-automacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Aqui está o detalhe que separa um backup &quot;de enfeite&quot; de um backup confiável: o comando só retorna <code>0</code> quando <strong>todos</strong> os arquivos selecionados entraram no arquivo.[2] Se algum arquivo falhar, o zip é mantido (para restaurar o resto), mas o comando sai com <code>1</code> — assim um cron ou timer do systemd não reporta um arquivo parcial como sucesso, e a limpeza do <code>--keep</code> é pulada para preservar os backups completos anteriores.[2] O código <code>2</code> significa que outro backup já estava rodando.[2]</p>
+<pre><code>EXIT CODE   SIGNIFICADO                         AÇÃO RECOMENDADA
+─────────   ─────────────────────────────────   ─────────────────────────
+    <span class="token number">0</span>       Backup completo, todos os arquivos   Seguir normalmente
+    <span class="token number">1</span>       Backup incompleto <span class="token punctuation">(</span>zip mantido<span class="token punctuation">)</span>      Alertar no Telegram
+    <span class="token number">2</span>       Outro backup já em andamento         Ignorar / tentar depois
+</code></pre><hr>
+<h2 id="restaurando-hermes-import" class="scroll-mt-24 group flex items-center justify-between">Restaurando: <code>hermes import</code> <a href="#restaurando-hermes-import" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Restaurar é um comando:</p>
+<pre><code class="language-bash">hermes <span class="token function">import</span> ~/hermes-backup-20260423.zip           <span class="token comment"># pergunta antes de sobrescrever</span>
+hermes <span class="token function">import</span> ~/hermes-backup-20260423.zip <span class="token parameter variable">--force</span>   <span class="token comment"># sobrescreve sem perguntar</span>
+</code></pre><p>Os dois exemplos vêm da referência oficial.[2] Pontos de atenção que a documentação deixa claros:</p>
+<ul>
+<li><strong>Todos os arquivos do zip sobrescrevem</strong> os existentes; <code>--force</code> apenas pula a confirmação quando já há uma instalação.[2]</li>
+<li><strong>Pare o gateway antes de importar</strong>, para evitar conflito com processos em execução.[2]</li>
+<li><strong>Integridade verificada antes de escrever:</strong> cada item do arquivo é descompactado e tem o CRC checado; se algum falhar, o comando aborta com a pasta Hermes intocada.[2]</li>
+<li><strong>Bancos SQLite são restaurados &quot;por dentro&quot;:</strong> em vez de trocar o arquivo, as páginas importadas são escritas no banco existente, para que qualquer processo com conexão aberta enxergue os dados novos.[2]</li>
+<li><strong>Aviso contra backup velho:</strong> se o <code>state.db</code> importado tiver menos mensagens que o atual, o resumo avisa que o que foi registrado depois do backup não está nele.[2]</li>
+</ul>
+<hr>
+<h2 id="arquitetura-de-continuidade-o-fluxo-completo" class="scroll-mt-24 group flex items-center justify-between">Arquitetura de continuidade: o fluxo completo <a href="#arquitetura-de-continuidade-o-fluxo-completo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code>  ┌─────────────────────────┐        hermes backup <span class="token parameter variable">-o</span> agente.zip
+  │  MÁQUINA / VPS ATUAL    │  ───────────────────────────────────┐
+  │  memória · skills ·     │                                     │
+  │  <span class="token function">cron</span> · SOUL · perfis · │                                     ▼
+  │  .env · auth.json       │                         ┌──────────────────────┐
+  └─────────────────────────┘                         │  agente.zip <span class="token punctuation">(</span>PRIVADO<span class="token punctuation">)</span>│
+                                                      │  cópia off-site      │
+                                                      └──────────┬───────────┘
+              ┌──────────────────────────────┬──────────────────┴───────────┐
+              ▼                              ▼                              ▼
+   ┌────────────────────┐       ┌──────────────────────┐       ┌────────────────────────┐
+   │ DESASTRE NA VPS    │       │ MIGRAÇÃO DE SERVIDOR │       │ IR PARA O HERMES CLOUD │
+   │ nova VPS +         │       │ hermes <span class="token function">import</span>        │       │ hermes <span class="token function">import</span>          │
+   │ hermes <span class="token function">import</span>      │       │ agente.zip           │       │ --keep-host            │
+   │ agente.zip         │       │ <span class="token punctuation">(</span>pare o gateway<span class="token punctuation">)</span>     │       │ --messaging-off        │
+   └────────────────────┘       └──────────────────────┘       │ → imprime UNDO POINT   │
+                                                               └────────────────────────┘
+</code></pre><hr>
+<h2 id="transferencia-para-o-hermes-cloud-com-botao-de-desfazer" class="scroll-mt-24 group flex items-center justify-between">Transferência para o Hermes Cloud com botão de desfazer <a href="#transferencia-para-o-hermes-cloud-com-botao-de-desfazer" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Para quem quer sair da VPS própria e ir para a nuvem gerenciada, o Hermes Desktop (e o Webapp) tem a seção <strong>Settings ▸ Backup &amp; Transfer</strong>, que faz duas coisas: salvar o agente inteiro em um arquivo e <strong>substituir um dos seus agentes do Hermes Cloud por este</strong> — com possibilidade de desfazer.[1]</p>
+<p>O passo a passo oficial é curto: entrar no Nous Portal se solicitado, escolher o agente de nuvem a substituir, ler o que será trocado, marcar a confirmação e clicar em substituir.[1] Por trás, o Hermes faz backup do agente local, copia para o agente de nuvem alguns megabytes por vez, e o agente de nuvem restaura com <code>hermes import --keep-host --messaging-off</code>.[1] Antes de mudar qualquer coisa, o próprio agente de nuvem faz um backup de si mesmo — esse é o <strong>ponto de desfazer</strong>.[1]</p>
+<h3 id="o-que-vem-e-o-que-fica" class="scroll-mt-24 group flex items-center justify-between">O que vem e o que fica <a href="#o-que-vem-e-o-que-fica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Vem do seu agente</th>
+<th>O agente de nuvem mantém</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Memória, persona (SOUL.md), skills, conversas</td>
+<td>Login do Nous Portal</td>
+</tr>
+<tr>
+<td>Tarefas agendadas e todos os perfis</td>
+<td>Modelo e provedor configurados</td>
+</tr>
+<tr>
+<td>Configurações, chaves de API e logins (exceto Nous Portal)</td>
+<td>Ferramentas do Hermes Cloud (web, imagens, voz)</td>
+</tr>
+<tr>
+<td>Bots de mensagem — <strong>chegam desligados</strong></td>
+<td>Login do dashboard e configurações do agendador</td>
+</tr>
+</tbody></table>
+<p>Tudo isso conforme a documentação de Backup &amp; Transfer.[1] O ponto sobre os bots é importante: um token de bot só pode ser usado por um Hermes rodando por vez, então os bots chegam com tokens e allowlists, mas desligados na nuvem — e a máquina atual continua respondendo até você virar a chave na página <strong>Messaging</strong>.[1] É uma migração sem &quot;apagão&quot; no atendimento.</p>
+<p>Se algo der errado, o botão <strong>Undo</strong> restaura o agente de nuvem a partir do ponto de desfazer; se a transferência falhar no meio, a tela de erro oferece <strong>Undo</strong> e <strong>Retry</strong>.[1]</p>
+<h3 id="pela-linha-de-comando" class="scroll-mt-24 group flex items-center justify-between">Pela linha de comando <a href="#pela-linha-de-comando" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash">hermes backup <span class="token parameter variable">-o</span> my-agent.zip                     <span class="token comment"># nesta máquina</span>
+<span class="token comment"># copie my-agent.zip para o agente de nuvem e, nele:</span>
+hermes <span class="token function">import</span> my-agent.zip --keep-host            <span class="token comment"># imprime o undo point</span>
+hermes <span class="token function">import</span> <span class="token operator">&lt;</span>undo point<span class="token operator">></span> <span class="token parameter variable">--force</span> --keep-host    <span class="token comment"># desfazer</span>
+</code></pre><p>Sequência exatamente como publicada na documentação.[1] Segundo a referência de CLI, o <code>--keep-host</code> faz um backup completo do agente antes (o ponto de desfazer, salvo em <code>backups/pre-transfer-&lt;hora&gt;.zip</code>) e mantém os três últimos.[2] O resultado é uma <strong>substituição, não uma mesclagem</strong>: arquivo que o backup não tem é removido, mas um perfil que só existe no agente de destino é deixado intacto.[2]</p>
+<hr>
+<h2 id="backup-automatico-antes-de-cada-atualizacao" class="scroll-mt-24 group flex items-center justify-between">Backup automático antes de cada atualização <a href="#backup-automatico-antes-de-cada-atualizacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Atualização é um dos momentos de maior risco. O <code>hermes update</code> aceita <code>--backup</code> para forçar um backup completo pré-atualização (snapshot rápido de estado + zip completo da pasta Hermes); o modo padrão é <code>quick</code>, só um snapshot leve de estado.[2] O comportamento permanente é configurável via <code>updates.pre_update_backup</code>, e <code>--no-backup</code> pula tudo naquela execução.[2]</p>
+<pre><code class="language-bash">hermes update <span class="token parameter variable">--check</span>     <span class="token comment"># vê se há atualização, sem instalar</span>
+hermes update <span class="token parameter variable">--backup</span>    <span class="token comment"># atualiza com backup completo antes</span>
+</code></pre><hr>
+<h2 id="receita-pratica-para-empresas-politica-3-2-1-para-o-seu-agente" class="scroll-mt-24 group flex items-center justify-between">Receita prática para empresas: política 3-2-1 para o seu agente <a href="#receita-pratica-para-empresas-politica-3-2-1-para-o-seu-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A regra clássica de TI (3 cópias, 2 mídias, 1 fora do local) se aplica muito bem aqui. Uma rotina sugerida:</p>
+<table>
+<thead>
+<tr>
+<th>Frequência</th>
+<th>Comando</th>
+<th>Destino</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Diária (madrugada)</td>
+<td><code>hermes backup --keep 7 -o /backups/</code></td>
+<td>Disco local da VPS</td>
+</tr>
+<tr>
+<td>Diária (após o backup)</td>
+<td>Sincronizar <code>/backups/</code></td>
+<td>Storage externo (outro provedor)</td>
+</tr>
+<tr>
+<td>Antes de toda mudança</td>
+<td><code>hermes backup --quick --label &quot;antes-X&quot;</code></td>
+<td>Local</td>
+</tr>
+<tr>
+<td>Antes de atualizar</td>
+<td><code>hermes update --backup</code></td>
+<td>Local</td>
+</tr>
+<tr>
+<td>Trimestral</td>
+<td>Teste de restauração em VPS descartável</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>Combine com um <strong>script-only cron job</strong> que verifica o código de saída e avisa no Telegram via <code>hermes send</code> quando o backup sair diferente de <code>0</code> — o <code>hermes send</code> entrega mensagens em plataformas configuradas sem loop de agente e sem LLM.[2]</p>
+<pre><code class="language-bash"><span class="token shebang important">#!/bin/bash</span>
+hermes backup <span class="token parameter variable">--keep</span> <span class="token number">7</span> <span class="token parameter variable">-o</span> /backups/
+<span class="token assign-left variable">RC</span><span class="token operator">=</span><span class="token variable">$?</span>
+<span class="token keyword">if</span> <span class="token punctuation">[</span> <span class="token variable">$RC</span> <span class="token parameter variable">-eq</span> <span class="token number">1</span> <span class="token punctuation">]</span><span class="token punctuation">;</span> <span class="token keyword">then</span>
+  hermes send <span class="token parameter variable">--to</span> telegram <span class="token string">"⚠️ Backup do agente INCOMPLETO. Verificar /backups/"</span>
+<span class="token keyword">fi</span>
+</code></pre><h3 id="cuidados-de-seguranca" class="scroll-mt-24 group flex items-center justify-between">Cuidados de segurança <a href="#cuidados-de-seguranca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li><strong>O zip contém suas chaves.</strong> Criptografe antes de enviar para storage externo e restrinja o acesso.[1]</li>
+<li><strong>Credenciais de navegador nunca entram</strong> no arquivo — isso é proposital e você precisará refazer logins de navegador na nova máquina.[2]</li>
+<li><strong>Teste a restauração.</strong> Backup que nunca foi restaurado é hipótese, não garantia.</li>
+</ul>
+<hr>
+<h2 id="comparativo-sem-estrategia-vs-com-hermes-backup" class="scroll-mt-24 group flex items-center justify-between">Comparativo: sem estratégia vs. com <code>hermes backup</code> <a href="#comparativo-sem-estrategia-vs-com-hermes-backup" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Sem backup do agente</th>
+<th>Com <code>hermes backup</code> + <code>import</code></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VPS corrompida</td>
+<td>Reconfigurar tudo, perder memória e skills</td>
+<td>Nova VPS + um <code>hermes import</code></td>
+</tr>
+<tr>
+<td>Trocar de provedor</td>
+<td>Semanas de reconfiguração</td>
+<td>Copiar o zip e importar</td>
+</tr>
+<tr>
+<td>Atualização quebrou algo</td>
+<td>Investigar sem rede de proteção</td>
+<td>Restaurar snapshot <code>--quick</code> rotulado</td>
+</tr>
+<tr>
+<td>Ir para a nuvem gerenciada</td>
+<td>Recomeçar o agente do zero</td>
+<td>Transfer com Undo e bots chegando desligados</td>
+</tr>
+<tr>
+<td>Auditoria / compliance</td>
+<td>Sem histórico portátil</td>
+<td>Arquivo datado e restaurável</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="conclusao-trate-seu-agente-como-patrimonio" class="scroll-mt-24 group flex items-center justify-between">Conclusão: trate seu agente como patrimônio <a href="#conclusao-trate-seu-agente-como-patrimonio" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Um agente de IA bem treinado é patrimônio operacional da empresa. Ele carrega procedimentos, contexto e relacionamentos que levaram meses para se formar. O Hermes Agent oferece o que qualquer gestor maduro exigiria de um sistema crítico: <strong>cópia consistente com o sistema rodando, verificação de integridade, códigos de saída honestos para automação e migração com botão de desfazer.</strong></p>
+<p>O passo mais importante custa um minuto: rode <code>hermes backup</code> hoje, guarde o arquivo em local seguro e agende a rotina. O dia em que você precisar dele, vai agradecer.</p>
+<p>Quer aprender a montar uma operação de agentes resiliente, com backup, monitoramento e continuidade de negócio desde o primeiro dia? Conheça a comunidade <strong>Inteligência Agêntica</strong> em <a href="https://inteligenciaagentica.com.br">inteligenciaagentica.com.br</a>.</p>
+<h2 id="sources" class="scroll-mt-24 group flex items-center justify-between">Sources <a href="#sources" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>[1] <a href="https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer">https://hermes-agent.nousresearch.com/docs/user-guide/backup-and-transfer</a> — Backup &amp; Transfer | Hermes Agent Docs<br>[2] <a href="https://hermes-agent.nousresearch.com/docs/reference/cli-commands">https://hermes-agent.nousresearch.com/docs/reference/cli-commands</a> — CLI Commands Reference | Hermes Agent Docs</p>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Backup%20e%20Disaster%20Recovery%20de%20Agentes%20de%20IA%3A%20Como%20N%C3%A3o%20Perder%20Meses%20de%20Mem%C3%B3ria%2C%20Skills%20e%20Rotinas%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fbackup-disaster-recovery-agentes-ia-hermes-backup-import%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fbackup-disaster-recovery-agentes-ia-hermes-backup-import%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Backup%20e%20Disaster%20Recovery%20de%20Agentes%20de%20IA%3A%20Como%20N%C3%A3o%20Perder%20Meses%20de%20Mem%C3%B3ria%2C%20Skills%20e%20Rotinas&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fbackup-disaster-recovery-agentes-ia-hermes-backup-import%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-agent-vs-grok-bot-nuvem-ou-servidor/" data-related-slug="hermes-agent-vs-grok-bot-nuvem-ou-servidor" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Comparativo</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Agent vs Grok Bot: Nuvem do Fornecedor ou Seu Servidor?</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Grok Bot e Hermes Agent prometem a mesma continuidade — o agente segue trabalhando com o notebook fechado — mas o dono do computador é diferente. Comparamos dados, credenciais, dependência de assinatura, custo e os casos em que a nuvem do fornecedor é a resposta certa.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12 bg-obsidian-light/50 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="md:col-span-2">
+          <a href="/" class="flex items-center mb-3 group cursor-pointer" title="Voltar para a Página Inicial">
+            <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+          </a>
+          <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
+            O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
+            <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
+            <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Recursos & IA</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/sitemap.xml" class="hover:text-ciano transition-colors">Sitemap XML</a></li>
+            <li><a href="/robots.txt" class="hover:text-ciano transition-colors">Robots.txt (AI Friendly)</a></li>
+            <li><a href="/llms.txt" class="hover:text-ciano transition-colors">LLMs.txt (Índice IA)</a></li>
+            <li><a href="/feed.xml" class="hover:text-ciano transition-colors">RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-gray-500">&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-3 text-[11px] text-gray-500">
+          <button type="button" class="cookie-consent-banner-open hover:text-ciano transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">Preferências de Cookies</button>
+          <span>&bull;</span>
+          <span class="text-[10px]">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Mobile Menu Controller
+    (() => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileBtn || !mobileMenu) return;
+
+      const openIcon = mobileBtn.querySelector('.menu-open-icon');
+      const closeIcon = mobileBtn.querySelector('.menu-close-icon');
+
+      function toggleMenu(forceOpen) {
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceOpen !== undefined ? forceOpen : !isCurrentlyOpen;
+
+        if (shouldOpen) {
+          mobileMenu.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+    })();
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"backup-disaster-recovery-agentes-ia-hermes-backup-import","title":"Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas","author":"Jean Pierre Schramm","tags":["Agentes de IA","Backup","Disaster Recovery","VPS","Hermes OS","Negócios"],"date":"2026-12-04","readingTime":"11 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

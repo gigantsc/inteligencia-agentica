@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor? | Inteligência Agêntica</title>
+  <meta name="description" content="O Codync transforma agentes de código já instalados em bots persistentes acionados pelo celular, com tela remota, voz e worktree por thread. O Hermes Agent é um runtime com cron, webhook, memória em arquivo e canais próprios. Comparamos as camadas, a interoperabilidade e onde cada um ganha.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/">
+  <meta property="og:title" content="Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?">
+  <meta property="og:description" content="O Codync transforma agentes de código já instalados em bots persistentes acionados pelo celular, com tela remota, voz e worktree por thread. O Hermes Agent é um runtime com cron, webhook, memória em arquivo e canais próprios. Comparamos as camadas, a interoperabilidade e onde cada um ganha.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-codync-bots-do-celular-padrao-novo-20261202.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-02">
+  <meta property="article:modified_time" content="2026-12-02">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Comparativo">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Codync">
+  <meta property="article:tag" content="Agentes Autônomos">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/">
+  <meta name="twitter:title" content="Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?">
+  <meta name="twitter:description" content="O Codync transforma agentes de código já instalados em bots persistentes acionados pelo celular, com tela remota, voz e worktree por thread. O Hermes Agent é um runtime com cron, webhook, memória em arquivo e canais próprios. Comparamos as camadas, a interoperabilidade e onde cada um ganha.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-codync-bots-do-celular-padrao-novo-20261202.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    .top-bar { background: rgba(7, 7, 10, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Placa Estúdio ON AIR / AO VIVO */
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      background: #7f1d1d;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5), inset 0 0 8px rgba(239, 68, 68, 0.3);
+      color: #fee2e2;
+      font-size: 0.6875rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: onAirPulse 1.8s infinite ease-in-out;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .on-air-badge:hover {
+      transform: scale(1.05);
+    }
+    .on-air-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444, 0 0 14px #ef4444;
+      animation: onAirDot 1.8s infinite ease-in-out;
+    }
+    @keyframes onAirPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.4), inset 0 0 6px rgba(239, 68, 68, 0.3);
+        border-color: #ef4444;
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(239, 68, 68, 0.6);
+        border-color: #f87171;
+      }
+    }
+    @keyframes onAirDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?","description":"O Codync transforma agentes de código já instalados em bots persistentes acionados pelo celular, com tela remota, voz e worktree por thread. O Hermes Agent é um runtime com cron, webhook, memória em arquivo e canais próprios. Comparamos as camadas, a interoperabilidade e onde cada um ganha.","image":"https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-codync-bots-do-celular-padrao-novo-20261202.jpg","datePublished":"2026-12-02","dateModified":"2026-12-02","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/"},"keywords":"hermes agent vs codync, codync bots celular, agente de codigo no iphone, agente remoto open source, hermes agent backend acp, agente com cron e webhook, bot de codigo persistente, agente de ia no servidor"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?","item":"https://inteligenciaagentica.com.br/blog/hermes-agent-vs-codync-bots-do-celular/"}]}</script>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+  <nav class="top-bar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+      <a href="/" class="flex items-center group cursor-pointer" title="Voltar para a Página Inicial">
+        <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-11 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-5 lg:gap-6">
+        <a href="/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Início</a>
+
+        <!-- Dropdown Soluções -->
+        <div class="relative group">
+          <button type="button" class="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors flex items-center gap-1.5 py-2 focus:outline-none cursor-pointer">
+            <span>Soluções</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:text-ciano group-hover:rotate-180 transition-transform duration-200"></i>
+          </button>
+          
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
+            <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
+              <!-- Item 1: CineMaker -->
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-magenta-300 transition-colors">CineMaker</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Máquina de criar vídeos longos com IA em 1 clique sem assinatura no Flow.</p>
+                </div>
+              </a>
+
+              <!-- Item 2: MediaFlowMZ -->
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ciano transition-colors">MediaFlowMZ</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Lives & IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Sua live no TikTok Shop e vídeos com IA rodando no automático.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
+              <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ouro-light transition-colors">Comunidade Agêntica</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ciano/20 text-ciano border border-ciano/30">Ecossistema</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">4 encontros semanais ao vivo, códigos prontos e bunker de agentes 24/7.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+          Acessar Comunidade
+        </a>
+      </div>
+
+      <!-- Mobile Actions (visible on mobile, hidden on md+) -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <button id="mobileMenuBtn" type="button" class="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-xl focus:outline-none transition-colors border border-white/10" aria-label="Abrir menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6 block menu-open-icon"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden menu-close-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian-card/95 backdrop-blur-2xl px-5 py-6 space-y-4 shadow-2xl transition-all">
+      <div class="flex flex-col space-y-2">
+        <a href="/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
+            <span>Início</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <!-- Bloco Soluções Mobile -->
+        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-2">
+          <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-ciano"></i>
+            <span>Soluções & Produtos</span>
+          </div>
+          <div class="space-y-1 mt-1">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
+                <span>CineMaker (Vídeos IA)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+            </a>
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
+                <span>MediaFlowMZ (Lives TikTok)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
+                <span>Comunidade Inteligência Agêntica</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ciano/20 text-ciano border border-ciano/30">Membros</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="on-air-dot"></span>
+            <span>Encontros ao Vivo</span>
+          </span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
+        </a>
+
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
+            <span>Cases de Uso</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="newspaper" class="w-4 h-4 text-ciano"></i>
+            <span>Blog & Artigos</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-ciano"></i>
+        </a>
+      </div>
+
+      <div class="pt-2 border-t border-white/10">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+          <span>Acessar Comunidade</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/comparativo/" data-track-tag="true" data-tag-slug="comparativo" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Comparativo</a><span class="text-white/15 px-1">/</span><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/codync/" data-track-tag="true" data-tag-slug="codync" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Codync</a><span class="text-white/15 px-1">/</span><a href="/tags/agentes-autonomos/" data-track-tag="true" data-tag-slug="agentes-autonomos" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Agentes Autônomos</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 02/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 10 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-agent-vs-codync-bots-do-celular-padrao-novo-20261202.jpg" alt="Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (11)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-semelhanca-antes-da-diferenca" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A semelhança antes da diferença
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-codync-e-tecnicamente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que o Codync é, tecnicamente
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#interface-remota-vs-runtime-onde-a-fronteira-esta" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Interface remota vs runtime: onde a fronteira está
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-muda-quando-a-tarefa-precisa-de-cron-e-webhook" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que muda quando a tarefa precisa de cron e webhook
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#interoperabilidade-o-hermes-e-um-dos-backends" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Interoperabilidade: o Hermes é um dos backends
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-o-codync-ganha" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde o Codync ganha
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#custo-sem-licenca-a-conta-esta-no-token" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Custo: sem licença, a conta está no token
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#quando-a-camada-de-interface-basta" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quando a camada de interface basta
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#perguntas-frequentes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Perguntas frequentes
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#comece-pela-comunidade-nao-pelo-tutorial-aleatorio" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Comece pela comunidade, não pelo tutorial aleatório
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong><br>O <strong>Codync</strong> é open source, escrito em Rust, e transforma os agentes de código já instalados na máquina — Claude Code, Codex, Cursor, Gemini, Copilot, OpenCode, entre cerca de 40 do registro ACP, inclusive o Hermes Agent — em bots persistentes com nome, acionados por mensagem do iPhone, do desktop ou do terminal.<br>Cada bot tem pasta, instruções, política de permissão e memória próprios; o produto ainda oferece group chats, threads com worktree separado, aprovações, tela remota e chamadas de voz.<br>O <strong>Hermes Agent</strong> é outra camada: um runtime com cron, webhook, memória em arquivo, habilidades, MCP e canais nativos.<br>A diferença é de função: o Codync é interface remota e orquestração de sessões; o Hermes é o motor que executa e agenda.<br>Nenhum dos dois cobra licença; a conta está em qual modelo cada backend consome e em quanto tempo de sessão você gasta.</p>
+</blockquote>
+<hr>
+<h2 id="a-semelhanca-antes-da-diferenca" class="scroll-mt-24 group flex items-center justify-between">A semelhança antes da diferença <a href="#a-semelhanca-antes-da-diferenca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A comparação faz sentido porque a superfície é parecida. Nos dois casos você conversa por mensagem, dá nome ao agente e espera que ele continue vivo depois que você fecha o notebook.</p>
+<p>O Codync leva isso para o celular de forma direta: bots nomeados, notificações privadas, aprovação antes de ação sensível e a possibilidade de abrir a tela remota do host. É uma experiência de &quot;meu agente no bolso&quot;.</p>
+<p>O Hermes também atende por mensagem e roda 24/7 num host. Mas o eixo é outro: ele é o agente, não a camada que conversa com agentes. Essa distinção parece semântica até o momento em que você precisa agendar uma tarefa ou conectar um sistema interno. A pergunta útil não é qual tem mais recursos, e sim em que ponto do fluxo você está: no acesso ao agente ou na execução que precisa acontecer sem você.</p>
+<hr>
+<h2 id="o-que-o-codync-e-tecnicamente" class="scroll-mt-24 group flex items-center justify-between">O que o Codync é, tecnicamente <a href="#o-que-o-codync-e-tecnicamente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Codync é um binário Rust que roda em desktop e em servidor headless. Ele não traz um modelo próprio: conversa com os agentes de código já instalados, pelo registro ACP, e expõe cada um como um bot persistente. O relay vem incluído, em Cloudflare, com criptografia ponta a ponta. Licença Apache 2.0, sem plano pago.</p>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Hermes Agent</th>
+<th>Codync</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Natureza</td>
+<td>Runtime de agente</td>
+<td>Interface remota e orquestração de CLIs</td>
+</tr>
+<tr>
+<td>Base técnica</td>
+<td>Runtime próprio</td>
+<td>Binário Rust</td>
+</tr>
+<tr>
+<td>Licença</td>
+<td>Código aberto</td>
+<td>Apache 2.0</td>
+</tr>
+<tr>
+<td>Onde roda</td>
+<td>VPS, Docker, notebook</td>
+<td>Desktop ou servidor headless</td>
+</tr>
+<tr>
+<td>Motor</td>
+<td>Loop próprio, com qualquer provedor</td>
+<td>Agentes instalados via ACP (~40)</td>
+</tr>
+<tr>
+<td>Interface</td>
+<td>Canais nativos de mensagem</td>
+<td>App iOS, desktop e terminal</td>
+</tr>
+<tr>
+<td>Gatilho</td>
+<td>Cron, webhook, mensagem, loop</td>
+<td>Mensagem ao bot</td>
+</tr>
+<tr>
+<td>Memória</td>
+<td>Arquivos, sessões, habilidades</td>
+<td>Pasta, instruções e memória por bot</td>
+</tr>
+<tr>
+<td>Permissões</td>
+<td>Escopo por ferramenta e confirmação</td>
+<td>Política por bot e aprovações</td>
+</tr>
+<tr>
+<td>Custo de software</td>
+<td>Zero</td>
+<td>Zero</td>
+</tr>
+</tbody></table>
+<p>A tabela deixa claro o ponto: um produto é o motor, o outro é o painel de controle com motor embutido.</p>
+<hr>
+<h2 id="interface-remota-vs-runtime-onde-a-fronteira-esta" class="scroll-mt-24 group flex items-center justify-between">Interface remota vs runtime: onde a fronteira está <a href="#interface-remota-vs-runtime-onde-a-fronteira-esta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Codync resolve um problema real: sessões de agente de código ficam presas ao terminal. Você abre o Claude Code ou o Codex, trabalha, fecha e perde o fio. O Codync transforma essa sessão em bot que responde no celular, com threads, aprovações e worktree por thread.</p>
+<p>O Hermes resolve outro: o agente precisa executar quando ninguém está olhando. Cron às 6h, webhook do Stripe, varredura de fila, relatório entregue no Telegram. O loop de ferramentas é dele, com memória em arquivo e habilidades reaproveitáveis.</p>
+<p>Quando você aciona um bot do Codync cujo backend é o Hermes, os dois trabalham juntos: o Codync entrega a interface, o Hermes executa. É a arquitetura funcionando como deveria, não uma competição.</p>
+<p>Vale dizer o que o Codync não tenta ser: ele não substitui o loop do agente que executa. A sessão continua sendo do CLI por trás, com o modelo e o custo daquele CLI. O que o Codync adiciona é persistência, acesso e governança de interface — e isso é bastante.</p>
+<hr>
+<h2 id="o-que-muda-quando-a-tarefa-precisa-de-cron-e-webhook" class="scroll-mt-24 group flex items-center justify-between">O que muda quando a tarefa precisa de cron e webhook <a href="#o-que-muda-quando-a-tarefa-precisa-de-cron-e-webhook" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Codync é organizado em torno de bots acionados por mensagem. Isso é adequado para trabalho de código: você pede, revisa, aprova, acompanha. A interação é o fluxo.</p>
+<p>Operação tem outro fluxo. Ninguém manda mensagem às 6h pedindo o relatório; o relógio manda. Ninguém avisa quando o pagamento falha; o evento avisa. Nesses casos, o gatilho precisa existir sem pessoa, e a execução precisa ser registrada mesmo quando ninguém está olhando.</p>
+<p>É aqui que o runtime se separa da interface. O Codync pode ser o painel para acompanhar e aprovar; o Hermes precisa ser quem acorda sozinho, executa e entrega. Um não substitui o outro porque resolvem metades diferentes do mesmo problema.</p>
+<hr>
+<h2 id="interoperabilidade-o-hermes-e-um-dos-backends" class="scroll-mt-24 group flex items-center justify-between">Interoperabilidade: o Hermes é um dos backends <a href="#interoperabilidade-o-hermes-e-um-dos-backends" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Codync lista o Hermes Agent entre os agentes suportados, ao lado de Claude Code, Codex, Cursor, Gemini, Copilot, OpenCode, Pi e Grok Build. Isso deve ser tratado como fato positivo, não como ameaça.</p>
+<p>Significa que você pode manter o runtime do Hermes — cron, webhooks, memória, habilidades, MCP — e ganhar uma interface móvel madura por cima: app nativo, tela remota, voz, aprovações e notificações. Para quem já opera Hermes, é distribuição, não substituição.</p>
+<p>O contrário também vale: se o seu trabalho é código e você já tem os CLIs instalados, o Codync entrega valor sem exigir que você troque de agente. Ele orquestra o que existe.</p>
+<hr>
+<h2 id="onde-o-codync-ganha" class="scroll-mt-24 group flex items-center justify-between">Onde o Codync ganha <a href="#onde-o-codync-ganha" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A concessão aqui é grande, e não faz sentido disfarçar:</p>
+<ul>
+<li><strong>App iOS nativo em SwiftUI.</strong> Não é webview com cara de app: é aplicativo de verdade, com notificações privadas e resposta rápida.</li>
+<li><strong>Tela remota via WebRTC.</strong> Ver e operar o host pelo celular resolve o que texto não resolve.</li>
+<li><strong>Chamadas de voz.</strong> Falar com o bot em vez de digitar muda o uso em deslocamento.</li>
+<li><strong>Worktree por thread.</strong> Cada conversa pode ter sua árvore de trabalho separada, o que evita colisão entre tarefas paralelas de código.</li>
+<li><strong>Aprovações e política por bot.</strong> Permissão granular sem você montar um sistema de permissão.</li>
+<li><strong>Sem licença.</strong> Apache 2.0, relay incluído, sem plano pago.</li>
+</ul>
+<p>Para um desenvolvedor que quer conversar com o agente de código pelo celular e ver a tela do host, o Codync é a melhor peça disponível. O Hermes não tenta competir nesse gesto.</p>
+<p>Para quem programa o dia inteiro, esse conjunto vale mais que qualquer recurso de servidor: o atrito de acessar o agente cai a quase zero, e o trabalho passa a acompanhar você.</p>
+<hr>
+<h2 id="custo-sem-licenca-a-conta-esta-no-token" class="scroll-mt-24 group flex items-center justify-between">Custo: sem licença, a conta está no token <a href="#custo-sem-licenca-a-conta-esta-no-token" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Codync</th>
+<th>Hermes Agent</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Licença</td>
+<td>Apache 2.0, zero</td>
+<td>Código aberto, zero</td>
+</tr>
+<tr>
+<td>Plano pago</td>
+<td>Não tem</td>
+<td>Não tem</td>
+</tr>
+<tr>
+<td>Onde o token é gasto</td>
+<td>Sessões dos CLIs de código</td>
+<td>Tarefas agendadas e atendimento</td>
+</tr>
+<tr>
+<td>Infraestrutura</td>
+<td>Seu desktop ou servidor</td>
+<td>VPS na casa de poucos dólares por mês</td>
+</tr>
+<tr>
+<td>Custo por tarefa</td>
+<td>Depende do CLI e do modelo</td>
+<td>Depende do provedor escolhido</td>
+</tr>
+</tbody></table>
+<p>A diferença não está no preço do software, está no perfil de consumo. Sessões de código são longas e caras por natureza: contexto grande, muitas ferramentas, várias tentativas até o teste passar. Tarefas de operação são curtas e frequentes, mas também carregam prompt de sistema, memória e esquemas de ferramentas.</p>
+<p>Vale a ressalva de sempre: <strong>agente consome mais token por tarefa que chatbot</strong>. Um bot que parece barato no mês pode custar bastante se cada mensagem iniciar uma sessão de código longa. Meça o consumo antes de escalar o uso.</p>
+<p>Uma conta realista: VPS pequena na casa de poucos dólares por mês e inferência na casa de dezenas de dólares em uso individual — mais se o volume de sessões de código for alto. Não há licença a pagar em nenhum dos dois.</p>
+<hr>
+<h2 id="quando-a-camada-de-interface-basta" class="scroll-mt-24 group flex items-center justify-between">Quando a camada de interface basta <a href="#quando-a-camada-de-interface-basta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Se o seu caso é…</th>
+<th>Escolha</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Conversar com o agente de código pelo iPhone</td>
+<td>Codync</td>
+</tr>
+<tr>
+<td>Ver e operar a tela do host remotamente</td>
+<td>Codync</td>
+</tr>
+<tr>
+<td>Várias threads de código com worktrees separadas</td>
+<td>Codync</td>
+</tr>
+<tr>
+<td>Aprovar ações sensíveis pelo celular</td>
+<td>Codync</td>
+</tr>
+<tr>
+<td>Rotina que roda às 6h e entrega no Telegram</td>
+<td>Hermes Agent</td>
+</tr>
+<tr>
+<td>Webhook de pagamento ou de deploy</td>
+<td>Hermes Agent</td>
+</tr>
+<tr>
+<td>Vários canais com o mesmo contexto</td>
+<td>Hermes Agent</td>
+</tr>
+<tr>
+<td>Memória procedural e habilidades reaproveitáveis</td>
+<td>Hermes Agent</td>
+</tr>
+</tbody></table>
+<p>Se o seu trabalho é código e você já tem os CLIs, a camada de interface pode ser suficiente. Se o trabalho é operação — horário, evento, sistema interno, vários canais —, falta o motor.</p>
+<hr>
+<h2 id="perguntas-frequentes" class="scroll-mt-24 group flex items-center justify-between">Perguntas frequentes <a href="#perguntas-frequentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Codync substitui o Hermes Agent?</strong><br>Não. Ele pode usar o Hermes como backend. O Codync entrega a interface remota; o Hermes entrega execução agendada, memória e ferramentas.</p>
+<p><strong>O Hermes tem app iOS?</strong><br>Não com a profundidade do Codync. O caminho é usar os canais de mensagem ou colocar o Codync na frente do runtime.</p>
+<p><strong>Os dois cobram licença?</strong><br>Não. Ambos são open source e não têm plano pago obrigatório. O gasto real é token do modelo e infraestrutura.</p>
+<p><strong>Preciso trocar meu agente de código?</strong><br>Não. O Codync usa os agentes já instalados; o Hermes entra como mais um backend ou como runtime independente.</p>
+<p><strong>Qual é melhor para trabalho de código?</strong><br>O Codync, quando a prioridade é interface móvel, tela remota e worktree por thread. O Hermes, quando a prioridade é rotina agendada e integração com sistemas internos.</p>
+<p><strong>Dá para usar os dois juntos?</strong><br>Dá, e é o arranjo mais direto: Codync como camada de acesso, Hermes como runtime por trás.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Codync resolve a distância entre o terminal e o celular com uma competência que o Hermes não tem: app nativo, tela remota, voz, aprovações e worktree por thread. Para esse gesto, é uma interface madura, e não há por que fingir o contrário.</p>
+<p>O Hermes resolve o que acontece quando não há ninguém para mandar mensagem: horário, evento, memória acumulada e canais múltiplos. É o motor que continua trabalhando depois que o chat fecha.</p>
+<p>A pergunta que decide é: <strong>o seu problema é acessar o agente ou fazer o agente agir sozinho?</strong> Se for acesso, o Codync basta. Se for autonomia operacional, você precisa do runtime — e pode colocar o Codync na frente dele.</p>
+<hr>
+<h3 id="comece-pela-comunidade-nao-pelo-tutorial-aleatorio" class="scroll-mt-24 group flex items-center justify-between">Comece pela comunidade, não pelo tutorial aleatório <a href="#comece-pela-comunidade-nao-pelo-tutorial-aleatorio" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Montar isso sozinho, no escuro, é o caminho mais longo e o mais caro. Na <strong>Comunidade Inteligência Agêntica</strong> você encontra encontros ao vivo toda semana, a biblioteca de automações prontas para copiar e adaptar, e suporte de quem já colocou agentes em produção na própria VPS.</p>
+<p><strong>→ <a href="https://inteligenciaagentica.com.br/#oferta">Entrar na comunidade Inteligência Agêntica</a></strong></p>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20Agent%20vs%20Codync%3A%20Bots%20no%20Celular%20ou%20Agente%20no%20Servidor%3F%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-vs-codync-bots-do-celular%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-vs-codync-bots-do-celular%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20Agent%20vs%20Codync%3A%20Bots%20no%20Celular%20ou%20Agente%20no%20Servidor%3F&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-vs-codync-bots-do-celular%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-agent-vs-muse-agente-da-meta-ou-o-seu/" data-related-slug="hermes-agent-vs-muse-agente-da-meta-ou-o-seu" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Comparativo</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Agent vs. Muse: Agente da Meta ou o Seu?</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Muse é o agente pessoal da Meta: recebe uma tarefa do dia a dia e executa dentro de uma máquina virtual na nuvem da empresa. O Hermes Agent é um runtime que roda na sua máquina ou no seu servidor, com o modelo e as ferramentas que você escolher. A diferença estrutural é quem é dono do computador.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12 bg-obsidian-light/50 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="md:col-span-2">
+          <a href="/" class="flex items-center mb-3 group cursor-pointer" title="Voltar para a Página Inicial">
+            <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+          </a>
+          <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
+            O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
+            <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
+            <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Recursos & IA</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/sitemap.xml" class="hover:text-ciano transition-colors">Sitemap XML</a></li>
+            <li><a href="/robots.txt" class="hover:text-ciano transition-colors">Robots.txt (AI Friendly)</a></li>
+            <li><a href="/llms.txt" class="hover:text-ciano transition-colors">LLMs.txt (Índice IA)</a></li>
+            <li><a href="/feed.xml" class="hover:text-ciano transition-colors">RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-gray-500">&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-3 text-[11px] text-gray-500">
+          <button type="button" class="cookie-consent-banner-open hover:text-ciano transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">Preferências de Cookies</button>
+          <span>&bull;</span>
+          <span class="text-[10px]">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Mobile Menu Controller
+    (() => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileBtn || !mobileMenu) return;
+
+      const openIcon = mobileBtn.querySelector('.menu-open-icon');
+      const closeIcon = mobileBtn.querySelector('.menu-close-icon');
+
+      function toggleMenu(forceOpen) {
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceOpen !== undefined ? forceOpen : !isCurrentlyOpen;
+
+        if (shouldOpen) {
+          mobileMenu.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+    })();
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-agent-vs-codync-bots-do-celular","title":"Hermes Agent vs Codync: Bots no Celular ou Agente no Servidor?","author":"Jean Pierre Schramm","tags":["Comparativo","Hermes Agent","Codync","Agentes Autônomos"],"date":"2026-12-02","readingTime":"10 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

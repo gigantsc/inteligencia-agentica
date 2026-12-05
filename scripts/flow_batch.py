@@ -34,6 +34,9 @@ def log(msg):
 
 def build_deploy():
     import subprocess
+    if os.environ.get("SKIP_DEPLOY"):
+        log("SKIP_DEPLOY: build/deploy pulado")
+        return True
     b = subprocess.run(["pnpm", "run", "build"], cwd=ROOT, capture_output=True,
                        text=True, errors="replace", shell=True)
     if b.returncode != 0:

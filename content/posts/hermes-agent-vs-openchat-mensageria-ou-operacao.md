@@ -1,5 +1,5 @@
 ---
-title: "Hermes Agent vs OpenChat: Conversar ou Executar?"
+title: "Hermes Agent vs. OpenChat: Conversar ou Executar?"
 date: "2026-12-03"
 lastmod: "2026-12-03"
 summary: "O OpenChat é uma rede de mensageria on-chain no Internet Computer, com identidade soberana, criptografia ponta a ponta e carteira dentro da conversa. O Hermes Agent é um runtime que executa trabalho por canais, com memória, ferramentas, cron e webhook. Comparamos a fronteira real entre conversar e executar."
@@ -23,7 +23,7 @@ draft: false
 
 ## O comparativo errado
 
-O OpenChat aparece em listas de "agentes de IA" por um motivo bobo: é open source, roda em blockchain e tem token. Nada disso faz dele um agente. É um aplicativo de chat completo, 100% on-chain no Internet Computer: DMs, grupos, communities, mensagens criptografadas ponta a ponta e carteira em cada conversa.
+O OpenChat aparece em listas de "agentes de IA" por um motivo bobo: é open source, roda em blockchain e tem token. Nada disso faz dele um agente. É um aplicativo de chat completo, 100% on-chain no Internet Computer: DMs, grupos públicos e privados, communities, mensagens criptografadas ponta a ponta e carteira em cada conversa.
 
 O Hermes Agent é outra peça. Não é rede social nem mensageiro. É um runtime: um processo que hospeda perfis, carrega memória em arquivo, executa habilidades, dispara rotinas por cron, escuta webhooks e usa ferramentas no sistema onde está instalado.
 
@@ -163,7 +163,7 @@ Se as três linhas responderem, você tem infraestrutura. Se a rotina chegar no 
 Não. É uma rede de mensageria com identidade, criptografia e carteira. Não executa tarefas fora da conversa, não tem ferramentas de sistema nem agendador.
 
 **Dá para plugar o Hermes no OpenChat?**
-Não de fábrica. Não existe canal OpenChat pronto. A integração seria construída por API ou webhook, e o esforço depende do que você quer automatizar. Para a maioria dos casos, o caminho é manter a comunidade no OpenChat e a operação no Hermes.
+Não de fábrica. Não existe canal OpenChat pronto. A integração seria construída por API ou webhook, e o esforço depende do que você quer automatizar.
 
 **O OpenChat substitui o WhatsApp para uma empresa?**
 Só se o seu público estiver disposto a migrar. A rede é boa no que se propõe, mas adotar significa trazer as pessoas. Para atendimento onde o cliente já está, o Hermes nos canais existentes resolve com menos atrito.

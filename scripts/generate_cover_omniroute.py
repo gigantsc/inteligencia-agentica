@@ -261,6 +261,21 @@ TARGETS = {
         "title2": "Sua Força de Trabalho Digital",
         "subtitle": "DevOps, CMO, SEO e BI colaborando sem supervisão contínua",
     },
+    "desktop-redesign": {
+        "file": "hermes-desktop-interface-redesenho-2026.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical Greco-Roman white marble bust of Hermes wearing a winged helmet, seated "
+            "at the center of a modern glowing desktop application interface frame with luminous "
+            "electric cyan (#00E5FF) sidebar icon rail, golden (#DFBA6B) holographic hub panels "
+            "with Overview History Settings tabs, floating translucent workspace windows, and a "
+            "dark obsidian terminal session panel — symbolizing the complete Hermes Desktop GUI "
+            "redesign with agent hubs, isolated workspaces and unified Connections panel."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  INTERFACE & GUI",
+        "title1": "Hermes Desktop Redesenho:",
+        "title2": "A Interface que Mudou Tudo",
+        "subtitle": "Home screen, hubs por agente, workspaces isolados e temas claro/escuro",
+    },
     "instalar-hermes-vps": {
         "file": "como-instalar-hermes-agent-vps-ubuntu-docker.jpg",
         "prompt": ESTILO_BASE + (
