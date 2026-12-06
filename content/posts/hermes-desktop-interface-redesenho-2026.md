@@ -6,7 +6,7 @@ summary: "Nous Research lançou um redesenho completo do Hermes Desktop em 2 de 
 tags: ["Hermes Desktop", "Interface", "GUI", "Nous Research", "Automação", "Empresas"]
 keywords: ["Hermes Desktop nova interface", "Hermes Agent GUI 2026", "Nous Research desktop redesign", "Hermes Desktop tutorial"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-desktop-interface-redesenho-2026.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-desktop-interface-redesenho-2026-padrao-20261205.jpg"
 draft: false
 ---
 

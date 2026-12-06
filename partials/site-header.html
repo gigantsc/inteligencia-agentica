@@ -1,0 +1,64 @@
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>

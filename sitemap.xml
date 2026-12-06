@@ -2,55 +2,61 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://inteligenciaagentica.com.br/</loc>
-    <lastmod>2026-12-05T11:16:54+00:00</lastmod>
+    <lastmod>2026-12-05T20:57:27+00:00</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/cases/</loc>
-    <lastmod>2026-12-02T15:55:15+00:00</lastmod>
+    <lastmod>2026-12-05T20:57:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/ao-vivo/</loc>
-    <lastmod>2026-12-02T15:55:14+00:00</lastmod>
+    <lastmod>2026-12-05T20:57:23+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/cinemaker/</loc>
-    <lastmod>2026-12-02T15:55:15+00:00</lastmod>
+    <lastmod>2026-12-05T20:57:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/mediaflowmz/</loc>
-    <lastmod>2026-12-02T15:55:16+00:00</lastmod>
+    <lastmod>2026-12-05T20:57:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://inteligenciaagentica.com.br/videos-magicos/</loc>
-    <lastmod>2026-12-02T15:55:17+00:00</lastmod>
+    <loc>https://inteligenciaagentica.com.br/ferramentas-hermes-agent/</loc>
+    <lastmod>2026-12-05T20:57:27+00:00</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://inteligenciaagentica.com.br/linknabio/</loc>
-    <lastmod>2026-12-01T14:59:19+00:00</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.5</priority>
+    <loc>https://inteligenciaagentica.com.br/privacidade/</loc>
+    <lastmod>2026-12-05T20:57:27+00:00</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/blog/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/</loc>
     <lastmod>2026-09-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/hermes-mobile-beta-ios-android/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -554,7 +560,7 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/hermes-agent/</loc>
-    <lastmod>2026-12-03</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -572,7 +578,7 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/automacao/</loc>
-    <lastmod>2026-12-05</lastmod>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -590,7 +596,13 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/vps/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-06</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/empresas/</loc>
+    <lastmod>2026-12-06</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>

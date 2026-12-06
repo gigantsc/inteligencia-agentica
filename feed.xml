@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Sat, 05 Dec 2026 11:16:54 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 06 Dec 2026 11:12:00 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,221 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes Mobile Beta: Seu Agente Corporativo no Bolso — iOS e Android Agora São Oficiais]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-mobile-beta-ios-android/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-mobile-beta-ios-android/</guid>
+            <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Nous Research lançou o app oficial do Hermes Agent para iPhone e Android via TestFlight e Firebase, transformando a VPS corporativa em um agente de bolso com streaming de chat, aprovação de ferramentas e gestão de rotinas — tudo conectado ao seu próprio gateway.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> Nous Research liberou em 30 de outubro de 2026 o app oficial do Hermes Agent para iPhone (TestFlight) e Android (Firebase App Distribution) — um cliente nativo que conecta ao seu próprio gateway, oferecendo streaming de chat, aprovação de chamadas de ferramenta e gestão de bots e rotinas. O agente continua rodando na VPS da empresa; o celular é apenas a interface. Para donos de negócio que precisam aprovar ou monitorar operações agênticas em tempo real sem abrir um laptop, é um ponto de inflexão operacional.</p>
+</blockquote>
+<hr>
+<h2 id="por-que-o-celular-era-o-elo-fraco-da-automacao-agentica" class="scroll-mt-24 group flex items-center justify-between">Por Que o Celular Era o Elo Fraco da Automação Agêntica <a href="#por-que-o-celular-era-o-elo-fraco-da-automacao-agentica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Durante anos, o Hermes Agent rodou 24 horas por dia em uma VPS — fazendo cron jobs, respondendo no Telegram, executando automações de backoffice. O problema era sempre o mesmo para gestores e donos de empresa: <strong>quando algo importante acontecia, você precisava estar no computador ou no Telegram</strong>.</p>
+<p>O Telegram resolve a comunicação, mas a aprovação de ferramentas e a gestão de bots e rotinas eram experiências de desktop. O Hermes Mobile Beta muda isso — literalmente colocando o painel de comando do seu agente na tela do celular.</p>
+<hr>
+<h2 id="o-que-e-o-hermes-mobile-beta" class="scroll-mt-24 group flex items-center justify-between">O Que É o Hermes Mobile Beta <a href="#o-que-e-o-hermes-mobile-beta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes Mobile é um <strong>cliente nativo</strong> (não um agente rodando no celular). Ele se conecta ao gateway do Hermes Agent que já está rodando na sua VPS. Isso significa:</p>
+<ul>
+<li><strong>Zero modelos rodando no celular</strong> — toda a inteligência continua no servidor</li>
+<li><strong>Zero conta separada</strong> — usa a mesma autenticação do gateway</li>
+<li><strong>Custo inalterado</strong> — não adiciona conta de API ou subscription billing</li>
+</ul>
+<p>Segundo o próprio Teknium (co-fundador e engenheiro principal do Hermes Agent) em resposta no X: os apps iPhone e Android saíram juntos no dia do NousCon 2026 (30 de outubro de 2026).</p>
+<hr>
+<h2 id="recursos-disponiveis-na-versao-beta" class="scroll-mt-24 group flex items-center justify-between">Recursos Disponíveis na Versão Beta <a href="#recursos-disponiveis-na-versao-beta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Status no Beta</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Streaming de chat em tempo real</td>
+<td>✅ Confirmado</td>
+</tr>
+<tr>
+<td>Aprovação de chamadas de ferramenta</td>
+<td>✅ Confirmado</td>
+</tr>
+<tr>
+<td>Gestão de bots e rotinas</td>
+<td>✅ Confirmado</td>
+</tr>
+<tr>
+<td>Monitoramento de sessões ativas</td>
+<td>✅ Visualizado</td>
+</tr>
+<tr>
+<td>Histórico de conversas</td>
+<td>✅ Visualizado</td>
+</tr>
+<tr>
+<td>Notificações push</td>
+<td>✅ Confirmado</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Nota:</strong> Nous não publicou benchmarks públicos nem data de lançamento geral. Trate a lista completa como recurso de beta inicial — a experiência real pode variar conforme o feedback do evento NousCon.</p>
+</blockquote>
+<hr>
+<h2 id="arquitetura-por-que-isso-importa-para-seguranca-corporativa" class="scroll-mt-24 group flex items-center justify-between">Arquitetura: Por Que Isso Importa para Segurança Corporativa <a href="#arquitetura-por-que-isso-importa-para-seguranca-corporativa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A decisão de ser um cliente e não um agente rodando localmente é <strong>arquiteturalmente significativa</strong> para o público empresarial:</p>
+<pre><code>┌──────────────────────────────────────────────────┐
+│              SEU CELULAR <span class="token punctuation">(</span>iOS/Android<span class="token punctuation">)</span>           │
+│          App Hermes Mobile Beta <span class="token punctuation">(</span>TestFlight<span class="token punctuation">)</span>    │
+│              Conexão encriptada TLS              │
+└──────────────────────┬───────────────────────────┘
+                       │ HTTPS / WSS
+                       ▼
+┌──────────────────────────────────────────────────┐
+│           SUA VPS CORPORATIVA                   │
+│   ┌─────────────────────────────────────────┐    │
+│   │     Hermes Gateway <span class="token punctuation">(</span>sempre-on<span class="token punctuation">)</span>          │    │
+│   │  ├── Memória persistente                │    │
+│   │  ├── Skills carregadas                   │    │
+│   │  ├── Cron <span class="token function">jobs</span> ativos                    │    │
+│   │  └── Ferramentas MCP conectadas          │    │
+│   └─────────────────────────────────────────┘    │
+│        ▲         ▲          ▲                   │
+│   Modelo    Firecrawl    FAL / TTS              │
+│   <span class="token punctuation">(</span>OpenRouter<span class="token punctuation">)</span>           <span class="token punctuation">(</span>Tool Gateway<span class="token punctuation">)</span>         │
+└──────────────────────────────────────────────────┘
+</code></pre><p><strong>O dado nunca sai do servidor.</strong> O celular apenas solicita e aprova operações — as credenciais da VPS permanecem isoladas.</p>
+<hr>
+<h2 id="como-funciona-para-cada-perfil-empresarial" class="scroll-mt-24 group flex items-center justify-between">Como Funciona para Cada Perfil Empresarial <a href="#como-funciona-para-cada-perfil-empresarial" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="dono-de-empresa-gestor-senior-40-55" class="scroll-mt-24 group flex items-center justify-between">👔 Dono de Empresa / Gestor Sênior (40-55+) <a href="#dono-de-empresa-gestor-senior-40-55" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Você não abre mais o laptop para:</p>
+<ul>
+<li><strong>Aprovar</strong> uma transação financeira que o agente detectou como anômala</li>
+<li><strong>Monitorar</strong> se o cron job do Radar do Mercado executou corretamente</li>
+<li><strong>Receber alerta</strong> de que um lead novo chegou no CRM e precisa de resposta</li>
+<li><strong>Intervir</strong> em uma operação antes dela executar se algo parecer errado</li>
+</ul>
+<p>A interface mobile elimina a fricção entre &quot;preciso tomar uma decisão&quot; e &quot;estou no laptop abrindo o Telegram&quot;.</p>
+<h3 id="responsavel-por-ti-infraestrutura" class="scroll-mt-24 group flex items-center justify-between">💻 Responsável por TI / Infraestrutura <a href="#responsavel-por-ti-infraestrutura" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li>O app conecta no gateway existente — <strong>zero configuração nova na VPS</strong></li>
+<li>Autenticação via OAuth do gateway já configurado</li>
+<li>Sem necessidade de expor portas adicionais</li>
+<li>Permite monitoramento remoto sem depender de SSH</li>
+</ul>
+<h3 id="responsavel-por-operacoes-rh-juridico" class="scroll-mt-24 group flex items-center justify-between">📊 Responsável por Operações / RH / Jurídico <a href="#responsavel-por-operacoes-rh-juridico" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li>Receber resumos matinais do agente diretamente no celular</li>
+<li>Aprovar ou rejeitar ações de compliance antes da execução</li>
+<li>Consultar o histórico de decisões do agente sem acessar a VPS</li>
+<li>Gerenciar quais bots respondem em quais canais</li>
+</ul>
+<hr>
+<h2 id="hermes-mobile-vs-alternatives-existentes" class="scroll-mt-24 group flex items-center justify-between">Hermes Mobile vs. Alternatives Existentes <a href="#hermes-mobile-vs-alternatives-existentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Hermes Mobile Beta (Oficial)</th>
+<th>Telegram Bot</th>
+<th>Cliente Comunitário</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Canal oficial Nous</td>
+<td>✅ Sim</td>
+<td>N/A</td>
+<td>❌ Não verificado</td>
+</tr>
+<tr>
+<td>Aprovação de ferramentas</td>
+<td>✅ Sim</td>
+<td>❌ Não</td>
+<td>⚠️ Incerto</td>
+</tr>
+<tr>
+<td>Gestão de rotinas</td>
+<td>✅ Sim</td>
+<td>❌ Limitada</td>
+<td>⚠️ Incerto</td>
+</tr>
+<tr>
+<td>Conexão com seu gateway</td>
+<td>✅ Nativa</td>
+<td>✅ Sim</td>
+<td>⚠️ Varia</td>
+</tr>
+<tr>
+<td>Autenticação segura</td>
+<td>✅ OAuth gateway</td>
+<td>✅ Bot Token</td>
+<td>❌ Desconhecido</td>
+</tr>
+<tr>
+<td>iOS TestFlight</td>
+<td>✅ Disponível</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+<tr>
+<td>Android Firebase</td>
+<td>✅ Disponível</td>
+<td>N/A</td>
+<td>N/A</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>⚠️ Aviso de segurança:</strong> Nous Research alertou em 25 de outubro de 2026 que apps Hermes mobile em stores oficiais não existiam ainda. Apenas use os links em <code>hermes-agent.nousresearch.com/mobile</code>.Apps com nomes similares de terceiros existem e <strong>não são oficiais</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="nos-estamos-no-waitlist-e-voce-tambem-deveria-estar" class="scroll-mt-24 group flex items-center justify-between">Nós Estamos no Waitlist — e Você Também Deveria Estar <a href="#nos-estamos-no-waitlist-e-voce-tambem-deveria-estar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A liberação oficial do NousCon 2026 já está em fase de feedback. Nous Research declarou no seu Instagram que a resposta da comunidade foi &quot;incredível&quot; e que o objetivo é ampliar a oferta do beta &quot;em breve&quot;. Enquanto isso, a página oficial de espera (<code>hermes-agent.nousresearch.com/mobile</code>) continua accepting sign-ups.</p>
+<h3 id="passo-a-passo-para-participar-hoje" class="scroll-mt-24 group flex items-center justify-between">Passo a passo para participar hoje: <a href="#passo-a-passo-para-participar-hoje" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p><strong>iOS:</strong></p>
+<ol>
+<li>Acesse <code>hermes-agent.nousresearch.com/mobile</code></li>
+<li>Escolha iOS / TestFlight</li>
+<li>Instale o TestFlight na App Store</li>
+<li>Entre no beta com o link oficial</li>
+<li>Aponte para o gateway da sua VPS</li>
+</ol>
+<p><strong>Android:</strong></p>
+<ol>
+<li>Acesse <code>hermes-agent.nousresearch.com/mobile</code></li>
+<li>Escolha Android / Firebase App Distribution</li>
+<li>Permita fontes desconhecidas no Android</li>
+<li>Instale o APK via Firebase</li>
+<li>Conecte ao seu gateway</li>
+</ol>
+<hr>
+<h2 id="impacto-operacional-quando-o-celular-vira-o-centro-de-comando" class="scroll-mt-24 group flex items-center justify-between">Impacto Operacional: Quando o Celular Vira o Centro de Comando <a href="#impacto-operacional-quando-o-celular-vira-o-centro-de-comando" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes Mobile Beta não é um chatbot — é um <strong>centro de comando remoto</strong>. Para operações 24/7 em que o agente toma decisões autônomas, ter aprovação em tempo real no bolso muda o modelo de governança:</p>
+<ul>
+<li><strong>Human-in-the-Loop sob demanda</strong> — o agente trabalha autônomo e consulta você só quando necessário</li>
+<li><strong>Monitoramento passivo</strong> — notificações push sem precisar abrir o Telegram</li>
+<li><strong>Decisão em movimento</strong> — approve uma operação de madrugada sem ligar o computador</li>
+<li><strong>Auditoria mobile</strong> — veja o que o agente fez nas últimas horas enquanto espera uma reunião</li>
+</ul>
+<p>Para empresas que rodam automações de compliance, financeiro, jurídico ou RH, isso fecha o último elo entre o agente sempre-on e o humano responsável.</p>
+<hr>
+<h2 id="o-que-vem-depois" class="scroll-mt-24 group flex items-center justify-between">O Que Vem Depois <a href="#o-que-vem-depois" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Nous Research não anunciou data pública de lançamento, mas o padrão da empresa com o Hermes Agent sugere:</p>
+<ul>
+<li>Feedback do beta → ajustes de UX → expansão progressiva da capacidade</li>
+<li>Integração futura com o <strong>Nous Portal</strong> (assinatura unificada)</li>
+<li>Suporte a <strong>Apple Watch</strong> e widgets de notificação (especulativo baseado em roadmap)</li>
+</ul>
+<p>O artigo de hoje é sobre o que existe agora — e já é significativo o suficiente para mudar como você opera seu agente.</p>
+<hr>
+<h2 id="conclusao" class="scroll-mt-24 group flex items-center justify-between">Conclusão <a href="#conclusao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes Mobile Beta marca a transição do Hermes Agent de &quot;ferramenta de terminal&quot; para <strong>plataforma operacional completa</strong>. Donos de empresa, gestores e responsáveis por operações podem agora oversight seus agentes corporativos diretamente do celular — com aprovação de ferramentas, gestão de bots e monitoramento em tempo real — sem abrir um laptop.</p>
+<p>O agente continua na VPS. O controle vai para onde você estiver.</p>
+<blockquote>
+<p><strong>Participe da comunidade Inteliência Agêntica:</strong> <a href="https://inteligenciaagentica.com.br">inteligenciaagentica.com.br</a></p>
+</blockquote>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-mobile-beta-ios-android.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes Desktop Redesenho Completo: A Nova Interface que Mudou Tudo em Dezembro de 2026]]></title>
@@ -441,7 +656,7 @@ hermes desktop
 <p><em>Explore o ecossistema Hermes Agent na <a href="https://inteligenciaagentica.com.br">comunidade Inteligência Agêntica</a> — onde agentes autônomos, automação resiliente e IA agêntica em produção se encontram.</em></p>
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
-            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-desktop-interface-redesenho-2026.jpg" length="0" type="image/jpg"/>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-desktop-interface-redesenho-2026-padrao-20261205.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Backup e Disaster Recovery de Agentes de IA: Como Não Perder Meses de Memória, Skills e Rotinas]]></title>

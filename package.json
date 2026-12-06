@@ -5,7 +5,10 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "node scripts/build-blog.js",
+    "build": "node scripts/build-hermes-tools.js && node scripts/build-blog.js && node scripts/build-site-shell.js",
+    "build:tools": "node scripts/build-hermes-tools.js",
+    "build:shell": "node scripts/build-site-shell.js",
+    "sync:tools": "node scripts/sync-hermes-repos.js",
     "indexnow": "node scripts/submit-indexnow.js"
   },
   "keywords": [

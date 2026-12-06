@@ -262,7 +262,7 @@ TARGETS = {
         "subtitle": "DevOps, CMO, SEO e BI colaborando sem supervisão contínua",
     },
     "desktop-redesign": {
-        "file": "hermes-desktop-interface-redesenho-2026.jpg",
+        "file": "hermes-desktop-interface-redesenho-2026-padrao-20261205.jpg",
         "prompt": ESTILO_BASE + (
             "A classical Greco-Roman white marble bust of Hermes wearing a winged helmet, seated "
             "at the center of a modern glowing desktop application interface frame with luminous "

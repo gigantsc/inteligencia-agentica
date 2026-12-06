@@ -70,7 +70,7 @@ def main():
         while time.time() < deadline:
             page.wait_for_timeout(4000)
             imgs = page.eval_on_selector_all("img", "els => els.map(e => e.src)")
-            novos = [s for s in imgs if s not in before and "googleusercontent" in s]
+            novos = [s for s in imgs if s not in before]
             if novos:
                 src = novos[-1]
                 print("imagem encontrada:", src[:120], flush=True)

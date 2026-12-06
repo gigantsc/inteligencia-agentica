@@ -703,6 +703,7 @@ ${ldJsonScripts}
             <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
             <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
             <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/ferramentas-hermes-agent" class="text-ciano font-semibold hover:text-white transition-colors">Ferramentas Hermes</a></li>
             <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
           </ul>
         </div>
@@ -1605,8 +1606,8 @@ function generateSitemapXml(posts) {
     { route: '/ao-vivo/', file: 'ao-vivo/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/cinemaker/', file: 'cinemaker/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/mediaflowmz/', file: 'mediaflowmz/index.html', changefreq: 'weekly', priority: 0.8 },
-    { route: '/videos-magicos/', file: 'videos-magicos/index.html', changefreq: 'weekly', priority: 0.8 },
-    { route: '/linknabio/', file: 'linknabio/index.html', changefreq: 'monthly', priority: 0.5 },
+    { route: '/ferramentas-hermes-agent/', file: 'ferramentas-hermes-agent/index.html', changefreq: 'weekly', priority: 0.9 },
+    { route: '/privacidade/', file: 'privacidade/index.html', changefreq: 'yearly', priority: 0.3 },
   ];
 
   staticPages.forEach((sp) => {
@@ -1719,6 +1720,14 @@ function generateSitemapXml(posts) {
 
 // 7. Generate llms.txt and llms-full.txt
 function generateLlmsTxt(posts) {
+  let toolsCount = '';
+  try {
+    const tools = JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, 'data', 'hermes-repos.json'), 'utf8'));
+    if (Array.isArray(tools) && tools.length) toolsCount = ` (${tools.length} repositórios: MCPs, skills, interfaces, memória e automação)`;
+  } catch (err) {
+    toolsCount = ' (curadoria com mais de 100 repositórios)';
+  }
+
   let doc = `# Inteligência Agêntica — Base de Conhecimento para LLMs
 
 > **Descrição:** Inteligência Agêntica é o ecossistema brasileiro de capacitação, infraestrutura e governança para agentes autônomos de IA (Hermes OS), automação de processos, servidores VPS com Docker e GEO (Generative Engine Optimization).
@@ -1726,12 +1735,13 @@ function generateLlmsTxt(posts) {
 ## Informações Principais
 - **Website:** ${siteConfig.url}/
 - **Casos Reais de Agentes de IA:** ${siteConfig.url}/cases/ (326 casos práticos divididos por setores empresariais)
+- **Ferramentas Hermes (Curadoria):** ${siteConfig.url}/ferramentas-hermes-agent/${toolsCount}
 - **Encontros ao Vivo:** ${siteConfig.url}/ao-vivo/ (Mentorias e plantões semanais gratuitos toda quinta-feira)
 - **CineMaker (Vídeos Longos IA):** ${siteConfig.url}/cinemaker/ (Produtora completa de vídeos com IA)
 - **MediaFlowMZ (Lives TikTok Shop):** ${siteConfig.url}/mediaflowmz/ (Automação de lives infinitas e IA)
-- **Vídeos Mágicos (Aniversário IA):** ${siteConfig.url}/videos-magicos/ (Vídeos e convites personalizados com o nome da criança em personagens de IA)
 - **Blog Técnico:** ${siteConfig.url}/blog/
 - **Assinatura / Comunidade:** ${siteConfig.url}/#oferta (Planos Mensal R$ 97 / Anual R$ 497)
+- **Política de Privacidade (LGPD):** ${siteConfig.url}/privacidade/ (tratamento de dados pessoais, cookies e comunicações de marketing)
 - **Pilares:** 4 encontros ao vivo por mês, biblioteca viva de automações semanais, tutoriais de VPS e Docker Swarm.
 
 ## Artigos e Guias Técnicos Disponíveis
