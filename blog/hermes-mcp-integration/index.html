@@ -1,0 +1,1364 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código | Inteligência Agêntica</title>
+  <meta name="description" content="O Model Context Protocol (MCP) transformou o Hermes Agent em uma ponte universal para dados corporativos. Neste artigo, você vê como instalar servidores MCP (Notion, Linear, PostgreSQL, Stripe, Vercel, Supabase, Atlassian, Sentry) em minutos, gerenciar múltiplas contas por app e usar o Tool Search de três camadas para escalar milhares de ferramentas sem estourar o contexto — tudo rodando na sua VPS, com custos declarados por ferramenta e limites por conversa.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-mcp-integration/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-mcp-integration/">
+  <meta property="og:title" content="MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código">
+  <meta property="og:description" content="O Model Context Protocol (MCP) transformou o Hermes Agent em uma ponte universal para dados corporativos. Neste artigo, você vê como instalar servidores MCP (Notion, Linear, PostgreSQL, Stripe, Vercel, Supabase, Atlassian, Sentry) em minutos, gerenciar múltiplas contas por app e usar o Tool Search de três camadas para escalar milhares de ferramentas sem estourar o contexto — tudo rodando na sua VPS, com custos declarados por ferramenta e limites por conversa.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-mcp-integration.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-07">
+  <meta property="article:modified_time" content="2026-12-07">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Agentes de IA">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="Model Context Protocol">
+  <meta property="article:tag" content="Bancos de Dados">
+  <meta property="article:tag" content="APIs Corporativas">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Automação Empresarial">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-mcp-integration/">
+  <meta name="twitter:title" content="MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código">
+  <meta name="twitter:description" content="O Model Context Protocol (MCP) transformou o Hermes Agent em uma ponte universal para dados corporativos. Neste artigo, você vê como instalar servidores MCP (Notion, Linear, PostgreSQL, Stripe, Vercel, Supabase, Atlassian, Sentry) em minutos, gerenciar múltiplas contas por app e usar o Tool Search de três camadas para escalar milhares de ferramentas sem estourar o contexto — tudo rodando na sua VPS, com custos declarados por ferramenta e limites por conversa.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-mcp-integration.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    .top-bar { background: rgba(7, 7, 10, 0.85); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Placa Estúdio ON AIR / AO VIVO */
+    .on-air-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.25rem 0.65rem;
+      border-radius: 0.375rem;
+      background: #7f1d1d;
+      border: 1.5px solid #ef4444;
+      box-shadow: 0 0 10px rgba(239, 68, 68, 0.5), inset 0 0 8px rgba(239, 68, 68, 0.3);
+      color: #fee2e2;
+      font-size: 0.6875rem;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      animation: onAirPulse 1.8s infinite ease-in-out;
+      user-select: none;
+      transition: transform 0.2s ease;
+    }
+    .on-air-badge:hover {
+      transform: scale(1.05);
+    }
+    .on-air-dot {
+      width: 0.5rem;
+      height: 0.5rem;
+      border-radius: 9999px;
+      background-color: #ef4444;
+      box-shadow: 0 0 8px #ef4444, 0 0 14px #ef4444;
+      animation: onAirDot 1.8s infinite ease-in-out;
+    }
+    @keyframes onAirPulse {
+      0%, 100% {
+        box-shadow: 0 0 8px rgba(239, 68, 68, 0.4), inset 0 0 6px rgba(239, 68, 68, 0.3);
+        border-color: #ef4444;
+      }
+      50% {
+        box-shadow: 0 0 18px rgba(239, 68, 68, 0.85), inset 0 0 12px rgba(239, 68, 68, 0.6);
+        border-color: #f87171;
+      }
+    }
+    @keyframes onAirDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código","description":"O Model Context Protocol (MCP) transformou o Hermes Agent em uma ponte universal para dados corporativos. Neste artigo, você vê como instalar servidores MCP (Notion, Linear, PostgreSQL, Stripe, Vercel, Supabase, Atlassian, Sentry) em minutos, gerenciar múltiplas contas por app e usar o Tool Search de três camadas para escalar milhares de ferramentas sem estourar o contexto — tudo rodando na sua VPS, com custos declarados por ferramenta e limites por conversa.","image":"https://inteligenciaagentica.com.br/static/images/hermes-mcp-integration.jpg","datePublished":"2026-12-07","dateModified":"2026-12-07","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-mcp-integration/"},"keywords":"mcp hermes agent, model context protocol hermes, mcp servers noton linear postgres, hermes agent conectores corporativos, tool search tiered disclosure"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código","item":"https://inteligenciaagentica.com.br/blog/hermes-mcp-integration/"}]}</script>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+  <nav class="top-bar fixed top-0 inset-x-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16 sm:h-20">
+      <a href="/" class="flex items-center group cursor-pointer" title="Voltar para a Página Inicial">
+        <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-11 sm:h-12 md:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-5 lg:gap-6">
+        <a href="/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Início</a>
+
+        <!-- Dropdown Soluções -->
+        <div class="relative group">
+          <button type="button" class="text-sm font-semibold text-gray-300 group-hover:text-white transition-colors flex items-center gap-1.5 py-2 focus:outline-none cursor-pointer">
+            <span>Soluções</span>
+            <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-gray-400 group-hover:text-ciano group-hover:rotate-180 transition-transform duration-200"></i>
+          </button>
+          
+          <div class="invisible group-hover:visible opacity-0 group-hover:opacity-100 transition-all duration-200 transform translate-y-1 group-hover:translate-y-0 absolute top-full left-0 w-80 pt-2 z-50 pointer-events-none group-hover:pointer-events-auto">
+            <div class="glass rounded-2xl p-3 border border-white/10 bg-obsidian-card/95 backdrop-blur-2xl shadow-2xl shadow-black/80 space-y-1">
+              <!-- Item 1: CineMaker -->
+              <a href="/cinemaker/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-magenta/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-magenta/15 border border-magenta/30 flex items-center justify-center text-magenta flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="video" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-magenta-300 transition-colors">CineMaker</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Máquina de criar vídeos longos com IA em 1 clique sem assinatura no Flow.</p>
+                </div>
+              </a>
+
+              <!-- Item 2: MediaFlowMZ -->
+              <a href="/mediaflowmz/" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ciano/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ciano/15 border border-ciano/30 flex items-center justify-center text-ciano flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="radio" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ciano transition-colors">MediaFlowMZ</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Lives & IA</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">Sua live no TikTok Shop e vídeos com IA rodando no automático.</p>
+                </div>
+              </a>
+
+              <!-- Item 4: Comunidade Inteligência Agêntica -->
+              <a href="/#oferta" class="flex items-start gap-3 p-2.5 rounded-xl hover:bg-white/5 border border-transparent hover:border-ouro/25 transition-all group/item">
+                <div class="w-9 h-9 rounded-lg bg-ouro/15 border border-ouro/30 flex items-center justify-center text-ouro flex-shrink-0 mt-0.5 group-hover/item:scale-105 transition-transform">
+                  <i data-lucide="crown" class="w-4 h-4"></i>
+                </div>
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5">
+                    <span class="text-xs font-bold text-white group-hover/item:text-ouro-light transition-colors">Comunidade Agêntica</span>
+                    <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.2 rounded bg-ciano/20 text-ciano border border-ciano/30">Ecossistema</span>
+                  </div>
+                  <p class="text-[11px] text-gray-400 leading-snug mt-0.5">4 encontros semanais ao vivo, códigos prontos e bunker de agentes 24/7.</p>
+                </div>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="on-air-badge" title="Encontros ao Vivo Toda Quinta">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <a href="/cases/" class="text-sm font-semibold text-gray-300 hover:text-white transition-colors">Cases</a>
+        <a href="/blog/" class="text-sm font-bold text-ciano border-b-2 border-ciano pb-0.5 transition-colors">Blog</a>
+        <a href="/#oferta" data-cta="true" data-cta-name="navbar_comunidade" data-cta-location="navbar" class="btn-gold px-4 py-2 rounded-xl text-xs sm:text-sm font-bold tracking-wide">
+          Acessar Comunidade
+        </a>
+      </div>
+
+      <!-- Mobile Actions (visible on mobile, hidden on md+) -->
+      <div class="flex items-center gap-2.5 md:hidden">
+        <a href="/ao-vivo/" class="on-air-badge text-[10px] py-1 px-2.5" title="Encontros ao Vivo">
+          <span class="on-air-dot"></span>
+          AO VIVO
+        </a>
+        <button id="mobileMenuBtn" type="button" class="p-2 text-gray-300 hover:text-white hover:bg-white/10 rounded-xl focus:outline-none transition-colors border border-white/10" aria-label="Abrir menu" aria-expanded="false">
+          <i data-lucide="menu" class="w-6 h-6 block menu-open-icon"></i>
+          <i data-lucide="x" class="w-6 h-6 hidden menu-close-icon"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-obsidian-card/95 backdrop-blur-2xl px-5 py-6 space-y-4 shadow-2xl transition-all">
+      <div class="flex flex-col space-y-2">
+        <a href="/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="home" class="w-4 h-4 text-gray-400"></i>
+            <span>Início</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <!-- Bloco Soluções Mobile -->
+        <div class="rounded-xl bg-white/[0.02] border border-white/5 p-2">
+          <div class="px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-gray-400 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-3.5 h-3.5 text-ciano"></i>
+            <span>Soluções & Produtos</span>
+          </div>
+          <div class="space-y-1 mt-1">
+            <a href="/cinemaker/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-magenta-300 hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="video" class="w-4 h-4 text-magenta"></i>
+                <span>CineMaker (Vídeos IA)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ouro/20 text-ouro border border-ouro/30">Novo</span>
+            </a>
+            <a href="/mediaflowmz/" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="radio" class="w-4 h-4 text-ciano"></i>
+                <span>MediaFlowMZ (Lives TikTok)</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">Auto</span>
+            </a>
+            <a href="/#oferta" class="mobile-nav-link flex items-center justify-between px-3 py-2.5 rounded-lg text-sm font-semibold text-gray-200 hover:text-ouro transition-colors">
+              <span class="flex items-center gap-2.5">
+                <i data-lucide="crown" class="w-4 h-4 text-ouro"></i>
+                <span>Comunidade Inteligência Agêntica</span>
+              </span>
+              <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-ciano/20 text-ciano border border-ciano/30">Membros</span>
+            </a>
+          </div>
+        </div>
+
+        <a href="/ao-vivo/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-bold text-red-400 hover:text-red-300 bg-red-950/30 border border-red-800/40 hover:bg-red-950/50 transition-colors">
+          <span class="flex items-center gap-3">
+            <span class="on-air-dot"></span>
+            <span>Encontros ao Vivo</span>
+          </span>
+          <span class="text-[10px] font-extrabold uppercase tracking-wider bg-red-600/20 text-red-300 border border-red-500/30 px-2 py-0.5 rounded">Toda Quinta</span>
+        </a>
+
+        <a href="/cases/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-gray-200 hover:text-ciano hover:bg-white/5 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="briefcase" class="w-4 h-4 text-gray-400"></i>
+            <span>Cases de Uso</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-gray-500"></i>
+        </a>
+
+        <a href="/blog/" class="mobile-nav-link flex items-center justify-between px-4 py-3 rounded-xl text-sm font-semibold text-ciano bg-white/5 border border-ciano/20 transition-colors">
+          <span class="flex items-center gap-3">
+            <i data-lucide="newspaper" class="w-4 h-4 text-ciano"></i>
+            <span>Blog & Artigos</span>
+          </span>
+          <i data-lucide="chevron-right" class="w-4 h-4 text-ciano"></i>
+        </a>
+      </div>
+
+      <div class="pt-2 border-t border-white/10">
+        <a href="/#oferta" data-cta="true" data-cta-name="mobile_menu_comunidade" data-cta-location="mobile_menu" class="mobile-nav-link w-full btn-gold py-3.5 px-5 rounded-xl font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-ouro/20">
+          <span>Acessar Comunidade</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Agentes de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/mcp/" data-track-tag="true" data-tag-slug="mcp" data-tag-location="article_header" class="hover:text-ciano transition-colors">#MCP</a><span class="text-white/15 px-1">/</span><a href="/tags/model-context-protocol/" data-track-tag="true" data-tag-slug="model-context-protocol" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Model Context Protocol</a><span class="text-white/15 px-1">/</span><a href="/tags/bancos-de-dados/" data-track-tag="true" data-tag-slug="bancos-de-dados" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Bancos de Dados</a><span class="text-white/15 px-1">/</span><a href="/tags/apis-corporativas/" data-track-tag="true" data-tag-slug="apis-corporativas" data-tag-location="article_header" class="hover:text-ciano transition-colors">#APIs Corporativas</a><span class="text-white/15 px-1">/</span><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/automacao-empresarial/" data-track-tag="true" data-tag-slug="automacao-empresarial" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Automação Empresarial</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 07/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 14 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-mcp-integration.jpg" alt="MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (19)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#por-que-mcp-e-o-usb-c-dos-agentes-corporativos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Por Que MCP é o "USB-C" dos Agentes Corporativos
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-muda-no-hermes-agent-v0236-patch-de-1o122026" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que Muda no Hermes Agent v0.23.6 (Patch de 1º/12/2026)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#duas-rotas-mcp-servers-vs-connectors-hospedados" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Duas Rotas: MCP Servers vs. Connectors Hospedados
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#tool-search-and-tiered-disclosure-como-escalar-mil-ferramentas-sem-estourar-contexto" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Tool Search & Tiered Disclosure: Como Escalar Mil Ferramentas sem Estourar Contexto
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#instalacao-passo-a-passo-mcp-no-hermes-agent-vps-ou-local" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Instalação Passo a Passo: MCP no Hermes Agent (VPS ou Local)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#1-pre-requisitos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 1. Pré-requisitos
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#2-listar-servidores-mcp-disponiveis" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 2. Listar servidores MCP disponíveis
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#3-instalar-o-servidor-desejado" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 3. Instalar o servidor desejado
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#4-verificar-instalacao-e-ferramentas-expostas" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 4. Verificar instalação e ferramentas expostas
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#5-usar-no-chat-o-agente-descobre-sozinho-via-tool-search" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 5. Usar no chat (o agente descobre sozinho via Tool Search)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#multiplas-contas-corporativas-isolamento-por-connectoralias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Múltiplas Contas Corporativas: Isolamento por connector_alias
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#custos-declarados-por-ferramenta-e-limites-por-conversa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Custos Declarados por Ferramenta e Limites por Conversa
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#arquitetura-de-referencia-vps-gateway-mcp-connectors" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Arquitetura de Referência: VPS + Gateway + MCP + Connectors
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#casos-de-uso-reais-para-donos-de-negocio-40-55" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Casos de Uso Reais para Donos de Negócio (40-55+)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#seguranca-o-que-fica-onde" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Segurança: O Que Fica Onde
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-vem-a-seguir-roadmap-mcp-no-hermes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que Vem a Seguir (Roadmap MCP no Hermes)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#checklist-rapido-mcp-pronto-para-producao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Checklist Rápido: MCP Pronto para Produção
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#conclusao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Conclusão
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias-tecnicas-para-implementacao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências Técnicas (para implementação)
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> O Hermes Agent v0.23+ roda servidores MCP (Model Context Protocol) como plugins nativos — você roda <code>hermes mcp install notion</code> ou <code>hermes mcp install postgres</code>, faz login uma vez no navegador e o agente passa a consultar bancos, CRMs, planilhas e APIs direto do chat. O <strong>Tool Search</strong> (<code>tool_search</code>, <code>tool_describe</code>, <code>tool_call</code>) carrega apenas os schemas que o agente realmente usa (busca BM25 + regra do token mais raro + degradação em 3 tiers), reduzindo o custo de contexto em até 95% mesmo com catálogos de milhares de endpoints. Custos são declarados por ferramenta; limites aplicam-se por conversa. Tudo roda na sua VPS, sem expor credenciais ao LLM.</p>
+</blockquote>
+<hr>
+<h2 id="por-que-mcp-e-o-andquotusb-candquot-dos-agentes-corporativos" class="scroll-mt-24 group flex items-center justify-between">Por Que MCP é o &quot;USB-C&quot; dos Agentes Corporativos <a href="#por-que-mcp-e-o-andquotusb-candquot-dos-agentes-corporativos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Durante anos, conectar um agente a um sistema interno exigia: (1) criar uma integração customizada, (2) gerenciar chaves de API manualmente, (3) manter o código quando a API mudava. O <strong>Model Context Protocol (MCP)</strong> padroniza essa camada: o servidor MCP expõe <em>tools</em> (funções), <em>resources</em> (dados) e <em>prompts</em> (templates) via JSON-RPC sobre stdio ou HTTP/SSE. O Hermes Agent consome esse contrato nativamente — zero código de integração, zero chaves no <code>.env</code> do agente.</p>
+<blockquote>
+<p><strong>Analogia executiva:</strong> MCP faz para ferramentas de IA o que USB-C fez para periféricos: um conector único, padronizado, hot-pluggable, que funciona independentemente do fabricante do &quot;dispositivo&quot; (banco, CRM, Git, monitoramento).</p>
+</blockquote>
+<hr>
+<h2 id="o-que-muda-no-hermes-agent-v0236-patch-de-1o122026" class="scroll-mt-24 group flex items-center justify-between">O Que Muda no Hermes Agent v0.23.6 (Patch de 1º/12/2026) <a href="#o-que-muda-no-hermes-agent-v0236-patch-de-1o122026" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Antes (v0.23.5)</th>
+<th>Depois (v0.23.6)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Feishu, QQ Bot, DingTalk, Weixin</strong></td>
+<td>No core do gateway</td>
+<td>Plugins instalados automaticamente (Feishu por default, idle até configurar)</td>
+</tr>
+<tr>
+<td><strong>Memory providers ByteRover / RetainDB</strong></td>
+<td>Bundled</td>
+<td>Removidos — use <code>neocore</code> (plugin catalog) ou MCP servers de memória</td>
+</tr>
+<tr>
+<td><strong>Plugin catalog</strong></td>
+<td>v4.x</td>
+<td>v4.17.0 (compartment update)</td>
+</tr>
+<tr>
+<td><strong>MCP auto-protocol</strong></td>
+<td>SDK v1</td>
+<td>SDK v2 server/discover-first com 404 handling 2026-07-28</td>
+</tr>
+<tr>
+<td><strong>CLI <code>hermes mcp</code></strong></td>
+<td>Verboso</td>
+<td>6 verbos + <code>get/logout/--json</code>, sem <code>--connect-timeout</code>, reload por diff-reconcile</td>
+</tr>
+<tr>
+<td><strong>Prompt cache visibility</strong></td>
+<td>Oculto</td>
+<td><code>/usage</code> e status bars mostram <em>live</em> ou <em>cold</em> (com tempo restante)</td>
+</tr>
+<tr>
+<td><strong>Slash commands</strong></td>
+<td>Fragmentados</td>
+<td>Consolidados: <code>/verbose</code> vira o único detail command; outros dobrados nos pais</td>
+</tr>
+<tr>
+<td><strong>llm-wiki skill</strong></td>
+<td>Básico</td>
+<td><strong>Typed-graph mode opt-in</strong> (relações tipadas, multi-hop, merge de entidades)</td>
+</tr>
+<tr>
+<td><strong>Cron Inbox</strong></td>
+<td>Ausente</td>
+<td>Resultados de jobs agendados no Desktop/Web, continuáveis in-place</td>
+</tr>
+<tr>
+<td><strong>Loop &amp; Mute</strong></td>
+<td>Básicos</td>
+<td><code>/loop --forever</code>, <code>--later</code>; <code>/mute</code> toggle por chat</td>
+</tr>
+<tr>
+<td><strong>Matrix catch-up</strong></td>
+<td>Não existia</td>
+<td>Opt-in de mensagens enviadas enquanto gateway estava down</td>
+</tr>
+<tr>
+<td><strong>Agent-CLI provider pooling</strong></td>
+<td>Single login</td>
+<td>Múltiplos logins por perfil</td>
+</tr>
+<tr>
+<td><strong>Cost multipliers</strong></td>
+<td>Não existia</td>
+<td>Window-plan model pickers com multiplicadores de custo</td>
+</tr>
+<tr>
+<td><strong>WhatsApp Web build</strong></td>
+<td>Dinâmico</td>
+<td>Pinned no <code>config.yaml</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Nota:</strong> As <em>curated release notes</em> completas da janela v0.23.0 → v0.23.6 virão no <strong>v0.24.0</strong> (ainda sem data). Nada será pulado.</p>
+</blockquote>
+<hr>
+<h2 id="duas-rotas-mcp-servers-vs-connectors-hospedados" class="scroll-mt-24 group flex items-center justify-between">Duas Rotas: MCP Servers vs. Connectors Hospedados <a href="#duas-rotas-mcp-servers-vs-connectors-hospedados" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes oferece <strong>duas portas de entrada</strong> para o mesmo destino (dados corporativos). Escolha pela sua arquitetura:</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th><strong>MCP Servers</strong> (catálogo remoto)</th>
+<th><strong>Connectors Hospedados</strong> (Nous Tool Gateway)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Exemplos</strong></td>
+<td>Notion, Linear, PostgreSQL, Stripe, Vercel, Supabase, Atlassian, Sentry, GitHub, GitLab, Redis, MySQL, MongoDB, ClickHouse, Snowflake, BigQuery</td>
+<td>Gmail, Google Calendar, Drive, Docs, Sheets, Contacts, Notion, Linear</td>
+</tr>
+<tr>
+<td><strong>Onde roda</strong></td>
+<td>Seu servidor (via <code>hermes mcp install</code>) ou remoto (URL MCP)</td>
+<td>Infraestrutura da Nous (Tool Gateway)</td>
+</tr>
+<tr>
+<td><strong>Autenticação</strong></td>
+<td>OAuth do próprio serviço (você faz login no browser)</td>
+<td>OAuth do próprio serviço via Nous Gateway (free connectors-only identity)</td>
+</tr>
+<tr>
+<td><strong>Múltiplas contas</strong></td>
+<td>Gerenciado no servidor MCP</td>
+<td><code>connector_alias</code> obrigatório quando há contas nomeadas (ex: <code>work</code>/<code>home</code>)</td>
+</tr>
+<tr>
+<td><strong>Custo</strong></td>
+<td>Zero (sua infra)</td>
+<td>Incluído na assinatura Nous Portal; <em>free tool pool</em> para contas sem assinatura</td>
+</tr>
+<tr>
+<td><strong>Controle de ferramentas</strong></td>
+<td>Total (você escolhe quais expor)</td>
+<td>Definido pelo connector</td>
+</tr>
+<tr>
+<td><strong>Descoberta</strong></td>
+<td><code>hermes mcp catalog</code> + <code>hermes mcp install &lt;name&gt;</code></td>
+<td>Desktop Connectors page, <code>/connectors</code> (TUI), <code>hermes connectors</code> (CLI)</td>
+</tr>
+<tr>
+<td><strong>Ferramentas expostas</strong></td>
+<td>Prefixo <code>mcp__&lt;server&gt;__&lt;tool&gt;</code></td>
+<td>Prefixo <code>connectors__&lt;connector&gt;__&lt;tool&gt;</code></td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Regra prática:</strong> Se você já roda MCP servers próprios ou quer controle granular — use <strong>MCP Servers</strong>. Se quer o caminho mais curto para Gmail/Notion/Linear sem manter infra — use <strong>Connectors</strong>. Ambos convivem e são descobertos pelo mesmo <strong>Tool Search</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="tool-search-andamp-tiered-disclosure-como-escalar-mil-ferramentas-sem-estourar-contexto" class="scroll-mt-24 group flex items-center justify-between">Tool Search &amp; Tiered Disclosure: Como Escalar Mil Ferramentas sem Estourar Contexto <a href="#tool-search-andamp-tiered-disclosure-como-escalar-mil-ferramentas-sem-estourar-contexto" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O problema clássico: 50 servidores MCP × 20 tools cada = 1.000 schemas JSON no system prompt a cada turno. O Hermes resolve com <strong>três camadas progressivas</strong>:</p>
+<pre><code>┌─────────────────────────────────────────────────────────────────┐
+│                    TOOL SEARCH <span class="token punctuation">(</span><span class="token number">3</span> TIERS<span class="token punctuation">)</span>                        │
+├─────────────────────────────────────────────────────────────────┤
+│  TIER <span class="token number">0</span> — Core Tools <span class="token punctuation">(</span>sempre carregados<span class="token punctuation">)</span>                        │
+│  • read_file, write_file, patch, search_files, terminal,       │
+│    web_search, web_extract, task_tool, delegate_task, etc.     │
+│  • ~30 tools essenciais — zero overhead de descoberta           │
+├─────────────────────────────────────────────────────────────────┤
+│  TIER <span class="token number">1</span> — Descoberta sob demanda <span class="token punctuation">(</span>tool_search<span class="token punctuation">)</span>                  │
+│  • Busca BM25 + <span class="token string">"rarest-token rule"</span> sobre nomes/descrições      │
+│  • Retorna apenas IDs + resumos <span class="token punctuation">(</span><span class="token number">1</span>-2 linhas por tool<span class="token punctuation">)</span>           │
+│  • Conecta: MCP servers, Plugins, Connectors, Skills           │
+├─────────────────────────────────────────────────────────────────┤
+│  TIER <span class="token number">2</span> — Descrição completa <span class="token punctuation">(</span>tool_describe<span class="token punctuation">)</span>                    │
+│  • Schema JSON completo da tool escolhida                       │
+│  • Carregado apenas quando o agente decide invocar              │
+├─────────────────────────────────────────────────────────────────┤
+│  TIER <span class="token number">3</span> — Invocação <span class="token punctuation">(</span>tool_call<span class="token punctuation">)</span>                                 │
+│  • Execução real com argumentos validados                       │
+│  • Timeout bounded <span class="token punctuation">(</span>30s gateway, configurável<span class="token punctuation">)</span>                  │
+└─────────────────────────────────────────────────────────────────┘
+</code></pre><p><strong>Resultado prático:</strong> Em catálogos com 5.000+ tools, o agente carrega ~30 (Tier 0) + ~5-10 (Tier 1 results) + 1 (Tier 2) por turno — <strong>redução de 95-98% no token budget de ferramentas</strong>.</p>
+<hr>
+<h2 id="instalacao-passo-a-passo-mcp-no-hermes-agent-vps-ou-local" class="scroll-mt-24 group flex items-center justify-between">Instalação Passo a Passo: MCP no Hermes Agent (VPS ou Local) <a href="#instalacao-passo-a-passo-mcp-no-hermes-agent-vps-ou-local" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="1-pre-requisitos" class="scroll-mt-24 group flex items-center justify-between">1. Pré-requisitos <a href="#1-pre-requisitos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li>Hermes Agent ≥ v0.23.0 instalado (<code>hermes doctor</code> limpo)</li>
+<li>Gateway rodando (<code>hermes gateway status</code> → <code>running</code>)</li>
+<li>Acesso à internet para baixar manifests do catalog</li>
+</ul>
+<h3 id="2-listar-servidores-mcp-disponiveis" class="scroll-mt-24 group flex items-center justify-between">2. Listar servidores MCP disponíveis <a href="#2-listar-servidores-mcp-disponiveis" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash">hermes mcp catalog
+</code></pre><p>Saída típica (trecho):</p>
+<pre><code>atlassian          → Jira, Confluence <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+linear             → Linear <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+notion             → Notion <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+postgres           → PostgreSQL <span class="token punctuation">(</span>connection string<span class="token punctuation">)</span>
+stripe             → Stripe <span class="token punctuation">(</span>API key<span class="token punctuation">)</span>
+vercel             → Vercel <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+supabase           → Supabase <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+sentry             → Sentry <span class="token punctuation">(</span>API key<span class="token punctuation">)</span>
+github             → GitHub <span class="token punctuation">(</span>OAuth/PAT<span class="token punctuation">)</span>
+gitlab             → GitLab <span class="token punctuation">(</span>OAuth/PAT<span class="token punctuation">)</span>
+redis              → Redis <span class="token punctuation">(</span>connection string<span class="token punctuation">)</span>
+mysql              → MySQL <span class="token punctuation">(</span>connection string<span class="token punctuation">)</span>
+mongodb            → MongoDB <span class="token punctuation">(</span>connection string<span class="token punctuation">)</span>
+clickhouse         → ClickHouse <span class="token punctuation">(</span>connection string<span class="token punctuation">)</span>
+snowflake          → Snowflake <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+bigquery           → BigQuery <span class="token punctuation">(</span>OAuth<span class="token punctuation">)</span>
+</code></pre><h3 id="3-instalar-o-servidor-desejado" class="scroll-mt-24 group flex items-center justify-between">3. Instalar o servidor desejado <a href="#3-instalar-o-servidor-desejado" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash"><span class="token comment"># Exemplo: Notion</span>
+hermes mcp <span class="token function">install</span> notion
+
+<span class="token comment"># Exemplo: PostgreSQL (local ou remoto)</span>
+hermes mcp <span class="token function">install</span> postgres
+
+<span class="token comment"># Exemplo: Stripe</span>
+hermes mcp <span class="token function">install</span> stripe
+</code></pre><p>O CLI abre o browser no fluxo OAuth do serviço, você autoriza, e o Hermes salva o token criptografado no seu perfil.</p>
+<h3 id="4-verificar-instalacao-e-ferramentas-expostas" class="scroll-mt-24 group flex items-center justify-between">4. Verificar instalação e ferramentas expostas <a href="#4-verificar-instalacao-e-ferramentas-expostas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code class="language-bash">hermes mcp list          <span class="token comment"># servers instalados</span>
+hermes mcp tools notion  <span class="token comment"># tools do servidor Notion</span>
+</code></pre><p>Exemplo de tools do Notion:</p>
+<pre><code>mcp__notion__search_pages
+mcp__notion__create_page
+mcp__notion__update_page
+mcp__notion__query_database
+mcp__notion__get_block_children
+mcp__notion__append_block_children
+</code></pre><h3 id="5-usar-no-chat-o-agente-descobre-sozinho-via-tool-search" class="scroll-mt-24 group flex items-center justify-between">5. Usar no chat (o agente descobre sozinho via Tool Search) <a href="#5-usar-no-chat-o-agente-descobre-sozinho-via-tool-search" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<pre><code>Você: <span class="token string">"Liste os 5 últimos itens do database 'Roadmap Q1' no Notion"</span>
+Agente: <span class="token punctuation">[</span>tool_search → mcp__notion__query_database → tool_call → resposta<span class="token punctuation">]</span>
+</code></pre><hr>
+<h2 id="multiplas-contas-corporativas-isolamento-por-connectoralias" class="scroll-mt-24 group flex items-center justify-between">Múltiplas Contas Corporativas: Isolamento por <code>connector_alias</code> <a href="#multiplas-contas-corporativas-isolamento-por-connectoralias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando a empresa vincula <strong>duas ou mais contas do mesmo serviço</strong> (ex: Notion <code>work</code> e <code>home</code>, ou Stripe <code>prod</code> e <code>staging</code>), as tools expõem o parâmetro obrigatório <code>connector_alias</code>:</p>
+<pre><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"tool"</span><span class="token operator">:</span> <span class="token string">"connectors__notion__query_database"</span><span class="token punctuation">,</span>
+  <span class="token property">"arguments"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"database_id"</span><span class="token operator">:</span> <span class="token string">"abc123"</span><span class="token punctuation">,</span>
+    <span class="token property">"connector_alias"</span><span class="token operator">:</span> <span class="token string">"work"</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p><strong>Regras:</strong></p>
+<ul>
+<li>Nomes: 1-32 chars, lowercase, dígitos ou <code>-</code>, começando com letra/dígito</li>
+<li>Sem conta default — o agente <strong>deve</strong> especificar <code>connector_alias</code> quando houver contas nomeadas</li>
+<li>O agente nomeia a nova conta a partir do que você disse; pergunta se inseguro</li>
+<li><code>hermes connectors rename &lt;app&gt; &lt;old&gt; &lt;new&gt;</code> ou peça ao agente</li>
+<li>Reconnect substitui mantendo a conta antiga como <em>retired</em> (dobrada)</li>
+<li>Só <strong>você</strong> remove contas (<code>hermes connectors disconnect</code>)</li>
+</ul>
+<blockquote>
+<p><strong>Governança:</strong> Em ambientes corporativos (Managed Scope / Remote Config), o admin trava quais connectors podem ser instalados via <code>/etc/hermes</code> imutável — o agente nem vê o que não está permitido.</p>
+</blockquote>
+<hr>
+<h2 id="custos-declarados-por-ferramenta-e-limites-por-conversa" class="scroll-mt-24 group flex items-center justify-between">Custos Declarados por Ferramenta e Limites por Conversa <a href="#custos-declarados-por-ferramenta-e-limites-por-conversa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Como é cobrado</th>
+<th>Onde você vê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MCP Servers (sua VPS)</strong></td>
+<td>Zero custo de API — apenas compute da sua VPS</td>
+<td><code>hermes mcp tools &lt;server&gt;</code> mostra estimativa de tokens por chamada</td>
+</tr>
+<tr>
+<td><strong>Connectors (Nous Gateway)</strong></td>
+<td>Pay-as-you-use contra assinatura Nous Portal</td>
+<td><code>hermes portal info</code> → tool pool balance + custo por tool</td>
+</tr>
+<tr>
+<td><strong>Free tool pool</strong></td>
+<td>Pequena cota gerenciada (sem assinatura)</td>
+<td>Mesmo painel acima</td>
+</tr>
+<tr>
+<td><strong>Limites por conversa</strong></td>
+<td>Configurável em <code>config.yaml</code> (<code>tools.max_calls_per_turn</code>, <code>tools.max_tokens_per_turn</code>)</td>
+<td><code>/usage</code> mostra consumo em tempo real</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Dica de produção:</strong> Defina <code>tools.max_calls_per_turn: 5</code> e <code>tools.max_tokens_per_turn: 8000</code> para automações financeiras — evita loops caros e força o agente a ser cirúrgico.</p>
+</blockquote>
+<hr>
+<h2 id="arquitetura-de-referencia-vps-gateway-mcp-connectors" class="scroll-mt-24 group flex items-center justify-between">Arquitetura de Referência: VPS + Gateway + MCP + Connectors <a href="#arquitetura-de-referencia-vps-gateway-mcp-connectors" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<pre><code>┌──────────────────────────────────────────────────────────────────────────────┐
+│                         SUA VPS <span class="token punctuation">(</span>Ubuntu <span class="token number">24.04</span>, <span class="token number">2</span>-4 GB RAM<span class="token punctuation">)</span>                   │
+│  ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────────────┐  │
+│  │  Hermes Agent   │───▶│  Gateway <span class="token punctuation">(</span>systemd│───▶│  Telegram / WhatsApp /  │  │
+│  │  <span class="token punctuation">(</span>CLI/TUI/API<span class="token punctuation">)</span>  │    │  user <span class="token function">service</span><span class="token punctuation">)</span>  │    │  Slack / Discord / API  │  │
+│  └────────┬────────┘    └────────┬────────┘    └─────────────────────────┘  │
+│           │                      │                                         │
+│           ▼                      ▼                                         │
+│  ┌─────────────────────────────────────────────────────────────────────┐   │
+│  │                    TOOL SEARCH <span class="token punctuation">(</span><span class="token number">3</span> TIERS<span class="token punctuation">)</span>                            │   │
+│  │  Tier <span class="token number">0</span>: Core tools <span class="token punctuation">(</span>read_file, terminal, web_search, <span class="token punctuation">..</span>.<span class="token punctuation">)</span>         │   │
+│  │  Tier <span class="token number">1</span>: Descoberta BM25 <span class="token punctuation">(</span>MCP servers + Plugins + Connectors<span class="token punctuation">)</span>      │   │
+│  │  Tier <span class="token number">2</span>: Schema completo <span class="token punctuation">(</span>tool_describe<span class="token punctuation">)</span>                            │   │
+│  │  Tier <span class="token number">3</span>: Execução <span class="token punctuation">(</span>tool_call<span class="token punctuation">)</span>                                       │   │
+│  └─────────────────────────────────────────────────────────────────────┘   │
+│           │                      │                      │                 │
+│           ▼                      ▼                      ▼                 │
+│  ┌───────────────┐      ┌───────────────┐      ┌───────────────┐         │
+│  │  MCP SERVERS  │      │   PLUGINS     │      │  CONNECTORS   │         │
+│  │  <span class="token punctuation">(</span>locais/remotos<span class="token punctuation">)</span>        │  <span class="token punctuation">(</span>catalog<span class="token punctuation">)</span>    │      │  <span class="token punctuation">(</span>Nous GW<span class="token punctuation">)</span>    │         │
+│  ├───────────────┤      ├───────────────┤      ├───────────────┤         │
+│  │ notion        │      │ swarm-studio  │      │ gmail         │         │
+│  │ linear        │      │ neocore       │      │ google-cal    │         │
+│  │ postgres      │      │ hermes-lectern│      │ notion        │         │
+│  │ stripe        │      │ atria         │      │ linear        │         │
+│  │ vercel        │      │ wigoo         │      │ <span class="token punctuation">..</span>.           │         │
+│  │ supabase      │      │ deepseek-meter│      │               │         │
+│  │ atlassian     │      │ opendockit    │      │               │         │
+│  │ sentry        │      │ kiwi-shopping │      │               │         │
+│  │ github/gitlab │      │ <span class="token punctuation">..</span>.           │      │               │         │
+│  │ redis/mysql   │      │               │      │               │         │
+│  │ mongodb       │      │               │      │               │         │
+│  │ clickhouse    │      │               │      │               │         │
+│  │ snowflake     │      │               │      │               │         │
+│  │ bigquery      │      │               │      │               │         │
+│  └───────────────┘      └───────────────┘      └───────────────┘         │
+└──────────────────────────────────────────────────────────────────────────────┘
+                              │
+                              ▼
+         ┌────────────────────────────────────────┐
+         │         SERVIÇOS CORPORATIVOS          │
+         │  Notion • Linear • PostgreSQL • Stripe │
+         │  Vercel • Supabase • Atlassian • Sentry│
+         │  GitHub • GitLab • Redis • MySQL       │
+         │  MongoDB • ClickHouse • Snowflake      │
+         │  BigQuery • Gmail • Google Workspace   │
+         └────────────────────────────────────────┘
+</code></pre><hr>
+<h2 id="casos-de-uso-reais-para-donos-de-negocio-40-55" class="scroll-mt-24 group flex items-center justify-between">Casos de Uso Reais para Donos de Negócio (40-55+) <a href="#casos-de-uso-reais-para-donos-de-negocio-40-55" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Antes (Manual/Código)</th>
+<th>Com MCP no Hermes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Fechar mês no financeiro</strong></td>
+<td>Exportar CSV do Stripe → Excel → fórmulas → PDF → enviar no Slack</td>
+<td>&quot;Gere o relatório de receita Stripe de novembro, compare com outubro, salve no Notion &#39;Financeiro&#39; e mande no Telegram do CFO&quot;</td>
+</tr>
+<tr>
+<td><strong>Acompanhar deploys</strong></td>
+<td>Abrir Vercel → ver logs → copiar erros → criar issue no Linear</td>
+<td>&quot;Liste deploys falhos da última semana no Vercel, crie tickets no Linear &#39;Engenharia&#39; com logs e assigne para @tech-lead&quot;</td>
+</tr>
+<tr>
+<td><strong>Pipeline de vendas</strong></td>
+<td>CRM no Notion → filtrar manual → atualizar status → notificar no Slack</td>
+<td>&quot;Mova todos deals &#39;Proposta Enviada&#39; &gt; 14 dias para &#39;Follow-up Urgente&#39; no Notion e avise o vendedor no Telegram&quot;</td>
+</tr>
+<tr>
+<td><strong>Auditoria de infra</strong></td>
+<td><code>kubectl get pods</code> → grep → planilha → relatório</td>
+<td>&quot;Liste pods em CrashLoopBackOff no cluster <code>prod</code>, correlacione com deploys recentes no GitHub, gere relatório PDF e salve no Supabase &#39;Auditoria&#39;&quot;</td>
+</tr>
+<tr>
+<td><strong>BI conversacional</strong></td>
+<td>SQL no Metabase → exportar → gráfico → apresentação</td>
+<td>&quot;Qual o CAC por canal nos últimos 90 dias? (PostgreSQL → gráfico → salva no Notion &#39;Board Mensal&#39;)&quot;</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="seguranca-o-que-fica-onde" class="scroll-mt-24 group flex items-center justify-between">Segurança: O Que Fica Onde <a href="#seguranca-o-que-fica-onde" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Dado</th>
+<th>Onde fica</th>
+<th>Quem acessa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tokens OAuth (MCP/Connectors)</strong></td>
+<td>Criptografados no perfil Hermes (<code>~/.hermes/auth.json</code>)</td>
+<td>Apenas o gateway do seu usuário</td>
+</tr>
+<tr>
+<td><strong>Senhas / API Keys legacy</strong></td>
+<td><strong>Nunca no Hermes</strong> — use Credential Vault (Bitwarden/1Password) + <code>hermes plugins install credential-vault</code></td>
+<td>Agente pede ao vault no momento da execução</td>
+</tr>
+<tr>
+<td><strong>Dados retornados (rows, issues, pages)</strong></td>
+<td>Memória da sessão (SQLite + FTS5 em <code>~/.hermes/state.db</code>)</td>
+<td>Apenas conversas do seu perfil</td>
+</tr>
+<tr>
+<td><strong>Logs de tool calls</strong></td>
+<td><code>~/.hermes/sessions/*.jsonl</code> + <code>journalctl -u hermes-gateway</code></td>
+<td>Auditoria interna (você)</td>
+</tr>
+<tr>
+<td><strong>Configuração de limites</strong></td>
+<td><code>~/.hermes/config.yaml</code> (não-secret)</td>
+<td>Versionável em Git (sem segredos)</td>
+</tr>
+</tbody></table>
+<blockquote>
+<p><strong>Hardening extra (produção):</strong></p>
+<ul>
+<li><code>terminal.backend: docker</code> + <code>container_memory: 2048</code> + <code>container_persistent: true</code></li>
+<li><code>egress_proxy.enabled: true</code> + <code>iron_proxy.enabled: true</code> (bloqueia SSRF/IMDS, injeta segredos no container, impede exfiltração)</li>
+<li><code>tools.connectors.enabled: false</code> se não usa Connectors</li>
+<li><code>nous.guest: false</code> para não criar identidade gratuita automática</li>
+</ul>
+</blockquote>
+<hr>
+<h2 id="o-que-vem-a-seguir-roadmap-mcp-no-hermes" class="scroll-mt-24 group flex items-center justify-between">O Que Vem a Seguir (Roadmap MCP no Hermes) <a href="#o-que-vem-a-seguir-roadmap-mcp-no-hermes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Status</th>
+<th>Impacto</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>MCP Resource Templates</strong> (parâmetros dinâmicos em <code>resources://</code>)</td>
+<td>Em desenvolvimento (canary)</td>
+<td>Consultas parametrizadas sem novo tool call</td>
+</tr>
+<tr>
+<td><strong>MCP Sampling</strong> (agente pede LLM ao servidor MCP)</td>
+<td>Especificação v2026-11</td>
+<td>Servidores MCP podem pedir reasoning ao agente</td>
+</tr>
+<tr>
+<td><strong>MCP Elicitation</strong> (servidor pergunta ao usuário)</td>
+<td>Especificação v2026-11</td>
+<td>Fluxos interativos (ex: &quot;qual database?&quot;) vindo do servidor</td>
+</tr>
+<tr>
+<td><strong>Plugin Catalog: MCP + Skill bundles portáteis</strong> (formato <code>snyk</code>)</td>
+<td>v0.23.3+</td>
+<td>Distribuição atômica de servidor MCP + skill de orquestração</td>
+</tr>
+<tr>
+<td><strong>Typed-graph mode no llm-wiki</strong> (opt-in)</td>
+<td>v0.23.6 canary</td>
+<td>Relações tipadas entre entidades MCP (ex: <code>DEPLOYED_ON</code>, <code>QUERIES</code>)</td>
+</tr>
+<tr>
+<td><strong>Remote Config / Managed Scope para MCP</strong></td>
+<td>v0.23.4+</td>
+<td>Admin trava quais servers MCP a frota corporativa pode instalar</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="checklist-rapido-mcp-pronto-para-producao" class="scroll-mt-24 group flex items-center justify-between">Checklist Rápido: MCP Pronto para Produção <a href="#checklist-rapido-mcp-pronto-para-producao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><input disabled="" type="checkbox"> Hermes ≥ v0.23.6 (<code>hermes doctor</code> → clean)</li>
+<li><input disabled="" type="checkbox"> Gateway instalado como systemd user service + <code>loginctl enable-linger</code></li>
+<li><input disabled="" type="checkbox"> <code>terminal.backend: docker</code> configurado + <code>container_memory</code> adequado</li>
+<li><input disabled="" type="checkbox"> <code>egress_proxy.enabled: true</code> + <code>iron_proxy.enabled: true</code></li>
+<li><input disabled="" type="checkbox"> Servidores MCP instalados: <code>hermes mcp install &lt;notion|postgres|stripe|...&gt;</code></li>
+<li><input disabled="" type="checkbox"> OAuth concluído no browser para cada servidor</li>
+<li><input disabled="" type="checkbox"> <code>tools.max_calls_per_turn</code> e <code>tools.max_tokens_per_turn</code> definidos</li>
+<li><input disabled="" type="checkbox"> <code>hermes mcp tools &lt;server&gt;</code> testado — ferramentas aparecem no Tool Search</li>
+<li><input disabled="" type="checkbox"> Limites de custo no Nous Portal configurados (se usa Connectors)</li>
+<li><input disabled="" type="checkbox"> Backup do <code>~/.hermes</code> agendado (cron job <code>hermes send</code> ou script-only)</li>
+<li><input disabled="" type="checkbox"> Documentação interna (SOUL.md do agente) inclui quais MCP servers usa</li>
+</ul>
+<hr>
+<h2 id="conclusao" class="scroll-mt-24 group flex items-center justify-between">Conclusão <a href="#conclusao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <strong>Model Context Protocol</strong> tirou a fricção de conectar agentes a dados corporativos. No Hermes Agent, a combinação <strong>MCP Servers + Connectors + Tool Search de 3 tiers</strong> permite que um gestor peça &quot;qual o MRR atual?&quot; e o agente consulte Stripe → calcule → salve no Notion → avise no Telegram — <strong>sem você escrever uma linha de integração, sem chaves no <code>.env</code>, rodando 24/7 na sua VPS</strong>.</p>
+<p>Para empresas que já vivem no Notion, Linear, PostgreSQL, Stripe, Vercel, Supabase, Atlassian, GitHub: o caminho mais curto é <code>hermes mcp install &lt;serviço&gt;</code> + autorizar no browser. O resto é conversa.</p>
+<blockquote>
+<p><strong>Participe da comunidade Inteligência Agêntica:</strong> <a href="https://inteligenciaagentica.com.br">inteligenciaagentica.com.br</a></p>
+</blockquote>
+<hr>
+<h2 id="referencias-tecnicas-para-implementacao" class="scroll-mt-24 group flex items-center justify-between">Referências Técnicas (para implementação) <a href="#referencias-tecnicas-para-implementacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ol>
+<li><strong>Release Notes v0.23.6</strong> — <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6">https://github.com/NousResearch/hermes-agent/releases/tag/v0.23.6</a></li>
+<li><strong>MCP Catalog &amp; CLI</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp">https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp</a></li>
+<li><strong>Connectors &amp; Tool Gateway</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway">https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-gateway</a></li>
+<li><strong>Tool Search &amp; Tiered Disclosure</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search">https://hermes-agent.nousresearch.com/docs/user-guide/features/tool-search</a></li>
+<li><strong>Credential Vault Plugin</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/plugins/credential-vault">https://hermes-agent.nousresearch.com/docs/user-guide/plugins/credential-vault</a></li>
+<li><strong>Egress Proxy &amp; Iron Proxy</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/security/egress-proxy">https://hermes-agent.nousresearch.com/docs/user-guide/security/egress-proxy</a></li>
+<li><strong>Managed Scope / Remote Config</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/enterprise/managed-scope">https://hermes-agent.nousresearch.com/docs/user-guide/enterprise/managed-scope</a></li>
+<li><strong>Karpathy LLM Wiki (skill bundled)</strong> — <a href="https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/research/research-llm-wiki">https://hermes-agent.nousresearch.com/docs/user-guide/skills/bundled/research/research-llm-wiki</a></li>
+<li><strong>Andrej Karpathy — LLM Wiki Pattern (gist original)</strong> — <a href="https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f">https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f</a></li>
+</ol>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=MCP%20no%20Hermes%20Agent%3A%20Conectando%20Agentes%20a%20Bancos%20de%20Dados%2C%20CRMs%20e%20APIs%20Corporativas%20sem%20Escrever%20C%C3%B3digo%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-mcp-integration%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-mcp-integration%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=MCP%20no%20Hermes%20Agent%3A%20Conectando%20Agentes%20a%20Bancos%20de%20Dados%2C%20CRMs%20e%20APIs%20Corporativas%20sem%20Escrever%20C%C3%B3digo&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-mcp-integration%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-mobile-beta-ios-android/" data-related-slug="hermes-mobile-beta-ios-android" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Mobile Beta: Seu Agente Corporativo no Bolso — iOS e Android Agora São Oficiais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Nous Research lançou o app oficial do Hermes Agent para iPhone e Android via TestFlight e Firebase, transformando a VPS corporativa em um agente de bolso com streaming de chat, aprovação de ferramentas e gestão de rotinas — tudo conectado ao seu próprio gateway.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/5 py-12 bg-obsidian-light/50 mt-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-10">
+        <div class="md:col-span-2">
+          <a href="/" class="flex items-center mb-3 group cursor-pointer" title="Voltar para a Página Inicial">
+            <img src="/static/images/logo.png" alt="Inteligência Agêntica" class="h-12 sm:h-14 w-auto object-contain group-hover:scale-105 transition-transform">
+          </a>
+          <p class="text-xs text-gray-400 max-w-sm leading-relaxed">
+            O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Navegação</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/" class="hover:text-ciano transition-colors">Início</a></li>
+            <li><a href="/mediaflowmz/" class="text-ciano font-semibold hover:text-white transition-colors">⚡ MediaFlowMZ (Lives TikTok)</a></li>
+            <li><a href="/cinemaker/" class="text-magenta-300 hover:text-white transition-colors">🎬 CineMaker (Vídeos IA)</a></li>
+            <li><a href="/ao-vivo/" class="text-red-400 hover:text-red-300 transition-colors font-semibold">🔴 Encontros ao Vivo</a></li>
+            <li><a href="/#cursos" class="hover:text-ciano transition-colors">Treinamentos</a></li>
+            <li><a href="/#ao-vivo" class="hover:text-ciano transition-colors">Mentorias ao Vivo</a></li>
+            <li><a href="/#oferta" class="hover:text-ciano transition-colors">Planos e Assinatura</a></li>
+            <li><a href="/cases/" class="hover:text-ciano transition-colors">Cases de Uso</a></li>
+            <li><a href="/ferramentas-hermes-agent" class="text-ciano font-semibold hover:text-white transition-colors">Ferramentas Hermes</a></li>
+            <li><a href="/blog/" class="hover:text-ciano transition-colors">Blog & Artigos</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-white mb-3">Recursos & IA</h4>
+          <ul class="space-y-2 text-xs text-gray-400">
+            <li><a href="/sitemap.xml" class="hover:text-ciano transition-colors">Sitemap XML</a></li>
+            <li><a href="/robots.txt" class="hover:text-ciano transition-colors">Robots.txt (AI Friendly)</a></li>
+            <li><a href="/llms.txt" class="hover:text-ciano transition-colors">LLMs.txt (Índice IA)</a></li>
+            <li><a href="/feed.xml" class="hover:text-ciano transition-colors">RSS Feed</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="text-[11px] text-gray-500">&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+        <div class="flex items-center gap-3 text-[11px] text-gray-500">
+          <button type="button" class="cookie-consent-banner-open hover:text-ciano transition-colors bg-transparent border-0 p-0 text-inherit cursor-pointer">Preferências de Cookies</button>
+          <span>&bull;</span>
+          <span class="text-[10px]">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Mobile Menu Controller
+    (() => {
+      const mobileBtn = document.getElementById('mobileMenuBtn');
+      const mobileMenu = document.getElementById('mobileMenu');
+      if (!mobileBtn || !mobileMenu) return;
+
+      const openIcon = mobileBtn.querySelector('.menu-open-icon');
+      const closeIcon = mobileBtn.querySelector('.menu-close-icon');
+
+      function toggleMenu(forceOpen) {
+        const isCurrentlyOpen = !mobileMenu.classList.contains('hidden');
+        const shouldOpen = forceOpen !== undefined ? forceOpen : !isCurrentlyOpen;
+
+        if (shouldOpen) {
+          mobileMenu.classList.remove('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'true');
+          if (openIcon) openIcon.classList.add('hidden');
+          if (closeIcon) closeIcon.classList.remove('hidden');
+        } else {
+          mobileMenu.classList.add('hidden');
+          mobileBtn.setAttribute('aria-expanded', 'false');
+          if (openIcon) openIcon.classList.remove('hidden');
+          if (closeIcon) closeIcon.classList.add('hidden');
+        }
+      }
+
+      mobileBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleMenu();
+      });
+
+      mobileMenu.querySelectorAll('.mobile-nav-link').forEach(link => {
+        link.addEventListener('click', () => toggleMenu(false));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!mobileMenu.contains(e.target) && !mobileBtn.contains(e.target) && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+          toggleMenu(false);
+        }
+      });
+    })();
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-mcp-integration","title":"MCP no Hermes Agent: Conectando Agentes a Bancos de Dados, CRMs e APIs Corporativas sem Escrever Código","author":"Jean Pierre Schramm","tags":["Agentes de IA","MCP","Model Context Protocol","Bancos de Dados","APIs Corporativas","Hermes Agent","Automação Empresarial"],"date":"2026-12-07","readingTime":"14 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
