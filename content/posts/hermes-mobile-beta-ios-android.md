@@ -6,7 +6,7 @@ summary: "Nous Research lançou o app oficial do Hermes Agent para iPhone e Andr
 tags: ["Hermes Agent", "Mobile", "iOS", "Android", "VPS", "Empresas", "Automação"]
 keywords: ["hermes mobile beta", "hermes ios android", "testflight hermes", "hermes agent mobile app", "agente ia mobile"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-mobile-beta-ios-android.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-mobile-beta-ios-android-padrao-20261207.jpg"
 draft: false
 ---
 

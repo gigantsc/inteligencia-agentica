@@ -50,6 +50,16 @@ function readPartial(file, label) {
 const header = `${HEADER_START}\n${readPartial(HEADER_FILE, 'header')}\n${HEADER_END}`;
 const footer = `${FOOTER_START}\n${readPartial(FOOTER_FILE, 'footer')}\n${FOOTER_END}`;
 
+export function getSiteShell() {
+  return {
+    version: SHELL_VERSION,
+    cssHref: SHELL_CSS,
+    jsSrc: SHELL_JS,
+    header,
+    footer,
+  };
+}
+
 function walk(dir, out = []) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
     if (entry.isDirectory()) {
@@ -103,70 +113,85 @@ function injectShell(html) {
   return next;
 }
 
-const files = walk(ROOT);
-let updated = 0;
-let skipped = 0;
-let failures = 0;
-const changed = [];
-const missingShell = [];
+export function runSiteShell() {
+  const files = walk(ROOT);
+  let updated = 0;
+  let skipped = 0;
+  let failures = 0;
+  const changed = [];
+  const missingShell = [];
 
-for (const file of files) {
-  const rel = path.relative(ROOT, file);
-  const relUnix = rel.split(path.sep).join('/');
-  let html = fs.readFileSync(file, 'utf8');
+  for (const file of files) {
+    const rel = path.relative(ROOT, file);
+    const relUnix = rel.split(path.sep).join('/');
+    let html = fs.readFileSync(file, 'utf8');
 
-  // Páginas sem o nav padrão: injeta o shell do zero (exceto as especiais).
-  if (!html.includes('class="top-bar') && !html.includes(HEADER_START)) {
-    if (NO_SHELL.has(relUnix)) {
+    // Páginas sem o nav padrão: injeta o shell do zero (exceto as especiais).
+    if (!html.includes('class="top-bar') && !html.includes(HEADER_START)) {
+      if (NO_SHELL.has(relUnix)) {
+        skipped++;
+        continue;
+      }
+      const injected = injectShell(html);
+      if (!injected) {
+        missingShell.push(relUnix);
+        skipped++;
+        continue;
+      }
+      const finalHtml = ensureAssets(injected);
+      if (!CHECK_ONLY) fs.writeFileSync(file, finalHtml, 'utf8');
+      else console.log(`🔎 ${rel}`);
+      updated++;
+      changed.push(rel);
+      continue;
+    }
+
+    const withHeader = replaceHeader(html);
+    if (!withHeader) {
+      console.warn(`⚠️  nav padrão sem fechamento </nav>: ${rel}`);
+      failures++;
+      continue;
+    }
+
+    const withFooter = replaceFooter(withHeader);
+    if (!withFooter) {
+      console.warn(`⚠️  footer não encontrado: ${rel}`);
+      failures++;
+      continue;
+    }
+
+    const finalHtml = ensureAssets(withFooter);
+    if (finalHtml === html) {
       skipped++;
       continue;
     }
-    const injected = injectShell(html);
-    if (!injected) {
-      missingShell.push(relUnix);
-      skipped++;
-      continue;
+
+    if (CHECK_ONLY) {
+      console.log(`🔎 ${rel}`);
+    } else {
+      fs.writeFileSync(file, finalHtml, 'utf8');
     }
-    const finalHtml = ensureAssets(injected);
-    if (!CHECK_ONLY) fs.writeFileSync(file, finalHtml, 'utf8');
-    else console.log(`🔎 ${rel}`);
     updated++;
     changed.push(rel);
-    continue;
   }
 
-  const withHeader = replaceHeader(html);
-  if (!withHeader) {
-    console.warn(`⚠️  nav padrão sem fechamento </nav>: ${rel}`);
-    failures++;
-    continue;
+  console.log(`${CHECK_ONLY ? '🔎 Simulação' : '✅ Shell aplicado'}: ${updated} páginas | ${skipped} ignoradas | ${failures} falhas`);
+  if (missingShell.length > 0) {
+    console.warn(`⚠️  ${missingShell.length} página(s) sem shell e fora da lista NO_SHELL:`);
+    missingShell.slice(0, 12).forEach((rel) => console.warn(`   - ${rel}`));
   }
-
-  const withFooter = replaceFooter(withHeader);
-  if (!withFooter) {
-    console.warn(`⚠️  footer não encontrado: ${rel}`);
-    failures++;
-    continue;
-  }
-
-  const finalHtml = ensureAssets(withFooter);
-  if (finalHtml === html) {
-    skipped++;
-    continue;
-  }
-
-  if (CHECK_ONLY) {
-    console.log(`🔎 ${rel}`);
-  } else {
-    fs.writeFileSync(file, finalHtml, 'utf8');
-  }
-  updated++;
-  changed.push(rel);
+  if (failures > 0) process.exitCode = 1;
 }
 
-console.log(`${CHECK_ONLY ? '🔎 Simulação' : '✅ Shell aplicado'}: ${updated} páginas | ${skipped} ignoradas | ${failures} falhas`);
-if (missingShell.length > 0) {
-  console.warn(`⚠️  ${missingShell.length} página(s) sem shell e fora da lista NO_SHELL:`);
-  missingShell.slice(0, 12).forEach((rel) => console.warn(`   - ${rel}`));
+const isMain = (() => {
+  if (!process.argv[1]) return false;
+  try {
+    return fs.realpathSync(path.resolve(process.argv[1])) === fs.realpathSync(fileURLToPath(import.meta.url));
+  } catch {
+    return false;
+  }
+})();
+
+if (isMain) {
+  runSiteShell();
 }
-if (failures > 0) process.exitCode = 1;

@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { getSiteShell } from './build-site-shell.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -266,6 +267,7 @@ function main() {
   const repoJson = JSON.stringify(repos).replace(/</g, '\\u003c');
 
   const jsonLd = buildJsonLd(repos, featured, lockedCount, updatedISO);
+  const shell = getSiteShell();
 
   const replacements = {
     __TOTAL__: String(repos.length),
@@ -277,6 +279,10 @@ function main() {
     __FEATURED_CARDS__: featuredCards,
     __REPO_JSON__: repoJson,
     __JSONLD__: jsonLd,
+    __SHELL_CSS__: shell.cssHref,
+    __SHELL_JS__: shell.jsSrc,
+    __SITE_HEADER__: shell.header,
+    __SITE_FOOTER__: shell.footer,
   };
 
   let html = template;

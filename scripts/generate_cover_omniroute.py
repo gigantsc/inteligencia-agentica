@@ -506,6 +506,16 @@ TARGETS = {
         "title2": "Análise Financeira com IA",
         "subtitle": "Dashboards inteligentes que respondem perguntas em linguagem natural",
     },
+    "compliance-auditoria-automatizada-hermes-agent-soc2-gdpr-iso": {
+        "file": "compliance-auditoria-automatizada-hermes-agent-soc2-gdpr-iso-padrao-20261208.jpg",
+        "prompt": ESTILO_BASE + (
+            "A classical marble bust of Hermes with winged helmet, illuminated in cyan on the left and gold on the right, surrounded by floating luminous data nodes and golden protocol conduits leading to a glowing audit log tablet, all under dramatic chiaroscuro lighting with obsidian sanctuary background."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  COMPLIANCE AUTOMATIZADA",
+        "title1": "Compliance e Auditoria Automatizada",
+        "title2": "SOC 2, GDPR, ISO 27001 e EU AI Act",
+        "subtitle": "Cron Jobs, Skills e Evidências de Controle com Carimbo de Data"
+    },
 }
 
 

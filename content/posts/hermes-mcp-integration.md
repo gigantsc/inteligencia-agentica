@@ -6,7 +6,7 @@ summary: "O Model Context Protocol (MCP) transformou o Hermes Agent em uma ponte
 tags: ["Agentes de IA", "MCP", "Model Context Protocol", "Bancos de Dados", "APIs Corporativas", "Hermes Agent", "Automação Empresarial"]
 keywords: ["mcp hermes agent", "model context protocol hermes", "mcp servers noton linear postgres", "hermes agent conectores corporativos", "tool search tiered disclosure"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/hermes-mcp-integration.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/hermes-mcp-integration-padrao-20261207.jpg"
 draft: false
 ---
 
