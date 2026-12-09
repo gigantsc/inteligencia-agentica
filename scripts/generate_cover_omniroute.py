@@ -82,6 +82,16 @@ TARGETS = {
         "title2": "30 Respostas Essenciais",
         "subtitle": "Arquitetura, memória, modelos econômicos e operação 24/7",
     },
+    "personalizando-tui-widgets-20261209": {
+        "file": "hermes-mobile-beta-ios-android-padrao-20261207.jpg",
+        "prompt": ESTILO_BASE + (
+            "Dark cyber-classicism cover art: obsidian (#07070A) background, neon cyan (#00E5FF) and gold (#DFBA6B) lighting. White marble Hermes bust with winged helmet, terminal windows and cyan code streams, dramatic chiaroscuro 8k photorealistic."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  WIDGETS TUI",
+        "title1": "Personalizando o TUI:",
+        "title2": "Widgets para Monitoramento e Automação",
+        "subtitle": "Crie widgets interativos no terminal e integre com agentes para tarefas automatizadas"
+    },
     "loops-heartbeat": {
         "file": "autonomia-proativa-loops-recorrentes-heartbeats-hermes.jpg",
         "prompt": ESTILO_BASE + (
