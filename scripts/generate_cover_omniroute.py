@@ -20,7 +20,7 @@ import urllib.request
 from PIL import Image, ImageDraw, ImageFont
 
 API_URL = "https://omi.jepierre.com.br/v1/images/generations"
-MODEL = "antigravity/gemini-3.1-flash-image"
+MODEL = os.environ.get("OMI_IMAGE_MODEL", "antigravity/gemini-3.1-flash-image")
 STATIC_DIR = r"D:\DevCod\inteligencia-agentica\static\images"
 SHARED_DIR = r"C:\Users\Jean\OpenBot\Shared"
 
@@ -34,6 +34,20 @@ ESTILO_BASE = (
 )
 
 TARGETS = {
+    "hermes-1-0-olympus": {
+        "file": "hermes-agent-1-0-release-olympus-padrao-20261210.jpg",
+        "prompt": (
+            "High-end editorial dark cyber-classicism cover art, no text, no letters, no words. "
+            "Obsidian (#07070A) background, neon cyan (#00E5FF) and gold (#DFBA6B) split rim lighting, "
+            "white marble Hermes bust with winged helmet on an obsidian summit above clouds, "
+            "glowing cyan stairway rising to it, gold laurel halo, faint holographic dashboard panels, "
+            "dramatic chiaroscuro, photorealistic 8k render."
+        ),
+        "kicker": "INTELIGÊNCIA AGÊNTICA  •  RELEASE 1.0",
+        "title1": "Hermes Agent 1.0:",
+        "title2": "O Release Olympus na Operação",
+        "subtitle": "O que muda em agentes 24/7 e o que quebra na atualização",
+    },
     "hermes-codex": {
         "file": "hermes-agent-vs-codex-orquestracao-codigo.jpg",
         "prompt": ESTILO_BASE + (

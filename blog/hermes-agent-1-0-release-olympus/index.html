@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7 | Inteligência Agêntica</title>
+  <meta name="description" content="O Hermes Agent chegou à versão 1.0 em 8 de dezembro de 2026 com o Release Olympus: Desktop e Webapp redesenhados, agente que sobe no login, canais que entram sem reinício, subagentes que sobrevivem a queda, cache de prompt que se administra sozinho e MCP em uma tela. Este artigo separa o que muda na operação real do que é apenas número de changelog — incluindo as quebras de compatibilidade que podem derrubar sua automação.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-agent-1-0-release-olympus/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-1-0-release-olympus/">
+  <meta property="og:title" content="Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7">
+  <meta property="og:description" content="O Hermes Agent chegou à versão 1.0 em 8 de dezembro de 2026 com o Release Olympus: Desktop e Webapp redesenhados, agente que sobe no login, canais que entram sem reinício, subagentes que sobrevivem a queda, cache de prompt que se administra sozinho e MCP em uma tela. Este artigo separa o que muda na operação real do que é apenas número de changelog — incluindo as quebras de compatibilidade que podem derrubar sua automação.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-agent-1-0-release-olympus-padrao-20261210.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:modified_time" content="2026-12-10">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Release Olympus">
+  <meta property="article:tag" content="Atualização">
+  <meta property="article:tag" content="Agentes de IA">
+  <meta property="article:tag" content="Automação Empresarial">
+  <meta property="article:tag" content="Infraestrutura">
+  <meta property="article:tag" content="MCP">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-1-0-release-olympus/">
+  <meta name="twitter:title" content="Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7">
+  <meta name="twitter:description" content="O Hermes Agent chegou à versão 1.0 em 8 de dezembro de 2026 com o Release Olympus: Desktop e Webapp redesenhados, agente que sobe no login, canais que entram sem reinício, subagentes que sobrevivem a queda, cache de prompt que se administra sozinho e MCP em uma tela. Este artigo separa o que muda na operação real do que é apenas número de changelog — incluindo as quebras de compatibilidade que podem derrubar sua automação.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-agent-1-0-release-olympus-padrao-20261210.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7","description":"O Hermes Agent chegou à versão 1.0 em 8 de dezembro de 2026 com o Release Olympus: Desktop e Webapp redesenhados, agente que sobe no login, canais que entram sem reinício, subagentes que sobrevivem a queda, cache de prompt que se administra sozinho e MCP em uma tela. Este artigo separa o que muda na operação real do que é apenas número de changelog — incluindo as quebras de compatibilidade que podem derrubar sua automação.","image":"https://inteligenciaagentica.com.br/static/images/hermes-agent-1-0-release-olympus-padrao-20261210.jpg","datePublished":"2026-12-10","dateModified":"2026-12-10","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-agent-1-0-release-olympus/"},"keywords":"hermes agent 1.0, release olympus hermes, hermes agent atualizar, prompt caching hermes agent, subagentes hermes agent, hermes agent desktop novidades, hermes mcp /mcp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7","item":"https://inteligenciaagentica.com.br/blog/hermes-agent-1-0-release-olympus/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/release-olympus/" data-track-tag="true" data-tag-slug="release-olympus" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Release Olympus</a><span class="text-white/15 px-1">/</span><a href="/tags/atualizacao/" data-track-tag="true" data-tag-slug="atualizacao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Atualização</a><span class="text-white/15 px-1">/</span><a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Agentes de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/automacao-empresarial/" data-track-tag="true" data-tag-slug="automacao-empresarial" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Automação Empresarial</a><span class="text-white/15 px-1">/</span><a href="/tags/infraestrutura/" data-track-tag="true" data-tag-slug="infraestrutura" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Infraestrutura</a><span class="text-white/15 px-1">/</span><a href="/tags/mcp/" data-track-tag="true" data-tag-slug="mcp" data-tag-location="article_header" class="hover:text-ciano transition-colors">#MCP</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 10/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 16 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-agent-1-0-release-olympus-padrao-20261210.jpg" alt="Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (14)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-numero-10-significa-e-o-que-nao-significa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que o número 1.0 significa (e o que não significa)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#atualizar-canal-estavel-hermes-update-e-o-que-ele-nao-faz" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Atualizar: canal estável, hermes update e o que ele não faz
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-agente-que-fica-ligado-login-canal-novo-e-reinicio-educado" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O agente que fica ligado: login, canal novo e reinício educado
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#cache-de-prompt-que-se-administra-sozinho" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Cache de prompt que se administra sozinho
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#subagentes-que-sobrevivem-a-queda" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Subagentes que sobrevivem à queda
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#mcp-em-uma-tela-e-a-assinatura-de-webhook-que-quebra" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> MCP em uma tela, e a assinatura de webhook que quebra
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#seguranca-turno-sem-vigilancia-nao-publica-codigo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Segurança: turno sem vigilância não publica código
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#desktop-webapp-e-a-caixa-de-entrada-das-rotinas" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Desktop, Webapp e a Caixa de Entrada das rotinas
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-quebra-na-atualizacao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que quebra na atualização
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-muda-na-conta" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que muda na conta
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-o-10-nao-ajuda-e-onde-vale-esperar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde o 1.0 não ajuda (e onde vale esperar)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#perguntas-frequentes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Perguntas frequentes
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> Em 8 de dezembro de 2026 o Hermes Agent saiu da série 0.23 e chegou à versão 1.0, o Release Olympus. Na prática, o que muda não é a lista de recursos novos: é o comportamento padrão. O agente passa a iniciar com o sistema, aceitar um canal novo sem reiniciar, esperar o trabalho terminar antes de subir atualização, retomar subagentes interrompidos por queda e manter o cache de prompt quente só enquanto isso economiza dinheiro. Em troca, quatro mudanças quebram compatibilidade e podem parar automações silenciosamente — assinatura de webhook, comandos de barra, plataformas de mensagem que saíram do núcleo e limite de passos dos subagentes. Este artigo mostra o que atualizar, o que testar e o que ainda não vale a pena mexer.</p>
+</blockquote>
+<hr>
+<h2 id="o-que-o-numero-10-significa-e-o-que-nao-significa" class="scroll-mt-24 group flex items-center justify-between">O que o número 1.0 significa (e o que não significa) <a href="#o-que-o-numero-10-significa-e-o-que-nao-significa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Versão 1.0 em software não quer dizer &quot;pronto e imutável&quot;. Quer dizer que o projeto assume um compromisso: o que está documentado passa a ser contrato. No caso do Hermes, o Release Olympus fecha um ciclo de três versões — 0.22 levou o agente para dentro da máquina, 0.23 criou o ambiente compartilhado entre agentes e pessoas, e a 1.0 é a versão que você <strong>deixa rodando</strong>.</p>
+<p>Os números do ciclo, segundo as notas oficiais: cerca de 5.345 pull requests integrados desde a v0.23.0, aproximadamente 3.340 issues fechadas, cerca de 2.300 contribuidores e um catálogo de plugins que saltou de 1.051 para 2.918 entradas, com o nível &quot;Verified&quot; (plugins mantidos pelo próprio fornecedor) indo de 9 para 20.</p>
+<p>É um volume grande, e é justamente por isso que a leitura útil não é a lista de destaques. É responder a três perguntas de operação:</p>
+<ol>
+<li>O que muda no comportamento padrão, sem eu configurar nada?</li>
+<li>O que quebra na atualização e precisa de teste antes?</li>
+<li>O que muda na conta de API no fim do mês?</li>
+</ol>
+<p>As seções abaixo seguem essa ordem.</p>
+<h2 id="atualizar-canal-estavel-hermes-update-e-o-que-ele-nao-faz" class="scroll-mt-24 group flex items-center justify-between">Atualizar: canal estável, <code>hermes update</code> e o que ele não faz <a href="#atualizar-canal-estavel-hermes-update-e-o-que-ele-nao-faz" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comando continua sendo <code>hermes update</code>. A diferença é que agora existe um conceito explícito de canal. Uma instalação por código-fonte acompanha o canal <strong>stable</strong> — a última release <code>vX.Y.Z</code> publicada, nunca uma tag canary ou pré-release — e o update anda de release em release, não commit a commit.</p>
+<table>
+<thead>
+<tr>
+<th>Como você instalou</th>
+<th>Como atualizar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Código-fonte gerenciado</td>
+<td><code>hermes update</code> (ou o botão do Desktop)</td>
+</tr>
+<tr>
+<td>MSIX no Windows (sideload)</td>
+<td>Controle de Update do app + Windows App Installer</td>
+</tr>
+<tr>
+<td>Microsoft Store</td>
+<td>Atualização pela própria Store</td>
+</tr>
+<tr>
+<td>App empacotado no macOS</td>
+<td>Botão de Update do app (<code>electron-updater</code>)</td>
+</tr>
+<tr>
+<td>AppImage no Linux</td>
+<td>Botão de Update do app (<code>AppImageUpdater</code>)</td>
+</tr>
+<tr>
+<td>Docker</td>
+<td>Puxar a imagem escolhida e recriar o container com o mesmo volume de dados</td>
+</tr>
+<tr>
+<td>Nix</td>
+<td>Atualizar o flake/profile e reconstruir</td>
+</tr>
+</tbody></table>
+<p>Para quem quer acompanhar <code>main</code> — desenvolvedor, não operação — existe <code>hermes update --set-channel main</code>, e <code>hermes update --channel main</code> para uma execução única sem gravar a escolha. Voltar para <code>stable</code> fixa o checkout exatamente no commit da release, mesmo que ele seja mais antigo que o que você tem: isso é um rollback de fato, e vale saber antes de digitar.</p>
+<p>Detalhe que evita susto: o <code>hermes update</code> <strong>não</strong> reescreve arquivos que pertencem ao gerenciador de pacotes, e <code>hermes pm update</code> não é um atualizador de aplicação — é comando de manutenção para atualizar pins de dependência.</p>
+<blockquote>
+<p><strong>Atenção operacional:</strong> se sua instalação roda vinda de um fork ou de um espelho, ela continua seguindo <code>main</code>. Nesse caso o 1.0 não chega sozinho pelo canal estável; é preciso decidir conscientemente qual caminho adotar.</p>
+</blockquote>
+<h2 id="o-agente-que-fica-ligado-login-canal-novo-e-reinicio-educado" class="scroll-mt-24 group flex items-center justify-between">O agente que fica ligado: login, canal novo e reinício educado <a href="#o-agente-que-fica-ligado-login-canal-novo-e-reinicio-educado" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Três mudanças pequenas no texto e enormes no dia a dia.</p>
+<p><strong>Início no login.</strong> Instalações novas passam a subir o Hermes em segundo plano ao entrar no sistema, para que bots de mensagem, rotinas e conexão com o celular continuem funcionando depois de um reboot. Quem não quer isso desliga no setup ou em Configurações → Sistema → Início. Instalações em CI, Docker, Nix e não interativas não mudam.</p>
+<p><strong>Canal entra sem reinício.</strong> Adicionar um token de bot, salvar um canal no Desktop ou no dashboard, ou instalar um plugin de plataforma agora sobe <strong>apenas aquele canal</strong> em segundos. Alterar a configuração reinicia só o adaptador; desativar deixa o turno corrente terminar antes.</p>
+<p><strong>Reinício que espera.</strong> Antes, um pedido de reinício recusava mensagens por até 30 minutos e depois matava o que estivesse rodando. Agora o gateway continua atendendo e reinicia quando fica ocioso. Para quem quer parada imediata existe <code>hermes update --force</code>.</p>
+<p>Some a isso o <code>/mute</code>, que silencia um chat específico sem desligar o agente (e sobrevive a reinícios), e a entrega de respostas longas: no Telegram e no Discord, uma resposta com mais de oito mensagens chega como um único arquivo <code>.md</code>, em vez de ser cortada no meio.</p>
+<h2 id="cache-de-prompt-que-se-administra-sozinho" class="scroll-mt-24 group flex items-center justify-between">Cache de prompt que se administra sozinho <a href="#cache-de-prompt-que-se-administra-sozinho" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Esta é a mudança com maior efeito direto na fatura, e a menos barulhenta no changelog.</p>
+<p>Provedores cobram bem menos pela parte da conversa que já está em cache — no caso da Anthropic, a documentação fala em redução de cerca de 75% no custo de tokens de entrada em conversas multi-turno. O problema é que esse cache expira. O que o 1.0 faz é tratar o cache como um recurso com prazo e preço:</p>
+<ul>
+<li><code>prompt_caching.cache_ttl</code> passa a <code>auto</code> por padrão: 1 hora para conversas em que uma pessoa digita, 5 minutos para subagentes, cron e execuções one-shot.</li>
+<li>O agente mantém o cache quente com keep-alives baratos <strong>enquanto isso custar menos do que reenviar o prompt</strong> — inclusive durante a geração de uma resposta longa.</li>
+<li>Quando o keep-alive deixa de valer a pena, a conversa ociosa é compactada antes de o cache vencer.</li>
+<li>O status bar e o <code>/usage</code> mostram uma contagem regressiva; o <code>/context</code> informa até quando o cache está garantido.</li>
+</ul>
+<p>Para operação, o impacto prático é este: uma sessão de trabalho retomada depois do almoço não paga o prompt inteiro de novo, e uma sessão esquecida aberta não fica queimando keep-alive a tarde toda. Em rotinas de cron, o TTL curto evita pagar cache de algo que só vai rodar de novo amanhã.</p>
+<p>Há dois efeitos colaterais bons: subagentes irmãos agora compartilham cache (no caso de modelos Claude, quase o prompt inteiro), e resultados antigos de ferramentas que a compactação descarta são arquivados em disco byte a byte, com um ponteiro que o agente consegue reler com <code>read_file</code> — inclusive preservando o exit code de um comando que falhou.</p>
+<h2 id="subagentes-que-sobrevivem-a-queda" class="scroll-mt-24 group flex items-center justify-between">Subagentes que sobrevivem à queda <a href="#subagentes-que-sobrevivem-a-queda" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A delegação mudou em três pontos que importam para quem usa o agente como força de trabalho paralela.</p>
+<p><strong>Retomada.</strong> Um subagente em segundo plano interrompido por reinício de gateway, queda ou limite de uso pode ser continuado na própria conversa e no próprio worktree com <code>delegate_task(action=&quot;continue&quot;)</code>. Com <code>delegation.auto_resume: true</code>, o gateway retoma sozinho e o agente principal só é avisado quando existe resposta de verdade.</p>
+<p><strong>Sem teto de passos.</strong> Subagentes não param mais em 250 passos. Como o agente principal, eles não têm limite a menos que você defina <code>delegation.max_iterations</code>. Isso é mais poder e mais risco: uma tarefa mal descrita pode agora consumir muito mais tokens antes de desistir. Se o seu custo por tarefa é sensível, defina o teto.</p>
+<p><strong>Visibilidade de branches.</strong> Uma conversa que roda vários ajudantes em worktrees separadas mostra uma lista &quot;N branches&quot; com quem é dono de cada branch e o estado do PR.</p>
+<table>
+<thead>
+<tr>
+<th>Antes</th>
+<th>No 1.0</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Subagente interrompido recomeçava do zero</td>
+<td>Continua na mesma conversa com <code>action=&quot;continue&quot;</code></td>
+</tr>
+<tr>
+<td>Teto fixo de 250 passos</td>
+<td>Sem teto por padrão; controlado por <code>delegation.max_iterations</code></td>
+</tr>
+<tr>
+<td>Cache não compartilhado entre irmãos</td>
+<td>Subagentes irmãos leem o cache uns dos outros</td>
+</tr>
+<tr>
+<td>Worktrees invisíveis no chat</td>
+<td>Lista de branches com dono e estado do PR</td>
+</tr>
+</tbody></table>
+<h2 id="mcp-em-uma-tela-e-a-assinatura-de-webhook-que-quebra" class="scroll-mt-24 group flex items-center justify-between">MCP em uma tela, e a assinatura de webhook que quebra <a href="#mcp-em-uma-tela-e-a-assinatura-de-webhook-que-quebra" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O MCP ganhou o comando que faltava: <code>/mcp</code> (ou <code>hermes mcp</code>) mostra todos os servidores, liga e desliga ferramentas individualmente ao vivo, reconecta, faz login e logout e desativa um servidor inteiro — inclusive os que vêm embutidos dentro de plugins. A página Connections do Desktop faz o mesmo.</p>
+<p>Na confiabilidade, servidores reiniciados se reconectam sozinhos, servidores quebrados entram em backoff em vez de reiniciar em loop, e o login passa a funcionar com servidores Google, Microsoft Entra e monday.com. Servidores Streamable HTTP podem declarar <code>supports_parallel_tool_calls: true</code> e rodar chamadas em paralelo; mTLS com CA customizada mais certificado de cliente também passou a conectar.</p>
+<p>Agora a parte que estraga fim de semana: <strong>webhooks</strong>. O cabeçalho antigo <code>X-Webhook-Signature</code> (assinatura só do corpo) passa a ser rejeitado com <strong>401, inclusive vindo de loopback</strong>. Qualquer emissor genérico precisa migrar para <code>X-Webhook-Signature-V2</code> mais <code>X-Webhook-Timestamp</code>. Os cabeçalhos do GitHub e do Linear continuam funcionando como antes.</p>
+<p>Se você tem uma integração própria — Stripe, formulário, ERP interno, script de monitoramento — que dispara um agente por webhook, esse é o item número um da sua lista de testes de atualização. A falha é silenciosa do lado do emissor e aparece como &quot;nada aconteceu&quot;.</p>
+<h2 id="seguranca-turno-sem-vigilancia-nao-publica-codigo" class="scroll-mt-24 group flex items-center justify-between">Segurança: turno sem vigilância não publica código <a href="#seguranca-turno-sem-vigilancia-nao-publica-codigo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Release Olympus endureceu a fronteira entre &quot;agente que trabalha&quot; e &quot;agente que decide sozinho em produção&quot;.</p>
+<p><strong>Turnos autônomos não publicam.</strong> Um turno que o Hermes inicia por conta própria — cron, despertar de Kanban, webhook — recusa merges, releases, escritas via API do GitHub e pushes para <code>main</code>/<code>master</code>, <strong>independentemente de como o comando está escrito</strong>. Só um administrador liga o <code>/yolo</code>, e apenas no próprio chat privado. Vem ativo por padrão.</p>
+<p><strong>Piso de aprovação mais alto.</strong> O bloqueio duro agora pega apagamento de disco no Windows, exclusão de raiz de unidade e desligamento mesmo com aprovações desligadas, enxerga comandos que vêm depois de heredoc e sinaliza padrões de &quot;baixar e executar&quot; e &quot;pipe para interpretador&quot;.</p>
+<p><strong>Login assistido no navegador.</strong> O navegador embutido preenche credenciais salvas do cofre do Hermes, do Bitwarden ou do 1Password direto da barra de endereço. Quando um site manda código de uso único no Slack ou no Discord no meio da tarefa, você digita em um formulário privado que só você abre — o modelo nunca vê o código. É a diferença entre &quot;o agente não pode acessar portais&quot; e &quot;o agente acessa portais sem nunca ver sua senha&quot;.</p>
+<p><strong>Máscara de segredo mais ampla.</strong> Segredos aparecem mascarados em mais lugares (campos de raciocínio, exportações, logs) e com menos falsos positivos.</p>
+<h2 id="desktop-webapp-e-a-caixa-de-entrada-das-rotinas" class="scroll-mt-24 group flex items-center justify-between">Desktop, Webapp e a Caixa de Entrada das rotinas <a href="#desktop-webapp-e-a-caixa-de-entrada-das-rotinas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Desktop e o Webapp foram redesenhados e viraram padrão: uma única trilha de navegação (Chats, Agents, Connections, Capabilities, Library, Routines, Settings), barra lateral agrupada por máquina, agente e projeto, página de visão geral por agente e visões divididas em qualquer tela. O layout clássico continua a um interruptor de distância, em Configurações → Aparência, com chats e ajustes preservados.</p>
+<p>Para quem assina Nous, as máquinas Hermes Cloud aparecem sozinhas na página Machines, sem colar URL nem token — e máquinas dormindo continuam dormindo até você abrir uma. Configurações → Backup &amp; Transfer salva o agente inteiro em um arquivo ou move para uma máquina na nuvem em dois cliques, com Desfazer; em servidor sem tela, <code>hermes cloud transfer</code> faz o mesmo por SSH.</p>
+<p>E a mudança que mais afeta rotina: <strong>jobs agendados criados a partir de um chat do Desktop ou do Webapp entregam resultado em uma nova Caixa de Entrada</strong>, com marcador de não lido, onde você responde para continuar a conversa. Antes, o resultado caía como nota dentro do chat original e se perdia no meio do histórico.</p>
+<p>Do lado de custo de máquina, duas notas operacionais: o Chromium deixou de vir embutido no Desktop (cerca de 200 MB baixados na primeira tarefa de navegador) e uma chamada com nome de ferramenta digitado errado agora é recusada em vez de executar outra ferramenta.</p>
+<h2 id="o-que-quebra-na-atualizacao" class="scroll-mt-24 group flex items-center justify-between">O que quebra na atualização <a href="#o-que-quebra-na-atualizacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Esta tabela é a parte prática do artigo. Se você só ler uma seção antes de atualizar, leia esta.</p>
+<table>
+<thead>
+<tr>
+<th>Mudança</th>
+<th>Sintoma se você não tratar</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Assinatura de webhook v1 removida</td>
+<td>Emissor recebe 401, inclusive de loopback; nada dispara</td>
+<td>Migrar para <code>X-Webhook-Signature-V2</code> + <code>X-Webhook-Timestamp</code></td>
+</tr>
+<tr>
+<td>Feishu/Lark, Weixin, QQ Bot, DingTalk, WeCom e Yuanbao saíram do núcleo</td>
+<td>Canal não sobe em instalação limpa</td>
+<td><code>hermes plugins install feishu</code> (ou o equivalente); quem já usava é migrado automaticamente</td>
+</tr>
+<tr>
+<td>ByteRover e RetainDB viraram plugins</td>
+<td>Memória externa some da configuração</td>
+<td>Migração automática com aviso único; em instalação nova, <code>hermes plugins install byterover</code></td>
+</tr>
+<tr>
+<td>Comandos consolidados</td>
+<td><code>/reload-mcp</code>, <code>/reload-skills</code>, <code>/heartbeat</code> não funcionam mais</td>
+<td>Usar <code>/reload mcp</code>, <code>/reload skills</code>, <code>/loop</code>; os nomes antigos respondem com a grafia nova</td>
+</tr>
+<tr>
+<td>Subagentes sem teto de passos</td>
+<td>Custo por tarefa pode crescer sem limite</td>
+<td>Definir <code>delegation.max_iterations</code></td>
+</tr>
+<tr>
+<td>Chats do dashboard e do <code>hermes serve</code> rodam no gateway do perfil</td>
+<td>Sessão antiga não aparece onde você espera</td>
+<td><code>dashboard.sessions: legacy</code> restaura o comportamento anterior</td>
+</tr>
+<tr>
+<td>Jobs criados no Desktop/Web entregam na Caixa de Entrada</td>
+<td>Resultado não aparece no chat original</td>
+<td>Esperado; a Inbox é o novo destino</td>
+</tr>
+<tr>
+<td>Autores de plugin: <code>SessionDB</code> e <code>hermes_state</code> removidos</td>
+<td>Plugin importa módulo que não existe</td>
+<td>Migrar para a interface de storage; o substituto temporário será removido na 0.27.0</td>
+</tr>
+</tbody></table>
+<p>Duas notas de migração que não estão na tabela por serem de nicho: Google Meet e o pipeline de reuniões do Teams passaram a ser plugins oficiais opcionais, e o cron ganhou opções novas (<code>cron_fresh_thread_per_run</code>, <code>--no-wrap-response</code>) além de poder postar em um tópico nomeado de DM no Telegram.</p>
+<h2 id="o-que-muda-na-conta" class="scroll-mt-24 group flex items-center justify-between">O que muda na conta <a href="#o-que-muda-na-conta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Custo de agente é sempre faixa, e continua sendo: depende de modelo, volume de ferramentas e tempo de sessão. Ainda assim, o 1.0 mexe em três alavancas concretas.</p>
+<p><strong>Menos tokens por requisição.</strong> Cerca de 2.600 tokens de prompt a menos em toda chamada, por poda de schemas e por carregar TTS e <code>manage_connections</code> sob demanda via Tool Search. Em milhares de chamadas por dia, isso aparece.</p>
+<p><strong>Cache com prazo administrado.</strong> O <code>cache_ttl: auto</code> evita dois desperdícios opostos: pagar reenvio de prompt por cache vencido e pagar keep-alive em conversa que ninguém vai continuar.</p>
+<p><strong>Compactação mais confiável.</strong> Mensagens que você envia sobrevivem à compactação exatamente uma vez, resumos chegam a Claude, Bedrock e Codex e ficam no seu idioma, e raciocínio oculto é contado — ou seja, conversa pesada realmente compacta, em vez de estourar o contexto silenciosamente.</p>
+<p>Lembre sempre da regra de bolso: um agente consome mais token por tarefa do que um chatbot, porque ele lê ferramentas, executa, relê resultado e só então responde. A economia do 1.0 reduz a gordura, não muda a natureza do consumo.</p>
+<h2 id="onde-o-10-nao-ajuda-e-onde-vale-esperar" class="scroll-mt-24 group flex items-center justify-between">Onde o 1.0 não ajuda (e onde vale esperar) <a href="#onde-o-10-nao-ajuda-e-onde-vale-esperar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Honestidade antes do veredito.</p>
+<p><strong>Não resolve qualidade de modelo.</strong> Se a sua automação falha porque o modelo escolhido não segue instrução, nenhuma dessas mudanças conserta isso. Trocar de modelo e enxugar o contexto continua sendo o caminho.</p>
+<p><strong>Não substitui observabilidade.</strong> O 1.0 mostra contagem de cache, status de terminal e lista de branches, mas quem precisa provar resultado para diretoria ainda vai querer trilha de decisão própria — logs, hooks, banco de sessões.</p>
+<p><strong>Não é atualização para fazer às sextas.</strong> Duas quebras (webhook e comandos) derrubam integração de forma silenciosa. Em ambiente com rotina crítica, o caminho é atualizar em uma VPS de homologação, rodar as rotinas por 24 horas, comparar saída e só então subir produção.</p>
+<p><strong>E há um caso legítimo de ficar para trás por algumas semanas:</strong> quem depende de plataformas que saíram do núcleo em versão ainda não publicada como plugin estável, ou quem tem plugin próprio que importa <code>SessionDB</code>. Nesses dois casos, planeje a migração antes de atualizar, não depois.</p>
+<h2 id="perguntas-frequentes" class="scroll-mt-24 group flex items-center justify-between">Perguntas frequentes <a href="#perguntas-frequentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O 1.0 é gratuito?</strong><br>O software é aberto e a atualização não tem custo. O que custa é o modelo por trás: você paga pelo provedor que escolher, e o 1.0 apenas reduz desperdício de token.</p>
+<p><strong>Preciso reinstalar para pegar o Release Olympus?</strong><br>Não. Instalação por código-fonte usa <code>hermes update</code>. Pacotes (MSIX, Store, app macOS, AppImage, Docker, Nix) seguem o método próprio de cada um, listado na tabela de atualização.</p>
+<p><strong>Meu bot do Telegram para de funcionar com a atualização?</strong><br>Não. Telegram, Discord, Slack, WhatsApp e os demais canais centrais continuam no núcleo. Saíram apenas Feishu/Lark, Weixin, QQ Bot, DingTalk, WeCom e Yuanbao.</p>
+<p><strong>O que acontece com meus subagentes em andamento durante o update?</strong><br>Com <code>delegation.auto_resume: true</code>, o gateway retoma o subagente na própria conversa e worktree. Sem essa opção, ele pode ser continuado manualmente com <code>delegate_task(action=&quot;continue&quot;)</code>.</p>
+<p><strong>A Caixa de Entrada substitui o chat para resultados de cron?</strong><br>Apenas para jobs criados a partir de um chat do Desktop ou do Webapp. Rotinas que entregam em Telegram, WhatsApp ou Slack seguem iguais.</p>
+<p><strong>Vale a pena ligar <code>/yolo</code>?</strong><br>Não em produção. O 1.0 explicitamente impede que turnos autônomos publiquem em <code>main</code>; liberar isso devolve ao agente o poder de alterar produção sem ninguém olhando.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Release Olympus não é um pacote de recursos chamativos — é a versão em que o Hermes para de se comportar como aplicativo e passa a se comportar como serviço. Subir no login, aceitar canal sem reinício, esperar o trabalho terminar antes de reiniciar, retomar subagente caído e administrar o cache pelo preço: tudo isso é o que separa &quot;eu testo um agente&quot; de &quot;eu opero um agente&quot;.</p>
+<p>Para quem já roda rotinas em VPS, a recomendação é atualizar — mas em dois tempos. Primeiro homologar, com atenção cirúrgica a webhooks, comandos de barra e às seis plataformas que saíram do núcleo. Depois subir produção, com <code>delegation.max_iterations</code> definido e o teto de custo por tarefa revisado, porque subagente sem limite de passos é autonomia de verdade e conta de verdade.</p>
+<p>Para quem está começando agora, o 1.0 é o melhor momento até hoje: o <code>hermes setup</code> virou uma pergunta só, com modelo gratuito e sem conta, e o padrão já vem na configuração que sobrevive a reboot.</p>
+<p>Se você quer ver esse tipo de decisão sendo tomada na prática — o que atualizar, o que esperar, o que custa — é exatamente o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0">https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.0</a></li>
+<li><a href="https://hermesagent.com/docs/getting-started/updating">https://hermesagent.com/docs/getting-started/updating</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/delegation">https://hermesagent.com/docs/user-guide/features/delegation</a></li>
+<li><a href="https://hermesagent.com/docs/developer-guide/context-compression-and-caching">https://hermesagent.com/docs/developer-guide/context-compression-and-caching</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/cron">https://hermesagent.com/docs/user-guide/features/cron</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/messaging/webhooks">https://hermesagent.com/docs/user-guide/messaging/webhooks</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/mcp">https://hermesagent.com/docs/user-guide/features/mcp</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20Agent%201.0%20%E2%80%94%20O%20Release%20Olympus%3A%20o%20que%20muda%20de%20verdade%20para%20quem%20opera%20agentes%2024%2F7%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-1-0-release-olympus%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-1-0-release-olympus%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20Agent%201.0%20%E2%80%94%20O%20Release%20Olympus%3A%20o%20que%20muda%20de%20verdade%20para%20quem%20opera%20agentes%2024%2F7&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-1-0-release-olympus%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/personalizando-tui-widgets/" data-related-slug="personalizando-tui-widgets" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Agent na Área de Trabalho: Desktop Plugins, Widgets de TUI e a Arte de Customizar a Interface do Seu Agente</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Hermes Agent não se resume ao terminal. Ele aceita plugins de desktop que criam páginas na barra lateral, widgets de TUI que exibem métricas ao lado do chat e pets que reagem ao estado do agente. Este artigo mostra como instalar, configurar e usar essas camadas de personalização na sua VPS ou máquina local, com foco em quem gerencia agentes 24/7 para o negócio.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-agent-1-0-release-olympus","title":"Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7","author":"Jean Pierre Schramm","tags":["Hermes Agent","Release Olympus","Atualização","Agentes de IA","Automação Empresarial","Infraestrutura","MCP"],"date":"2026-12-10","readingTime":"16 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>
