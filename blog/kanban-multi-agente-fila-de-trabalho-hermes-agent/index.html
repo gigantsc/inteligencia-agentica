@@ -1,0 +1,913 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável | Inteligência Agêntica</title>
+  <meta name="description" content="O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/">
+  <meta property="og:title" content="Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável">
+  <meta property="og:description" content="O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/kanban-multi-agente-padrao-20261211.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-11">
+  <meta property="article:modified_time" content="2026-12-11">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Kanban">
+  <meta property="article:tag" content="Multi-Agente">
+  <meta property="article:tag" content="Orquestração">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Automação Empresarial">
+  <meta property="article:tag" content="Operação 24/7">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/">
+  <meta name="twitter:title" content="Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável">
+  <meta name="twitter:description" content="O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/kanban-multi-agente-padrao-20261211.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável","description":"O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.","image":"https://inteligenciaagentica.com.br/static/images/kanban-multi-agente-padrao-20261211.jpg","datePublished":"2026-12-11","dateModified":"2026-12-11","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/"},"keywords":"kanban hermes agent, kanban multi-agente, fila de trabalho agentes ia, orquestração de agentes, hermes kanban cli, dispatcher agentes, tarefas com aprovação humana"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável","item":"https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/kanban/" data-track-tag="true" data-tag-slug="kanban" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Kanban</a><span class="text-white/15 px-1">/</span><a href="/tags/multi-agente/" data-track-tag="true" data-tag-slug="multi-agente" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Multi-Agente</a><span class="text-white/15 px-1">/</span><a href="/tags/orquestracao/" data-track-tag="true" data-tag-slug="orquestracao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Orquestração</a><span class="text-white/15 px-1">/</span><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/automacao-empresarial/" data-track-tag="true" data-tag-slug="automacao-empresarial" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Automação Empresarial</a><span class="text-white/15 px-1">/</span><a href="/tags/operacao-247/" data-track-tag="true" data-tag-slug="operacao-247" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Operação 24/7</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 11/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 16 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/kanban-multi-agente-padrao-20261211.jpg" alt="Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (13)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-trabalho-que-mora-na-cabeca-do-dono-e-desaparece-no-whatsapp" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Trabalho que Mora na Cabeça do Dono e Desaparece no WhatsApp
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-e-o-kanban-nativo-e-o-que-ele-nao-e" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que É o Kanban Nativo (e o Que Ele Não É)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-anatomia-de-um-cartao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Anatomia de um Cartão
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-dispatcher-o-worker-e-a-aprovacao-humana" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Dispatcher, o Worker e a Aprovação Humana
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-handoff-estruturado" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O handoff estruturado
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#aprovacao-sem-baba" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Aprovação sem babá
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#departamentos-clientes-e-idempotencia" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Departamentos, Clientes e Idempotência
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-o-kanban-nao-serve-e-quanto-custa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde o Kanban Não Serve (e Quanto Custa)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#custo-orquestrador-de-fronteira-worker-barato" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Custo: orquestrador de fronteira, worker barato
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#como-comecar-em-uma-tarde" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Como Começar em Uma Tarde
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> O Hermes Agent tem um Kanban nativo — um quadro durável em SQLite (<code>~/.hermes/kanban.db</code>) compartilhado por todos os seus agentes, com um dispatcher que verifica a fila a cada 60 segundos e entrega cada cartão ao agente responsável. Diferente de uma conversa ou de um subagente descartável, a tarefa sobrevive a reinício de VPS, guarda histórico de cada tentativa e aceita interferência humana no meio do caminho. Você cria o cartão com critério de aceite, define dependências e o agente executa, pede revisão ou bloqueia pedindo informação. É a peça que falta entre &quot;meu agente responde mensagens&quot; e &quot;minha operação tem uma fila de trabalho com dono, prazo e prova&quot;.</p>
+</blockquote>
+<hr>
+<h2 id="o-trabalho-que-mora-na-cabeca-do-dono-e-desaparece-no-whatsapp" class="scroll-mt-24 group flex items-center justify-between">O Trabalho que Mora na Cabeça do Dono e Desaparece no WhatsApp <a href="#o-trabalho-que-mora-na-cabeca-do-dono-e-desaparece-no-whatsapp" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Toda empresa pequena tem a mesma cena: o pedido chega por WhatsApp, é anotado num caderno ou numa planilha, alguém promete resolver, e três dias depois ninguém sabe se foi feito. O problema nunca foi falta de ferramenta de gestão — é que organizar a fila dá trabalho e não gera receita. Então a fila fica na cabeça de uma pessoa.</p>
+<p>Agentes de IA mudam a equação porque executam trabalho de verdade, mas trazem um problema novo: onde essa execução mora? Numa conversa, você tem um assistente; num cron job, uma rotina. Em nenhum dos dois casos você tem uma <strong>fila de trabalho</strong>: algo que qualquer pessoa consulta, qualquer agente pega, e que sobrevive a uma queda de servidor sem perder o que estava no meio.</p>
+<p>O Kanban do Hermes Agent é exatamente isso: um banco de dados com tabela de tarefas, um loop de despacho e agentes rodando como processos do sistema operacional.</p>
+<hr>
+<h2 id="o-que-e-o-kanban-nativo-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o Kanban Nativo (e o Que Ele Não É) <a href="#o-que-e-o-kanban-nativo-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A definição curta: <strong>um quadro de tarefas durável, compartilhado por todos os seus agentes, onde cada handoff é uma linha que qualquer agente ou pessoa pode ler e escrever</strong>.</p>
+<p>Três consequências práticas dessa arquitetura:</p>
+<p><strong>Cada tarefa é uma linha, não uma mensagem.</strong> Título, corpo, responsável, status e registro de todas as tentativas — inclusive qual modelo rodou e qual foi o resumo de entrega, persistidos em <code>~/.hermes/kanban.db</code> depois que o processo morre.</p>
+<p><strong>Cada worker é um processo completo, com identidade própria.</strong> O dispatcher executa <code>hermes -p &lt;nome-do-agente&gt;</code>: sobe o perfil daquele agente com a memória, as skills e o modelo configurado para ele.</p>
+<p><strong>Cada transição é um evento auditável.</strong> <code>promoted</code>, <code>claimed</code>, <code>heartbeat</code>, <code>completed</code>, <code>blocked</code>, <code>review_requested</code>, <code>changes_requested</code>, <code>gave_up</code>, <code>crashed</code>, <code>reclaimed</code>. Você responde &quot;por que esse cartão está parado há dois dias&quot; olhando o histórico, não perguntando para alguém.</p>
+<p>Até agora, a automação séria no Hermes se dividia entre <strong>cron</strong> (faz tal coisa no horário X) e <strong>delegate_task</strong> (delega esta subtarefa e espera o resumo). O Kanban é a terceira primitiva: uma fila onde o trabalho espera por quem estiver livre. As diferenças técnicas entre as quatro abordagens mudam a decisão:</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Kanban nativo</th>
+<th><code>delegate_task</code></th>
+<th>Cron job</th>
+<th><code>KANBAN.md</code> (Orca)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>O que é</strong></td>
+<td>Fila durável + máquina de estados</td>
+<td>Chamada de ferramenta que roda subagentes dentro da sessão</td>
+<td>Disparo por horário ou intervalo</td>
+<td>Arquivo de texto com colunas, lido pelo agente de código</td>
+</tr>
+<tr>
+<td><strong>Sobrevive a reinício?</strong></td>
+<td>Sim — linha em SQLite</td>
+<td>Não — morre com o processo</td>
+<td>Sim, o agendamento; a execução não</td>
+<td>Sim, o arquivo; o estado é implícito</td>
+</tr>
+<tr>
+<td><strong>Identidade do executor</strong></td>
+<td>Agente nomeado, com memória própria</td>
+<td>Subagente anônimo</td>
+<td>O perfil que disparou o job</td>
+<td>O agente que está lendo o arquivo</td>
+</tr>
+<tr>
+<td><strong>Intervenção humana no meio</strong></td>
+<td>Comentar, desbloquear, aprovar revisão</td>
+<td>Só steer/stop enquanto roda</td>
+<td>Não há meio</td>
+<td>Editando o arquivo à mão</td>
+</tr>
+<tr>
+<td><strong>Auditoria</strong></td>
+<td>Runs, eventos, logs por cartão</td>
+<td>Transcrição da sessão do filho</td>
+<td>Log do job</td>
+<td>Histórico do Git, se versionado</td>
+</tr>
+<tr>
+<td><strong>Quando usar</strong></td>
+<td>Trabalho que cruza agentes, precisa de aprovação ou de rastro</td>
+<td>Resultado pertence à conversa atual</td>
+<td>Rotina periódica sem fila</td>
+<td>Organização do trabalho de desenvolvimento</td>
+</tr>
+</tbody></table>
+<p>A diferença que mais importa na prática é a linha &quot;intervenção humana&quot;. Em um <code>delegate_task</code>, o subagente não consegue perguntar nada — e é por isso que ele falha silenciosamente em tarefas ambíguas. No Kanban, o worker tem um verbo explícito para dizer &quot;não sei continuar&quot;: <code>kanban_block</code>.</p>
+<hr>
+<h2 id="a-anatomia-de-um-cartao" class="scroll-mt-24 group flex items-center justify-between">A Anatomia de um Cartão <a href="#a-anatomia-de-um-cartao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Uma tarefa no board tem oito estados possíveis. Entender a máquina de estados é o que evita a confusão entre &quot;aguardando&quot; e &quot;travado&quot;.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+<th>Quem move</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>triage</code></td>
+<td>Ideia crua; o decompositor pode quebrar em subtarefas</td>
+<td>Você, o dashboard ou o decompositor</td>
+</tr>
+<tr>
+<td><code>todo</code></td>
+<td>Criada, mas esperando dependência ou responsável</td>
+<td>Sistema (promoção de dependência)</td>
+</tr>
+<tr>
+<td><code>ready</code></td>
+<td>Atribuída e aguardando o dispatcher</td>
+<td>Dispatcher</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Um worker está executando agora</td>
+<td>Dispatcher (claim atômico)</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td>Worker parou e pediu ajuda</td>
+<td>Worker ou circuit breaker</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>Implementação pronta, aguardando aprovação</td>
+<td>Worker (<code>kanban_request_review</code>)</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Concluída, com resumo e metadados de entrega</td>
+<td>Worker ou revisor</td>
+</tr>
+<tr>
+<td><code>archived</code></td>
+<td>Fora do quadro ativo, mantida para histórico</td>
+<td>Você ou <code>hermes kanban gc</code></td>
+</tr>
+</tbody></table>
+<p>Além do status, o cartão carrega três coisas que fazem a diferença:</p>
+<p><strong>Dependências.</strong> Uma linha em <code>task_links</code> registra &quot;esta tarefa só começa quando aquela terminar&quot;. O dispatcher promove <code>todo → ready</code> automaticamente quando todos os pais estão <code>done</code>. Isso resolve o clássico &quot;conferir o contrato&quot; que precisa vir depois de &quot;baixar o contrato&quot; — sem você montar encadeamento manual de cron.</p>
+<p><strong>Comentários.</strong> São o protocolo de comunicação entre agentes e humanos. Quando um worker é respawnado, ele lê a thread inteira como contexto. É assim que a segunda tentativa sabe o que a primeira errou.</p>
+<p><strong>Anexos.</strong> PDFs, planilhas e imagens de até 25 MB por cartão, com o caminho absoluto entregue ao worker.</p>
+<p><strong>Workspace.</strong> <code>scratch</code> é temporário e apagado no fim da tarefa (bom para rascunho); <code>dir:&lt;caminho absoluto&gt;</code> preserva uma pasta compartilhada (vault, notas fiscais, diretório por cliente); <code>worktree</code> cria checkout Git isolado (bom para código). Escolher <code>scratch</code> para tarefa que precisa deixar arquivo é erro que só aparece quando o diretório já foi apagado.</p>
+<hr>
+<h2 id="o-dispatcher-o-worker-e-a-aprovacao-humana" class="scroll-mt-24 group flex items-center justify-between">O Dispatcher, o Worker e a Aprovação Humana <a href="#o-dispatcher-o-worker-e-a-aprovacao-humana" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O dispatcher é o gerente que não dorme. Ele roda <strong>dentro do gateway</strong>, a cada 60 segundos por padrão (<code>kanban.dispatch_interval_seconds</code>), e faz sempre a mesma sequência: recupera claims vencidos, recupera workers mortos, promove tarefas prontas, faz o claim atômico de uma tarefa e sobe o agente responsável como processo.</p>
+<p>O detalhe que separa isso de um script caseiro é o tratamento de falha:</p>
+<ul>
+<li><strong>Claim morto</strong> — worker que pegou a tarefa e sumiu é reclamado; se o processo ainda está vivo (um modelo lento pensando por 20 minutos), o claim é estendido em vez de morto.</li>
+<li><strong>Worker travado</strong> — <code>task.max_runtime_seconds</code> impõe um teto de tempo de parede por execução, mesmo com processo vivo.</li>
+<li><strong>Falha repetida</strong> — após <code>kanban.failure_limit</code> tentativas seguidas (padrão 2), o cartão é bloqueado com o último erro escrito nele, em vez de respawnar em loop. Um 401/403 do provedor, por sua vez, bloqueia na primeira ocorrência: não adianta reenviar contra credencial inválida.</li>
+<li><strong>Cartão órfão</strong> — tarefa <code>ready</code> cujo responsável nunca aparece entra em <code>hermes kanban diagnostics</code> como <code>stranded_in_ready</code>, o que pega de uma vez nome digitado errado, agente apagado e worker externo fora do ar.</li>
+</ul>
+<p>Do lado do worker, o ciclo é sempre o mesmo, e ele é injetado no prompt automaticamente — não há nada para instalar:</p>
+<ol>
+<li><code>kanban_show()</code> lê título, corpo, handoffs dos pais, tentativas anteriores e todos os comentários.</li>
+<li>Executa o trabalho no workspace da tarefa, com as ferramentas normais.</li>
+<li><code>kanban_heartbeat(note=&quot;...&quot;)</code> sinaliza vida em operações longas (obrigatório pelo menos uma vez por hora se passar de uma hora).</li>
+<li>Termina com <strong>exatamente uma</strong> chamada de encerramento: <code>kanban_complete</code> (feito), <code>kanban_request_review</code> (pronto para revisão) ou <code>kanban_block</code> (travado).</li>
+</ol>
+<p>Se o processo morre sem chamar nenhuma das três, o kernel registra violação de protocolo e aplica retry limitado. Worker que apenas &quot;para de responder&quot; não passa por concluído — e essa é a diferença entre um agente que finge trabalhar e um que entrega.</p>
+<h3 id="o-handoff-estruturado" class="scroll-mt-24 group flex items-center justify-between">O handoff estruturado <a href="#o-handoff-estruturado" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p><code>kanban_complete(summary=..., metadata={...})</code> separa duas coisas: o resumo legível por humano e o pacote legível por máquina. O <code>metadata</code> é o que o próximo agente lê para não refazer trabalho — arquivos alterados, verificações executadas, dependências, o que ficou em aberto.</p>
+<p>Na prática, isso é o que permite a um cartão filho começar já sabendo as decisões do pai, sem você colar contexto à mão. E é o que torna o quadro auditável: cada run guarda o próprio <code>log_path</code>, o código de saída e o resumo.</p>
+<h3 id="aprovacao-sem-baba" class="scroll-mt-24 group flex items-center justify-between">Aprovação sem babá <a href="#aprovacao-sem-baba" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Aqui está o ponto que faz o Kanban servir para operação de empresa e não só para fábrica de software: <strong>o agente tem como pedir ajuda em vez de inventar</strong>.</p>
+<p><code>kanban_request_review</code> manda o cartão para <code>review</code> sem bloquear. Um revisor — agente ou humano — aprova com <code>kanban_complete</code>, devolve com <code>kanban_request_changes</code> (com motivo específico) ou escala com <code>kanban_block</code>. Quando <code>kanban.review_dispatch: false</code>, a revisão é 100% humana: o cartão fica em <code>review</code> até alguém aprovar no dashboard. É o &quot;quatro olhos&quot; obrigatório para aquelas tarefas que não podem sair sem assinatura.</p>
+<p><code>kanban_block</code> exige um motivo tipado, e o tipo muda o destino do cartão:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de bloqueio</th>
+<th>Quando usar</th>
+<th>O que acontece</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dependency</code></td>
+<td>Falta o resultado de outra tarefa</td>
+<td>Espera em <code>todo</code> e volta sozinho quando o pai termina</td>
+</tr>
+<tr>
+<td><code>needs_input</code></td>
+<td>Falta uma informação que só humano tem</td>
+<td>Aparece para você resolver</td>
+</tr>
+<tr>
+<td><code>capability</code></td>
+<td>Falta ferramenta, acesso ou credencial</td>
+<td>Aparece para você resolver</td>
+</tr>
+<tr>
+<td><code>transient</code></td>
+<td>Falha passageira de infraestrutura</td>
+<td>Aparece para você resolver</td>
+</tr>
+</tbody></table>
+<p>Bloqueios repetidos do mesmo tipo escalam automaticamente para <code>triage</code> — o sistema assume que a tarefa está mal formulada, não que o agente é incompetente. É uma decisão de design inteligente: em vez de insistir, o cartão volta para a mesa de quem o escreveu.</p>
+<p>Para tarefas abertas, existe o modo <code>--goal</code>: em vez de uma tentativa única, o worker roda em loop com um juiz auxiliar avaliando, a cada turno, se o resultado já atende o critério de aceite escrito no corpo do cartão. Se o juiz concluir que a meta é impossível como está escrita, o cartão é bloqueado na hora — nunca marcado como concluído. O padrão é 20 turnos, ajustável com <code>--goal-max-turns</code>.</p>
+<hr>
+<h2 id="departamentos-clientes-e-idempotencia" class="scroll-mt-24 group flex items-center justify-between">Departamentos, Clientes e Idempotência <a href="#departamentos-clientes-e-idempotencia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Boards.</strong> Cada board tem banco SQLite, diretório de workspaces e logs próprios, em <code>~/.hermes/kanban/boards/&lt;slug&gt;/</code>. Um por departamento, por projeto ou por cliente. O isolamento é físico: o worker de um board não enxerga tarefas de outro, porque o dispatcher fixa <code>HERMES_KANBAN_BOARD</code> no ambiente do processo.</p>
+<p><strong>Tenants.</strong> Um namespace mais leve dentro do mesmo board, útil quando uma mesma equipe de especialistas atende vários clientes. O isolamento aqui é por caminho de workspace e prefixo de memória — é filtro, não cerca. Boards são a fronteira dura; tenants são a organização.</p>
+<p><strong>Chave de idempotência.</strong> <code>--idempotency-key &quot;fechamento-$(date -u +%Y-%m-%d)&quot;</code> garante que chamadas repetidas da mesma automação devolvam o mesmo cartão em vez de criar duplicatas. Isso é o que permite ligar um webhook de formulário, de Stripe ou de sistema interno ao quadro sem acordar com 14 cópias da mesma tarefa.</p>
+<p>E há a cola com o resto do Hermes: hooks de plugin disparam em <code>kanban_task_claimed</code>, <code>kanban_task_completed</code> e <code>kanban_task_blocked</code>, sempre depois do commit no banco. Na prática, você conecta o quadro ao Telegram: <code>hermes kanban notify-subscribe --platform telegram</code> avisa quando um cartão específico termina ou trava. É a diferença entre &quot;vou olhar o painel&quot; e &quot;o painel me avisa&quot;.</p>
+<hr>
+<h2 id="onde-o-kanban-nao-serve-e-quanto-custa" class="scroll-mt-24 group flex items-center justify-between">Onde o Kanban Não Serve (e Quanto Custa) <a href="#onde-o-kanban-nao-serve-e-quanto-custa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Uma seção de honestidade, porque comparativo sem ela é propaganda.</p>
+<p><strong>Volume baixo não paga o pedágio.</strong> Se você tem três tarefas por semana, um cron job e um chat resolvem. O Kanban acrescenta estados, eventos e um dispatcher — custo de complexidade que só se paga quando a fila é real.</p>
+<p><strong>É single-host por design.</strong> O banco é SQLite local. Rodar o mesmo <code>kanban.db</code> em várias máquinas é possível, mas nomes de agente são locais e todo home tem um agente <code>default</code>, o que gera colisão de claim sem <code>kanban.dispatch_profiles</code> por máquina. Para frota distribuída, a documentação aponta para multi-gateway com dispatcher único. E, como o dispatcher vive dentro do gateway, gateway parado significa cartões em <code>ready</code> parados: o quadro precisa de processo supervisionado, como qualquer serviço de produção.</p>
+<p><strong>A qualidade do resultado é a qualidade do cartão.</strong> Um cartão com corpo vago produz entrega vaga com resumo confiante — e o pior tipo de falha é a que passa por <code>done</code>. Critério de aceite explícito no corpo não é formalidade: é o contrato que o worker e o juiz do modo <code>--goal</code> vão usar para decidir se terminaram.</p>
+<p><strong>Trabalho que pertence à conversa atual não deveria virar cartão.</strong> Se a resposta precisa aparecer no chat que a pediu, <code>delegate_task</code> é mais direto e mais barato. O Kanban brilha quando o trabalho atravessa fronteiras — entre agentes, entre turnos, entre pessoas.</p>
+<h3 id="custo-orquestrador-de-fronteira-worker-barato" class="scroll-mt-24 group flex items-center justify-between">Custo: orquestrador de fronteira, worker barato <a href="#custo-orquestrador-de-fronteira-worker-barato" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Cada cartão é uma sessão completa de agente: system prompt, skills, ferramentas, várias chamadas de LLM. Ou seja, <strong>consome muito mais token por tarefa do que uma mensagem de chatbot</strong> — e a conta cresce com o número de cartões, não com o número de conversas.</p>
+<p>A arquitetura recomendada é econômica de propósito: quem <strong>decompõe</strong> o trabalho roda em modelo de fronteira, porque escopar cartões exige julgamento; quem <strong>executa</strong> roda em modelo barato, porque o cartão já carrega meta, contexto e evidência. Onde a qualidade pesa, fixe o modelo só naquele cartão:</p>
+<pre><code class="language-bash">hermes kanban create <span class="token string">"Revisar cláusula de rescisão"</span> <span class="token parameter variable">--assignee</span> juridico <span class="token punctuation">\</span>
+    <span class="token parameter variable">--model</span> <span class="token operator">&lt;</span>modelo-forte<span class="token operator">></span> <span class="token parameter variable">--provider</span> <span class="token operator">&lt;</span>provedor<span class="token operator">></span>
+</code></pre><p>O <code>--goal</code> também tem custo: um juiz auxiliar avalia a cada turno. Para tarefa barata e de uma tacada, ele não compensa — o retry do dispatcher já cobre falha transitória.</p>
+<p>Em faixa: um cartão simples fica na casa de centavos; um cartão com 15 turnos de ferramentas pode ir de dezenas de centavos a alguns reais, conforme o modelo. Os valores mudam com provedor, câmbio e contexto — por isso a referência é faixa, nunca preço fechado. A conta que importa é a comparação com a hora de trabalho humano que a fila substitui.</p>
+<hr>
+<h2 id="como-comecar-em-uma-tarde" class="scroll-mt-24 group flex items-center justify-between">Como Começar em Uma Tarde <a href="#como-comecar-em-uma-tarde" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho mínimo, na ordem em que funciona:</p>
+<pre><code class="language-bash"><span class="token comment"># 1. Inicializar o quadro (o primeiro comando já auto-inicializa)</span>
+hermes kanban init
+
+<span class="token comment"># 2. Garantir que o gateway está de pé — é ele que hospeda o dispatcher</span>
+hermes gateway start
+
+<span class="token comment"># 3. Criar o primeiro cartão, com critério de aceite no corpo</span>
+hermes kanban create <span class="token string">"Conferir notas fiscais pendentes de novembro"</span> <span class="token punctuation">\</span>
+    <span class="token parameter variable">--assignee</span> financeiro <span class="token punctuation">\</span>
+    <span class="token parameter variable">--body</span> <span class="token string">"Aceite: cada nota conferida contra o XML, divergências listadas em planilha, nenhuma nota sem status."</span> <span class="token punctuation">\</span>
+    <span class="token parameter variable">--priority</span> <span class="token number">2</span>
+
+<span class="token comment"># 4. Acompanhar</span>
+hermes kanban list
+hermes kanban <span class="token function">watch</span>
+hermes kanban stats
+</code></pre><p>Três ajustes de configuração que valem a primeira hora:</p>
+<pre><code class="language-yaml"><span class="token key atrule">kanban</span><span class="token punctuation">:</span>
+  <span class="token key atrule">dispatch_in_gateway</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>      <span class="token comment"># padrão: o dispatcher vive no gateway</span>
+  <span class="token key atrule">dispatch_interval_seconds</span><span class="token punctuation">:</span> <span class="token number">60</span>  <span class="token comment"># cadência de verificação da fila</span>
+  <span class="token key atrule">review_dispatch</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>         <span class="token comment"># true = revisor agente; false = revisão humana</span>
+</code></pre><p>E uma escolha de desenho que muda tudo: <strong>comece com um board e três agentes</strong>. Um orquestrador que só decompõe, um executor e um revisor. Volume e especialização vêm depois — quadro com 12 agentes no primeiro dia é o jeito mais rápido de descobrir que metade dos nomes estava errada e as tarefas estão órfãs.</p>
+<p>Se a operação precisa de aprovação humana, derive o quadro de um canal: o agente com o toolset <code>kanban</code> habilitado cria o cartão do Telegram, é inscrito na conclusão e devolve o resultado na mesma thread (<code>hermes -p &lt;perfil&gt; tools enable kanban --platform telegram</code>). O chat vira interface; o banco continua sendo a verdade.</p>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Kanban substitui o cron job?</strong><br>Não. São camadas diferentes: o cron dispara no horário e não tem fila; o Kanban tem fila e não tem horário. O padrão maduro é usar os dois — o cron cria o cartão, o Kanban garante que ele seja executado por alguém e com rastro.</p>
+<p><strong>Preciso de vários perfis de agente para usar?</strong><br>Precisa de pelo menos um agente nomeado que exista de fato. Nome de responsável que não corresponde a um perfil instalado deixa o cartão órfão em <code>ready</code> — e o <code>hermes kanban diagnostics</code> mostra isso como <code>stranded_in_ready</code>.</p>
+<p><strong>O agente pode concluir uma tarefa sem fazer nada?</strong><br>Pode tentar, e é por isso que o corpo do cartão importa. O handoff exige <code>summary</code>, o histórico guarda o log, e o modo <code>--goal</code> coloca um juiz avaliando cada turno contra o critério de aceite. Ainda assim, revisão humana em tarefas sensíveis não é opcional.</p>
+<p><strong>Dá para rodar o mesmo quadro em duas VPS?</strong><br>É possível, com ressalvas: nomes de agente são locais e <code>default</code> colide por construção. A documentação recomenda <code>kanban.dispatch_profiles</code> por home ou multi-gateway com dispatcher único; para a maioria das empresas, um board por máquina é mais simples.</p>
+<p><strong>O que acontece se a VPS reiniciar no meio de um cartão?</strong><br>O cartão fica em <code>running</code> com o claim vencendo. O dispatcher reclama o claim morto, o cartão volta para <code>ready</code> e uma nova tentativa começa. O progresso da execução anterior se perde; a tarefa e o histórico, não.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Kanban nativo resolve um problema que nenhuma das outras primitivas do Hermes resolvia: <strong>onde o trabalho espera</strong>. Cron resolve o &quot;quando&quot;; <code>delegate_task</code> resolve o &quot;quem faz agora&quot;; o Kanban resolve o &quot;quem faz quando puder, com prova de que fez&quot;.</p>
+<p>Para uma operação pequena, o ganho imediato é parar de perder pedido. Para uma operação que já tem agentes rodando, o ganho maior é outro: transformar automação frágil — aquela que falha em silêncio e ninguém percebe — em fila com estado visível, bloqueio explícito e histórico consultável. Um agente que diz &quot;não sei continuar&quot; vale mais do que dez que respondem &quot;concluído&quot; sem ter feito nada.</p>
+<p>A recomendação honesta é começar pequeno, com critério de aceite escrito: um board, três agentes, uma fila que doía de verdade. Se em duas semanas a fila estiver vazia no fim do dia, aí sim vale abrir boards por departamento e ligar revisão humana nas tarefas que mexem com dinheiro ou contrato.</p>
+<p>Se você quer ver esse tipo de arquitetura sendo montada na prática — o que delegar, o que revisar, o que custa — é exatamente o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban">https://hermesagent.com/docs/user-guide/features/kanban</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban-tutorial">https://hermesagent.com/docs/user-guide/features/kanban-tutorial</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes">https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway">https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/goals">https://hermesagent.com/docs/user-guide/features/goals</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/hooks">https://hermesagent.com/docs/user-guide/features/hooks</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/cron">https://hermesagent.com/docs/user-guide/features/cron</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/delegation">https://hermesagent.com/docs/user-guide/features/delegation</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Kanban%20Multi-Agente%20no%20Hermes%20Agent%3A%20Como%20Transformar%20Pedidos%20Soltos%20em%20uma%20Fila%20de%20Trabalho%20com%20Aprova%C3%A7%C3%A3o%20Humana%20e%20Hist%C3%B3rico%20Audit%C3%A1vel%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fkanban-multi-agente-fila-de-trabalho-hermes-agent%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fkanban-multi-agente-fila-de-trabalho-hermes-agent%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Kanban%20Multi-Agente%20no%20Hermes%20Agent%3A%20Como%20Transformar%20Pedidos%20Soltos%20em%20uma%20Fila%20de%20Trabalho%20com%20Aprova%C3%A7%C3%A3o%20Humana%20e%20Hist%C3%B3rico%20Audit%C3%A1vel&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fkanban-multi-agente-fila-de-trabalho-hermes-agent%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-agent-1-0-release-olympus/" data-related-slug="hermes-agent-1-0-release-olympus" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Hermes Agent chegou à versão 1.0 em 8 de dezembro de 2026 com o Release Olympus: Desktop e Webapp redesenhados, agente que sobe no login, canais que entram sem reinício, subagentes que sobrevivem a queda, cache de prompt que se administra sozinho e MCP em uma tela. Este artigo separa o que muda na operação real do que é apenas número de changelog — incluindo as quebras de compatibilidade que podem derrubar sua automação.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"kanban-multi-agente-fila-de-trabalho-hermes-agent","title":"Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável","author":"Jean Pierre Schramm","tags":["Kanban","Multi-Agente","Orquestração","Hermes Agent","Automação Empresarial","Operação 24/7"],"date":"2026-12-11","readingTime":"16 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>
