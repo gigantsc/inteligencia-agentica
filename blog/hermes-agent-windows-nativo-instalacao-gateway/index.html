@@ -1,0 +1,936 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta | Inteligência Agêntica</title>
+  <meta name="description" content="O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/">
+  <meta property="og:title" content="Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta">
+  <meta property="og:description" content="O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-windows-native-padrao-20261212.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-12">
+  <meta property="article:modified_time" content="2026-12-12">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Windows">
+  <meta property="article:tag" content="Instalação">
+  <meta property="article:tag" content="Gateway">
+  <meta property="article:tag" content="Infraestrutura">
+  <meta property="article:tag" content="Agentes 24/7">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/">
+  <meta name="twitter:title" content="Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta">
+  <meta name="twitter:description" content="O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-windows-native-padrao-20261212.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta","description":"O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.","image":"https://inteligenciaagentica.com.br/static/images/hermes-windows-native-padrao-20261212.jpg","datePublished":"2026-12-12","dateModified":"2026-12-12","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/"},"keywords":"hermes agent windows, hermes windows nativo, instalar hermes windows, hermes gateway task scheduler, hermes agent sem wsl, hermes git bash windows, hermes agent windows 11"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta","item":"https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/windows/" data-track-tag="true" data-tag-slug="windows" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Windows</a><span class="text-white/15 px-1">/</span><a href="/tags/instalacao/" data-track-tag="true" data-tag-slug="instalacao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Instalação</a><span class="text-white/15 px-1">/</span><a href="/tags/gateway/" data-track-tag="true" data-tag-slug="gateway" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Gateway</a><span class="text-white/15 px-1">/</span><a href="/tags/infraestrutura/" data-track-tag="true" data-tag-slug="infraestrutura" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Infraestrutura</a><span class="text-white/15 px-1">/</span><a href="/tags/agentes-247/" data-track-tag="true" data-tag-slug="agentes-247" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Agentes 24/7</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 12/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 16 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-windows-native-padrao-20261212.jpg" alt="Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (14)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-primeira-decisao-windows-nativo-wsl2-ou-vps" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Primeira Decisão: Windows Nativo, WSL2 ou VPS?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-instalador-realmente-faz" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que o Instalador Realmente Faz
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#pacote-msix-e-microsoft-store-requisito-diferente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Pacote MSIX e Microsoft Store: requisito diferente
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#matriz-de-recursos-o-que-roda-nativo-e-o-que-nao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Matriz de Recursos: o Que Roda Nativo e o Que Não
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#git-bash-o-jeito-que-o-hermes-executa-comandos-no-windows" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Git Bash: o Jeito que o Hermes Executa Comandos no Windows
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#utf-8-editor-e-ctrlenter-o-conforto-que-evita-bug-fantasma" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> UTF-8, Editor e Ctrl+Enter: o Conforto que Evita Bug Fantasma
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#gateway-no-login-task-scheduler-nao-servico-do-windows" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Gateway no Login: Task Scheduler, Não Serviço do Windows
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#por-que-nao-um-servico-do-windows" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Por que não um Serviço do Windows?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-ficam-os-seus-dados" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde Ficam os Seus Dados
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#as-armadilhas-reais-com-sintoma-e-correcao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> As Armadilhas Reais, com Sintoma e Correção
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-o-windows-nativo-perde-e-isso-importa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde o Windows Nativo Perde (e Isso Importa)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> O Hermes Agent roda direto no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker. O instalador oficial (<code>install.ps1</code>) não pede privilégio de administrador, instala em <code>%LOCALAPPDATA%\hermes</code> e coloca o comando <code>hermes</code> no PATH do usuário. CLI, TUI, gateway de mensageria, cron, ferramenta de navegador, MCP e dashboard rodam nativos; ficam de fora apenas alguns SDKs opcionais e o painel de terminal embutido do dashboard, que depende de PTY POSIX. Este guia cobre o que o instalador faz por baixo, como o gateway sobe no login usando o Task Scheduler, e as armadilhas concretas — console UTF-8, Git Bash, BOM no PowerShell e o <code>os.kill(pid, 0)</code> que no Windows não checa processo: mata.</p>
+</blockquote>
+<hr>
+<h2 id="a-primeira-decisao-windows-nativo-wsl2-ou-vps" class="scroll-mt-24 group flex items-center justify-between">A Primeira Decisão: Windows Nativo, WSL2 ou VPS? <a href="#a-primeira-decisao-windows-nativo-wsl2-ou-vps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem já automatiza sabe que a pergunta &quot;onde isso vai rodar?&quot; custa mais caro que a instalação em si. No caso do Hermes, há três respostas legítimas, e elas não competem entre si — resolvem problemas diferentes.</p>
+<p><strong>Windows nativo</strong> é o caminho quando o agente precisa das coisas que só existem no seu computador: o Chrome com o seu perfil logado, o ERP desktop, a pasta de rede da empresa, o arquivo que o contador mandou no WhatsApp Web. É o ambiente onde o trabalho de escritório de fato acontece.</p>
+<p><strong>WSL2</strong> é o caminho quando você quer semântica POSIX de verdade — <code>fork</code>, sockets UNIX, sinal, PTY real, <code>rg</code> e <code>ffmpeg</code> se comportando como no Linux. Custa um segundo sistema operacional para administrar: os dados nativos moram em <code>%LOCALAPPDATA%\hermes</code>, os do WSL em <code>~/.hermes</code>, e toda conversa entre os dois atravessa uma fronteira.</p>
+<p><strong>VPS</strong> é o caminho quando o agente tem que estar de pé às 3 da manhã de domingo sem ninguém logado na máquina. É a escolha para operação 24/7 de verdade, como já vimos no guia de instalação em Ubuntu e Docker.</p>
+<p>O detalhe que muda a decisão: os dois ambientes do Windows coexistem limpos. Você pode ter o Hermes nativo para o trabalho de mesa e um WSL2 ou uma VPS para as rotinas que não podem parar.</p>
+<hr>
+<h2 id="o-que-o-instalador-realmente-faz" class="scroll-mt-24 group flex items-center justify-between">O Que o Instalador Realmente Faz <a href="#o-que-o-instalador-realmente-faz" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comando é uma linha no PowerShell (ou no Windows Terminal):</p>
+<pre><code>iex <span class="token punctuation">(</span>irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1<span class="token punctuation">)</span>
+</code></pre><p>A forma <code>irm | iex</code> importa: ela descarta o BOM do arquivo automaticamente. A variante com <code>[scriptblock]::Create((irm ...))</code> não descarta, e é uma das causas mais comuns do erro <code>The assignment expression is not valid</code> na primeira instalação.</p>
+<p>Sem privilégio de administrador, o instalador executa oito etapas: localiza o Git (ou instala o pin verificado do Git for Windows quando não há nenhum), clona o branch selecionado e aplica um commit opcional, sobe o <code>uv</code>, cria o ambiente Python inicial, chama o gerenciador de pacotes para provisionar Python 3.14, os tools exigidos e o extra <code>all</code> do Python, gera os lançadores de CLI na pasta <code>bin</code> do diretório de dados e a adiciona ao PATH do usuário, prepara a configuração e entra no setup interativo, e — só se você pedir — compila o app desktop com atalhos no Menu Iniciar.</p>
+<p>Depois disso, abra uma <strong>janela nova</strong> de PowerShell. Terminais já abertos não releem o PATH; é por isso que o erro <code>hermes: command not found</code> aparece logo após uma instalação que deu certo. Confirme com:</p>
+<pre><code>Get-Command hermes
+hermes <span class="token parameter variable">--version</span>
+</code></pre><p>O caminho esperado é <code>C:\Users\&lt;você&gt;\AppData\Local\hermes\bin\hermes.exe</code>.</p>
+<h3 id="pacote-msix-e-microsoft-store-requisito-diferente" class="scroll-mt-24 group flex items-center justify-between">Pacote MSIX e Microsoft Store: requisito diferente <a href="#pacote-msix-e-microsoft-store-requisito-diferente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Existe um segundo caminho, o app desktop empacotado — Microsoft Store ou o <code>.appinstaller</code> (MSIX assinado, x64 e ARM64). Ele tem um requisito mais duro: <strong>Windows 11 22H2 ou superior</strong> (<code>10.0.22621.0</code>). Em Windows 10, ou Windows 11 anterior ao 22H2, o pacote não instala; use o <code>install.ps1</code> ou o WSL2. O pacote MSIX não clona repositório nem compila runtime na primeira execução, porque já traz Python, Node, dependências e interfaces pré-compiladas.</p>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Caminho indicado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 11 22H2+ e você quer o app com ícone e atalhos</td>
+<td>Microsoft Store ou <code>.appinstaller</code> (MSIX)</td>
+</tr>
+<tr>
+<td>Windows 10 ou Windows 11 &lt; 22H2</td>
+<td><code>install.ps1</code> (fonte)</td>
+</tr>
+<tr>
+<td>Precisa de POSIX real, <code>fork</code>, PTY de terminal</td>
+<td>WSL2</td>
+</tr>
+<tr>
+<td>Agente tem que rodar sem ninguém logado</td>
+<td>VPS Linux</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="matriz-de-recursos-o-que-roda-nativo-e-o-que-nao" class="scroll-mt-24 group flex items-center justify-between">Matriz de Recursos: o Que Roda Nativo e o Que Não <a href="#matriz-de-recursos-o-que-roda-nativo-e-o-que-nao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação oficial é explícita: o suporte a Windows é por recurso e por arquitetura. As interfaces base rodam nativas; alguns SDKs opcionais ficam de fora de alvos específicos.</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Windows nativo</th>
+<th>WSL2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CLI (<code>hermes chat</code>, <code>hermes setup</code>, <code>hermes gateway</code>)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>TUI interativa (<code>hermes --tui</code>)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Gateway de mensageria (Telegram, Discord, Slack, WhatsApp, 15+ plataformas)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Agendador de cron</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Ferramenta de navegador (Chromium via Node)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Servidores MCP (stdio e HTTP)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Ollama / LM Studio / llama-server local</td>
+<td>✓</td>
+<td>✓ (via rede do WSL)</td>
+</tr>
+<tr>
+<td>Dashboard web (sessões, jobs, métricas, config)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Painel de terminal embutido do dashboard (<code>/chat</code>)</td>
+<td>ConPTY via <code>pywinpty</code></td>
+<td>PTY POSIX</td>
+</tr>
+<tr>
+<td>Início automático no login</td>
+<td>✓ (<code>schtasks</code>)</td>
+<td>✓ (<code>systemd</code>)</td>
+</tr>
+</tbody></table>
+<p>As limitações que importam na prática:</p>
+<ul>
+<li>O adaptador nativo criptografado do Matrix é Linux-only; no Windows, use uma rota por proxy suportada ou um backend Linux.</li>
+<li>No Windows ARM64 nativo ficam de fora o extra do SDK <code>google-chat</code> e o motor de wake word openWakeWord — nesse alvo, o Sherpa é o padrão automático de wake word.</li>
+<li>O STT local com Faster-Whisper não existe no Windows ARM64 nativo; use provedor de nuvem ou STT por comando. O Porcupine continua como alternativa de wake engine.</li>
+</ul>
+<p>Vale ler isso com calma antes de prometer voz ao cliente: uma feature de voz &quot;que existe no Hermes&quot; não sobrepõe os marcadores de plataforma do <code>pyproject.toml</code>.</p>
+<hr>
+<h2 id="git-bash-o-jeito-que-o-hermes-executa-comandos-no-windows" class="scroll-mt-24 group flex items-center justify-between">Git Bash: o Jeito que o Hermes Executa Comandos no Windows <a href="#git-bash-o-jeito-que-o-hermes-executa-comandos-no-windows" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A ferramenta de terminal não chama <code>cmd.exe</code> nem PowerShell: ela executa comandos através do <strong>Git Bash</strong>, a mesma estratégia que o Claude Code usa no Windows. Isso evita reescrever cada ferramenta para o dialeto do Windows.</p>
+<p>Consequências que aparecem no dia a dia:</p>
+<ul>
+<li>Sintaxe POSIX funciona (<code>ls</code>, <code>grep</code>, <code>&amp;&amp;</code>, aspas simples). Builtins de PowerShell (<code>Get-ChildItem</code>, <code>$env:FOO</code>) não funcionam dentro dessa shell.</li>
+<li>Caminhos MSYS como <code>/c/Users/...</code> funcionam para builtins de shell, mas não são traduzidos para programas nativos — <code>git -C /c/Users/x</code> falha, <code>git -C C:/Users/x</code> funciona.</li>
+<li>MinGit não substitui o Git for Windows com Bash. O instalador atual também não define <code>HERMES_GIT_BASH_PATH</code>.</li>
+</ul>
+<p>Se você escreve plugin ou patch, um detalhe de arquitetura vale ouro: ferramentas empacotadas não são instalações de host de uso geral, e um processo Python externo pode falhar ao iniciar um executável de payload WindowsApps com <code>WinError 5</code>. Não desligue controle de segurança do Windows para contornar isso — use o lançador do próprio pacote.</p>
+<hr>
+<h2 id="utf-8-editor-e-ctrlenter-o-conforto-que-evita-bug-fantasma" class="scroll-mt-24 group flex items-center justify-between">UTF-8, Editor e Ctrl+Enter: o Conforto que Evita Bug Fantasma <a href="#utf-8-editor-e-ctrlenter-o-conforto-que-evita-bug-fantasma" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O console do Windows usa a página de código ativa (normalmente cp1252 ou cp437). Banner, lista de slash commands, painéis Rich e descrições de skill têm Unicode — sem intervenção, qualquer um deles quebra com <code>UnicodeEncodeError: &#39;charmap&#39; codec can&#39;t encode character</code>.</p>
+<p>A correção é interna e automática: <code>configure_windows_stdio()</code> roda cedo em todo entrypoint, muda a página de código para CP_UTF8 (65001), reconfigura <code>stdout</code>/<code>stderr</code>/<code>stdin</code> para UTF-8 com <code>errors=&#39;replace&#39;</code>, e propaga <code>PYTHONIOENCODING=utf-8</code> e <code>PYTHONUTF8=1</code> para subprocessos Python. É idempotente e não faz nada fora do Windows.</p>
+<p>A saída de emergência existe e é para diagnóstico, não para produção: <code>HERMES_DISABLE_WINDOWS_UTF8=1</code> volta ao caminho cp1252 antigo — útil para isolar um bug de encoding.</p>
+<p>O mesmo shim resolve o editor. Antes, <code>Ctrl-X Ctrl-E</code> e <code>/edit</code> simplesmente não faziam nada no Windows, porque o prompt_toolkit tem uma lista fixa de caminhos POSIX (<code>/usr/bin/nano</code>, <code>/usr/bin/vi</code>...) que nunca resolve ali. Hoje o Hermes define <code>EDITOR=notepad</code> como padrão — o Notepad bloqueia até a janela fechar, que é o comportamento necessário. Se você usa VS Code, o <code>--wait</code> não é opcional:</p>
+<pre><code class="language-powershell"><span class="token variable">$env</span>:EDITOR <span class="token operator">=</span> <span class="token string">"code --wait"</span>
+</code></pre><p>Sem <code>--wait</code>, o editor devolve na hora e o Hermes recebe um buffer vazio. Para valer em toda sessão, coloque a linha no seu <code>$PROFILE</code> ou defina como variável de usuário nas Configurações do Sistema.</p>
+<p>E o <code>Ctrl+Enter</code> insere quebra de linha no CLI dentro do Windows Terminal, VS Code e consoles modernos que respeitem sequências VT. Em <code>cmd.exe</code> legado ele colapsa para <code>Enter</code> puro — ali, use <code>Esc</code> e depois <code>Enter</code>.</p>
+<hr>
+<h2 id="gateway-no-login-task-scheduler-nao-servico-do-windows" class="scroll-mt-24 group flex items-center justify-between">Gateway no Login: Task Scheduler, Não Serviço do Windows <a href="#gateway-no-login-task-scheduler-nao-servico-do-windows" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Esta é a parte que mais confunde quem vem do Linux. No Windows, <code>hermes gateway install</code> usa <strong>Tarefas Agendadas</strong> com fallback para a pasta Startup, e não pede administrador.</p>
+<p>O que acontece por baixo:</p>
+<ol>
+<li><strong><code>schtasks /Create /TN Hermes_Gateway /XML &lt;arquivo&gt;</code></strong> registra uma tarefa disparada no logon, com principal <code>InteractiveToken</code> e <code>LeastPrivilege</code> — roda no seu login, com permissões padrão. Registrar pede UAC uma vez; a tarefa em si nunca roda elevada.</li>
+<li><strong>Se o <code>schtasks</code> for bloqueado por política de grupo</strong>, o fallback escreve um pequeno <code>Hermes_Gateway.vbs</code> na pasta Startup, executado oculto por <code>wscript.exe</code>. É VBScript, não atalho de <code>cmd.exe</code>, porque um console alocado no logon pode receber evento de fechamento e matar o gateway antes de ele terminar de subir.</li>
+<li><strong>O gateway é iniciado desacoplado via <code>pythonw.exe</code></strong>, não <code>python.exe</code>. Sem console anexado, ele fica imune ao broadcast de <code>CTRL_C_EVENT</code> dos processos irmãos — o problema real que matava o gateway quando você dava Ctrl+C em qualquer coisa do mesmo grupo.</li>
+</ol>
+<p>Apenas um dos dois mecanismos é mantido: instalar a tarefa remove a entrada da pasta Startup, o fallback é ignorado enquanto a tarefa existe, e <code>hermes update</code> ou <code>hermes doctor --fix</code> limpam instalações antigas que ficaram com os dois.</p>
+<p>A gestão é por linha de comando, sem console sempre aberto:</p>
+<pre><code>hermes gateway status     <span class="token comment"># visão única: schtasks + Startup + PID vivo</span>
+hermes gateway start      <span class="token comment"># sobe em segundo plano</span>
+hermes gateway stop       <span class="token comment"># marcador de parada, drenagem e só então kill</span>
+hermes gateway restart    <span class="token comment"># mesma parada com drenagem, depois start</span>
+hermes gateway uninstall  <span class="token comment"># remove tarefa, atalho e arquivo de PID</span>
+</code></pre><p><code>hermes gateway stop</code> não mata na hora: escreve um marcador, espera o gateway drenar (limitado por <code>agent.restart_drain_timeout</code>, teto de 30 s) e só então força. E <code>status</code> é idempotente — pode rodar mil vezes que não derruba nada.</p>
+<p>Um comportamento que vale saber: <strong>o início automático no login só é instalado mediante resposta explícita</strong> — <code>hermes gateway install</code>, um <code>Y</code> em terminal real, ou <code>HERMES_GATEWAY_INSTALL_START_ON_LOGIN=1</code>. Um <code>hermes gateway start</code> sem TTY não mexe em tarefa nem em Startup. Para pular a pergunta num terminal, <code>HERMES_GATEWAY_INSTALL_START_ON_LOGIN=0</code>.</p>
+<h3 id="por-que-nao-um-servico-do-windows" class="scroll-mt-24 group flex items-center justify-between">Por que não um Serviço do Windows? <a href="#por-que-nao-um-servico-do-windows" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Porque serviço exige administrador para instalar e amarra o ciclo de vida ao boot da máquina, não ao login do usuário. O usuário típico do Hermes quer o contrário: loga, o gateway está lá; desloga, o gateway vai embora. Se você realmente quer serviço, use <code>nssm</code> ou <code>sc create</code> manualmente — mas nomeie <code>Hermes*</code> ou aponte o binário para dentro da instalação, porque o <code>hermes update</code> só reinicia serviços que consegue identificar positivamente como seus.</p>
+<hr>
+<h2 id="onde-ficam-os-seus-dados" class="scroll-mt-24 group flex items-center justify-between">Onde Ficam os Seus Dados <a href="#onde-ficam-os-seus-dados" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>No Windows nativo, instalação e dados compartilham a mesma raiz. Isso é conveniente e perigoso na hora de reinstalar.</p>
+<table>
+<thead>
+<tr>
+<th>Caminho</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>%LOCALAPPDATA%\hermes\hermes-agent\</code></td>
+<td>Checkout do código (ausente em instalação só MSIX)</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\tools\</code></td>
+<td>Store gravável de ferramentas gerenciadas</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\installs\</code></td>
+<td>Seleção de runtime, journals e gerações de Python</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\bin\</code></td>
+<td>Lançadores de CLI da instalação por fonte</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\</code></td>
+<td>Configuração, credenciais, sessões, plugins, skills e logs</td>
+</tr>
+</tbody></table>
+<p>A regra prática: <strong>nunca apague <code>%LOCALAPPDATA%\hermes</code> recursivamente</strong> para &quot;consertar&quot; o app. Isso leva junto configuração, autenticação, skills, sessões e logs — e afeta outras instalações que compartilhem a raiz. Reinstalar só substitui a pasta <code>hermes-agent\</code>. Para remover de verdade, use <code>hermes uninstall</code> (com <code>--dry-run</code> antes), ou a remoção de app do Windows no caso do MSIX.</p>
+<p>Chaves de API continuam no <code>.env</code> dentro de <code>%LOCALAPPDATA%\hermes</code>, igual ao Linux. Não coloque segredo em variável de ambiente de usuário: isso o expõe a todo processo do Windows.</p>
+<hr>
+<h2 id="as-armadilhas-reais-com-sintoma-e-correcao" class="scroll-mt-24 group flex items-center justify-between">As Armadilhas Reais, com Sintoma e Correção <a href="#as-armadilhas-reais-com-sintoma-e-correcao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hermes: command not found</code> após instalar</td>
+<td>Terminal antigo não releu o PATH</td>
+<td>Abrir janela nova; provisoriamente, chamar o <code>.exe</code> pelo caminho completo</td>
+</tr>
+<tr>
+<td><code>WinError 193: %1 is not a valid Win32 application</code></td>
+<td>Script com shebang invocado sem o shim <code>.cmd</code></td>
+<td>Usar a variante <code>.cmd</code> (<code>npx.cmd</code>, não <code>npx</code>)</td>
+</tr>
+<tr>
+<td><code>The assignment expression is not valid</code> no <code>install.ps1</code></td>
+<td>BOM UTF-8 no download do script</td>
+<td>Usar <code>irm | iex</code> puro ou salvar sem BOM</td>
+</tr>
+<tr>
+<td>Gateway não fica de pé após reiniciar</td>
+<td>Política de grupo bloqueando gatilho <code>ONLOGON</code></td>
+<td><code>schtasks /Query /TN Hermes_Gateway /V /FO LIST</code></td>
+</tr>
+<tr>
+<td><code>/edit</code> não faz nada mesmo com <code>$env:EDITOR</code></td>
+<td>Variável definida só no processo atual</td>
+<td>Fechar e reabrir a shell, ou definir no escopo de usuário</td>
+</tr>
+<tr>
+<td>Navegador sobe mas ferramentas dão timeout</td>
+<td>Primeiro start do Chromium é lento</td>
+<td><code>hermes doctor</code>, <code>hermes pm doctor</code>, ajustar <code>browser.command_timeout</code></td>
+</tr>
+<tr>
+<td>Acentos e caracteres CJK viram <code>?</code></td>
+<td>Shim UTF-8 desativado ou console muito antigo</td>
+<td>Conferir <code>HERMES_DISABLE_WINDOWS_UTF8</code>; usar Windows Terminal</td>
+</tr>
+<tr>
+<td>Config quebra depois de <code>git pull</code></td>
+<td>BOM em escalar YAML dobrado (<code>description: &gt;</code>)</td>
+<td>Salvar como UTF-8 sem BOM</td>
+</tr>
+</tbody></table>
+<p>E a armadilha de código, que é a mais instrutiva de todas. No POSIX, <code>os.kill(pid, 0)</code> é uma checagem de existência. No Windows, <code>sig=0</code> colide com o inteiro do <code>CTRL_C_EVENT</code> e o Python encaminha via <code>GenerateConsoleCtrlEvent(0, pid)</code> — que transmite Ctrl+C para <strong>todo o grupo de console</strong> daquele PID. É o bug <a href="https://bugs.python.org/issue14484">bpo-14484</a>, aberto desde 2012 e que não será corrigido. Ou seja: qualquer trecho que &quot;checava se o processo estava vivo&quot; estava matando o alvo.</p>
+<p>O Hermes migrou todos esses pontos para <code>psutil.pid_exists()</code>, e o CI tem um check (<code>scripts/check-windows-footguns.py</code>) que reprova qualquer <code>os.kill(pid, 0)</code> novo sem marcador de exceção. Se você escreve plugin, a regra é a mesma: nunca <code>os.kill(pid, 0)</code> no Windows.</p>
+<hr>
+<h2 id="onde-o-windows-nativo-perde-e-isso-importa" class="scroll-mt-24 group flex items-center justify-between">Onde o Windows Nativo Perde (e Isso Importa) <a href="#onde-o-windows-nativo-perde-e-isso-importa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A seção honesta deste guia: o Windows nativo não é a melhor escolha para toda operação, e o motivo é técnico, não ideológico.</p>
+<p><strong>Primeiro, disponibilidade amarrada ao login.</strong> Tarefa agendada dispara no logon do usuário, não no boot da máquina. Se a máquina reinicia e ninguém loga, o gateway não sobe. Se o Windows instala atualização e reinicia de madrugada, a rotina das 6h não roda. Uma VPS com <code>systemd</code> sobe o serviço no boot, sem sessão de usuário, sem tela bloqueada, sem economia de energia.</p>
+<p><strong>Segundo, o painel de terminal do dashboard.</strong> A aba <code>/chat</code> embutida depende de PTY POSIX e é WSL2-only. No nativo ela existe via ConPTY/<code>pywinpty</code>, mas se essa dependência nativa estiver quebrada, o terminal fica indisponível — e WSL é alternativa, não requisito do desenho atual.</p>
+<p><strong>Terceiro, sono e suspensão.</strong> Um desktop doméstico que hiberna é um servidor que para. Para watchdog de verdade, cron de madrugada e fila de trabalho atendida 24h, VPS continua sendo a resposta certa — o custo mensal de uma VPS pequena é uma faixa que costuma ser menor que uma hora de trabalho perdido, e o custo de token não muda: agente consome mais token por tarefa que chatbot, independentemente da máquina onde ele roda.</p>
+<p>O que o Windows nativo ganha em troca é o acesso ao contexto local: navegador logado, ERP desktop, unidade de rede, arquivos que nunca vão para a nuvem. Para essas tarefas, ele não é um substituto pior da VPS — é a única opção que funciona.</p>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso de administrador para instalar o Hermes no Windows?</strong><br>Não. O <code>install.ps1</code> instala em <code>%LOCALAPPDATA%\hermes</code> e adiciona ao PATH do usuário sem elevação. A única elevação possível é um UAC ao registrar a tarefa do gateway, e mesmo essa tarefa roda com token padrão.</p>
+<p><strong>O app da Microsoft Store é a mesma coisa que o instalador de script?</strong><br>Não. O bundle MSIX é autocontido (Python, Node, dependências e interfaces pré-compiladas), exige Windows 11 22H2 ou superior e expõe aliases <code>hermes</code>, <code>hermes-agent</code> e <code>hermes-acp</code>. O <code>install.ps1</code> clona o repositório e compila o runtime, e funciona também no Windows 10.</p>
+<p><strong>Dá para ter o Hermes nativo e o WSL2 na mesma máquina?</strong><br>Sim, e eles convivem limpos porque os dados ficam separados: <code>%LOCALAPPDATA%\hermes</code> no nativo, <code>~/.hermes</code> no WSL. O que não dá é esperar que compartilhem sessões, memória ou skills sem configuração explícita.</p>
+<p><strong>O gateway instalado no login sobrevive a reinício do Windows?</strong><br>Sobrevive ao logon seguinte, não ao boot. A tarefa é disparada no login do usuário. Se a máquina reinicia e ninguém entra, o gateway não sobe — é a limitação estrutural que separa Windows desktop de servidor.</p>
+<p><strong>Por que meu comando com PowerShell não funciona dentro do agente?</strong><br>Porque a ferramenta de terminal executa via Git Bash. Builtins como <code>Get-ChildItem</code> e sintaxe <code>$env:FOO</code> não existem nessa shell; use equivalentes POSIX (<code>ls</code>, <code>$FOO</code>) e passe caminhos nativos em formato <code>C:/...</code> para programas nativos.</p>
+<p><strong>Vale migrar o dashboard que eu subo no login para o gateway?</strong><br>Se você criou uma tarefa ou atalho para <code>hermes dashboard</code>, está rodando uma segunda cópia do Hermes com processo próprio. O comando <code>hermes gateway migrate --backends --apply</code> imprime os passos exatos para o Webapp do gateway assumir o endereço — mas, no Windows, a migração automática não existe: ele sai com código 6 e só lista o que fazer.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Windows nativo deixou de ser um remendo. Hoje ele roda a pilha real: CLI, TUI, gateway com 15+ plataformas, cron, navegador, MCP e dashboard. O que ele exige em troca é consciência das diferenças — Git Bash no lugar do PowerShell, tarefa agendada no lugar de serviço, UTF-8 forçado no lugar de locale, e a proibição de <code>os.kill(pid, 0)</code>.</p>
+<p>Para quem está começando, a recomendação é simples: instale nativo no computador onde o trabalho acontece, valide com uma automação pequena — um resumo diário, uma triagem de e-mail — e só depois discuta servidor. Para quem já tem rotina que não pode falhar, a arquitetura madura é híbrida: o nativo cuida do que depende da sua máquina, e uma VPS Linux cuida do que depende de estar acordado às 3 da manhã.</p>
+<p>O erro que mais custa caro não é escolher o ambiente errado. É achar que o ambiente é o problema quando o problema é a rotina não ter dono, nem prova de execução, nem caminho de volta quando falha.</p>
+<p>Se você quer montar essa estrutura com acompanhamento — o que instalar onde, o que deixar no desktop e o que mover para servidor — é o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/windows-native">https://hermes-agent.nousresearch.com/docs/user-guide/windows-native</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">https://hermes-agent.nousresearch.com/docs/getting-started/installation</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/platform-support">https://hermes-agent.nousresearch.com/docs/getting-started/platform-support</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart">https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/reference/cli-commands">https://hermes-agent.nousresearch.com/docs/reference/cli-commands</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/reference/package-management">https://hermes-agent.nousresearch.com/docs/reference/package-management</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20Agent%20no%20Windows%20Nativo%3A%20Instala%C3%A7%C3%A3o%2C%20Gateway%20no%20Login%20e%20as%20Armadilhas%20que%20Ningu%C3%A9m%20Documenta%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-windows-nativo-instalacao-gateway%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-windows-nativo-instalacao-gateway%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20Agent%20no%20Windows%20Nativo%3A%20Instala%C3%A7%C3%A3o%2C%20Gateway%20no%20Login%20e%20as%20Armadilhas%20que%20Ningu%C3%A9m%20Documenta&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-windows-nativo-instalacao-gateway%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/" data-related-slug="kanban-multi-agente-fila-de-trabalho-hermes-agent" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Kanban</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-agent-windows-nativo-instalacao-gateway","title":"Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta","author":"Jean Pierre Schramm","tags":["Hermes Agent","Windows","Instalação","Gateway","Infraestrutura","Agentes 24/7"],"date":"2026-12-12","readingTime":"16 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

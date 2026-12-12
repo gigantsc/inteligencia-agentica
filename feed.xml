@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Thu, 10 Dec 2026 11:13:57 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 12 Dec 2026 11:12:28 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,551 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/</guid>
+            <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> O Hermes Agent roda direto no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker. O instalador oficial (<code>install.ps1</code>) não pede privilégio de administrador, instala em <code>%LOCALAPPDATA%\hermes</code> e coloca o comando <code>hermes</code> no PATH do usuário. CLI, TUI, gateway de mensageria, cron, ferramenta de navegador, MCP e dashboard rodam nativos; ficam de fora apenas alguns SDKs opcionais e o painel de terminal embutido do dashboard, que depende de PTY POSIX. Este guia cobre o que o instalador faz por baixo, como o gateway sobe no login usando o Task Scheduler, e as armadilhas concretas — console UTF-8, Git Bash, BOM no PowerShell e o <code>os.kill(pid, 0)</code> que no Windows não checa processo: mata.</p>
+</blockquote>
+<hr>
+<h2 id="a-primeira-decisao-windows-nativo-wsl2-ou-vps" class="scroll-mt-24 group flex items-center justify-between">A Primeira Decisão: Windows Nativo, WSL2 ou VPS? <a href="#a-primeira-decisao-windows-nativo-wsl2-ou-vps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem já automatiza sabe que a pergunta &quot;onde isso vai rodar?&quot; custa mais caro que a instalação em si. No caso do Hermes, há três respostas legítimas, e elas não competem entre si — resolvem problemas diferentes.</p>
+<p><strong>Windows nativo</strong> é o caminho quando o agente precisa das coisas que só existem no seu computador: o Chrome com o seu perfil logado, o ERP desktop, a pasta de rede da empresa, o arquivo que o contador mandou no WhatsApp Web. É o ambiente onde o trabalho de escritório de fato acontece.</p>
+<p><strong>WSL2</strong> é o caminho quando você quer semântica POSIX de verdade — <code>fork</code>, sockets UNIX, sinal, PTY real, <code>rg</code> e <code>ffmpeg</code> se comportando como no Linux. Custa um segundo sistema operacional para administrar: os dados nativos moram em <code>%LOCALAPPDATA%\hermes</code>, os do WSL em <code>~/.hermes</code>, e toda conversa entre os dois atravessa uma fronteira.</p>
+<p><strong>VPS</strong> é o caminho quando o agente tem que estar de pé às 3 da manhã de domingo sem ninguém logado na máquina. É a escolha para operação 24/7 de verdade, como já vimos no guia de instalação em Ubuntu e Docker.</p>
+<p>O detalhe que muda a decisão: os dois ambientes do Windows coexistem limpos. Você pode ter o Hermes nativo para o trabalho de mesa e um WSL2 ou uma VPS para as rotinas que não podem parar.</p>
+<hr>
+<h2 id="o-que-o-instalador-realmente-faz" class="scroll-mt-24 group flex items-center justify-between">O Que o Instalador Realmente Faz <a href="#o-que-o-instalador-realmente-faz" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comando é uma linha no PowerShell (ou no Windows Terminal):</p>
+<pre><code>iex <span class="token punctuation">(</span>irm https://raw.githubusercontent.com/NousResearch/hermes-agent/main/scripts/install.ps1<span class="token punctuation">)</span>
+</code></pre><p>A forma <code>irm | iex</code> importa: ela descarta o BOM do arquivo automaticamente. A variante com <code>[scriptblock]::Create((irm ...))</code> não descarta, e é uma das causas mais comuns do erro <code>The assignment expression is not valid</code> na primeira instalação.</p>
+<p>Sem privilégio de administrador, o instalador executa oito etapas: localiza o Git (ou instala o pin verificado do Git for Windows quando não há nenhum), clona o branch selecionado e aplica um commit opcional, sobe o <code>uv</code>, cria o ambiente Python inicial, chama o gerenciador de pacotes para provisionar Python 3.14, os tools exigidos e o extra <code>all</code> do Python, gera os lançadores de CLI na pasta <code>bin</code> do diretório de dados e a adiciona ao PATH do usuário, prepara a configuração e entra no setup interativo, e — só se você pedir — compila o app desktop com atalhos no Menu Iniciar.</p>
+<p>Depois disso, abra uma <strong>janela nova</strong> de PowerShell. Terminais já abertos não releem o PATH; é por isso que o erro <code>hermes: command not found</code> aparece logo após uma instalação que deu certo. Confirme com:</p>
+<pre><code>Get-Command hermes
+hermes <span class="token parameter variable">--version</span>
+</code></pre><p>O caminho esperado é <code>C:\Users\&lt;você&gt;\AppData\Local\hermes\bin\hermes.exe</code>.</p>
+<h3 id="pacote-msix-e-microsoft-store-requisito-diferente" class="scroll-mt-24 group flex items-center justify-between">Pacote MSIX e Microsoft Store: requisito diferente <a href="#pacote-msix-e-microsoft-store-requisito-diferente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Existe um segundo caminho, o app desktop empacotado — Microsoft Store ou o <code>.appinstaller</code> (MSIX assinado, x64 e ARM64). Ele tem um requisito mais duro: <strong>Windows 11 22H2 ou superior</strong> (<code>10.0.22621.0</code>). Em Windows 10, ou Windows 11 anterior ao 22H2, o pacote não instala; use o <code>install.ps1</code> ou o WSL2. O pacote MSIX não clona repositório nem compila runtime na primeira execução, porque já traz Python, Node, dependências e interfaces pré-compiladas.</p>
+<table>
+<thead>
+<tr>
+<th>Cenário</th>
+<th>Caminho indicado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Windows 11 22H2+ e você quer o app com ícone e atalhos</td>
+<td>Microsoft Store ou <code>.appinstaller</code> (MSIX)</td>
+</tr>
+<tr>
+<td>Windows 10 ou Windows 11 &lt; 22H2</td>
+<td><code>install.ps1</code> (fonte)</td>
+</tr>
+<tr>
+<td>Precisa de POSIX real, <code>fork</code>, PTY de terminal</td>
+<td>WSL2</td>
+</tr>
+<tr>
+<td>Agente tem que rodar sem ninguém logado</td>
+<td>VPS Linux</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="matriz-de-recursos-o-que-roda-nativo-e-o-que-nao" class="scroll-mt-24 group flex items-center justify-between">Matriz de Recursos: o Que Roda Nativo e o Que Não <a href="#matriz-de-recursos-o-que-roda-nativo-e-o-que-nao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação oficial é explícita: o suporte a Windows é por recurso e por arquitetura. As interfaces base rodam nativas; alguns SDKs opcionais ficam de fora de alvos específicos.</p>
+<table>
+<thead>
+<tr>
+<th>Recurso</th>
+<th>Windows nativo</th>
+<th>WSL2</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CLI (<code>hermes chat</code>, <code>hermes setup</code>, <code>hermes gateway</code>)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>TUI interativa (<code>hermes --tui</code>)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Gateway de mensageria (Telegram, Discord, Slack, WhatsApp, 15+ plataformas)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Agendador de cron</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Ferramenta de navegador (Chromium via Node)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Servidores MCP (stdio e HTTP)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Ollama / LM Studio / llama-server local</td>
+<td>✓</td>
+<td>✓ (via rede do WSL)</td>
+</tr>
+<tr>
+<td>Dashboard web (sessões, jobs, métricas, config)</td>
+<td>✓</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Painel de terminal embutido do dashboard (<code>/chat</code>)</td>
+<td>ConPTY via <code>pywinpty</code></td>
+<td>PTY POSIX</td>
+</tr>
+<tr>
+<td>Início automático no login</td>
+<td>✓ (<code>schtasks</code>)</td>
+<td>✓ (<code>systemd</code>)</td>
+</tr>
+</tbody></table>
+<p>As limitações que importam na prática:</p>
+<ul>
+<li>O adaptador nativo criptografado do Matrix é Linux-only; no Windows, use uma rota por proxy suportada ou um backend Linux.</li>
+<li>No Windows ARM64 nativo ficam de fora o extra do SDK <code>google-chat</code> e o motor de wake word openWakeWord — nesse alvo, o Sherpa é o padrão automático de wake word.</li>
+<li>O STT local com Faster-Whisper não existe no Windows ARM64 nativo; use provedor de nuvem ou STT por comando. O Porcupine continua como alternativa de wake engine.</li>
+</ul>
+<p>Vale ler isso com calma antes de prometer voz ao cliente: uma feature de voz &quot;que existe no Hermes&quot; não sobrepõe os marcadores de plataforma do <code>pyproject.toml</code>.</p>
+<hr>
+<h2 id="git-bash-o-jeito-que-o-hermes-executa-comandos-no-windows" class="scroll-mt-24 group flex items-center justify-between">Git Bash: o Jeito que o Hermes Executa Comandos no Windows <a href="#git-bash-o-jeito-que-o-hermes-executa-comandos-no-windows" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A ferramenta de terminal não chama <code>cmd.exe</code> nem PowerShell: ela executa comandos através do <strong>Git Bash</strong>, a mesma estratégia que o Claude Code usa no Windows. Isso evita reescrever cada ferramenta para o dialeto do Windows.</p>
+<p>Consequências que aparecem no dia a dia:</p>
+<ul>
+<li>Sintaxe POSIX funciona (<code>ls</code>, <code>grep</code>, <code>&amp;&amp;</code>, aspas simples). Builtins de PowerShell (<code>Get-ChildItem</code>, <code>$env:FOO</code>) não funcionam dentro dessa shell.</li>
+<li>Caminhos MSYS como <code>/c/Users/...</code> funcionam para builtins de shell, mas não são traduzidos para programas nativos — <code>git -C /c/Users/x</code> falha, <code>git -C C:/Users/x</code> funciona.</li>
+<li>MinGit não substitui o Git for Windows com Bash. O instalador atual também não define <code>HERMES_GIT_BASH_PATH</code>.</li>
+</ul>
+<p>Se você escreve plugin ou patch, um detalhe de arquitetura vale ouro: ferramentas empacotadas não são instalações de host de uso geral, e um processo Python externo pode falhar ao iniciar um executável de payload WindowsApps com <code>WinError 5</code>. Não desligue controle de segurança do Windows para contornar isso — use o lançador do próprio pacote.</p>
+<hr>
+<h2 id="utf-8-editor-e-ctrlenter-o-conforto-que-evita-bug-fantasma" class="scroll-mt-24 group flex items-center justify-between">UTF-8, Editor e Ctrl+Enter: o Conforto que Evita Bug Fantasma <a href="#utf-8-editor-e-ctrlenter-o-conforto-que-evita-bug-fantasma" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O console do Windows usa a página de código ativa (normalmente cp1252 ou cp437). Banner, lista de slash commands, painéis Rich e descrições de skill têm Unicode — sem intervenção, qualquer um deles quebra com <code>UnicodeEncodeError: &#39;charmap&#39; codec can&#39;t encode character</code>.</p>
+<p>A correção é interna e automática: <code>configure_windows_stdio()</code> roda cedo em todo entrypoint, muda a página de código para CP_UTF8 (65001), reconfigura <code>stdout</code>/<code>stderr</code>/<code>stdin</code> para UTF-8 com <code>errors=&#39;replace&#39;</code>, e propaga <code>PYTHONIOENCODING=utf-8</code> e <code>PYTHONUTF8=1</code> para subprocessos Python. É idempotente e não faz nada fora do Windows.</p>
+<p>A saída de emergência existe e é para diagnóstico, não para produção: <code>HERMES_DISABLE_WINDOWS_UTF8=1</code> volta ao caminho cp1252 antigo — útil para isolar um bug de encoding.</p>
+<p>O mesmo shim resolve o editor. Antes, <code>Ctrl-X Ctrl-E</code> e <code>/edit</code> simplesmente não faziam nada no Windows, porque o prompt_toolkit tem uma lista fixa de caminhos POSIX (<code>/usr/bin/nano</code>, <code>/usr/bin/vi</code>...) que nunca resolve ali. Hoje o Hermes define <code>EDITOR=notepad</code> como padrão — o Notepad bloqueia até a janela fechar, que é o comportamento necessário. Se você usa VS Code, o <code>--wait</code> não é opcional:</p>
+<pre><code class="language-powershell"><span class="token variable">$env</span>:EDITOR <span class="token operator">=</span> <span class="token string">"code --wait"</span>
+</code></pre><p>Sem <code>--wait</code>, o editor devolve na hora e o Hermes recebe um buffer vazio. Para valer em toda sessão, coloque a linha no seu <code>$PROFILE</code> ou defina como variável de usuário nas Configurações do Sistema.</p>
+<p>E o <code>Ctrl+Enter</code> insere quebra de linha no CLI dentro do Windows Terminal, VS Code e consoles modernos que respeitem sequências VT. Em <code>cmd.exe</code> legado ele colapsa para <code>Enter</code> puro — ali, use <code>Esc</code> e depois <code>Enter</code>.</p>
+<hr>
+<h2 id="gateway-no-login-task-scheduler-nao-servico-do-windows" class="scroll-mt-24 group flex items-center justify-between">Gateway no Login: Task Scheduler, Não Serviço do Windows <a href="#gateway-no-login-task-scheduler-nao-servico-do-windows" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Esta é a parte que mais confunde quem vem do Linux. No Windows, <code>hermes gateway install</code> usa <strong>Tarefas Agendadas</strong> com fallback para a pasta Startup, e não pede administrador.</p>
+<p>O que acontece por baixo:</p>
+<ol>
+<li><strong><code>schtasks /Create /TN Hermes_Gateway /XML &lt;arquivo&gt;</code></strong> registra uma tarefa disparada no logon, com principal <code>InteractiveToken</code> e <code>LeastPrivilege</code> — roda no seu login, com permissões padrão. Registrar pede UAC uma vez; a tarefa em si nunca roda elevada.</li>
+<li><strong>Se o <code>schtasks</code> for bloqueado por política de grupo</strong>, o fallback escreve um pequeno <code>Hermes_Gateway.vbs</code> na pasta Startup, executado oculto por <code>wscript.exe</code>. É VBScript, não atalho de <code>cmd.exe</code>, porque um console alocado no logon pode receber evento de fechamento e matar o gateway antes de ele terminar de subir.</li>
+<li><strong>O gateway é iniciado desacoplado via <code>pythonw.exe</code></strong>, não <code>python.exe</code>. Sem console anexado, ele fica imune ao broadcast de <code>CTRL_C_EVENT</code> dos processos irmãos — o problema real que matava o gateway quando você dava Ctrl+C em qualquer coisa do mesmo grupo.</li>
+</ol>
+<p>Apenas um dos dois mecanismos é mantido: instalar a tarefa remove a entrada da pasta Startup, o fallback é ignorado enquanto a tarefa existe, e <code>hermes update</code> ou <code>hermes doctor --fix</code> limpam instalações antigas que ficaram com os dois.</p>
+<p>A gestão é por linha de comando, sem console sempre aberto:</p>
+<pre><code>hermes gateway status     <span class="token comment"># visão única: schtasks + Startup + PID vivo</span>
+hermes gateway start      <span class="token comment"># sobe em segundo plano</span>
+hermes gateway stop       <span class="token comment"># marcador de parada, drenagem e só então kill</span>
+hermes gateway restart    <span class="token comment"># mesma parada com drenagem, depois start</span>
+hermes gateway uninstall  <span class="token comment"># remove tarefa, atalho e arquivo de PID</span>
+</code></pre><p><code>hermes gateway stop</code> não mata na hora: escreve um marcador, espera o gateway drenar (limitado por <code>agent.restart_drain_timeout</code>, teto de 30 s) e só então força. E <code>status</code> é idempotente — pode rodar mil vezes que não derruba nada.</p>
+<p>Um comportamento que vale saber: <strong>o início automático no login só é instalado mediante resposta explícita</strong> — <code>hermes gateway install</code>, um <code>Y</code> em terminal real, ou <code>HERMES_GATEWAY_INSTALL_START_ON_LOGIN=1</code>. Um <code>hermes gateway start</code> sem TTY não mexe em tarefa nem em Startup. Para pular a pergunta num terminal, <code>HERMES_GATEWAY_INSTALL_START_ON_LOGIN=0</code>.</p>
+<h3 id="por-que-nao-um-servico-do-windows" class="scroll-mt-24 group flex items-center justify-between">Por que não um Serviço do Windows? <a href="#por-que-nao-um-servico-do-windows" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Porque serviço exige administrador para instalar e amarra o ciclo de vida ao boot da máquina, não ao login do usuário. O usuário típico do Hermes quer o contrário: loga, o gateway está lá; desloga, o gateway vai embora. Se você realmente quer serviço, use <code>nssm</code> ou <code>sc create</code> manualmente — mas nomeie <code>Hermes*</code> ou aponte o binário para dentro da instalação, porque o <code>hermes update</code> só reinicia serviços que consegue identificar positivamente como seus.</p>
+<hr>
+<h2 id="onde-ficam-os-seus-dados" class="scroll-mt-24 group flex items-center justify-between">Onde Ficam os Seus Dados <a href="#onde-ficam-os-seus-dados" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>No Windows nativo, instalação e dados compartilham a mesma raiz. Isso é conveniente e perigoso na hora de reinstalar.</p>
+<table>
+<thead>
+<tr>
+<th>Caminho</th>
+<th>Conteúdo</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>%LOCALAPPDATA%\hermes\hermes-agent\</code></td>
+<td>Checkout do código (ausente em instalação só MSIX)</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\tools\</code></td>
+<td>Store gravável de ferramentas gerenciadas</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\installs\</code></td>
+<td>Seleção de runtime, journals e gerações de Python</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\bin\</code></td>
+<td>Lançadores de CLI da instalação por fonte</td>
+</tr>
+<tr>
+<td><code>%LOCALAPPDATA%\hermes\</code></td>
+<td>Configuração, credenciais, sessões, plugins, skills e logs</td>
+</tr>
+</tbody></table>
+<p>A regra prática: <strong>nunca apague <code>%LOCALAPPDATA%\hermes</code> recursivamente</strong> para &quot;consertar&quot; o app. Isso leva junto configuração, autenticação, skills, sessões e logs — e afeta outras instalações que compartilhem a raiz. Reinstalar só substitui a pasta <code>hermes-agent\</code>. Para remover de verdade, use <code>hermes uninstall</code> (com <code>--dry-run</code> antes), ou a remoção de app do Windows no caso do MSIX.</p>
+<p>Chaves de API continuam no <code>.env</code> dentro de <code>%LOCALAPPDATA%\hermes</code>, igual ao Linux. Não coloque segredo em variável de ambiente de usuário: isso o expõe a todo processo do Windows.</p>
+<hr>
+<h2 id="as-armadilhas-reais-com-sintoma-e-correcao" class="scroll-mt-24 group flex items-center justify-between">As Armadilhas Reais, com Sintoma e Correção <a href="#as-armadilhas-reais-com-sintoma-e-correcao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hermes: command not found</code> após instalar</td>
+<td>Terminal antigo não releu o PATH</td>
+<td>Abrir janela nova; provisoriamente, chamar o <code>.exe</code> pelo caminho completo</td>
+</tr>
+<tr>
+<td><code>WinError 193: %1 is not a valid Win32 application</code></td>
+<td>Script com shebang invocado sem o shim <code>.cmd</code></td>
+<td>Usar a variante <code>.cmd</code> (<code>npx.cmd</code>, não <code>npx</code>)</td>
+</tr>
+<tr>
+<td><code>The assignment expression is not valid</code> no <code>install.ps1</code></td>
+<td>BOM UTF-8 no download do script</td>
+<td>Usar <code>irm | iex</code> puro ou salvar sem BOM</td>
+</tr>
+<tr>
+<td>Gateway não fica de pé após reiniciar</td>
+<td>Política de grupo bloqueando gatilho <code>ONLOGON</code></td>
+<td><code>schtasks /Query /TN Hermes_Gateway /V /FO LIST</code></td>
+</tr>
+<tr>
+<td><code>/edit</code> não faz nada mesmo com <code>$env:EDITOR</code></td>
+<td>Variável definida só no processo atual</td>
+<td>Fechar e reabrir a shell, ou definir no escopo de usuário</td>
+</tr>
+<tr>
+<td>Navegador sobe mas ferramentas dão timeout</td>
+<td>Primeiro start do Chromium é lento</td>
+<td><code>hermes doctor</code>, <code>hermes pm doctor</code>, ajustar <code>browser.command_timeout</code></td>
+</tr>
+<tr>
+<td>Acentos e caracteres CJK viram <code>?</code></td>
+<td>Shim UTF-8 desativado ou console muito antigo</td>
+<td>Conferir <code>HERMES_DISABLE_WINDOWS_UTF8</code>; usar Windows Terminal</td>
+</tr>
+<tr>
+<td>Config quebra depois de <code>git pull</code></td>
+<td>BOM em escalar YAML dobrado (<code>description: &gt;</code>)</td>
+<td>Salvar como UTF-8 sem BOM</td>
+</tr>
+</tbody></table>
+<p>E a armadilha de código, que é a mais instrutiva de todas. No POSIX, <code>os.kill(pid, 0)</code> é uma checagem de existência. No Windows, <code>sig=0</code> colide com o inteiro do <code>CTRL_C_EVENT</code> e o Python encaminha via <code>GenerateConsoleCtrlEvent(0, pid)</code> — que transmite Ctrl+C para <strong>todo o grupo de console</strong> daquele PID. É o bug <a href="https://bugs.python.org/issue14484">bpo-14484</a>, aberto desde 2012 e que não será corrigido. Ou seja: qualquer trecho que &quot;checava se o processo estava vivo&quot; estava matando o alvo.</p>
+<p>O Hermes migrou todos esses pontos para <code>psutil.pid_exists()</code>, e o CI tem um check (<code>scripts/check-windows-footguns.py</code>) que reprova qualquer <code>os.kill(pid, 0)</code> novo sem marcador de exceção. Se você escreve plugin, a regra é a mesma: nunca <code>os.kill(pid, 0)</code> no Windows.</p>
+<hr>
+<h2 id="onde-o-windows-nativo-perde-e-isso-importa" class="scroll-mt-24 group flex items-center justify-between">Onde o Windows Nativo Perde (e Isso Importa) <a href="#onde-o-windows-nativo-perde-e-isso-importa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A seção honesta deste guia: o Windows nativo não é a melhor escolha para toda operação, e o motivo é técnico, não ideológico.</p>
+<p><strong>Primeiro, disponibilidade amarrada ao login.</strong> Tarefa agendada dispara no logon do usuário, não no boot da máquina. Se a máquina reinicia e ninguém loga, o gateway não sobe. Se o Windows instala atualização e reinicia de madrugada, a rotina das 6h não roda. Uma VPS com <code>systemd</code> sobe o serviço no boot, sem sessão de usuário, sem tela bloqueada, sem economia de energia.</p>
+<p><strong>Segundo, o painel de terminal do dashboard.</strong> A aba <code>/chat</code> embutida depende de PTY POSIX e é WSL2-only. No nativo ela existe via ConPTY/<code>pywinpty</code>, mas se essa dependência nativa estiver quebrada, o terminal fica indisponível — e WSL é alternativa, não requisito do desenho atual.</p>
+<p><strong>Terceiro, sono e suspensão.</strong> Um desktop doméstico que hiberna é um servidor que para. Para watchdog de verdade, cron de madrugada e fila de trabalho atendida 24h, VPS continua sendo a resposta certa — o custo mensal de uma VPS pequena é uma faixa que costuma ser menor que uma hora de trabalho perdido, e o custo de token não muda: agente consome mais token por tarefa que chatbot, independentemente da máquina onde ele roda.</p>
+<p>O que o Windows nativo ganha em troca é o acesso ao contexto local: navegador logado, ERP desktop, unidade de rede, arquivos que nunca vão para a nuvem. Para essas tarefas, ele não é um substituto pior da VPS — é a única opção que funciona.</p>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso de administrador para instalar o Hermes no Windows?</strong><br>Não. O <code>install.ps1</code> instala em <code>%LOCALAPPDATA%\hermes</code> e adiciona ao PATH do usuário sem elevação. A única elevação possível é um UAC ao registrar a tarefa do gateway, e mesmo essa tarefa roda com token padrão.</p>
+<p><strong>O app da Microsoft Store é a mesma coisa que o instalador de script?</strong><br>Não. O bundle MSIX é autocontido (Python, Node, dependências e interfaces pré-compiladas), exige Windows 11 22H2 ou superior e expõe aliases <code>hermes</code>, <code>hermes-agent</code> e <code>hermes-acp</code>. O <code>install.ps1</code> clona o repositório e compila o runtime, e funciona também no Windows 10.</p>
+<p><strong>Dá para ter o Hermes nativo e o WSL2 na mesma máquina?</strong><br>Sim, e eles convivem limpos porque os dados ficam separados: <code>%LOCALAPPDATA%\hermes</code> no nativo, <code>~/.hermes</code> no WSL. O que não dá é esperar que compartilhem sessões, memória ou skills sem configuração explícita.</p>
+<p><strong>O gateway instalado no login sobrevive a reinício do Windows?</strong><br>Sobrevive ao logon seguinte, não ao boot. A tarefa é disparada no login do usuário. Se a máquina reinicia e ninguém entra, o gateway não sobe — é a limitação estrutural que separa Windows desktop de servidor.</p>
+<p><strong>Por que meu comando com PowerShell não funciona dentro do agente?</strong><br>Porque a ferramenta de terminal executa via Git Bash. Builtins como <code>Get-ChildItem</code> e sintaxe <code>$env:FOO</code> não existem nessa shell; use equivalentes POSIX (<code>ls</code>, <code>$FOO</code>) e passe caminhos nativos em formato <code>C:/...</code> para programas nativos.</p>
+<p><strong>Vale migrar o dashboard que eu subo no login para o gateway?</strong><br>Se você criou uma tarefa ou atalho para <code>hermes dashboard</code>, está rodando uma segunda cópia do Hermes com processo próprio. O comando <code>hermes gateway migrate --backends --apply</code> imprime os passos exatos para o Webapp do gateway assumir o endereço — mas, no Windows, a migração automática não existe: ele sai com código 6 e só lista o que fazer.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Windows nativo deixou de ser um remendo. Hoje ele roda a pilha real: CLI, TUI, gateway com 15+ plataformas, cron, navegador, MCP e dashboard. O que ele exige em troca é consciência das diferenças — Git Bash no lugar do PowerShell, tarefa agendada no lugar de serviço, UTF-8 forçado no lugar de locale, e a proibição de <code>os.kill(pid, 0)</code>.</p>
+<p>Para quem está começando, a recomendação é simples: instale nativo no computador onde o trabalho acontece, valide com uma automação pequena — um resumo diário, uma triagem de e-mail — e só depois discuta servidor. Para quem já tem rotina que não pode falhar, a arquitetura madura é híbrida: o nativo cuida do que depende da sua máquina, e uma VPS Linux cuida do que depende de estar acordado às 3 da manhã.</p>
+<p>O erro que mais custa caro não é escolher o ambiente errado. É achar que o ambiente é o problema quando o problema é a rotina não ter dono, nem prova de execução, nem caminho de volta quando falha.</p>
+<p>Se você quer montar essa estrutura com acompanhamento — o que instalar onde, o que deixar no desktop e o que mover para servidor — é o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/windows-native">https://hermes-agent.nousresearch.com/docs/user-guide/windows-native</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/installation">https://hermes-agent.nousresearch.com/docs/getting-started/installation</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/getting-started/platform-support">https://hermes-agent.nousresearch.com/docs/getting-started/platform-support</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart">https://hermes-agent.nousresearch.com/docs/user-guide/windows-wsl-quickstart</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/reference/cli-commands">https://hermes-agent.nousresearch.com/docs/reference/cli-commands</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/reference/package-management">https://hermes-agent.nousresearch.com/docs/reference/package-management</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-windows-native-padrao-20261212.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/</guid>
+            <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> O Hermes Agent tem um Kanban nativo — um quadro durável em SQLite (<code>~/.hermes/kanban.db</code>) compartilhado por todos os seus agentes, com um dispatcher que verifica a fila a cada 60 segundos e entrega cada cartão ao agente responsável. Diferente de uma conversa ou de um subagente descartável, a tarefa sobrevive a reinício de VPS, guarda histórico de cada tentativa e aceita interferência humana no meio do caminho. Você cria o cartão com critério de aceite, define dependências e o agente executa, pede revisão ou bloqueia pedindo informação. É a peça que falta entre &quot;meu agente responde mensagens&quot; e &quot;minha operação tem uma fila de trabalho com dono, prazo e prova&quot;.</p>
+</blockquote>
+<hr>
+<h2 id="o-trabalho-que-mora-na-cabeca-do-dono-e-desaparece-no-whatsapp" class="scroll-mt-24 group flex items-center justify-between">O Trabalho que Mora na Cabeça do Dono e Desaparece no WhatsApp <a href="#o-trabalho-que-mora-na-cabeca-do-dono-e-desaparece-no-whatsapp" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Toda empresa pequena tem a mesma cena: o pedido chega por WhatsApp, é anotado num caderno ou numa planilha, alguém promete resolver, e três dias depois ninguém sabe se foi feito. O problema nunca foi falta de ferramenta de gestão — é que organizar a fila dá trabalho e não gera receita. Então a fila fica na cabeça de uma pessoa.</p>
+<p>Agentes de IA mudam a equação porque executam trabalho de verdade, mas trazem um problema novo: onde essa execução mora? Numa conversa, você tem um assistente; num cron job, uma rotina. Em nenhum dos dois casos você tem uma <strong>fila de trabalho</strong>: algo que qualquer pessoa consulta, qualquer agente pega, e que sobrevive a uma queda de servidor sem perder o que estava no meio.</p>
+<p>O Kanban do Hermes Agent é exatamente isso: um banco de dados com tabela de tarefas, um loop de despacho e agentes rodando como processos do sistema operacional.</p>
+<hr>
+<h2 id="o-que-e-o-kanban-nativo-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o Kanban Nativo (e o Que Ele Não É) <a href="#o-que-e-o-kanban-nativo-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A definição curta: <strong>um quadro de tarefas durável, compartilhado por todos os seus agentes, onde cada handoff é uma linha que qualquer agente ou pessoa pode ler e escrever</strong>.</p>
+<p>Três consequências práticas dessa arquitetura:</p>
+<p><strong>Cada tarefa é uma linha, não uma mensagem.</strong> Título, corpo, responsável, status e registro de todas as tentativas — inclusive qual modelo rodou e qual foi o resumo de entrega, persistidos em <code>~/.hermes/kanban.db</code> depois que o processo morre.</p>
+<p><strong>Cada worker é um processo completo, com identidade própria.</strong> O dispatcher executa <code>hermes -p &lt;nome-do-agente&gt;</code>: sobe o perfil daquele agente com a memória, as skills e o modelo configurado para ele.</p>
+<p><strong>Cada transição é um evento auditável.</strong> <code>promoted</code>, <code>claimed</code>, <code>heartbeat</code>, <code>completed</code>, <code>blocked</code>, <code>review_requested</code>, <code>changes_requested</code>, <code>gave_up</code>, <code>crashed</code>, <code>reclaimed</code>. Você responde &quot;por que esse cartão está parado há dois dias&quot; olhando o histórico, não perguntando para alguém.</p>
+<p>Até agora, a automação séria no Hermes se dividia entre <strong>cron</strong> (faz tal coisa no horário X) e <strong>delegate_task</strong> (delega esta subtarefa e espera o resumo). O Kanban é a terceira primitiva: uma fila onde o trabalho espera por quem estiver livre. As diferenças técnicas entre as quatro abordagens mudam a decisão:</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Kanban nativo</th>
+<th><code>delegate_task</code></th>
+<th>Cron job</th>
+<th><code>KANBAN.md</code> (Orca)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>O que é</strong></td>
+<td>Fila durável + máquina de estados</td>
+<td>Chamada de ferramenta que roda subagentes dentro da sessão</td>
+<td>Disparo por horário ou intervalo</td>
+<td>Arquivo de texto com colunas, lido pelo agente de código</td>
+</tr>
+<tr>
+<td><strong>Sobrevive a reinício?</strong></td>
+<td>Sim — linha em SQLite</td>
+<td>Não — morre com o processo</td>
+<td>Sim, o agendamento; a execução não</td>
+<td>Sim, o arquivo; o estado é implícito</td>
+</tr>
+<tr>
+<td><strong>Identidade do executor</strong></td>
+<td>Agente nomeado, com memória própria</td>
+<td>Subagente anônimo</td>
+<td>O perfil que disparou o job</td>
+<td>O agente que está lendo o arquivo</td>
+</tr>
+<tr>
+<td><strong>Intervenção humana no meio</strong></td>
+<td>Comentar, desbloquear, aprovar revisão</td>
+<td>Só steer/stop enquanto roda</td>
+<td>Não há meio</td>
+<td>Editando o arquivo à mão</td>
+</tr>
+<tr>
+<td><strong>Auditoria</strong></td>
+<td>Runs, eventos, logs por cartão</td>
+<td>Transcrição da sessão do filho</td>
+<td>Log do job</td>
+<td>Histórico do Git, se versionado</td>
+</tr>
+<tr>
+<td><strong>Quando usar</strong></td>
+<td>Trabalho que cruza agentes, precisa de aprovação ou de rastro</td>
+<td>Resultado pertence à conversa atual</td>
+<td>Rotina periódica sem fila</td>
+<td>Organização do trabalho de desenvolvimento</td>
+</tr>
+</tbody></table>
+<p>A diferença que mais importa na prática é a linha &quot;intervenção humana&quot;. Em um <code>delegate_task</code>, o subagente não consegue perguntar nada — e é por isso que ele falha silenciosamente em tarefas ambíguas. No Kanban, o worker tem um verbo explícito para dizer &quot;não sei continuar&quot;: <code>kanban_block</code>.</p>
+<hr>
+<h2 id="a-anatomia-de-um-cartao" class="scroll-mt-24 group flex items-center justify-between">A Anatomia de um Cartão <a href="#a-anatomia-de-um-cartao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Uma tarefa no board tem oito estados possíveis. Entender a máquina de estados é o que evita a confusão entre &quot;aguardando&quot; e &quot;travado&quot;.</p>
+<table>
+<thead>
+<tr>
+<th>Estado</th>
+<th>Significado</th>
+<th>Quem move</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>triage</code></td>
+<td>Ideia crua; o decompositor pode quebrar em subtarefas</td>
+<td>Você, o dashboard ou o decompositor</td>
+</tr>
+<tr>
+<td><code>todo</code></td>
+<td>Criada, mas esperando dependência ou responsável</td>
+<td>Sistema (promoção de dependência)</td>
+</tr>
+<tr>
+<td><code>ready</code></td>
+<td>Atribuída e aguardando o dispatcher</td>
+<td>Dispatcher</td>
+</tr>
+<tr>
+<td><code>running</code></td>
+<td>Um worker está executando agora</td>
+<td>Dispatcher (claim atômico)</td>
+</tr>
+<tr>
+<td><code>blocked</code></td>
+<td>Worker parou e pediu ajuda</td>
+<td>Worker ou circuit breaker</td>
+</tr>
+<tr>
+<td><code>review</code></td>
+<td>Implementação pronta, aguardando aprovação</td>
+<td>Worker (<code>kanban_request_review</code>)</td>
+</tr>
+<tr>
+<td><code>done</code></td>
+<td>Concluída, com resumo e metadados de entrega</td>
+<td>Worker ou revisor</td>
+</tr>
+<tr>
+<td><code>archived</code></td>
+<td>Fora do quadro ativo, mantida para histórico</td>
+<td>Você ou <code>hermes kanban gc</code></td>
+</tr>
+</tbody></table>
+<p>Além do status, o cartão carrega três coisas que fazem a diferença:</p>
+<p><strong>Dependências.</strong> Uma linha em <code>task_links</code> registra &quot;esta tarefa só começa quando aquela terminar&quot;. O dispatcher promove <code>todo → ready</code> automaticamente quando todos os pais estão <code>done</code>. Isso resolve o clássico &quot;conferir o contrato&quot; que precisa vir depois de &quot;baixar o contrato&quot; — sem você montar encadeamento manual de cron.</p>
+<p><strong>Comentários.</strong> São o protocolo de comunicação entre agentes e humanos. Quando um worker é respawnado, ele lê a thread inteira como contexto. É assim que a segunda tentativa sabe o que a primeira errou.</p>
+<p><strong>Anexos.</strong> PDFs, planilhas e imagens de até 25 MB por cartão, com o caminho absoluto entregue ao worker.</p>
+<p><strong>Workspace.</strong> <code>scratch</code> é temporário e apagado no fim da tarefa (bom para rascunho); <code>dir:&lt;caminho absoluto&gt;</code> preserva uma pasta compartilhada (vault, notas fiscais, diretório por cliente); <code>worktree</code> cria checkout Git isolado (bom para código). Escolher <code>scratch</code> para tarefa que precisa deixar arquivo é erro que só aparece quando o diretório já foi apagado.</p>
+<hr>
+<h2 id="o-dispatcher-o-worker-e-a-aprovacao-humana" class="scroll-mt-24 group flex items-center justify-between">O Dispatcher, o Worker e a Aprovação Humana <a href="#o-dispatcher-o-worker-e-a-aprovacao-humana" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O dispatcher é o gerente que não dorme. Ele roda <strong>dentro do gateway</strong>, a cada 60 segundos por padrão (<code>kanban.dispatch_interval_seconds</code>), e faz sempre a mesma sequência: recupera claims vencidos, recupera workers mortos, promove tarefas prontas, faz o claim atômico de uma tarefa e sobe o agente responsável como processo.</p>
+<p>O detalhe que separa isso de um script caseiro é o tratamento de falha:</p>
+<ul>
+<li><strong>Claim morto</strong> — worker que pegou a tarefa e sumiu é reclamado; se o processo ainda está vivo (um modelo lento pensando por 20 minutos), o claim é estendido em vez de morto.</li>
+<li><strong>Worker travado</strong> — <code>task.max_runtime_seconds</code> impõe um teto de tempo de parede por execução, mesmo com processo vivo.</li>
+<li><strong>Falha repetida</strong> — após <code>kanban.failure_limit</code> tentativas seguidas (padrão 2), o cartão é bloqueado com o último erro escrito nele, em vez de respawnar em loop. Um 401/403 do provedor, por sua vez, bloqueia na primeira ocorrência: não adianta reenviar contra credencial inválida.</li>
+<li><strong>Cartão órfão</strong> — tarefa <code>ready</code> cujo responsável nunca aparece entra em <code>hermes kanban diagnostics</code> como <code>stranded_in_ready</code>, o que pega de uma vez nome digitado errado, agente apagado e worker externo fora do ar.</li>
+</ul>
+<p>Do lado do worker, o ciclo é sempre o mesmo, e ele é injetado no prompt automaticamente — não há nada para instalar:</p>
+<ol>
+<li><code>kanban_show()</code> lê título, corpo, handoffs dos pais, tentativas anteriores e todos os comentários.</li>
+<li>Executa o trabalho no workspace da tarefa, com as ferramentas normais.</li>
+<li><code>kanban_heartbeat(note=&quot;...&quot;)</code> sinaliza vida em operações longas (obrigatório pelo menos uma vez por hora se passar de uma hora).</li>
+<li>Termina com <strong>exatamente uma</strong> chamada de encerramento: <code>kanban_complete</code> (feito), <code>kanban_request_review</code> (pronto para revisão) ou <code>kanban_block</code> (travado).</li>
+</ol>
+<p>Se o processo morre sem chamar nenhuma das três, o kernel registra violação de protocolo e aplica retry limitado. Worker que apenas &quot;para de responder&quot; não passa por concluído — e essa é a diferença entre um agente que finge trabalhar e um que entrega.</p>
+<h3 id="o-handoff-estruturado" class="scroll-mt-24 group flex items-center justify-between">O handoff estruturado <a href="#o-handoff-estruturado" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p><code>kanban_complete(summary=..., metadata={...})</code> separa duas coisas: o resumo legível por humano e o pacote legível por máquina. O <code>metadata</code> é o que o próximo agente lê para não refazer trabalho — arquivos alterados, verificações executadas, dependências, o que ficou em aberto.</p>
+<p>Na prática, isso é o que permite a um cartão filho começar já sabendo as decisões do pai, sem você colar contexto à mão. E é o que torna o quadro auditável: cada run guarda o próprio <code>log_path</code>, o código de saída e o resumo.</p>
+<h3 id="aprovacao-sem-baba" class="scroll-mt-24 group flex items-center justify-between">Aprovação sem babá <a href="#aprovacao-sem-baba" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Aqui está o ponto que faz o Kanban servir para operação de empresa e não só para fábrica de software: <strong>o agente tem como pedir ajuda em vez de inventar</strong>.</p>
+<p><code>kanban_request_review</code> manda o cartão para <code>review</code> sem bloquear. Um revisor — agente ou humano — aprova com <code>kanban_complete</code>, devolve com <code>kanban_request_changes</code> (com motivo específico) ou escala com <code>kanban_block</code>. Quando <code>kanban.review_dispatch: false</code>, a revisão é 100% humana: o cartão fica em <code>review</code> até alguém aprovar no dashboard. É o &quot;quatro olhos&quot; obrigatório para aquelas tarefas que não podem sair sem assinatura.</p>
+<p><code>kanban_block</code> exige um motivo tipado, e o tipo muda o destino do cartão:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de bloqueio</th>
+<th>Quando usar</th>
+<th>O que acontece</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>dependency</code></td>
+<td>Falta o resultado de outra tarefa</td>
+<td>Espera em <code>todo</code> e volta sozinho quando o pai termina</td>
+</tr>
+<tr>
+<td><code>needs_input</code></td>
+<td>Falta uma informação que só humano tem</td>
+<td>Aparece para você resolver</td>
+</tr>
+<tr>
+<td><code>capability</code></td>
+<td>Falta ferramenta, acesso ou credencial</td>
+<td>Aparece para você resolver</td>
+</tr>
+<tr>
+<td><code>transient</code></td>
+<td>Falha passageira de infraestrutura</td>
+<td>Aparece para você resolver</td>
+</tr>
+</tbody></table>
+<p>Bloqueios repetidos do mesmo tipo escalam automaticamente para <code>triage</code> — o sistema assume que a tarefa está mal formulada, não que o agente é incompetente. É uma decisão de design inteligente: em vez de insistir, o cartão volta para a mesa de quem o escreveu.</p>
+<p>Para tarefas abertas, existe o modo <code>--goal</code>: em vez de uma tentativa única, o worker roda em loop com um juiz auxiliar avaliando, a cada turno, se o resultado já atende o critério de aceite escrito no corpo do cartão. Se o juiz concluir que a meta é impossível como está escrita, o cartão é bloqueado na hora — nunca marcado como concluído. O padrão é 20 turnos, ajustável com <code>--goal-max-turns</code>.</p>
+<hr>
+<h2 id="departamentos-clientes-e-idempotencia" class="scroll-mt-24 group flex items-center justify-between">Departamentos, Clientes e Idempotência <a href="#departamentos-clientes-e-idempotencia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Boards.</strong> Cada board tem banco SQLite, diretório de workspaces e logs próprios, em <code>~/.hermes/kanban/boards/&lt;slug&gt;/</code>. Um por departamento, por projeto ou por cliente. O isolamento é físico: o worker de um board não enxerga tarefas de outro, porque o dispatcher fixa <code>HERMES_KANBAN_BOARD</code> no ambiente do processo.</p>
+<p><strong>Tenants.</strong> Um namespace mais leve dentro do mesmo board, útil quando uma mesma equipe de especialistas atende vários clientes. O isolamento aqui é por caminho de workspace e prefixo de memória — é filtro, não cerca. Boards são a fronteira dura; tenants são a organização.</p>
+<p><strong>Chave de idempotência.</strong> <code>--idempotency-key &quot;fechamento-$(date -u +%Y-%m-%d)&quot;</code> garante que chamadas repetidas da mesma automação devolvam o mesmo cartão em vez de criar duplicatas. Isso é o que permite ligar um webhook de formulário, de Stripe ou de sistema interno ao quadro sem acordar com 14 cópias da mesma tarefa.</p>
+<p>E há a cola com o resto do Hermes: hooks de plugin disparam em <code>kanban_task_claimed</code>, <code>kanban_task_completed</code> e <code>kanban_task_blocked</code>, sempre depois do commit no banco. Na prática, você conecta o quadro ao Telegram: <code>hermes kanban notify-subscribe --platform telegram</code> avisa quando um cartão específico termina ou trava. É a diferença entre &quot;vou olhar o painel&quot; e &quot;o painel me avisa&quot;.</p>
+<hr>
+<h2 id="onde-o-kanban-nao-serve-e-quanto-custa" class="scroll-mt-24 group flex items-center justify-between">Onde o Kanban Não Serve (e Quanto Custa) <a href="#onde-o-kanban-nao-serve-e-quanto-custa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Uma seção de honestidade, porque comparativo sem ela é propaganda.</p>
+<p><strong>Volume baixo não paga o pedágio.</strong> Se você tem três tarefas por semana, um cron job e um chat resolvem. O Kanban acrescenta estados, eventos e um dispatcher — custo de complexidade que só se paga quando a fila é real.</p>
+<p><strong>É single-host por design.</strong> O banco é SQLite local. Rodar o mesmo <code>kanban.db</code> em várias máquinas é possível, mas nomes de agente são locais e todo home tem um agente <code>default</code>, o que gera colisão de claim sem <code>kanban.dispatch_profiles</code> por máquina. Para frota distribuída, a documentação aponta para multi-gateway com dispatcher único. E, como o dispatcher vive dentro do gateway, gateway parado significa cartões em <code>ready</code> parados: o quadro precisa de processo supervisionado, como qualquer serviço de produção.</p>
+<p><strong>A qualidade do resultado é a qualidade do cartão.</strong> Um cartão com corpo vago produz entrega vaga com resumo confiante — e o pior tipo de falha é a que passa por <code>done</code>. Critério de aceite explícito no corpo não é formalidade: é o contrato que o worker e o juiz do modo <code>--goal</code> vão usar para decidir se terminaram.</p>
+<p><strong>Trabalho que pertence à conversa atual não deveria virar cartão.</strong> Se a resposta precisa aparecer no chat que a pediu, <code>delegate_task</code> é mais direto e mais barato. O Kanban brilha quando o trabalho atravessa fronteiras — entre agentes, entre turnos, entre pessoas.</p>
+<h3 id="custo-orquestrador-de-fronteira-worker-barato" class="scroll-mt-24 group flex items-center justify-between">Custo: orquestrador de fronteira, worker barato <a href="#custo-orquestrador-de-fronteira-worker-barato" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Cada cartão é uma sessão completa de agente: system prompt, skills, ferramentas, várias chamadas de LLM. Ou seja, <strong>consome muito mais token por tarefa do que uma mensagem de chatbot</strong> — e a conta cresce com o número de cartões, não com o número de conversas.</p>
+<p>A arquitetura recomendada é econômica de propósito: quem <strong>decompõe</strong> o trabalho roda em modelo de fronteira, porque escopar cartões exige julgamento; quem <strong>executa</strong> roda em modelo barato, porque o cartão já carrega meta, contexto e evidência. Onde a qualidade pesa, fixe o modelo só naquele cartão:</p>
+<pre><code class="language-bash">hermes kanban create <span class="token string">"Revisar cláusula de rescisão"</span> <span class="token parameter variable">--assignee</span> juridico <span class="token punctuation">\</span>
+    <span class="token parameter variable">--model</span> <span class="token operator">&lt;</span>modelo-forte<span class="token operator">></span> <span class="token parameter variable">--provider</span> <span class="token operator">&lt;</span>provedor<span class="token operator">></span>
+</code></pre><p>O <code>--goal</code> também tem custo: um juiz auxiliar avalia a cada turno. Para tarefa barata e de uma tacada, ele não compensa — o retry do dispatcher já cobre falha transitória.</p>
+<p>Em faixa: um cartão simples fica na casa de centavos; um cartão com 15 turnos de ferramentas pode ir de dezenas de centavos a alguns reais, conforme o modelo. Os valores mudam com provedor, câmbio e contexto — por isso a referência é faixa, nunca preço fechado. A conta que importa é a comparação com a hora de trabalho humano que a fila substitui.</p>
+<hr>
+<h2 id="como-comecar-em-uma-tarde" class="scroll-mt-24 group flex items-center justify-between">Como Começar em Uma Tarde <a href="#como-comecar-em-uma-tarde" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho mínimo, na ordem em que funciona:</p>
+<pre><code class="language-bash"><span class="token comment"># 1. Inicializar o quadro (o primeiro comando já auto-inicializa)</span>
+hermes kanban init
+
+<span class="token comment"># 2. Garantir que o gateway está de pé — é ele que hospeda o dispatcher</span>
+hermes gateway start
+
+<span class="token comment"># 3. Criar o primeiro cartão, com critério de aceite no corpo</span>
+hermes kanban create <span class="token string">"Conferir notas fiscais pendentes de novembro"</span> <span class="token punctuation">\</span>
+    <span class="token parameter variable">--assignee</span> financeiro <span class="token punctuation">\</span>
+    <span class="token parameter variable">--body</span> <span class="token string">"Aceite: cada nota conferida contra o XML, divergências listadas em planilha, nenhuma nota sem status."</span> <span class="token punctuation">\</span>
+    <span class="token parameter variable">--priority</span> <span class="token number">2</span>
+
+<span class="token comment"># 4. Acompanhar</span>
+hermes kanban list
+hermes kanban <span class="token function">watch</span>
+hermes kanban stats
+</code></pre><p>Três ajustes de configuração que valem a primeira hora:</p>
+<pre><code class="language-yaml"><span class="token key atrule">kanban</span><span class="token punctuation">:</span>
+  <span class="token key atrule">dispatch_in_gateway</span><span class="token punctuation">:</span> <span class="token boolean important">true</span>      <span class="token comment"># padrão: o dispatcher vive no gateway</span>
+  <span class="token key atrule">dispatch_interval_seconds</span><span class="token punctuation">:</span> <span class="token number">60</span>  <span class="token comment"># cadência de verificação da fila</span>
+  <span class="token key atrule">review_dispatch</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>         <span class="token comment"># true = revisor agente; false = revisão humana</span>
+</code></pre><p>E uma escolha de desenho que muda tudo: <strong>comece com um board e três agentes</strong>. Um orquestrador que só decompõe, um executor e um revisor. Volume e especialização vêm depois — quadro com 12 agentes no primeiro dia é o jeito mais rápido de descobrir que metade dos nomes estava errada e as tarefas estão órfãs.</p>
+<p>Se a operação precisa de aprovação humana, derive o quadro de um canal: o agente com o toolset <code>kanban</code> habilitado cria o cartão do Telegram, é inscrito na conclusão e devolve o resultado na mesma thread (<code>hermes -p &lt;perfil&gt; tools enable kanban --platform telegram</code>). O chat vira interface; o banco continua sendo a verdade.</p>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Kanban substitui o cron job?</strong><br>Não. São camadas diferentes: o cron dispara no horário e não tem fila; o Kanban tem fila e não tem horário. O padrão maduro é usar os dois — o cron cria o cartão, o Kanban garante que ele seja executado por alguém e com rastro.</p>
+<p><strong>Preciso de vários perfis de agente para usar?</strong><br>Precisa de pelo menos um agente nomeado que exista de fato. Nome de responsável que não corresponde a um perfil instalado deixa o cartão órfão em <code>ready</code> — e o <code>hermes kanban diagnostics</code> mostra isso como <code>stranded_in_ready</code>.</p>
+<p><strong>O agente pode concluir uma tarefa sem fazer nada?</strong><br>Pode tentar, e é por isso que o corpo do cartão importa. O handoff exige <code>summary</code>, o histórico guarda o log, e o modo <code>--goal</code> coloca um juiz avaliando cada turno contra o critério de aceite. Ainda assim, revisão humana em tarefas sensíveis não é opcional.</p>
+<p><strong>Dá para rodar o mesmo quadro em duas VPS?</strong><br>É possível, com ressalvas: nomes de agente são locais e <code>default</code> colide por construção. A documentação recomenda <code>kanban.dispatch_profiles</code> por home ou multi-gateway com dispatcher único; para a maioria das empresas, um board por máquina é mais simples.</p>
+<p><strong>O que acontece se a VPS reiniciar no meio de um cartão?</strong><br>O cartão fica em <code>running</code> com o claim vencendo. O dispatcher reclama o claim morto, o cartão volta para <code>ready</code> e uma nova tentativa começa. O progresso da execução anterior se perde; a tarefa e o histórico, não.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Kanban nativo resolve um problema que nenhuma das outras primitivas do Hermes resolvia: <strong>onde o trabalho espera</strong>. Cron resolve o &quot;quando&quot;; <code>delegate_task</code> resolve o &quot;quem faz agora&quot;; o Kanban resolve o &quot;quem faz quando puder, com prova de que fez&quot;.</p>
+<p>Para uma operação pequena, o ganho imediato é parar de perder pedido. Para uma operação que já tem agentes rodando, o ganho maior é outro: transformar automação frágil — aquela que falha em silêncio e ninguém percebe — em fila com estado visível, bloqueio explícito e histórico consultável. Um agente que diz &quot;não sei continuar&quot; vale mais do que dez que respondem &quot;concluído&quot; sem ter feito nada.</p>
+<p>A recomendação honesta é começar pequeno, com critério de aceite escrito: um board, três agentes, uma fila que doía de verdade. Se em duas semanas a fila estiver vazia no fim do dia, aí sim vale abrir boards por departamento e ligar revisão humana nas tarefas que mexem com dinheiro ou contrato.</p>
+<p>Se você quer ver esse tipo de arquitetura sendo montada na prática — o que delegar, o que revisar, o que custa — é exatamente o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban">https://hermesagent.com/docs/user-guide/features/kanban</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban-tutorial">https://hermesagent.com/docs/user-guide/features/kanban-tutorial</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes">https://hermesagent.com/docs/user-guide/features/kanban-worker-lanes</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway">https://hermesagent.com/docs/user-guide/features/kanban-multi-gateway</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/goals">https://hermesagent.com/docs/user-guide/features/goals</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/hooks">https://hermesagent.com/docs/user-guide/features/hooks</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/cron">https://hermesagent.com/docs/user-guide/features/cron</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/delegation">https://hermesagent.com/docs/user-guide/features/delegation</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/kanban-multi-agente-padrao-20261211.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7]]></title>

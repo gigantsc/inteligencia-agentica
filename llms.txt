@@ -22,6 +22,18 @@
 - **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
 - **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/
 
+### [Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta](https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/)
+- **Data de Publicação:** 2026-12-12
+- **Tags:** Hermes Agent, Windows, Instalação, Gateway, Infraestrutura, Agentes 24/7
+- **Resumo:** O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-agent-windows-nativo-instalacao-gateway/
+
+### [Kanban Multi-Agente no Hermes Agent: Como Transformar Pedidos Soltos em uma Fila de Trabalho com Aprovação Humana e Histórico Auditável](https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/)
+- **Data de Publicação:** 2026-12-11
+- **Tags:** Kanban, Multi-Agente, Orquestração, Hermes Agent, Automação Empresarial, Operação 24/7
+- **Resumo:** O Hermes Agent tem um quadro Kanban nativo, com banco SQLite próprio e um dispatcher que distribui cartões entre agentes nomeados. Você cria a tarefa, define responsável e dependências; o agente executa, pede revisão ou bloqueia pedindo informação. Este guia mostra o modelo de dados, o ciclo de vida de uma tarefa, quando ele vale mais que o delegate_task e quando não vale a pena.
+- **URL:** https://inteligenciaagentica.com.br/blog/kanban-multi-agente-fila-de-trabalho-hermes-agent/
+
 ### [Hermes Agent 1.0 — O Release Olympus: o que muda de verdade para quem opera agentes 24/7](https://inteligenciaagentica.com.br/blog/hermes-agent-1-0-release-olympus/)
 - **Data de Publicação:** 2026-12-10
 - **Tags:** Hermes Agent, Release Olympus, Atualização, Agentes de IA, Automação Empresarial, Infraestrutura, MCP
