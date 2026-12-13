@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI | Inteligência Agêntica</title>
+  <meta name="description" content="O agente não precisa abrir uma conta de API nova: ele pode autenticar pela identidade que a empresa já tem — IAM na AWS, Entra ID no Azure e service account no Google Cloud — e a inferência entra na fatura que o financeiro já conhece. Este guia mostra como cada rota funciona, o que muda em auditoria e quota, e onde a nuvem própria sai mais caro que uma chave avulsa.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/">
+  <meta property="og:title" content="Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI">
+  <meta property="og:description" content="O agente não precisa abrir uma conta de API nova: ele pode autenticar pela identidade que a empresa já tem — IAM na AWS, Entra ID no Azure e service account no Google Cloud — e a inferência entra na fatura que o financeiro já conhece. Este guia mostra como cada rota funciona, o que muda em auditoria e quota, e onde a nuvem própria sai mais caro que uma chave avulsa.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-nuvem-corporativa-padrao-20261213.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-13">
+  <meta property="article:modified_time" content="2026-12-13">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="AWS Bedrock">
+  <meta property="article:tag" content="Azure Foundry">
+  <meta property="article:tag" content="Vertex AI">
+  <meta property="article:tag" content="Governança">
+  <meta property="article:tag" content="FinOps">
+  <meta property="article:tag" content="Infraestrutura">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/">
+  <meta name="twitter:title" content="Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI">
+  <meta name="twitter:description" content="O agente não precisa abrir uma conta de API nova: ele pode autenticar pela identidade que a empresa já tem — IAM na AWS, Entra ID no Azure e service account no Google Cloud — e a inferência entra na fatura que o financeiro já conhece. Este guia mostra como cada rota funciona, o que muda em auditoria e quota, e onde a nuvem própria sai mais caro que uma chave avulsa.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-nuvem-corporativa-padrao-20261213.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI","description":"O agente não precisa abrir uma conta de API nova: ele pode autenticar pela identidade que a empresa já tem — IAM na AWS, Entra ID no Azure e service account no Google Cloud — e a inferência entra na fatura que o financeiro já conhece. Este guia mostra como cada rota funciona, o que muda em auditoria e quota, e onde a nuvem própria sai mais caro que uma chave avulsa.","image":"https://inteligenciaagentica.com.br/static/images/hermes-nuvem-corporativa-padrao-20261213.jpg","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/"},"keywords":"hermes agent bedrock, hermes azure foundry, hermes vertex ai, agente ia conta aws, bedrock guardrails agente, entra id agente ia, vertex service account agente, finops agentes ia"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI","item":"https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/aws-bedrock/" data-track-tag="true" data-tag-slug="aws-bedrock" data-tag-location="article_header" class="hover:text-ciano transition-colors">#AWS Bedrock</a><span class="text-white/15 px-1">/</span><a href="/tags/azure-foundry/" data-track-tag="true" data-tag-slug="azure-foundry" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Azure Foundry</a><span class="text-white/15 px-1">/</span><a href="/tags/vertex-ai/" data-track-tag="true" data-tag-slug="vertex-ai" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Vertex AI</a><span class="text-white/15 px-1">/</span><a href="/tags/governanca/" data-track-tag="true" data-tag-slug="governanca" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Governança</a><span class="text-white/15 px-1">/</span><a href="/tags/finops/" data-track-tag="true" data-tag-slug="finops" data-tag-location="article_header" class="hover:text-ciano transition-colors">#FinOps</a><span class="text-white/15 px-1">/</span><a href="/tags/infraestrutura/" data-track-tag="true" data-tag-slug="infraestrutura" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Infraestrutura</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 13/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 15 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-nuvem-corporativa-padrao-20261213.jpg" alt="Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (12)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-pergunta-que-chega-antes-da-tecnica" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Pergunta que chega Antes da Técnica
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-muda-quando-o-modelo-mora-na-sua-conta" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que Muda quando o Modelo Mora na Sua Conta
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#as-tres-rotas-em-uma-tabela" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> As Três Rotas em Uma Tabela
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#aws-bedrock-iam-no-lugar-da-chave" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> AWS Bedrock: IAM no Lugar da Chave
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#microsoft-foundry-entra-id-e-o-fim-da-chave-estatica" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Microsoft Foundry: Entra ID e o Fim da Chave Estática
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#google-vertex-ai-token-de-uma-hora-renovado-sozinho" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Google Vertex AI: Token de Uma Hora, Renovado Sozinho
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-financeiro-ve-e-o-que-ele-nao-ve" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que o Financeiro Vê (e o que Ele Não Vê)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-a-nuvem-propria-perde" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde a Nuvem Própria Perde
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#checklist-antes-de-migrar-a-fatura" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Checklist Antes de Migrar a Fatura
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> Existe um caminho para colocar o Hermes Agent em produção sem criar mais uma conta de API e sem espalhar chave em <code>.env</code>: apontar o modelo para a conta de nuvem que a empresa já contratou. Na AWS, ele usa a cadeia de credenciais do boto3 (role de instância, SSO, variáveis); no Azure, aceita Microsoft Entra ID sem chave nenhuma; no Google Cloud, assume uma service account e renova o token sozinho. Em troca, a inferência passa a aparecer na fatura de TI, no CloudTrail, no Entra ID e no IAM — o que agrada o financeiro e o compliance, e cobra o preço em complexidade operacional. Este guia compara as três rotas pelo que realmente decide: autenticação, auditoria, quota e custo.</p>
+</blockquote>
+<hr>
+<h2 id="a-pergunta-que-chega-antes-da-tecnica" class="scroll-mt-24 group flex items-center justify-between">A Pergunta que chega Antes da Técnica <a href="#a-pergunta-que-chega-antes-da-tecnica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem já colocou um agente para rodar dentro de uma empresa conhece a sequência. A parte técnica resolve rápido. O que trava é a pergunta do financeiro: &quot;de onde sai essa cobrança?&quot;. Depois vem a do jurídico: &quot;quem autorizou esse acesso e onde está o log?&quot;. E, por fim, a do TI: &quot;por que existe mais uma chave de API solta num servidor?&quot;.</p>
+<p>Uma chave de API avulsa resolve o primeiro dia e cria três problemas estruturais:</p>
+<ul>
+<li><strong>Fatura órfã.</strong> Um cartão de crédito, ou pior, o cartão pessoal de alguém, pagando consumo de produção.</li>
+<li><strong>Identidade sem dono.</strong> A chave não expira, não tem MFA, não pertence a um cargo. Se a pessoa sai da empresa, a chave fica.</li>
+<li><strong>Auditoria cega.</strong> Ninguém sabe quantas chamadas foram feitas, por qual agente, em qual horário.</li>
+</ul>
+<p>As três grandes nuvens resolveram isso para modelos de linguagem do mesmo jeito que resolveram para banco de dados e fila: colocando a inferência atrás da identidade corporativa. O Hermes Agent, na versão atual, conversa nativamente com as três rotas. É sobre esse encaixe que este artigo trata.</p>
+<hr>
+<h2 id="o-que-muda-quando-o-modelo-mora-na-sua-conta" class="scroll-mt-24 group flex items-center justify-between">O que Muda quando o Modelo Mora na Sua Conta <a href="#o-que-muda-quando-o-modelo-mora-na-sua-conta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes das diferenças, o que as três rotas têm em comum — e é o motivo de valer a pena:</p>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Chave de API avulsa</th>
+<th>Nuvem da própria empresa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticação</td>
+<td>String estática, sem expiração</td>
+<td>Token de curta duração ou role; expira e é renovado</td>
+</tr>
+<tr>
+<td>Dono</td>
+<td>Quem criou a chave</td>
+<td>A conta, o projeto ou o cargo</td>
+</tr>
+<tr>
+<td>Log de acesso</td>
+<td>O do provedor de modelo</td>
+<td>CloudTrail, Entra ID, Cloud Audit Logs</td>
+</tr>
+<tr>
+<td>Faturamento</td>
+<td>Cartão ou boleto separado</td>
+<td>Rateio de custo da nuvem já contratada</td>
+</tr>
+<tr>
+<td>Revogação</td>
+<td>Apagar a chave e caçar onde ela está</td>
+<td>Remover a permissão no IAM/RBAC</td>
+</tr>
+<tr>
+<td>Limite de uso</td>
+<td>Cota do provedor, sem relação com a empresa</td>
+<td>Quota da conta, ajustável no console</td>
+</tr>
+<tr>
+<td>Dado em repouso</td>
+<td>Depende do contrato do provedor</td>
+<td>Região escolhida por você</td>
+</tr>
+</tbody></table>
+<p>O ganho real não está na latência nem no preço por token. Está em <strong>governança</strong>: a inferência deixa de ser uma compra paralela e vira uma linha de consumo de TI, com os mesmos controles que a empresa já aplica ao resto.</p>
+<p>Há também um efeito secundário que aparece na prática: quando o modelo está na conta da empresa, o time de infra passa a enxergar o agente. Ele deixa de ser o script do fulano e vira um workload com dono, orçamento e alarme.</p>
+<hr>
+<h2 id="as-tres-rotas-em-uma-tabela" class="scroll-mt-24 group flex items-center justify-between">As Três Rotas em Uma Tabela <a href="#as-tres-rotas-em-uma-tabela" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>AWS Bedrock</strong></th>
+<th><strong>Microsoft Foundry</strong> (Azure OpenAI)</th>
+<th><strong>Google Vertex AI</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticação</td>
+<td>Cadeia boto3: IAM role, <code>AWS_PROFILE</code>, SSO, variáveis</td>
+<td>Chave do recurso ou Microsoft Entra ID (RBAC)</td>
+<td>Service account JSON ou Application Default Credentials</td>
+</tr>
+<tr>
+<td>Credencial de longa duração</td>
+<td>Opcional</td>
+<td>Evitável (Entra ID é keyless)</td>
+<td>Sim, o JSON da service account</td>
+</tr>
+<tr>
+<td>Protocolo</td>
+<td>Converse API, Anthropic SDK e Bedrock Mantle</td>
+<td>OpenAI-style <code>/openai/v1</code> e Anthropic-style <code>/anthropic</code></td>
+<td>Endpoint OpenAI-compatível do Vertex</td>
+</tr>
+<tr>
+<td>Modelos</td>
+<td>Claude, OpenAI, Nova, DeepSeek, Llama</td>
+<td>GPT, Claude, Llama, Mistral</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>Guardrails nativos</td>
+<td>Amazon Bedrock Guardrails</td>
+<td>Filtros do Azure AI Content Safety</td>
+<td>Filtros de segurança do Vertex</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>CloudTrail + CloudWatch</td>
+<td>Entra ID sign-in logs + Azure Monitor</td>
+<td>Cloud Audit Logs</td>
+</tr>
+<tr>
+<td>Ponto mais frágil</td>
+<td>IDs de inference profile por região</td>
+<td>Dois formatos de wire no mesmo recurso</td>
+<td>Token de 1 hora e escopo de projeto</td>
+</tr>
+</tbody></table>
+<p>Nenhuma das três é &quot;a melhor&quot;. Elas são respostas ao contrato que a empresa já assinou. Uma empresa com Microsoft 365 e Teams tende a ter Entra ID maduro; uma com carga em AWS já tem role e VPC; uma casa de dados em BigQuery já vive no projeto do Google Cloud.</p>
+<hr>
+<h2 id="aws-bedrock-iam-no-lugar-da-chave" class="scroll-mt-24 group flex items-center justify-between">AWS Bedrock: IAM no Lugar da Chave <a href="#aws-bedrock-iam-no-lugar-da-chave" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Bedrock é a rota mais &quot;infraestrutura&quot; das três, e a que menos parece um produto de IA. Você não configura uma chave: você diz ao Hermes para usar a cadeia de credenciais padrão do boto3. Se o agente roda numa EC2, numa tarefa ECS ou numa Lambda com role anexada, não há nada para colar em <code>.env</code>. A role é a credencial.</p>
+<p>Na prática, o Hermes resolve credencial nesta ordem: <code>AWS_BEARER_TOKEN_BEDROCK</code>, depois <code>AWS_ACCESS_KEY_ID</code> + <code>AWS_SECRET_ACCESS_KEY</code>, depois <code>AWS_PROFILE</code>, depois o metadata service da instância, depois as credenciais de container do ECS e, por fim, a execution role da Lambda.</p>
+<p>O detalhe que mais gera erro de primeira viagem é o <strong>ID do modelo</strong>. O Bedrock não invoca modelo sob demanda pelo ID base; ele exige um <em>inference profile</em>. Na prática:</p>
+<pre><code class="language-yaml"><span class="token key atrule">model</span><span class="token punctuation">:</span>
+  <span class="token key atrule">default</span><span class="token punctuation">:</span> us.anthropic.claude<span class="token punctuation">-</span>sonnet<span class="token punctuation">-</span>4<span class="token punctuation">-</span><span class="token number">6</span>
+  <span class="token key atrule">provider</span><span class="token punctuation">:</span> bedrock
+  <span class="token key atrule">base_url</span><span class="token punctuation">:</span> https<span class="token punctuation">:</span>//bedrock<span class="token punctuation">-</span>runtime.us<span class="token punctuation">-</span>east<span class="token punctuation">-</span>2.amazonaws.com
+
+<span class="token key atrule">bedrock</span><span class="token punctuation">:</span>
+  <span class="token key atrule">region</span><span class="token punctuation">:</span> us<span class="token punctuation">-</span>east<span class="token punctuation">-</span><span class="token number">2</span>
+</code></pre><p>O prefixo <code>us.</code> é o perfil cross-region — ele melhora capacidade e dá failover automático entre regiões. O prefixo <code>global.</code> roteia por todas as regiões disponíveis. Usar <code>anthropic.claude-sonnet-4-6</code> sem prefixo devolve o erro clássico de throughput sob demanda não suportado.</p>
+<p>Três comportamentos que valem saber antes de prometer prazo:</p>
+<ul>
+<li><strong>Guardrails</strong> entram só na rota Converse e na rota Claude via SDK da Anthropic. Se o modelo for um <code>openai.*</code> servido pelo endpoint Mantle, o guardrail não se aplica — a própria AWS documenta isso. Workload que depende de guardrail precisa ficar num modelo servido por Converse, como um perfil <code>us.</code> ou <code>global.</code>.</li>
+<li><strong>Prompt caching</strong> é automático, mas só em modelos de uma allowlist conhecida (Claude e Nova). Em modelo desconhecido, o Hermes não insere marcador de cache — e o custo por tarefa sobe silenciosamente.</li>
+<li><strong>Cota</strong> é por modelo e por região. <code>ThrottlingException</code> não é bug: o Hermes tenta de novo com backoff, e o caminho definitivo é pedir aumento de quota no console de Service Quotas.</li>
+</ul>
+<p>Para quem quer testar sem montar VPC, a própria documentação do Hermes referencia um template CloudFormation de um clique, que cria VPC, role e instância com Bedrock configurado. Serve como referência de arquitetura mesmo que você monte a sua à mão.</p>
+<hr>
+<h2 id="microsoft-foundry-entra-id-e-o-fim-da-chave-estatica" class="scroll-mt-24 group flex items-center justify-between">Microsoft Foundry: Entra ID e o Fim da Chave Estática <a href="#microsoft-foundry-entra-id-e-o-fim-da-chave-estatica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Azure tem uma vantagem política dentro de empresas brasileiras: quase toda companhia de médio porte já tem tenant, já tem Entra ID e já tem alguém que sabe conceder role. O Hermes trata o Microsoft Foundry (o antigo Azure AI Foundry) como provedor nativo, com dois formatos de transporte no mesmo recurso:</p>
+<ul>
+<li><strong>OpenAI-style</strong> — <code>POST /v1/chat/completions</code> em <code>https://&lt;recurso&gt;.openai.azure.com/openai/v1</code>, para GPT, Llama, Mistral e pesos abertos.</li>
+<li><strong>Anthropic-style</strong> — <code>POST /v1/messages</code> em <code>https://&lt;recurso&gt;.services.ai.azure.com/anthropic</code>, quando o Foundry serve Claude no formato da Anthropic.</li>
+</ul>
+<p>O assistente de configuração (<code>hermes model</code>) sonda o endpoint, detecta qual transporte ele fala, lista os deployments e descobre o tamanho de contexto. Em endpoint privado que recusa toda sonda, você digita o nome do deployment na mão e segue.</p>
+<p>A parte que interessa ao compliance é o modo <strong>keyless</strong>. Com <code>model.auth_mode: entra_id</code>, não existe chave em lugar nenhum: o Hermes usa <code>DefaultAzureCredential</code> e a permissão vem de RBAC — a role <code>Azure AI User</code> (que alguns tenants ainda mostram como <code>Foundry User</code>) no recurso do Foundry, atribuída a uma identidade gerenciada, a um service principal ou ao seu usuário via <code>az login</code>.</p>
+<p>O que isso muda no dia a dia:</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Chave estática</th>
+<th>Entra ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Desligar um funcionário</td>
+<td>Caçar e rotacionar a chave</td>
+<td>Remover a atribuição de role</td>
+</tr>
+<tr>
+<td>Saber quem chamou o modelo</td>
+<td>Impossível separar por pessoa</td>
+<td>Log de sign-in por identidade</td>
+</tr>
+<tr>
+<td>Rodar em AKS ou App Service</td>
+<td>Guardar segredo no cluster</td>
+<td>Identidade gerenciada, sem segredo</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>Segredo no runner</td>
+<td>Workload identity federada</td>
+</tr>
+</tbody></table>
+<p>Duas ressalvas técnicas honestas. Primeiro: em gateway multiplexado, cada agente precisa das suas próprias variáveis <code>AZURE_*</code>; um agente servido não herda a identidade do processo que o lançou — é uma decisão de segurança deliberada do Hermes. Segundo: o provedor de token do Entra é uma closure, não sobrevive a <code>pickle</code>, então jobs em lote reconstroem a credencial por worker. Funciona, mas cada worker paga uma caminhada na cadeia de credenciais no start.</p>
+<p>Existe ainda o atalho preguiçoso e legítimo: manter <code>provider: anthropic</code> e só apontar <code>base_url</code> para o endpoint <code>/anthropic</code> do Foundry, com <code>key_env: AZURE_ANTHROPIC_KEY</code>. Menos recurso, menos surpresa — e o Hermes detecta o sufixo <code>azure.com</code> para nunca mandar token de OAuth da Anthropic para um host Azure.</p>
+<hr>
+<h2 id="google-vertex-ai-token-de-uma-hora-renovado-sozinho" class="scroll-mt-24 group flex items-center justify-between">Google Vertex AI: Token de Uma Hora, Renovado Sozinho <a href="#google-vertex-ai-token-de-uma-hora-renovado-sozinho" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Vertex é a rota mais chata de configurar e a mais previsível de operar. Não existe chave estática para o endpoint padrão: toda requisição precisa de um token OAuth2 de curta duração (cerca de uma hora), emitido a partir de um JSON de service account ou das Application Default Credentials.</p>
+<p>Isso explica um erro recorrente: colar um token temporário no campo de API key de um provedor customizado. Funciona por uma hora e morre no meio da sessão. O Hermes resolve isso de verdade — ele emite o token com escopo <code>cloud-platform</code>, guarda em cache e renova quando faltam cinco minutos para expirar.</p>
+<p>A ordem de resolução é <code>VERTEX_CREDENTIALS_PATH</code>, depois <code>GOOGLE_APPLICATION_CREDENTIALS</code>, depois ADC. O endpoint usado é o compatível com OpenAI:</p>
+<pre><code>https://aiplatform.googleapis.com/v1beta1/projects/<span class="token punctuation">{</span>projeto<span class="token punctuation">}</span>/locations/<span class="token punctuation">{</span>regiao<span class="token punctuation">}</span>/endpoints/openapi
+</code></pre><p>O atrativo aqui é o mesmo do Bedrock, com um ingrediente a mais: <strong>quota empresarial</strong>. Quem já tentou rodar volume em cima de uma chave de AI Studio conhece o teto. Em Vertex, o limite é o da sua conta Google Cloud, ajustável por projeto, e o consumo pode ser abatido dos créditos que a empresa já tem contratados.</p>
+<p>O ponto de atenção é o par projeto/região. Trocar de região por latência é fácil; esquecer de habilitar a API no projeto certo é o motivo mais comum de 403.</p>
+<hr>
+<h2 id="o-que-o-financeiro-ve-e-o-que-ele-nao-ve" class="scroll-mt-24 group flex items-center justify-between">O que o Financeiro Vê (e o que Ele Não Vê) <a href="#o-que-o-financeiro-ve-e-o-que-ele-nao-ve" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Aqui vale separar três coisas que costumam ser confundidas na conversa de custo:</p>
+<ol>
+<li><strong>Preço por token.</strong> É o da tabela da nuvem para aquele modelo e aquela região. Ele muda com frequência e não é o mesmo do site do fabricante do modelo. Trate sempre como faixa: &quot;na casa de&quot;, não valor fechado.</li>
+<li><strong>Volume por tarefa.</strong> Um agente consome muito mais token que um chatbot, porque cada passo inclui contexto, definição de ferramentas e histórico. A mesma pergunta que custa centavos num chat pode custar múltiplos de dez numa tarefa com cinco ferramentas.</li>
+<li><strong>Custo escondido de rede.</strong> Requisição saindo de uma VPC para o endpoint do provedor pode gerar tráfego de saída. Em volume alto, isso aparece na fatura e ninguém sabe de onde veio.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Onde aparece</th>
+<th>Como controlar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inferência</td>
+<td>Fatura do provedor de nuvem</td>
+<td>Rateio por tag de projeto/recurso</td>
+</tr>
+<tr>
+<td>Tráfego de saída</td>
+<td>Fatura de rede</td>
+<td>Endpoint privado, mesma região</td>
+</tr>
+<tr>
+<td>Retentativa por throttling</td>
+<td>Inferência duplicada</td>
+<td>Quota preventiva e backoff</td>
+</tr>
+<tr>
+<td>Contexto grande demais</td>
+<td>Inferência</td>
+<td>Compressão de contexto e cache</td>
+</tr>
+<tr>
+<td>Cache frio</td>
+<td>Inferência</td>
+<td>Prompt caching, quando o modelo suporta</td>
+</tr>
+</tbody></table>
+<p>O ponto de virada econômico costuma ser o cache. Em workload repetitivo — relatório diário, triagem de e-mail, conferência de nota — o mesmo prompt de sistema vai e volta centenas de vezes por dia. Com cache, o custo de entrada cai de forma relevante; sem cache, você paga o prompt inteiro em cada chamada.</p>
+<hr>
+<h2 id="onde-a-nuvem-propria-perde" class="scroll-mt-24 group flex items-center justify-between">Onde a Nuvem Própria Perde <a href="#onde-a-nuvem-propria-perde" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Esta seção existe porque a rota corporativa não é gratuita em nenhum sentido.</p>
+<p><strong>Complexidade de credencial.</strong> Três nuvens significam três modelos mentais de identidade. IAM, RBAC e service account não se parecem. Quem administra o agente precisa saber o suficiente de cada um para não travar num 403 opaco.</p>
+<p><strong>Atraso de catálogo.</strong> Modelo novo raramente chega no mesmo dia em todas as rotas. Bedrock, Foundry e Vertex têm calendários próprios, e versões mudam de nome no caminho. Quem precisa do modelo mais recente na semana do lançamento vai esperar.</p>
+<p><strong>Preço nem sempre menor.</strong> A nuvem cobra pelo serviço de servir o modelo. Em muitos casos, a mesma família de modelo sai mais barata numa chave direta do provedor. A conta só fecha quando você soma o valor da governança — e é legítimo decidir que ela não vale a diferença.</p>
+<p><strong>Menos mobilidade.</strong> Configuração amarrada a ARN, role e região não é portátil. Migrar de nuvem depois custa mais do que migrar de uma chave para outra.</p>
+<p><strong>Dependência de quem entende do assunto.</strong> Em empresa pequena sem time de nuvem, o gargalo não é o Hermes: é a concessão de role. Se ninguém no time sabe o que é uma identidade gerenciada, o ganho de governança vira fila de chamado.</p>
+<p>E há um cenário em que a rota corporativa simplesmente não faz sentido: agente pessoal, de uma pessoa, rodando no notebook, com orçamento de teste. Ali uma chave com limite de gasto é mais honesta e mais barata que montar role.</p>
+<hr>
+<h2 id="checklist-antes-de-migrar-a-fatura" class="scroll-mt-24 group flex items-center justify-between">Checklist Antes de Migrar a Fatura <a href="#checklist-antes-de-migrar-a-fatura" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ol>
+<li><strong>Escolha a nuvem pelo contrato, não pelo modelo.</strong> A que já tem processo de compra e time de plantão vence.</li>
+<li><strong>Defina a identidade antes da chave.</strong> Role, managed identity ou service account — com dono nomeado.</li>
+<li><strong>Peça quota preventiva.</strong> Descobrir o teto durante o pico é pior que pedir aumento antes.</li>
+<li><strong>Fixe a região.</strong> Latência, preço e residência de dado dependem dela.</li>
+<li><strong>Ligue o log desde o primeiro dia.</strong> CloudTrail, sign-in logs ou audit logs. Sem log, você perdeu o argumento de governança.</li>
+<li><strong>Teste o caminho de falha.</strong> Provedor indisponível precisa cair no fallback, não no silêncio.</li>
+<li><strong>Meça uma tarefa real ponta a ponta.</strong> Não estime por token de chat: rode a rotina de verdade e olhe a fatura três dias depois.</li>
+</ol>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso escolher entre Bedrock, Foundry e Vertex?</strong><br>Não necessariamente. O Hermes trabalha com um provedor principal e fallback. O arranjo mais comum em empresa é principal na nuvem do contrato e fallback numa chave avulsa, para não parar quando a cota estoura.</p>
+<p><strong>Guardrail da nuvem substitui as regras do agente?</strong><br>Não. Guardrail filtra conteúdo na borda do modelo. Ele não impede o agente de executar um comando errado, nem substitui aprovação de comando perigoso e política de ferramentas. São camadas diferentes.</p>
+<p><strong>Dá para rodar sem nenhuma chave em disco?</strong><br>No Azure, sim: Entra ID com identidade gerenciada é keyless de verdade. No Bedrock, a role de instância cumpre o mesmo papel. No Vertex, o JSON da service account é um segredo — a alternativa é rodar em compute do Google Cloud com ADC, onde a identidade vem da instância.</p>
+<p><strong>O custo fica maior ou menor que numa chave direta?</strong><br>Depende do modelo e do contrato. Como regra, a rota corporativa tende a custar igual ou um pouco mais por token, e compensa em governança. Se o volume for pequeno e o time não tiver nuvem, a chave direta ganha.</p>
+<p><strong>Isso resolve a parte de LGPD?</strong><br>Resolve a parte de rastreabilidade, não a de base legal. Ter o dado processado na região escolhida e logado ajuda muito na prestação de contas, mas o tratamento ainda precisa de finalidade, base legal e contrato com o fornecedor.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Colocar o Hermes Agent na conta de nuvem da empresa é a decisão certa quando o agente deixou de ser experimento e virou operação com dono. O ganho não é de velocidade nem de preço: é de <strong>rastreabilidade</strong>. A inferência passa a ter identidade, log, quota e linha na fatura.</p>
+<p>Para a maioria das empresas que já rodam alguma nuvem, a ordem prática é: começar pela nuvem que o time já sabe administrar, usar identidade em vez de chave sempre que a plataforma permitir, e só depois otimizar custo com cache e compressão de contexto.</p>
+<p>Se o agente ainda é um teste de uma pessoa no notebook, a chave avulsa com limite de gasto continua sendo a resposta mais sensata. Governança sem operação é burocracia.</p>
+<hr>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock">https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/guides/azure-foundry">https://hermes-agent.nousresearch.com/docs/guides/azure-foundry</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/guides/google-vertex">https://hermes-agent.nousresearch.com/docs/guides/google-vertex</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/integrations/providers">https://hermes-agent.nousresearch.com/docs/integrations/providers</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/configuration">https://hermes-agent.nousresearch.com/docs/user-guide/configuration</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers">https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+<hr>
+<p><strong>Comunidade Inteligência Agêntica</strong> — encontros ao vivo, biblioteca de automações e suporte para quem está colocando agentes em produção: <a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a>.</p>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20Agent%20na%20Nuvem%20que%20a%20Sua%20Empresa%20J%C3%A1%20Paga%3A%20AWS%20Bedrock%2C%20Azure%20Foundry%20e%20Vertex%20AI%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-nuvem-corporativa-bedrock-azure-vertex%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-nuvem-corporativa-bedrock-azure-vertex%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20Agent%20na%20Nuvem%20que%20a%20Sua%20Empresa%20J%C3%A1%20Paga%3A%20AWS%20Bedrock%2C%20Azure%20Foundry%20e%20Vertex%20AI&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-agent-nuvem-corporativa-bedrock-azure-vertex%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/hermes-agent-windows-nativo-instalacao-gateway/" data-related-slug="hermes-agent-windows-nativo-instalacao-gateway" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Hermes Agent roda nativo no Windows 10 e 11, sem WSL, sem Cygwin e sem Docker — instalação sem privilégio de administrador em %LOCALAPPDATA%\hermes. Este guia mostra o que o instalador realmente faz, o que funciona e o que fica exclusivo do WSL2, como o gateway sobe no login via Task Scheduler e as armadilhas reais de UTF-8, Git Bash, BOM e os.kill que fazem o agente morrer sozinho.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-agent-nuvem-corporativa-bedrock-azure-vertex","title":"Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI","author":"Jean Pierre Schramm","tags":["Hermes Agent","AWS Bedrock","Azure Foundry","Vertex AI","Governança","FinOps","Infraestrutura"],"date":"2026-12-13","readingTime":"15 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

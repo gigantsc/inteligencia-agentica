@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Sat, 12 Dec 2026 11:12:28 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 13 Dec 2026 11:12:02 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -217,6 +217,290 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes Agent na Nuvem que a Sua Empresa Já Paga: AWS Bedrock, Azure Foundry e Vertex AI]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-agent-nuvem-corporativa-bedrock-azure-vertex/</guid>
+            <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O agente não precisa abrir uma conta de API nova: ele pode autenticar pela identidade que a empresa já tem — IAM na AWS, Entra ID no Azure e service account no Google Cloud — e a inferência entra na fatura que o financeiro já conhece. Este guia mostra como cada rota funciona, o que muda em auditoria e quota, e onde a nuvem própria sai mais caro que uma chave avulsa.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> Existe um caminho para colocar o Hermes Agent em produção sem criar mais uma conta de API e sem espalhar chave em <code>.env</code>: apontar o modelo para a conta de nuvem que a empresa já contratou. Na AWS, ele usa a cadeia de credenciais do boto3 (role de instância, SSO, variáveis); no Azure, aceita Microsoft Entra ID sem chave nenhuma; no Google Cloud, assume uma service account e renova o token sozinho. Em troca, a inferência passa a aparecer na fatura de TI, no CloudTrail, no Entra ID e no IAM — o que agrada o financeiro e o compliance, e cobra o preço em complexidade operacional. Este guia compara as três rotas pelo que realmente decide: autenticação, auditoria, quota e custo.</p>
+</blockquote>
+<hr>
+<h2 id="a-pergunta-que-chega-antes-da-tecnica" class="scroll-mt-24 group flex items-center justify-between">A Pergunta que chega Antes da Técnica <a href="#a-pergunta-que-chega-antes-da-tecnica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem já colocou um agente para rodar dentro de uma empresa conhece a sequência. A parte técnica resolve rápido. O que trava é a pergunta do financeiro: &quot;de onde sai essa cobrança?&quot;. Depois vem a do jurídico: &quot;quem autorizou esse acesso e onde está o log?&quot;. E, por fim, a do TI: &quot;por que existe mais uma chave de API solta num servidor?&quot;.</p>
+<p>Uma chave de API avulsa resolve o primeiro dia e cria três problemas estruturais:</p>
+<ul>
+<li><strong>Fatura órfã.</strong> Um cartão de crédito, ou pior, o cartão pessoal de alguém, pagando consumo de produção.</li>
+<li><strong>Identidade sem dono.</strong> A chave não expira, não tem MFA, não pertence a um cargo. Se a pessoa sai da empresa, a chave fica.</li>
+<li><strong>Auditoria cega.</strong> Ninguém sabe quantas chamadas foram feitas, por qual agente, em qual horário.</li>
+</ul>
+<p>As três grandes nuvens resolveram isso para modelos de linguagem do mesmo jeito que resolveram para banco de dados e fila: colocando a inferência atrás da identidade corporativa. O Hermes Agent, na versão atual, conversa nativamente com as três rotas. É sobre esse encaixe que este artigo trata.</p>
+<hr>
+<h2 id="o-que-muda-quando-o-modelo-mora-na-sua-conta" class="scroll-mt-24 group flex items-center justify-between">O que Muda quando o Modelo Mora na Sua Conta <a href="#o-que-muda-quando-o-modelo-mora-na-sua-conta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes das diferenças, o que as três rotas têm em comum — e é o motivo de valer a pena:</p>
+<table>
+<thead>
+<tr>
+<th>Dimensão</th>
+<th>Chave de API avulsa</th>
+<th>Nuvem da própria empresa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticação</td>
+<td>String estática, sem expiração</td>
+<td>Token de curta duração ou role; expira e é renovado</td>
+</tr>
+<tr>
+<td>Dono</td>
+<td>Quem criou a chave</td>
+<td>A conta, o projeto ou o cargo</td>
+</tr>
+<tr>
+<td>Log de acesso</td>
+<td>O do provedor de modelo</td>
+<td>CloudTrail, Entra ID, Cloud Audit Logs</td>
+</tr>
+<tr>
+<td>Faturamento</td>
+<td>Cartão ou boleto separado</td>
+<td>Rateio de custo da nuvem já contratada</td>
+</tr>
+<tr>
+<td>Revogação</td>
+<td>Apagar a chave e caçar onde ela está</td>
+<td>Remover a permissão no IAM/RBAC</td>
+</tr>
+<tr>
+<td>Limite de uso</td>
+<td>Cota do provedor, sem relação com a empresa</td>
+<td>Quota da conta, ajustável no console</td>
+</tr>
+<tr>
+<td>Dado em repouso</td>
+<td>Depende do contrato do provedor</td>
+<td>Região escolhida por você</td>
+</tr>
+</tbody></table>
+<p>O ganho real não está na latência nem no preço por token. Está em <strong>governança</strong>: a inferência deixa de ser uma compra paralela e vira uma linha de consumo de TI, com os mesmos controles que a empresa já aplica ao resto.</p>
+<p>Há também um efeito secundário que aparece na prática: quando o modelo está na conta da empresa, o time de infra passa a enxergar o agente. Ele deixa de ser o script do fulano e vira um workload com dono, orçamento e alarme.</p>
+<hr>
+<h2 id="as-tres-rotas-em-uma-tabela" class="scroll-mt-24 group flex items-center justify-between">As Três Rotas em Uma Tabela <a href="#as-tres-rotas-em-uma-tabela" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><strong>AWS Bedrock</strong></th>
+<th><strong>Microsoft Foundry</strong> (Azure OpenAI)</th>
+<th><strong>Google Vertex AI</strong></th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Autenticação</td>
+<td>Cadeia boto3: IAM role, <code>AWS_PROFILE</code>, SSO, variáveis</td>
+<td>Chave do recurso ou Microsoft Entra ID (RBAC)</td>
+<td>Service account JSON ou Application Default Credentials</td>
+</tr>
+<tr>
+<td>Credencial de longa duração</td>
+<td>Opcional</td>
+<td>Evitável (Entra ID é keyless)</td>
+<td>Sim, o JSON da service account</td>
+</tr>
+<tr>
+<td>Protocolo</td>
+<td>Converse API, Anthropic SDK e Bedrock Mantle</td>
+<td>OpenAI-style <code>/openai/v1</code> e Anthropic-style <code>/anthropic</code></td>
+<td>Endpoint OpenAI-compatível do Vertex</td>
+</tr>
+<tr>
+<td>Modelos</td>
+<td>Claude, OpenAI, Nova, DeepSeek, Llama</td>
+<td>GPT, Claude, Llama, Mistral</td>
+<td>Gemini</td>
+</tr>
+<tr>
+<td>Guardrails nativos</td>
+<td>Amazon Bedrock Guardrails</td>
+<td>Filtros do Azure AI Content Safety</td>
+<td>Filtros de segurança do Vertex</td>
+</tr>
+<tr>
+<td>Auditoria</td>
+<td>CloudTrail + CloudWatch</td>
+<td>Entra ID sign-in logs + Azure Monitor</td>
+<td>Cloud Audit Logs</td>
+</tr>
+<tr>
+<td>Ponto mais frágil</td>
+<td>IDs de inference profile por região</td>
+<td>Dois formatos de wire no mesmo recurso</td>
+<td>Token de 1 hora e escopo de projeto</td>
+</tr>
+</tbody></table>
+<p>Nenhuma das três é &quot;a melhor&quot;. Elas são respostas ao contrato que a empresa já assinou. Uma empresa com Microsoft 365 e Teams tende a ter Entra ID maduro; uma com carga em AWS já tem role e VPC; uma casa de dados em BigQuery já vive no projeto do Google Cloud.</p>
+<hr>
+<h2 id="aws-bedrock-iam-no-lugar-da-chave" class="scroll-mt-24 group flex items-center justify-between">AWS Bedrock: IAM no Lugar da Chave <a href="#aws-bedrock-iam-no-lugar-da-chave" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Bedrock é a rota mais &quot;infraestrutura&quot; das três, e a que menos parece um produto de IA. Você não configura uma chave: você diz ao Hermes para usar a cadeia de credenciais padrão do boto3. Se o agente roda numa EC2, numa tarefa ECS ou numa Lambda com role anexada, não há nada para colar em <code>.env</code>. A role é a credencial.</p>
+<p>Na prática, o Hermes resolve credencial nesta ordem: <code>AWS_BEARER_TOKEN_BEDROCK</code>, depois <code>AWS_ACCESS_KEY_ID</code> + <code>AWS_SECRET_ACCESS_KEY</code>, depois <code>AWS_PROFILE</code>, depois o metadata service da instância, depois as credenciais de container do ECS e, por fim, a execution role da Lambda.</p>
+<p>O detalhe que mais gera erro de primeira viagem é o <strong>ID do modelo</strong>. O Bedrock não invoca modelo sob demanda pelo ID base; ele exige um <em>inference profile</em>. Na prática:</p>
+<pre><code class="language-yaml"><span class="token key atrule">model</span><span class="token punctuation">:</span>
+  <span class="token key atrule">default</span><span class="token punctuation">:</span> us.anthropic.claude<span class="token punctuation">-</span>sonnet<span class="token punctuation">-</span>4<span class="token punctuation">-</span><span class="token number">6</span>
+  <span class="token key atrule">provider</span><span class="token punctuation">:</span> bedrock
+  <span class="token key atrule">base_url</span><span class="token punctuation">:</span> https<span class="token punctuation">:</span>//bedrock<span class="token punctuation">-</span>runtime.us<span class="token punctuation">-</span>east<span class="token punctuation">-</span>2.amazonaws.com
+
+<span class="token key atrule">bedrock</span><span class="token punctuation">:</span>
+  <span class="token key atrule">region</span><span class="token punctuation">:</span> us<span class="token punctuation">-</span>east<span class="token punctuation">-</span><span class="token number">2</span>
+</code></pre><p>O prefixo <code>us.</code> é o perfil cross-region — ele melhora capacidade e dá failover automático entre regiões. O prefixo <code>global.</code> roteia por todas as regiões disponíveis. Usar <code>anthropic.claude-sonnet-4-6</code> sem prefixo devolve o erro clássico de throughput sob demanda não suportado.</p>
+<p>Três comportamentos que valem saber antes de prometer prazo:</p>
+<ul>
+<li><strong>Guardrails</strong> entram só na rota Converse e na rota Claude via SDK da Anthropic. Se o modelo for um <code>openai.*</code> servido pelo endpoint Mantle, o guardrail não se aplica — a própria AWS documenta isso. Workload que depende de guardrail precisa ficar num modelo servido por Converse, como um perfil <code>us.</code> ou <code>global.</code>.</li>
+<li><strong>Prompt caching</strong> é automático, mas só em modelos de uma allowlist conhecida (Claude e Nova). Em modelo desconhecido, o Hermes não insere marcador de cache — e o custo por tarefa sobe silenciosamente.</li>
+<li><strong>Cota</strong> é por modelo e por região. <code>ThrottlingException</code> não é bug: o Hermes tenta de novo com backoff, e o caminho definitivo é pedir aumento de quota no console de Service Quotas.</li>
+</ul>
+<p>Para quem quer testar sem montar VPC, a própria documentação do Hermes referencia um template CloudFormation de um clique, que cria VPC, role e instância com Bedrock configurado. Serve como referência de arquitetura mesmo que você monte a sua à mão.</p>
+<hr>
+<h2 id="microsoft-foundry-entra-id-e-o-fim-da-chave-estatica" class="scroll-mt-24 group flex items-center justify-between">Microsoft Foundry: Entra ID e o Fim da Chave Estática <a href="#microsoft-foundry-entra-id-e-o-fim-da-chave-estatica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Azure tem uma vantagem política dentro de empresas brasileiras: quase toda companhia de médio porte já tem tenant, já tem Entra ID e já tem alguém que sabe conceder role. O Hermes trata o Microsoft Foundry (o antigo Azure AI Foundry) como provedor nativo, com dois formatos de transporte no mesmo recurso:</p>
+<ul>
+<li><strong>OpenAI-style</strong> — <code>POST /v1/chat/completions</code> em <code>https://&lt;recurso&gt;.openai.azure.com/openai/v1</code>, para GPT, Llama, Mistral e pesos abertos.</li>
+<li><strong>Anthropic-style</strong> — <code>POST /v1/messages</code> em <code>https://&lt;recurso&gt;.services.ai.azure.com/anthropic</code>, quando o Foundry serve Claude no formato da Anthropic.</li>
+</ul>
+<p>O assistente de configuração (<code>hermes model</code>) sonda o endpoint, detecta qual transporte ele fala, lista os deployments e descobre o tamanho de contexto. Em endpoint privado que recusa toda sonda, você digita o nome do deployment na mão e segue.</p>
+<p>A parte que interessa ao compliance é o modo <strong>keyless</strong>. Com <code>model.auth_mode: entra_id</code>, não existe chave em lugar nenhum: o Hermes usa <code>DefaultAzureCredential</code> e a permissão vem de RBAC — a role <code>Azure AI User</code> (que alguns tenants ainda mostram como <code>Foundry User</code>) no recurso do Foundry, atribuída a uma identidade gerenciada, a um service principal ou ao seu usuário via <code>az login</code>.</p>
+<p>O que isso muda no dia a dia:</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>Chave estática</th>
+<th>Entra ID</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Desligar um funcionário</td>
+<td>Caçar e rotacionar a chave</td>
+<td>Remover a atribuição de role</td>
+</tr>
+<tr>
+<td>Saber quem chamou o modelo</td>
+<td>Impossível separar por pessoa</td>
+<td>Log de sign-in por identidade</td>
+</tr>
+<tr>
+<td>Rodar em AKS ou App Service</td>
+<td>Guardar segredo no cluster</td>
+<td>Identidade gerenciada, sem segredo</td>
+</tr>
+<tr>
+<td>CI/CD</td>
+<td>Segredo no runner</td>
+<td>Workload identity federada</td>
+</tr>
+</tbody></table>
+<p>Duas ressalvas técnicas honestas. Primeiro: em gateway multiplexado, cada agente precisa das suas próprias variáveis <code>AZURE_*</code>; um agente servido não herda a identidade do processo que o lançou — é uma decisão de segurança deliberada do Hermes. Segundo: o provedor de token do Entra é uma closure, não sobrevive a <code>pickle</code>, então jobs em lote reconstroem a credencial por worker. Funciona, mas cada worker paga uma caminhada na cadeia de credenciais no start.</p>
+<p>Existe ainda o atalho preguiçoso e legítimo: manter <code>provider: anthropic</code> e só apontar <code>base_url</code> para o endpoint <code>/anthropic</code> do Foundry, com <code>key_env: AZURE_ANTHROPIC_KEY</code>. Menos recurso, menos surpresa — e o Hermes detecta o sufixo <code>azure.com</code> para nunca mandar token de OAuth da Anthropic para um host Azure.</p>
+<hr>
+<h2 id="google-vertex-ai-token-de-uma-hora-renovado-sozinho" class="scroll-mt-24 group flex items-center justify-between">Google Vertex AI: Token de Uma Hora, Renovado Sozinho <a href="#google-vertex-ai-token-de-uma-hora-renovado-sozinho" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Vertex é a rota mais chata de configurar e a mais previsível de operar. Não existe chave estática para o endpoint padrão: toda requisição precisa de um token OAuth2 de curta duração (cerca de uma hora), emitido a partir de um JSON de service account ou das Application Default Credentials.</p>
+<p>Isso explica um erro recorrente: colar um token temporário no campo de API key de um provedor customizado. Funciona por uma hora e morre no meio da sessão. O Hermes resolve isso de verdade — ele emite o token com escopo <code>cloud-platform</code>, guarda em cache e renova quando faltam cinco minutos para expirar.</p>
+<p>A ordem de resolução é <code>VERTEX_CREDENTIALS_PATH</code>, depois <code>GOOGLE_APPLICATION_CREDENTIALS</code>, depois ADC. O endpoint usado é o compatível com OpenAI:</p>
+<pre><code>https://aiplatform.googleapis.com/v1beta1/projects/<span class="token punctuation">{</span>projeto<span class="token punctuation">}</span>/locations/<span class="token punctuation">{</span>regiao<span class="token punctuation">}</span>/endpoints/openapi
+</code></pre><p>O atrativo aqui é o mesmo do Bedrock, com um ingrediente a mais: <strong>quota empresarial</strong>. Quem já tentou rodar volume em cima de uma chave de AI Studio conhece o teto. Em Vertex, o limite é o da sua conta Google Cloud, ajustável por projeto, e o consumo pode ser abatido dos créditos que a empresa já tem contratados.</p>
+<p>O ponto de atenção é o par projeto/região. Trocar de região por latência é fácil; esquecer de habilitar a API no projeto certo é o motivo mais comum de 403.</p>
+<hr>
+<h2 id="o-que-o-financeiro-ve-e-o-que-ele-nao-ve" class="scroll-mt-24 group flex items-center justify-between">O que o Financeiro Vê (e o que Ele Não Vê) <a href="#o-que-o-financeiro-ve-e-o-que-ele-nao-ve" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Aqui vale separar três coisas que costumam ser confundidas na conversa de custo:</p>
+<ol>
+<li><strong>Preço por token.</strong> É o da tabela da nuvem para aquele modelo e aquela região. Ele muda com frequência e não é o mesmo do site do fabricante do modelo. Trate sempre como faixa: &quot;na casa de&quot;, não valor fechado.</li>
+<li><strong>Volume por tarefa.</strong> Um agente consome muito mais token que um chatbot, porque cada passo inclui contexto, definição de ferramentas e histórico. A mesma pergunta que custa centavos num chat pode custar múltiplos de dez numa tarefa com cinco ferramentas.</li>
+<li><strong>Custo escondido de rede.</strong> Requisição saindo de uma VPC para o endpoint do provedor pode gerar tráfego de saída. Em volume alto, isso aparece na fatura e ninguém sabe de onde veio.</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Onde aparece</th>
+<th>Como controlar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inferência</td>
+<td>Fatura do provedor de nuvem</td>
+<td>Rateio por tag de projeto/recurso</td>
+</tr>
+<tr>
+<td>Tráfego de saída</td>
+<td>Fatura de rede</td>
+<td>Endpoint privado, mesma região</td>
+</tr>
+<tr>
+<td>Retentativa por throttling</td>
+<td>Inferência duplicada</td>
+<td>Quota preventiva e backoff</td>
+</tr>
+<tr>
+<td>Contexto grande demais</td>
+<td>Inferência</td>
+<td>Compressão de contexto e cache</td>
+</tr>
+<tr>
+<td>Cache frio</td>
+<td>Inferência</td>
+<td>Prompt caching, quando o modelo suporta</td>
+</tr>
+</tbody></table>
+<p>O ponto de virada econômico costuma ser o cache. Em workload repetitivo — relatório diário, triagem de e-mail, conferência de nota — o mesmo prompt de sistema vai e volta centenas de vezes por dia. Com cache, o custo de entrada cai de forma relevante; sem cache, você paga o prompt inteiro em cada chamada.</p>
+<hr>
+<h2 id="onde-a-nuvem-propria-perde" class="scroll-mt-24 group flex items-center justify-between">Onde a Nuvem Própria Perde <a href="#onde-a-nuvem-propria-perde" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Esta seção existe porque a rota corporativa não é gratuita em nenhum sentido.</p>
+<p><strong>Complexidade de credencial.</strong> Três nuvens significam três modelos mentais de identidade. IAM, RBAC e service account não se parecem. Quem administra o agente precisa saber o suficiente de cada um para não travar num 403 opaco.</p>
+<p><strong>Atraso de catálogo.</strong> Modelo novo raramente chega no mesmo dia em todas as rotas. Bedrock, Foundry e Vertex têm calendários próprios, e versões mudam de nome no caminho. Quem precisa do modelo mais recente na semana do lançamento vai esperar.</p>
+<p><strong>Preço nem sempre menor.</strong> A nuvem cobra pelo serviço de servir o modelo. Em muitos casos, a mesma família de modelo sai mais barata numa chave direta do provedor. A conta só fecha quando você soma o valor da governança — e é legítimo decidir que ela não vale a diferença.</p>
+<p><strong>Menos mobilidade.</strong> Configuração amarrada a ARN, role e região não é portátil. Migrar de nuvem depois custa mais do que migrar de uma chave para outra.</p>
+<p><strong>Dependência de quem entende do assunto.</strong> Em empresa pequena sem time de nuvem, o gargalo não é o Hermes: é a concessão de role. Se ninguém no time sabe o que é uma identidade gerenciada, o ganho de governança vira fila de chamado.</p>
+<p>E há um cenário em que a rota corporativa simplesmente não faz sentido: agente pessoal, de uma pessoa, rodando no notebook, com orçamento de teste. Ali uma chave com limite de gasto é mais honesta e mais barata que montar role.</p>
+<hr>
+<h2 id="checklist-antes-de-migrar-a-fatura" class="scroll-mt-24 group flex items-center justify-between">Checklist Antes de Migrar a Fatura <a href="#checklist-antes-de-migrar-a-fatura" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ol>
+<li><strong>Escolha a nuvem pelo contrato, não pelo modelo.</strong> A que já tem processo de compra e time de plantão vence.</li>
+<li><strong>Defina a identidade antes da chave.</strong> Role, managed identity ou service account — com dono nomeado.</li>
+<li><strong>Peça quota preventiva.</strong> Descobrir o teto durante o pico é pior que pedir aumento antes.</li>
+<li><strong>Fixe a região.</strong> Latência, preço e residência de dado dependem dela.</li>
+<li><strong>Ligue o log desde o primeiro dia.</strong> CloudTrail, sign-in logs ou audit logs. Sem log, você perdeu o argumento de governança.</li>
+<li><strong>Teste o caminho de falha.</strong> Provedor indisponível precisa cair no fallback, não no silêncio.</li>
+<li><strong>Meça uma tarefa real ponta a ponta.</strong> Não estime por token de chat: rode a rotina de verdade e olhe a fatura três dias depois.</li>
+</ol>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso escolher entre Bedrock, Foundry e Vertex?</strong><br>Não necessariamente. O Hermes trabalha com um provedor principal e fallback. O arranjo mais comum em empresa é principal na nuvem do contrato e fallback numa chave avulsa, para não parar quando a cota estoura.</p>
+<p><strong>Guardrail da nuvem substitui as regras do agente?</strong><br>Não. Guardrail filtra conteúdo na borda do modelo. Ele não impede o agente de executar um comando errado, nem substitui aprovação de comando perigoso e política de ferramentas. São camadas diferentes.</p>
+<p><strong>Dá para rodar sem nenhuma chave em disco?</strong><br>No Azure, sim: Entra ID com identidade gerenciada é keyless de verdade. No Bedrock, a role de instância cumpre o mesmo papel. No Vertex, o JSON da service account é um segredo — a alternativa é rodar em compute do Google Cloud com ADC, onde a identidade vem da instância.</p>
+<p><strong>O custo fica maior ou menor que numa chave direta?</strong><br>Depende do modelo e do contrato. Como regra, a rota corporativa tende a custar igual ou um pouco mais por token, e compensa em governança. Se o volume for pequeno e o time não tiver nuvem, a chave direta ganha.</p>
+<p><strong>Isso resolve a parte de LGPD?</strong><br>Resolve a parte de rastreabilidade, não a de base legal. Ter o dado processado na região escolhida e logado ajuda muito na prestação de contas, mas o tratamento ainda precisa de finalidade, base legal e contrato com o fornecedor.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Colocar o Hermes Agent na conta de nuvem da empresa é a decisão certa quando o agente deixou de ser experimento e virou operação com dono. O ganho não é de velocidade nem de preço: é de <strong>rastreabilidade</strong>. A inferência passa a ter identidade, log, quota e linha na fatura.</p>
+<p>Para a maioria das empresas que já rodam alguma nuvem, a ordem prática é: começar pela nuvem que o time já sabe administrar, usar identidade em vez de chave sempre que a plataforma permitir, e só depois otimizar custo com cache e compressão de contexto.</p>
+<p>Se o agente ainda é um teste de uma pessoa no notebook, a chave avulsa com limite de gasto continua sendo a resposta mais sensata. Governança sem operação é burocracia.</p>
+<hr>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock">https://hermes-agent.nousresearch.com/docs/guides/aws-bedrock</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/guides/azure-foundry">https://hermes-agent.nousresearch.com/docs/guides/azure-foundry</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/guides/google-vertex">https://hermes-agent.nousresearch.com/docs/guides/google-vertex</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/integrations/providers">https://hermes-agent.nousresearch.com/docs/integrations/providers</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/configuration">https://hermes-agent.nousresearch.com/docs/user-guide/configuration</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers">https://hermes-agent.nousresearch.com/docs/user-guide/features/fallback-providers</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+<hr>
+<p><strong>Comunidade Inteligência Agêntica</strong> — encontros ao vivo, biblioteca de automações e suporte para quem está colocando agentes em produção: <a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a>.</p>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-nuvem-corporativa-padrao-20261213.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes Agent no Windows Nativo: Instalação, Gateway no Login e as Armadilhas que Ninguém Documenta]]></title>
@@ -2560,7 +2844,10 @@ hermes backup <span class="token parameter variable">--keep</span> <span class="
 </tr>
 </tbody></table>
 <p>A linha que decide é <strong>dono da máquina</strong>. As outras onze decorrem dela: quem opera a VM escolhe o modelo, publica o catálogo e cobra a assinatura.</p>
-<hr>
+<div class="ia-game-embed" style="width:100%;margin:2rem 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#070b14;box-shadow:0 12px 32px rgba(0,0,0,0.4);">
+  <iframe id="ia-game-hermes-vs-muse" src="/static/games/hermes-vs-muse/index.html" title="Quem é o Dono da Máquina? (Hermes Agent vs. Muse)" allow="clipboard-write" style="display:block;width:100%;height:680px;border:0;background:#070b14;"></iframe>
+</div>
+<script defer src="/static/games/hermes-vs-muse/embed.js"></script><hr>
 <h2 id="muse-secure-vm-o-que-ganha-e-o-que-custa" class="scroll-mt-24 group flex items-center justify-between">Muse Secure VM: o que ganha e o que custa <a href="#muse-secure-vm-o-que-ganha-e-o-que-custa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
 <p>O Muse não usa o seu computador: tem o próprio. A Muse Secure VM é uma máquina virtual Linux dedicada e isolada na nuvem da Meta, com navegador completo, compartilhada entre você e o agente. Dados dos dois vivem nela — sessões, logins, arquivos, histórico.</p>
 <p><strong>O que ganha.</strong> O isolamento protege o seu dispositivo: o que o agente abre ou preenche acontece na VM, não no celular. O setup é zero — instala o app, conecta as contas, e o agente já tem onde trabalhar. O navegador completo resolve sites sem API. E os guardrails vêm de fábrica: ação sensível pede aprovação, e a VM limita o alcance.</p>
