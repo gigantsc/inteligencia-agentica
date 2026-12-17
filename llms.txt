@@ -16,11 +16,11 @@
 
 ## Artigos e Guias Técnicos Disponíveis
 
-### [Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais](https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/)
-- **Data de Publicação:** 2026-09-19
-- **Tags:** Hermes Agent, Agentes de IA, Guia Definitivo, Hermes OS, Automação, Negócios, Produtividade
-- **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
-- **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/
+### [O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores](https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/)
+- **Data de Publicação:** 2026-12-17
+- **Tags:** Agentes de IA, Negócios, Automação, Hermes Agent, Gestão
+- **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
+- **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
 ### [5 tarefas repetitivas que roubam o tempo do dono](https://inteligenciaagentica.com.br/blog/5-tarefas-repetitivas-roubando-tempo-do-dono/)
 - **Data de Publicação:** 2026-12-17
@@ -76,6 +76,12 @@
 - **Resumo:** O ACP coloca o agente que já roda no Telegram e na VPS dentro do editor onde o time escreve código — mesma memória, mesmas skills, mesmas credenciais, sem uma segunda instalação. O ganho é o diff aparecer na tela de quem revisa. O preço é decidir onde o comando executa, quem aprova o quê e quais ferramentas o editor recebe. Este guia mostra a instalação nas três IDEs, as quatro respostas de aprovação e o risco dos hosts que aprovam sozinhos.
 - **URL:** https://inteligenciaagentica.com.br/blog/hermes-acp-agente-dentro-do-vscode-zed-jetbrains/
 
+### [Hermes Mobile: o aplicativo oficial do Hermes Agent chegou ao celular](https://inteligenciaagentica.com.br/blog/hermes-mobile-aplicativo-celular/)
+- **Data de Publicação:** 2026-12-17
+- **Tags:** Hermes Agent, Agentes de IA, Aplicativo, Novidades, Automação
+- **Resumo:** O Hermes Agent ganhou aplicativo oficial para iPhone e Android. Veja o que o Hermes Mobile faz, como instalar, como conectar no seu agente e o que muda para quem usa agentes de IA na empresa.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-mobile-aplicativo-celular/
+
 ### [IA para pequenas empresas: por onde começar](https://inteligenciaagentica.com.br/blog/ia-para-pequenas-empresas-por-onde-comecar/)
 - **Data de Publicação:** 2026-12-17
 - **Tags:** Inteligência Artificial, Pequenas Empresas, Agentes de IA, Automação, Gestão
@@ -99,12 +105,6 @@
 - **Tags:** Agentes de IA, Automação, Produtividade, Negócios
 - **Resumo:** Atender cliente, fazer follow-up, organizar a agenda, triar e-mails e preparar seu dia: veja cinco tarefas concretas que um agente de IA executa durante a noite, com limites claros.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-agente-de-ia-faz-enquanto-voce-dorme/
-
-### [O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores](https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/)
-- **Data de Publicação:** 2026-12-17
-- **Tags:** Agentes de IA, Negócios, Automação, Hermes Agent, Gestão
-- **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade — com memória, ferramentas e rotina própria — em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
-- **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
 ### [O que é inteligência agêntica e por que ela muda a operação](https://inteligenciaagentica.com.br/blog/o-que-e-inteligencia-agentica/)
 - **Data de Publicação:** 2026-12-17
@@ -651,6 +651,12 @@
 - **Tags:** Agentes de IA, Cron Jobs, Automação, Hermes OS, Negócios, Memória Persistente
 - **Resumo:** Cron Jobs no Hermes Agent vão muito além do agendamento clássico: são rotinas autônomas que carregam skills, preservam memória persistente entre execuções, entregam relatórios no Telegram e se auto-aperfeiçoam a cada ciclo — tudo sem supervisão humana.
 - **URL:** https://inteligenciaagentica.com.br/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/
+
+### [Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais](https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/)
+- **Data de Publicação:** 2026-09-19
+- **Tags:** Hermes Agent, Agentes de IA, Guia Definitivo, Hermes OS, Automação, Negócios, Produtividade
+- **Resumo:** O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.
+- **URL:** https://inteligenciaagentica.com.br/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/
 
 ### [Hermes Vision Watchdog: Como Transformar Câmeras Comuns em Sentinelas Inteligentes com IA Sem Gastar Fortunas em Nuvem](https://inteligenciaagentica.com.br/blog/hermes-vision-watchdog-cameras-seguranca-ia/)
 - **Data de Publicação:** 2026-09-19
