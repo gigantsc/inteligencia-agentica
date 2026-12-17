@@ -15,3 +15,8 @@ __pycache__/
 cover_status.json
 content/covers/*.state.json
 content/covers/*.log
+
+# Inbox de conteúdo do Muse (entrada transitória, não versionar)
+tmp-conteudo/_publicados/
+tmp-conteudo/*.md
+!tmp-conteudo/README.md
