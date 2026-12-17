@@ -1,12 +1,12 @@
 ---
 title: "O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores"
-date: "2026-12-18"
-lastmod: "2026-12-18"
+date: "2026-12-17"
+lastmod: "2026-12-17"
 summary: "Agente de IA para empresas é um sistema que executa tarefas de verdade — com memória, ferramentas e rotina própria — em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar."
 tags: ["Agentes de IA", "Negócios", "Automação", "Hermes Agent", "Gestão"]
 keywords: ["o que é agente de ia", "agente de ia para empresas", "agentes de ia para pme", "funcionário de ia", "automação com agentes de ia", "agente autônomo para empresas", "hermes agent para empresas", "inteligencia agentica"]
 author: "Jean Pierre Schramm"
-image: "https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261218.jpg"
+image: "https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg"
 draft: false
 ---
 
