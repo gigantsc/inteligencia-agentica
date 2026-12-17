@@ -7,7 +7,7 @@ tags: ["Hermes Agent", "Agentes de IA", "Guia Definitivo", "Hermes OS", "Automa�
 keywords: ["Guia Hermes Agent", "FAQ Hermes Agent", "Como usar Hermes Agent", "Funcionários digitais IA", "SOUL.md AGENTS.md Hermes", "Hermes Agent VPS Telegram", "Curso Inteligência Agêntica"]
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/guia-completo-faq-hermes-agent-padrao-novo-20261201.jpg"
-featured: true
+featured: false
 draft: false
 ---
 
