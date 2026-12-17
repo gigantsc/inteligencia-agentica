@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains | Inteligência Agêntica</title>
+  <meta name="description" content="O ACP coloca o agente que já roda no Telegram e na VPS dentro do editor onde o time escreve código — mesma memória, mesmas skills, mesmas credenciais, sem uma segunda instalação. O ganho é o diff aparecer na tela de quem revisa. O preço é decidir onde o comando executa, quem aprova o quê e quais ferramentas o editor recebe. Este guia mostra a instalação nas três IDEs, as quatro respostas de aprovação e o risco dos hosts que aprovam sozinhos.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-acp-agente-dentro-do-vscode-zed-jetbrains/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-acp-agente-dentro-do-vscode-zed-jetbrains/">
+  <meta property="og:title" content="ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains">
+  <meta property="og:description" content="O ACP coloca o agente que já roda no Telegram e na VPS dentro do editor onde o time escreve código — mesma memória, mesmas skills, mesmas credenciais, sem uma segunda instalação. O ganho é o diff aparecer na tela de quem revisa. O preço é decidir onde o comando executa, quem aprova o quê e quais ferramentas o editor recebe. Este guia mostra a instalação nas três IDEs, as quatro respostas de aprovação e o risco dos hosts que aprovam sozinhos.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-acp-ide-padrao-20261217.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="ACP">
+  <meta property="article:tag" content="VS Code">
+  <meta property="article:tag" content="Zed">
+  <meta property="article:tag" content="JetBrains">
+  <meta property="article:tag" content="Governança">
+  <meta property="article:tag" content="Desenvolvimento">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-acp-agente-dentro-do-vscode-zed-jetbrains/">
+  <meta name="twitter:title" content="ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains">
+  <meta name="twitter:description" content="O ACP coloca o agente que já roda no Telegram e na VPS dentro do editor onde o time escreve código — mesma memória, mesmas skills, mesmas credenciais, sem uma segunda instalação. O ganho é o diff aparecer na tela de quem revisa. O preço é decidir onde o comando executa, quem aprova o quê e quais ferramentas o editor recebe. Este guia mostra a instalação nas três IDEs, as quatro respostas de aprovação e o risco dos hosts que aprovam sozinhos.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-acp-ide-padrao-20261217.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains","description":"O ACP coloca o agente que já roda no Telegram e na VPS dentro do editor onde o time escreve código — mesma memória, mesmas skills, mesmas credenciais, sem uma segunda instalação. O ganho é o diff aparecer na tela de quem revisa. O preço é decidir onde o comando executa, quem aprova o quê e quais ferramentas o editor recebe. Este guia mostra a instalação nas três IDEs, as quatro respostas de aprovação e o risco dos hosts que aprovam sozinhos.","image":"https://inteligenciaagentica.com.br/static/images/hermes-acp-ide-padrao-20261217.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-acp-agente-dentro-do-vscode-zed-jetbrains/"},"keywords":"hermes agent acp, agent client protocol, hermes no vs code, hermes no zed, hermes jetbrains, hermes acp install, agente de ia na ide, acp approvals, hermes acp toolset, gateway acp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains","item":"https://inteligenciaagentica.com.br/blog/hermes-acp-agente-dentro-do-vscode-zed-jetbrains/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/acp/" data-track-tag="true" data-tag-slug="acp" data-tag-location="article_header" class="hover:text-ciano transition-colors">#ACP</a><span class="text-white/15 px-1">/</span><a href="/tags/vs-code/" data-track-tag="true" data-tag-slug="vs-code" data-tag-location="article_header" class="hover:text-ciano transition-colors">#VS Code</a><span class="text-white/15 px-1">/</span><a href="/tags/zed/" data-track-tag="true" data-tag-slug="zed" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Zed</a><span class="text-white/15 px-1">/</span><a href="/tags/jetbrains/" data-track-tag="true" data-tag-slug="jetbrains" data-tag-location="article_header" class="hover:text-ciano transition-colors">#JetBrains</a><span class="text-white/15 px-1">/</span><a href="/tags/governanca/" data-track-tag="true" data-tag-slug="governanca" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Governança</a><span class="text-white/15 px-1">/</span><a href="/tags/desenvolvimento/" data-track-tag="true" data-tag-slug="desenvolvimento" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Desenvolvimento</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 17/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 14 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-acp-ide-padrao-20261217.jpg" alt="ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (13)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-pergunta-que-chega-antes-da-tecnica" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Pergunta que Chega Antes da Técnica
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-e-acp-sem-jargao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que é ACP, Sem Jargão
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#tres-formas-de-dirigir-o-mesmo-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Três Formas de Dirigir o Mesmo Agente
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-agente-leva-para-dentro-do-editor" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que o Agente Leva Para Dentro do Editor
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#instalacao-em-tres-comandos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Instalação em Três Comandos
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-os-comandos-realmente-executam" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde os Comandos Realmente Executam
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#as-quatro-respostas-de-aprovacao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> As Quatro Respostas de Aprovação
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-isso-vira-risco-e-como-enxugar-o-toolset" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde Isso Vira Risco — e Como Enxugar o Toolset
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#sessoes-continuidade-e-limites" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Sessões, Continuidade e Limites
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#checklist-antes-de-abrir-a-ide-para-o-time" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Checklist Antes de Abrir a IDE Para o Time
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> O ACP (Agent Client Protocol) permite que o Hermes Agent seja servido dentro de editores como VS Code, Zed e JetBrains, com o agente rodando como um servidor JSON-RPC sobre stdio. Não é uma segunda instalação: é o mesmo agente, com a mesma memória, as mesmas skills e as mesmas credenciais — o editor apenas passa a ser a tela onde a conversa acontece. A instalação é uma dependência extra e um comando (<code>hermes acp</code>). O que muda de verdade é a governança: os comandos de terminal rodam no host do gateway, não no notebook, e existem quatro respostas de aprovação — de &quot;só esta vez&quot; a &quot;sempre&quot;. Este guia cobre a configuração nas três IDEs, o toolset curado do ACP, o risco dos hosts que aprovam sem perguntar e o checklist para não abrir um shell irrestrito para o time inteiro.</p>
+</blockquote>
+<hr>
+<h2 id="a-pergunta-que-chega-antes-da-tecnica" class="scroll-mt-24 group flex items-center justify-between">A Pergunta que Chega Antes da Técnica <a href="#a-pergunta-que-chega-antes-da-tecnica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem já tem um agente rodando em produção conhece a cena. O time pede ao Hermes, pelo Telegram, uma alteração no repositório. O agente responde bem, mas o desenvolvedor precisa abrir o arquivo no editor, comparar com o que foi dito na conversa e conferir linha por linha se o <code>patch</code> fez sentido. O trabalho saiu do chat e voltou para a tela — e alguém refez a ponte com a cabeça.</p>
+<p>O ACP resolve exatamente essa ponte. Ele é um protocolo aberto, criado pela Zed e publicado sob licença Apache, que permite a qualquer agente conversar com qualquer editor que fale o mesmo idioma. A analogia que a própria Zed usa é o LSP: assim como o Language Server Protocol desamarrou a inteligência de código dos editores monolíticos, o ACP desamarra o agente do editor. O Hermes entra como mais um agente disponível, e o editor deixa de ser um lugar separado da operação.</p>
+<p>Para uma empresa, a pergunta prática não é &quot;qual protocolo é mais elegante&quot;. É: <strong>o agente que já roda 24/7 na VPS pode aparecer dentro da ferramenta onde o time trabalha, sem virar um segundo agente com outra memória e outras regras?</strong> Com ACP, sim — e é essa continuidade que faz a diferença, não a interface bonita.</p>
+<hr>
+<h2 id="o-que-e-acp-sem-jargao" class="scroll-mt-24 group flex items-center justify-between">O que é ACP, Sem Jargão <a href="#o-que-e-acp-sem-jargao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Tecnicamente, o Hermes inicia um servidor JSON-RPC em stdio. O editor conversa com ele pelo mesmo canal em que conversaria com um language server. O <code>stdout</code> fica reservado para o protocolo; os logs do Hermes vão para o <code>stderr</code>, justamente para não corromper o fluxo.</p>
+<p>Na prática, o editor consegue renderizar:</p>
+<ul>
+<li>mensagens do chat e trechos de raciocínio em streaming;</li>
+<li>atividade de ferramentas, com o comando de shell em texto;</li>
+<li>diffs de arquivo, quando a ferramenta é <code>patch</code> ou <code>write_file</code>;</li>
+<li>prévias de leitura e de busca;</li>
+<li>pedidos de aprovação para comandos perigosos.</li>
+</ul>
+<p>O ponto que costuma passar batido: <strong>o ACP é um transporte, não um segundo cérebro</strong>. O agente continua sendo o mesmo <code>AIAgent</code> do núcleo do Hermes. O que muda é o formato do fio e o conjunto de ferramentas exposto.</p>
+<hr>
+<h2 id="tres-formas-de-dirigir-o-mesmo-agente" class="scroll-mt-24 group flex items-center justify-between">Três Formas de Dirigir o Mesmo Agente <a href="#tres-formas-de-dirigir-o-mesmo-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes expõe três protocolos para programas externos. Escolher errado custa retrabalho, então vale a comparação:</p>
+<table>
+<thead>
+<tr>
+<th>Protocolo</th>
+<th>Transporte</th>
+<th>Serve para</th>
+<th>Onde vive</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>ACP</strong></td>
+<td>JSON-RPC sobre stdio</td>
+<td>Editores que já falam ACP (VS Code, Zed, JetBrains)</td>
+<td><code>acp_adapter/</code></td>
+</tr>
+<tr>
+<td><strong>TUI gateway</strong></td>
+<td>JSON-RPC sobre stdio ou WebSocket</td>
+<td>Hosts próprios que querem controle fino de sessão, slash commands e aprovações</td>
+<td><code>tui_gateway/server.py</code></td>
+</tr>
+<tr>
+<td><strong>API server</strong></td>
+<td>HTTP + Server-Sent Events</td>
+<td>Frontends compatíveis com OpenAI e clientes web</td>
+<td><code>gateway/platforms/api_server.py</code></td>
+</tr>
+</tbody></table>
+<p>Os três dirigem o mesmo núcleo. A diferença está no que cada um expõe. O ACP é o mais econômico em recursos — e é justamente por ser enxuto que ele funciona bem dentro de uma IDE.</p>
+<hr>
+<h2 id="o-que-o-agente-leva-para-dentro-do-editor" class="scroll-mt-24 group flex items-center justify-between">O Que o Agente Leva Para Dentro do Editor <a href="#o-que-o-agente-leva-para-dentro-do-editor" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes não entrega o catálogo inteiro de ferramentas no ACP. Ele usa um toolset curado, chamado <code>hermes-acp</code>, desenhado para o fluxo de editor. Entram:</p>
+<ul>
+<li>arquivos: <code>read_file</code>, <code>write_file</code>, <code>patch</code>, <code>search_files</code>;</li>
+<li>terminal: <code>terminal</code> e <code>process</code>;</li>
+<li>web e navegador;</li>
+<li>memória, lista de tarefas e busca em sessões;</li>
+<li>skills;</li>
+<li><code>execute_code</code> e <code>delegate_task</code>;</li>
+<li>visão.</li>
+</ul>
+<p>Ficam de fora, de propósito, o envio de mensagens e o gerenciamento de cron jobs. A lógica é simples: ninguém quer que um agente disparado por um <code>Ctrl+Enter</code> no editor mande mensagem para o grupo de clientes no WhatsApp. Automação de mensageria e rotina agendada continuam morando no gateway, onde têm horário, log e dono.</p>
+<p>Essa separação é o argumento mais forte para apresentar ACP a um gestor: <strong>o agente não ganha superpoderes novos ao entrar no editor; ele ganha uma tela melhor para o mesmo trabalho.</strong></p>
+<hr>
+<h2 id="instalacao-em-tres-comandos" class="scroll-mt-24 group flex items-center justify-between">Instalação em Três Comandos <a href="#instalacao-em-tres-comandos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A instalação é incremental. O Hermes já instalado ganha a dependência do protocolo a partir do próprio checkout:</p>
+<pre><code><span class="token builtin class-name">cd</span> ~/.hermes/hermes-agent <span class="token operator">&amp;&amp;</span> python <span class="token parameter variable">-c</span> <span class="token string">"import pm; pm.sync_venv(['acp'], explicit=True)"</span>
+</code></pre><p>Isso instala o pacote <code>agent-client-protocol</code> e habilita três formas equivalentes de subir o servidor: <code>hermes acp</code>, <code>hermes-acp</code> e <code>python -m acp_adapter</code>.</p>
+<p>Para conferir sem abrir editor:</p>
+<pre><code>hermes acp <span class="token parameter variable">--version</span>
+hermes acp <span class="token parameter variable">--check</span>
+</code></pre><p>O <code>--check</code> valida dependências e importação do adaptador — é o primeiro lugar para olhar quando o agente não aparece na IDE. O <code>hermes acp --setup</code> abre a configuração interativa de provedor e modelo, útil na primeira execução. Se o time for usar as ferramentas de navegador, existe um passo opcional que baixa um Chromium dedicado (cerca de 400 MB), sem envolver Node nem npm:</p>
+<pre><code>hermes acp --setup-browser
+</code></pre><p><strong>No VS Code</strong>, instale a extensão ACP Client, abra o painel na barra de atividade, escolha &quot;Hermes Agent&quot; na lista de agentes e conecte. Se preferir declarar à mão:</p>
+<pre><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"acp.agents"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"Hermes Agent"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"hermes"</span><span class="token punctuation">,</span> <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"acp"</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p><strong>No Zed</strong>, o caminho é o painel de agentes, adicionar um servidor customizado:</p>
+<pre><code class="language-json"><span class="token punctuation">{</span>
+  <span class="token property">"agent_servers"</span><span class="token operator">:</span> <span class="token punctuation">{</span>
+    <span class="token property">"hermes-agent"</span><span class="token operator">:</span> <span class="token punctuation">{</span> <span class="token property">"type"</span><span class="token operator">:</span> <span class="token string">"custom"</span><span class="token punctuation">,</span> <span class="token property">"command"</span><span class="token operator">:</span> <span class="token string">"hermes"</span><span class="token punctuation">,</span> <span class="token property">"args"</span><span class="token operator">:</span> <span class="token punctuation">[</span><span class="token string">"acp"</span><span class="token punctuation">]</span> <span class="token punctuation">}</span>
+  <span class="token punctuation">}</span>
+<span class="token punctuation">}</span>
+</code></pre><p>Depois disso, basta abrir uma thread de agente externo. No Zed, o pré-requisito é ter as credenciais do provedor já configuradas no Hermes — via <code>hermes model</code> ou nos arquivos de configuração do perfil.</p>
+<p><strong>No JetBrains</strong>, use um plugin compatível com ACP e aponte para <code>hermes acp</code> ou <code>hermes-acp</code>. O comportamento é o mesmo; o que varia é o capricho da interface de cada plugin.</p>
+<table>
+<thead>
+<tr>
+<th>Editor</th>
+<th>Como conecta</th>
+<th>O que você vê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>VS Code</td>
+<td>Extensão ACP Client (lista embutida ou <code>acp.agents</code>)</td>
+<td>Chat, diffs, comandos, aprovações</td>
+</tr>
+<tr>
+<td>Zed</td>
+<td>Servidor customizado em <code>agent_servers</code></td>
+<td>Thread de agente externo com edição multiarquivo</td>
+</tr>
+<tr>
+<td>JetBrains</td>
+<td>Plugin ACP apontando para <code>hermes acp</code></td>
+<td>Chat e atividade de ferramentas no painel do plugin</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="onde-os-comandos-realmente-executam" class="scroll-mt-24 group flex items-center justify-between">Onde os Comandos Realmente Executam <a href="#onde-os-comandos-realmente-executam" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Este é o parágrafo que evita mal-entendido caro. O processo do ACP é um <strong>visualizador do gateway</strong>, não uma cópia do agente no seu notebook. O daemon do gateway sobe os servidores MCP declarados no <code>config.yaml</code> uma única vez, no boot, e as sessões ACP recebem esses servidores pelas regras de toolset da plataforma.</p>
+<p>Consequência direta: <strong>comando de terminal e caminho de arquivo rodam no host do gateway.</strong> Se o gateway está na VPS, o <code>terminal</code> do agente executa na VPS. O diretório de trabalho da sessão é vinculado ao workspace que o editor informou, então os caminhos fazem sentido — mas o sistema operacional por trás é o do servidor.</p>
+<p>Isso muda a conversa sobre segurança em três pontos:</p>
+<ul>
+<li>o notebook do desenvolvedor não é a fronteira de execução;</li>
+<li>um comando destrutivo autorizado no editor destrói no servidor, onde estão os dados de produção;</li>
+<li>a revisão de diff no editor é conforto de leitura, não sandbox.</li>
+</ul>
+<p>Também explica um detalhe de operação: o ACP não faz descoberta de MCP por conta própria. Quem decide quais servidores MCP entram na sessão é o gateway, e o editor pode enviar servidores próprios por sessão. Esses servidores do editor ficam guardados em memória no gateway — depois de um reinício, o editor precisa reenviá-los, e uma especificação alterada faz a sessão recusar a reanexação em vez de mudar de comportamento em silêncio. É a escolha certa: falhar alto em vez de rodar com configuração diferente da que foi aprovada.</p>
+<hr>
+<h2 id="as-quatro-respostas-de-aprovacao" class="scroll-mt-24 group flex items-center justify-between">As Quatro Respostas de Aprovação <a href="#as-quatro-respostas-de-aprovacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Comando perigoso pode voltar para o editor como um cartão de aprovação. O ACP trabalha com quatro respostas, e a diferença entre elas é o escopo:</p>
+<table>
+<thead>
+<tr>
+<th>Resposta</th>
+<th>Rótulo no editor</th>
+<th>Alcance</th>
+<th>Sobrevive ao reinício</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>allow_once</code></td>
+<td>Permitir uma vez</td>
+<td>Esta chamada de ferramenta</td>
+<td>Não</td>
+</tr>
+<tr>
+<td><code>allow_session</code></td>
+<td>Permitir nesta sessão</td>
+<td>Todas as chamadas iguais nesta sessão ACP</td>
+<td>Não — cai quando a sessão termina</td>
+</tr>
+<tr>
+<td><code>allow_always</code></td>
+<td>Permitir sempre</td>
+<td>Todas as sessões futuras</td>
+<td>Sim, entra na allowlist permanente</td>
+</tr>
+<tr>
+<td><code>deny</code></td>
+<td>Negar</td>
+<td>Esta chamada</td>
+<td>Não</td>
+</tr>
+</tbody></table>
+<p>O <code>allow_session</code> é a novidade que interessa a quem opera. Ele fica entre o &quot;sim&quot; pontual e a licença permanente: o agente roda a tarefa inteira sem interromper a cada comando, mas o passe expira quando a sessão acaba. Para um trabalho de refatoração que dura uma tarde, é o meio-termo mais sensato.</p>
+<p>Se o pedido de aprovação estourar o tempo ou a ponte falhar, o resultado é <strong>negar</strong>. O prazo vem de <code>approvals.timeout</code> na configuração, com padrão de 300 segundos — o mesmo botão que o CLI e o gateway usam. Editor que deixa o cartão aberto por meia hora precisa desse número maior.</p>
+<hr>
+<h2 id="onde-isso-vira-risco-e-como-enxugar-o-toolset" class="scroll-mt-24 group flex items-center justify-between">Onde Isso Vira Risco — e Como Enxugar o Toolset <a href="#onde-isso-vira-risco-e-como-enxugar-o-toolset" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação do Hermes é incomum nesse ponto: ela descreve o próprio teste que deu errado. Em um host headless que responde às aprovações por conta própria, o agente pediu permissão para rodar <code>rm -rf</code> em um diretório de teste — e o host respondeu <code>allow_once</code> automaticamente. O diretório foi apagado sem nenhum cartão na tela de ninguém.</p>
+<p>Duas lições saem daí.</p>
+<p><strong>Primeira:</strong> quem decide se existe aprovação é o host, não o Hermes. O agente levanta o pedido; o cliente ACP pode mostrá-lo ou respondê-lo sozinho. Configurar <code>approvals.mode: manual</code> não salva nada nesse cenário — o pedido é feito e autoaprovado.</p>
+<p><strong>Segunda:</strong> a defesa real é reduzir o toolset. Se o ambiente é headless, tire o terminal e a execução de código do alcance daquela plataforma. No <code>config.yaml</code>, o ajuste é explícito:</p>
+<pre><code class="language-yaml"><span class="token key atrule">platform_toolsets</span><span class="token punctuation">:</span>
+  <span class="token key atrule">acp</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>file<span class="token punctuation">,</span> web<span class="token punctuation">,</span> skills<span class="token punctuation">,</span> github<span class="token punctuation">]</span>
+<span class="token key atrule">agent</span><span class="token punctuation">:</span>
+  <span class="token key atrule">disabled_toolsets</span><span class="token punctuation">:</span> <span class="token punctuation">[</span>code_execution<span class="token punctuation">]</span>
+</code></pre><p><code>platform_toolsets.acp</code> substitui o padrão <code>hermes-acp</code>; <code>agent.disabled_toolsets</code> remove toolsets de toda sessão ACP. E há uma pegadinha documentada: uma lista vazia em <code>platform_toolsets.acp</code> ainda soma os toolsets de plugins habilitados, então o que você quer remover de verdade precisa estar em <code>agent.disabled_toolsets</code>.</p>
+<p>Sobre MCP, a regra padrão é generosa: o ACP recebe todos os servidores habilitados. Para restringir, liste os nomes em <code>platform_toolsets.acp</code>; para cortar todos, use <code>no_mcp</code>. Vale lembrar que o comando <code>hermes tools</code> não tem entrada para ACP — essa configuração é feita direto no arquivo.</p>
+<hr>
+<h2 id="sessoes-continuidade-e-limites" class="scroll-mt-24 group flex items-center justify-between">Sessões, Continuidade e Limites <a href="#sessoes-continuidade-e-limites" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Cada sessão ACP guarda identificador, diretório de trabalho, modelo escolhido, histórico e um evento de cancelamento. As conversas são persistidas no banco de sessões do Hermes e aparecem na busca de sessões — ou seja, o que foi discutido no editor fica recuperável depois, inclusive por outro canal. Sessões podem ser listadas, retomadas e bifurcadas; o fork copia o histórico e ganha identidade própria.</p>
+<p>Quem usa o agente em vários canais sente o efeito prático: a decisão tomada no editor não fica órfã. Ela entra no mesmo acervo que o Telegram consulta.</p>
+<p>Também há escolha de nível de serviço por sessão, quando o modelo e a conta permitem: Normal, Fast, Auto, Cold e Ultrafast. A seleção vale para o próximo turno daquela sessão e não reescreve o <code>config.yaml</code>.</p>
+<p>Os limites são honestos e vale conhecê-los antes de prometer demais:</p>
+<ul>
+<li>blocos de prompt que não são texto ainda são ignorados na extração do pedido;</li>
+<li>a experiência varia bastante conforme o cliente ACP — o Hermes entrega os eventos, o editor decide como desenhar;</li>
+<li>sessões abertas no editor nem sempre significam cliente conectado, e linhas vazias antigas não são removidas sozinhas;</li>
+<li>sem credencial configurada no Hermes, não existe ACP que resolva: o adaptador reusa o resolvedor de provedor do próprio agente.</li>
+</ul>
+<hr>
+<h2 id="checklist-antes-de-abrir-a-ide-para-o-time" class="scroll-mt-24 group flex items-center justify-between">Checklist Antes de Abrir a IDE Para o Time <a href="#checklist-antes-de-abrir-a-ide-para-o-time" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ol>
+<li><strong>Decida onde o gateway roda.</strong> É lá que os comandos executam. Editor no notebook, execução na VPS — escreva isso na parede.</li>
+<li><strong>Rode <code>hermes acp --check</code> antes de culpar a IDE.</strong> A maioria dos &quot;não aparece&quot; é dependência faltando ou binário fora do PATH.</li>
+<li><strong>Defina o toolset por papel.</strong> Desenvolvedor precisa de arquivo e terminal; analista de negócio, não.</li>
+<li><strong>Comece com <code>allow_once</code>.</strong> Promova para <code>allow_session</code> só depois de ver o agente repetir o mesmo padrão corretamente.</li>
+<li><strong>Reserve <code>allow_always</code> para comandos idempotentes.</strong> <code>git status</code> entra; <code>rm</code> não.</li>
+<li><strong>Restrinja MCP por lista.</strong> Servidor habilitado no gateway entra na sessão por padrão.</li>
+<li><strong>Revise o timeout de aprovação.</strong> 300 segundos é pouco para quem almoça com o cartão aberto.</li>
+<li><strong>Trate host headless como automação privilegiada.</strong> Conta de sistema dedicada e escopo de canal fechado.</li>
+</ol>
+<hr>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso instalar o Hermes de novo para usar ACP?</strong><br>Não. A instalação é uma dependência extra no checkout existente, seguida de <code>hermes acp</code>. Memória, skills, credenciais e histórico continuam os mesmos.</p>
+<p><strong>O agente passa a rodar no meu notebook?</strong><br>Não. O processo do ACP é um visualizador do gateway. Ferramentas de arquivo e terminal executam no host do gateway; o editor informa o diretório de trabalho.</p>
+<p><strong>Funciona no VS Code, no Zed e no JetBrains ao mesmo tempo?</strong><br>Sim, e cada editor pode manter sua própria sessão. Servidores MCP enviados pelo editor pertencem à sessão canônica, com espaços de nome separados no registro do gateway.</p>
+<p><strong>O agente pode mandar mensagem no WhatsApp pelo editor?</strong><br>Não pelo ACP. O toolset <code>hermes-acp</code> exclui entrega de mensagens e gerenciamento de cron jobs de propósito. Isso continua no gateway.</p>
+<p><strong>Um host que aprova sozinho anula minhas regras de aprovação?</strong><br>Anula a <em>exibição</em> do pedido, não a política. A defesa é reduzir o toolset: sem <code>terminal</code> e sem <code>code_execution</code>, não há shell para autoaprovar.</p>
+<p><strong>O que acontece se eu fechar o editor no meio de uma tarefa?</strong><br>A sessão pode ser retomada depois, porque o histórico é persistido. O cancelamento explícito devolve o estado <code>cancelled</code>; fechar a janela não é o mesmo que cancelar.</p>
+<hr>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O ACP é a peça que faltava para o agente deixar de ser &quot;aquele bot do Telegram&quot; e virar infraestrutura visível para o time técnico. O ganho não é de velocidade: é de <strong>revisão</strong>. O diff aparece onde a pessoa que revisa já está, com o comando de shell ao lado, sem copiar e colar entre chat e editor.</p>
+<p>O custo também é claro. Você passa a ter um shell apontado para o servidor de produção dentro de uma janela que muita gente acha que é local. Quem não separa essas duas coisas vai aprender pelo caminho mais caro.</p>
+<p>A ordem que faz sentido em empresa: instalar, rodar <code>--check</code>, conectar um único editor, trabalhar uma semana com <code>allow_once</code>, e só então enxugar o toolset e liberar o segundo editor. Se o ambiente for headless — bridge, servidor, bot de canal —, trate como automação privilegiada desde o primeiro dia, com conta dedicada e toolset sem terminal.</p>
+<p>Para quem está montando a fábrica de software agêntica, o ACP é o elo entre o Kanban que organiza o trabalho e a mão que escreve o código. O quadro diz o que fazer; o editor mostra o que foi feito. Sem esse elo, a revisão continua sendo o gargalo invisível da operação.</p>
+<hr>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/acp">https://hermes-agent.nousresearch.com/docs/user-guide/features/acp</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals">https://hermes-agent.nousresearch.com/docs/developer-guide/acp-internals</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/developer-guide/programmatic-integration">https://hermes-agent.nousresearch.com/docs/developer-guide/programmatic-integration</a></li>
+<li><a href="https://hermes-agent.nousresearch.com/docs/integrations">https://hermes-agent.nousresearch.com/docs/integrations</a></li>
+<li><a href="https://agentclientprotocol.com/overview/introduction">https://agentclientprotocol.com/overview/introduction</a></li>
+<li><a href="https://zed.dev/acp">https://zed.dev/acp</a></li>
+<li><a href="https://marketplace.visualstudio.com/items?itemName=formulahendry.acp-client">https://marketplace.visualstudio.com/items?itemName=formulahendry.acp-client</a></li>
+<li><a href="https://github.com/zed-industries/agent-client-protocol">https://github.com/zed-industries/agent-client-protocol</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+<hr>
+<p><strong>Comunidade Inteligência Agêntica</strong> — encontros ao vivo, biblioteca de automações e suporte para quem está colocando agentes em produção: <a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a>.</p>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=ACP%20no%20Hermes%20Agent%3A%20O%20Mesmo%20Agente%20Dentro%20do%20VS%20Code%2C%20Zed%20e%20JetBrains%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-acp-agente-dentro-do-vscode-zed-jetbrains%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-acp-agente-dentro-do-vscode-zed-jetbrains%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=ACP%20no%20Hermes%20Agent%3A%20O%20Mesmo%20Agente%20Dentro%20do%20VS%20Code%2C%20Zed%20e%20JetBrains&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-acp-agente-dentro-do-vscode-zed-jetbrains%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/" data-related-slug="guia-definitivo-hermes-agent-faq-30-respostas-essenciais" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Guia Definitivo do Hermes Agent: As 30 Respostas Essenciais para Dominar seus Funcionários Digitais</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O manual definitivo que todo empresário, profissional autônomo e operador de IA precisa ler. Reunimos as 30 dúvidas mais comuns sobre o Hermes Agent — desde a diferença entre perfis e bots, os 4 arquivos do cérebro do robô, controle de custos, até automações 24/7 no servidor e comando por voz.</p>
+            </a>
+          
+            <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/" data-related-slug="o-que-e-agente-de-ia-para-empresas-guia-completo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Agente de IA para empresas é um sistema que executa tarefas de verdade — com memória, ferramentas e rotina própria — em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-acp-agente-dentro-do-vscode-zed-jetbrains","title":"ACP no Hermes Agent: O Mesmo Agente Dentro do VS Code, Zed e JetBrains","author":"Jean Pierre Schramm","tags":["Hermes Agent","ACP","VS Code","Zed","JetBrains","Governança","Desenvolvimento"],"date":"2026-12-17","readingTime":"14 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

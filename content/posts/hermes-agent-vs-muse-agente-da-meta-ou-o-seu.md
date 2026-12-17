@@ -51,6 +51,11 @@ A fronteira é essa: **nuvem pronta contra runtime que você opera**. Modelo, co
 
 A linha que decide é **dono da máquina**. As outras onze decorrem dela: quem opera a VM escolhe o modelo, publica o catálogo e cobra a assinatura.
 
+<div class="ia-game-embed" style="width:100%;margin:2rem 0;border-radius:14px;overflow:hidden;border:1px solid rgba(255,255,255,0.12);background:#070b14;box-shadow:0 12px 32px rgba(0,0,0,0.4);">
+  <iframe id="ia-game-hermes-vs-muse" src="/static/games/hermes-vs-muse/index.html" title="Quem é o Dono da Máquina? (Hermes Agent vs. Muse)" allow="clipboard-write" style="display:block;width:100%;height:680px;border:0;background:#070b14;"></iframe>
+</div>
+<script defer src="/static/games/hermes-vs-muse/embed.js"></script>
+
 ---
 
 ## Muse Secure VM: o que ganha e o que custa

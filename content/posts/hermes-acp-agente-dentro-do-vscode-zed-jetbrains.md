@@ -8,7 +8,7 @@ keywords: ["hermes agent acp", "agent client protocol", "hermes no vs code", "he
 author: "Jean Pierre Schramm"
 image: "https://inteligenciaagentica.com.br/static/images/hermes-acp-ide-padrao-20261217.jpg"
 featured: false
-draft: true
+draft: false
 ---
 
 > **Em resumo:** O ACP (Agent Client Protocol) permite que o Hermes Agent seja servido dentro de editores como VS Code, Zed e JetBrains, com o agente rodando como um servidor JSON-RPC sobre stdio. Não é uma segunda instalação: é o mesmo agente, com a mesma memória, as mesmas skills e as mesmas credenciais — o editor apenas passa a ser a tela onde a conversa acontece. A instalação é uma dependência extra e um comando (`hermes acp`). O que muda de verdade é a governança: os comandos de terminal rodam no host do gateway, não no notebook, e existem quatro respostas de aprovação — de "só esta vez" a "sempre". Este guia cobre a configuração nas três IDEs, o toolset curado do ACP, o risco dos hosts que aprovam sem perguntar e o checklist para não abrir um shell irrestrito para o time inteiro.

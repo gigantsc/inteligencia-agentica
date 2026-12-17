@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="pt-BR" data-ga-state="ready">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Quem é o Dono da Máquina? (Hermes Agent vs. Muse)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="stage" class="world-canvas" data-ga-world data-ga-art-stage aria-label="Mapa de roteamento entre Muse Secure VM e Hermes Runtime"></canvas>
+  <main class="shell" id="app-shell">
+    <!-- Top Live Telemetry Stage & Header -->
+    <header class="topbar">
+      <div class="brand-row">
+        <span class="badge-pill" id="game-badge">Simulador Interativo • 5 Missões</span>
+        <div class="topbar-actions">
+          <span class="round-chip" id="round-chip" data-ga-turn="roundIndex" hidden>Missão 1/5</span>
+          <button type="button" class="btn-ghost" id="btn-pause" data-ga-ui="pause" hidden>Pausar</button>
+        </div>
+      </div>
+      <h1 class="hero-title" id="hero-title" data-ga-copy="title">Quem é o Dono da Máquina?</h1>
+      <p class="hero-sub" id="hero-sub" data-ga-copy="subtitle">Hermes Agent vs. Muse — Simulador de Decisões Arquiteturais</p>
+      <p class="hero-goal" id="hero-goal" data-ga-goal="architecture">Decida em 5 missões: Muse (nuvem) ou Hermes (sua máquina).</p>
+    </header>
+
+    <!-- Open Viewport Window over the Interactive Architecture Topology Canvas -->
+    <section class="stage-window" id="stage-window" aria-hidden="true"></section>
+
+    <!-- 4 Dynamic Architectural Indicators HUD -->
+    <section class="hud-panel" id="hud-panel" data-ga-hud aria-label="Indicadores de arquitetura">
+      <div class="meters-grid" id="meters-grid"></div>
+    </section>
+
+    <!-- SCREEN 1: READY / INTRO -->
+    <section class="card intro-card" id="intro-screen">
+      <p class="thesis-quote" id="intro-thesis"></p>
+      <div class="contenders-preview" id="contenders-preview"></div>
+      <div class="intro-footer">
+        <p class="rule-pill" id="intro-rule"></p>
+        <button type="button" class="btn-primary btn-start" id="btn-start" data-ga-ui="start">
+          Iniciar Simulação
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: PLAYING (MISSION + DECISION / FEEDBACK) -->
+    <section class="play-area" id="play-screen" hidden>
+      <article class="card mission-card" id="mission-card">
+        <div class="mission-head">
+          <span class="mission-tag" id="mission-tag">Missão 1 de 5</span>
+          <div class="mission-dots" id="mission-dots" aria-hidden="true"></div>
+        </div>
+        <h2 class="mission-title" id="mission-title"></h2>
+        <p class="mission-briefing" id="mission-briefing"></p>
+        <ul class="constraints-list" id="mission-constraints"></ul>
+      </article>
+
+      <!-- Decision Buttons -->
+      <p class="choice-prompt" id="choice-prompt" data-ga-prompt="muse">Escolha a arquitetura para esta missão:</p>
+      <div class="choices-grid" id="choices-grid">
+        <button type="button" class="choice-card choice-muse" id="btn-choose-muse" data-ga-action="muse" data-ga-card>
+          <span class="choice-top-row">
+            <svg class="choice-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M17.5 19H9a5 5 0 0 1-.4-9.98A6 6 0 0 1 20.3 11a4 4 0 0 1-2.8 8z"/>
+            </svg>
+            <span class="choice-badge choice-badge-muse" id="muse-badge"></span>
+          </span>
+          <strong class="choice-name" id="muse-action-label"></strong>
+          <span class="choice-sub" id="muse-sub"></span>
+        </button>
+
+        <button type="button" class="choice-card choice-hermes" id="btn-choose-hermes" data-ga-action="hermes" data-ga-card>
+          <span class="choice-top-row">
+            <svg class="choice-icon" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="16" rx="2"/>
+              <path d="M7 9l3 3-3 3M13 15h4"/>
+            </svg>
+            <span class="choice-badge choice-badge-hermes" id="hermes-badge"></span>
+          </span>
+          <strong class="choice-name" id="hermes-action-label"></strong>
+          <span class="choice-sub" id="hermes-sub"></span>
+        </button>
+      </div>
+
+      <!-- Post-Choice Feedback -->
+      <article class="card feedback-card" id="feedback-card" data-ga-feedback role="status" aria-live="polite" hidden>
+        <div class="feedback-head">
+          <span class="feedback-pill" id="feedback-pill" data-ga-confirmed="muse"></span>
+        </div>
+        <h3 class="feedback-title" id="feedback-title"></h3>
+        <p class="feedback-body" id="feedback-body"></p>
+      </article>
+      <p class="next-prompt" id="next-prompt" data-ga-prompt="next" hidden>Avance para a próxima missão:</p>
+      <button type="button" class="btn-primary btn-next" id="btn-next" data-ga-action="next" hidden>
+        Próxima Missão
+      </button>
+    </section>
+
+    <!-- PAUSE OVERLAY -->
+    <section class="pause-overlay" id="pause-overlay" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+      <div class="card pause-card">
+        <h2 class="pause-title" id="pause-title">Simulação Pausada</h2>
+        <p class="pause-desc">Os indicadores e a missão atual permanecem congelados até você retomar.</p>
+        <div class="pause-actions">
+          <button type="button" class="btn-primary" id="btn-resume" data-ga-ui="resume">Retomar</button>
+          <button type="button" class="btn-secondary" id="btn-reset" data-ga-ui="reset">Reiniciar do Zero</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: FINAL DIAGNOSIS -->
+    <section class="end-screen" id="end" hidden>
+      <div class="end-grid">
+        <article class="card diagnosis-card">
+          <div class="diagnosis-head">
+            <span class="diagnosis-badge" id="end-badge"></span>
+            <span class="diagnosis-score" id="end-score"></span>
+          </div>
+          <h2 class="diagnosis-title" id="end-title"></h2>
+          <p class="diagnosis-tagline" id="end-tagline"></p>
+          <p class="diagnosis-desc" id="end-desc"></p>
+          <div class="end-rule-box" id="end-rule-box"></div>
+        </article>
+
+        <article class="card comparison-card">
+          <h3 class="comparison-title" id="comparison-title"></h3>
+          <div class="comparison-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th scope="col">Critério</th>
+                  <th scope="col" class="col-muse">Muse (Meta)</th>
+                  <th scope="col" class="col-hermes">Hermes Agent (Você)</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <div class="end-actions">
+        <a
+          class="btn-primary btn-cta-main"
+          id="cta-ecosystem"
+          href="https://inteligenciaagentica.com.br"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Conhecer o Ecossistema Inteligência Agêntica</a>
+
+        <div class="end-secondary-row">
+          <button type="button" class="btn-secondary" id="btn-share">Copiar / Compartilhar Resultado</button>
+          <button type="button" class="btn-ghost" id="btn-restart" data-ga-ui="restart">Jogar Novamente</button>
+        </div>
+        <p class="share-status" id="share-status" role="status" aria-live="polite" hidden></p>
+      </div>
+    </section>
+  </main>
+
+  <script src="ga-kernel.js"></script>
+  <script src="scenario-data.js"></script>
+  <script src="telemetry.js"></script>
+  <script src="rules.js"></script>
+  <script src="stage.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
