@@ -3,10 +3,7 @@
   "timezone": "America/Sao_Paulo",
   "social_liberado": true,
   "redes": [
-    { "id": "cmxs4gti00001o7daav2sqqa5", "tipo": "instagram", "nome": "Inteligência Agêntica" },
-    { "id": "cmp76nv4v0009qjp4sv9t8gj9", "tipo": "facebook", "nome": "JePierre" },
-    { "id": "cmp78kj2f0001ry91ym9g1qse", "tipo": "threads", "nome": "jpschramm" },
-    { "id": "cmp7evz040005ry91qmrzisd1", "tipo": "linkedin", "nome": "Jean Pierre Schramm" }
+    { "id": "cmxs4gti00001o7daav2sqqa5", "tipo": "instagram", "nome": "Inteligência Agêntica" }
   ],
   "multipost": {
     "base_url": "https://multip.jepierre.com.br/api/public/v1",
