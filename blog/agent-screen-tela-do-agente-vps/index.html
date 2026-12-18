@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle) | Inteligência Agêntica</title>
+  <meta name="description" content="O Agent Screen dá a cada agente um desktop Xfce próprio na VPS Linux, transmitido ao vivo para o Hermes Desktop. Você assiste ao que ele faz, assume o teclado e o mouse quando aparece login, 2FA, CAPTCHA ou pagamento, e devolve o controle para ele continuar na mesma sessão. Este guia mostra o que a tela é (e o que não é), como instalar, as cinco configurações que importam, o custo real em RAM e o limite de segurança que a documentação deixa explícito: tela é superfície de trabalho, não fronteira de isolamento.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/">
+  <meta property="og:title" content="Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)">
+  <meta property="og:description" content="O Agent Screen dá a cada agente um desktop Xfce próprio na VPS Linux, transmitido ao vivo para o Hermes Desktop. Você assiste ao que ele faz, assume o teclado e o mouse quando aparece login, 2FA, CAPTCHA ou pagamento, e devolve o controle para ele continuar na mesma sessão. Este guia mostra o que a tela é (e o que não é), como instalar, as cinco configurações que importam, o custo real em RAM e o limite de segurança que a documentação deixa explícito: tela é superfície de trabalho, não fronteira de isolamento.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/agent-screen-tela-do-agente-padrao-20261218.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-18">
+  <meta property="article:modified_time" content="2026-12-18">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Agent Screen">
+  <meta property="article:tag" content="Computer Use">
+  <meta property="article:tag" content="VPS">
+  <meta property="article:tag" content="Governança">
+  <meta property="article:tag" content="Operação">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/">
+  <meta name="twitter:title" content="Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)">
+  <meta name="twitter:description" content="O Agent Screen dá a cada agente um desktop Xfce próprio na VPS Linux, transmitido ao vivo para o Hermes Desktop. Você assiste ao que ele faz, assume o teclado e o mouse quando aparece login, 2FA, CAPTCHA ou pagamento, e devolve o controle para ele continuar na mesma sessão. Este guia mostra o que a tela é (e o que não é), como instalar, as cinco configurações que importam, o custo real em RAM e o limite de segurança que a documentação deixa explícito: tela é superfície de trabalho, não fronteira de isolamento.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/agent-screen-tela-do-agente-padrao-20261218.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)","description":"O Agent Screen dá a cada agente um desktop Xfce próprio na VPS Linux, transmitido ao vivo para o Hermes Desktop. Você assiste ao que ele faz, assume o teclado e o mouse quando aparece login, 2FA, CAPTCHA ou pagamento, e devolve o controle para ele continuar na mesma sessão. Este guia mostra o que a tela é (e o que não é), como instalar, as cinco configurações que importam, o custo real em RAM e o limite de segurança que a documentação deixa explícito: tela é superfície de trabalho, não fronteira de isolamento.","image":"https://inteligenciaagentica.com.br/static/images/agent-screen-tela-do-agente-padrao-20261218.jpg","datePublished":"2026-12-18","dateModified":"2026-12-18","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/"},"keywords":"agent screen hermes, tela do agente, hermes computer use screen, human in the loop agente, takeover 2fa agente, agente com desktop na vps, xfce hermes, bot_desktop, computer_use human_has_control, supervisao de agente ia"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)","item":"https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/agent-screen/" data-track-tag="true" data-tag-slug="agent-screen" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Agent Screen</a><span class="text-white/15 px-1">/</span><a href="/tags/computer-use/" data-track-tag="true" data-tag-slug="computer-use" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Computer Use</a><span class="text-white/15 px-1">/</span><a href="/tags/vps/" data-track-tag="true" data-tag-slug="vps" data-tag-location="article_header" class="hover:text-ciano transition-colors">#VPS</a><span class="text-white/15 px-1">/</span><a href="/tags/governanca/" data-track-tag="true" data-tag-slug="governanca" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Governança</a><span class="text-white/15 px-1">/</span><a href="/tags/operacao/" data-track-tag="true" data-tag-slug="operacao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Operação</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 18/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 15 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/agent-screen-tela-do-agente-padrao-20261218.jpg" alt="Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (14)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-cena-que-todo-dono-reconhece" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Cena que Todo Dono Reconhece
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-e-o-agent-screen-e-o-que-ele-nao-e" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que É o Agent Screen (e o Que Ele Não É)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#como-a-tela-funciona-por-dentro" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Como a Tela Funciona por Dentro
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#ver-assumir-e-devolver" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Ver, Assumir e Devolver
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#onde-a-tela-aparece-no-hermes-desktop" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde a Tela Aparece no Hermes Desktop
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#requisitos-e-instalacao-na-vps" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Requisitos e Instalação na VPS
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#as-configuracoes-que-importam" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> As Configurações que Importam
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-caso-real-login-2fa-captcha-e-pagamento" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Caso Real: Login, 2FA, CAPTCHA e Pagamento
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-sessao-de-navegador-que-sobrevive-ao-handoff" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Sessão de Navegador que Sobrevive ao Handoff
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-limite-de-seguranca-que-quase-ninguem-le" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Limite de Segurança que Quase Ninguém Lê
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#checklist-e-quando-nao-usar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Checklist e Quando Não Usar
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> o Agent Screen dá a cada agente do Hermes um desktop Xfce próprio na máquina Linux onde ele roda e transmite essa tela ao vivo para o Hermes Desktop. Você assiste ao trabalho, clica em <strong>Take over</strong> quando o agente para num login, 2FA, CAPTCHA ou pagamento, resolve a etapa com teclado e mouse e clica em <strong>Hand back</strong>; o agente retoma na mesma sessão de navegador que você acabou de autenticar. A tela fica no servidor, não no seu notebook. O custo é memória (cerca de 1,1 a 1,5 GB por tela aberta com navegador) e o preço é governança: a documentação é explícita ao dizer que a tela é superfície de trabalho, não fronteira de segurança — todos os agentes compartilham o mesmo usuário do sistema operacional, e a porta de DevTools do Chromium é alcançável por qualquer usuário local do host.</p>
+</blockquote>
+<hr>
+<h2 id="a-cena-que-todo-dono-reconhece" class="scroll-mt-24 group flex items-center justify-between">A Cena que Todo Dono Reconhece <a href="#a-cena-que-todo-dono-reconhece" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O agente está no meio de uma tarefa real: emitir uma nota no portal do fornecedor, baixar um extrato no internet banking, protocolar algo no site do governo. Ele navega, preenche, chega até a confirmação — e para. O portal pede o código de seis dígitos que chega no celular do dono, ou um CAPTCHA, ou a confirmação de pagamento. Sem isso, a operação inteira fica parada esperando alguém.</p>
+<p>Na maioria das empresas, esse momento é resolvido de forma improvisada: alguém abre um VNC ou AnyDesk e faz o login &quot;por fora&quot;. O agente não vê o que foi feito, a sessão dele não é a mesma, e o trabalho recomeça do zero. O Agent Screen fecha essa lacuna: a tela em que o agente trabalha é a mesma que você assume.</p>
+<h2 id="o-que-e-o-agent-screen-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o Agent Screen (e o Que Ele Não É) <a href="#o-que-e-o-agent-screen-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Agent Screen é o desktop do agente. Em uma máquina Linux sem monitor — o caso normal de uma VPS —, o Hermes sobe um servidor gráfico Xfce por agente e faz o <code>computer_use</code> e o navegador com janela (<code>browser.headed: true</code>) atuarem nessa tela. O Hermes Desktop se conecta ao gateway e transmite a tela ao vivo, com teclado e mouse disponíveis mediante um clique.</p>
+<p>Não é acesso remoto ao seu computador: a tela vive no host do gateway, e se você fechar o notebook o agente continua trabalhando nela. Também não é um segundo agente — é a mesma sessão, o mesmo perfil de navegador e as mesmas credenciais que ele já usa no Telegram ou no terminal. Cada agente tem sua própria tela, perfil e cookies, o que permite saber qual agente estava em qual portal quando algo deu errado.</p>
+<h2 id="como-a-tela-funciona-por-dentro" class="scroll-mt-24 group flex items-center justify-between">Como a Tela Funciona por Dentro <a href="#como-a-tela-funciona-por-dentro" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Três peças explicam o funcionamento, e entendê-las evita a maior parte dos problemas de operação.</p>
+<p>A primeira é o <strong>Xvnc</strong>, do TigerVNC: servidor X e servidor RFB no mesmo processo, um por agente, escutando apenas em um socket Unix com permissão <code>0600</code>. Não há porta TCP nem senha de VNC — só processos do mesmo usuário do gateway alcançam aquele socket. O Xfce sobe componente por componente, sem <code>xfce4-session</code>, para nada tentar bloquear a tela ou conversar com o <code>logind</code>.</p>
+<p>A segunda é o <strong>túnel autenticado</strong>. O Hermes Desktop embute o noVNC e pede ao gateway um ticket de uso único, válido por 30 segundos, pela conexão autenticada que já existe. Com o ticket, abre um WebSocket irmão em <code>/api/display/ws</code>, e o gateway faz a ponte do fluxo RFB. Nada de novo é exposto à internet: funciona igual em conexão local, SSH, URL com token e Hermes Cloud.</p>
+<p>A terceira é o <strong>lease de controle</strong>, um arquivo em <code>&lt;HERMES_HOME&gt;/bot-desktop/</code>. Sem arquivo, o agente controla a tela. Se o arquivo existe mas não pode ser lido, o sistema falha fechado: o agente fica bloqueado até o próximo hand-off bem-sucedido. O gateway descarta teclado, ponteiro e clipboard de qualquer viewer que não detenha o lease no nível do byte RFB — o modo somente-leitura do noVNC é apenas a dica visual.</p>
+<p>Quando o terminal do gateway roda em sandbox (<code>terminal.backend: docker</code>, <code>ssh</code> ou Singularity), a tela vive <strong>dentro do sandbox</strong>, junto com o shell: o <code>computer_use</code> e o navegador do agente não atuam fora do limite que você desenhou.</p>
+<h2 id="ver-assumir-e-devolver" class="scroll-mt-24 group flex items-center justify-between">Ver, Assumir e Devolver <a href="#ver-assumir-e-devolver" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O uso cotidiano cabe em três verbos.</p>
+<p><strong>Ver.</strong> A tela é transmitida ao vivo, com prévia atualizada a cada poucos segundos enquanto o painel está visível. A opção <strong>Auto-open Screen</strong>, por agente e desligada por padrão, traz a aba para a frente na primeira chamada de <code>computer_use</code> ou de navegador com janela da execução — sem roubar o foco do teclado, no máximo uma vez a cada 30 segundos.</p>
+<p><strong>Assumir.</strong> O botão <strong>Take over</strong> transfere o controle para você: a borda fica vermelha e seu teclado e mouse passam a dirigir a tela do agente. Enquanto você está no controle, as ferramentas <code>computer_use</code> e de navegador do agente são recusadas com <code>human_has_control</code>, capturas incluídas. Se dois viewers tentarem assumir, o <strong>Take over</strong> mais recente vence e o anterior volta a assistir.</p>
+<p><strong>Devolver.</strong> <strong>Hand back</strong> devolve o controle ao agente, que recaptura a tela antes de continuar; fechar o painel também devolve. Conexão caída é diferente: se a Wi-Fi cair ou você fechar o notebook segurando o controle, o controle continua seu até você reconectar e devolver — o agente fica trancado fora de uma tela em que você talvez esteja no meio de um login. Depois de um reload, aparece o <strong>Hand back (force)</strong> para destravar. No terminal, <code>hermes computer-use screen stop --force</code> libera o lease e encerra a tela; sem <code>--force</code>, o comando se recusa a puxar o tapete de um takeover ao vivo.</p>
+<h3 id="onde-a-tela-aparece-no-hermes-desktop" class="scroll-mt-24 group flex items-center justify-between">Onde a Tela Aparece no Hermes Desktop <a href="#onde-a-tela-aparece-no-hermes-desktop" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>O que mostra</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agents → agente → Scheduled Jobs</strong></td>
+<td>Prévia ao vivo no topo do painel, acima das rotinas, com quem detém o controle</td>
+<td>Acompanhar o agente que roda sozinho e perceber cedo quando ele travou</td>
+</tr>
+<tr>
+<td><strong>Agents → botão direito → Open Screen</strong></td>
+<td>A tela cheia daquele agente; o mesmo menu tem <strong>Auto-open Screen</strong></td>
+<td>Intervir durante uma execução específica</td>
+</tr>
+<tr>
+<td><strong>Sessions sidebar</strong>, agrupada por máquina/agente</td>
+<td>A mesma caixa <strong>Screen</strong> sob o cabeçalho de cada agente</td>
+<td>Assumir a partir da conversa, sem caçar o agente no menu</td>
+</tr>
+</tbody></table>
+<p>A tela é <strong>desligada por padrão</strong> e nada a inicia por você. O primeiro clique é em <strong>Start screen</strong>; a alternativa é <code>hermes computer-use screen start</code> no host, ou <code>bot_desktop.auto_start: true</code> para um host headless que deve subir a tela sozinho na primeira chamada de <code>computer_use</code> ou de navegador com janela.</p>
+<h2 id="requisitos-e-instalacao-na-vps" class="scroll-mt-24 group flex items-center justify-between">Requisitos e Instalação na VPS <a href="#requisitos-e-instalacao-na-vps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A tela exige um host Linux. macOS e Windows já têm display real, e o painel não é oferecido nessas plataformas. Também é preciso ter o Computer Use habilitado para o agente, com o <code>cua-driver</code> instalado.</p>
+<p>O instalador não coloca nada silenciosamente: <code>hermes update</code> e instalações novas deixam a máquina como está. Quando faltam os pacotes, o painel mostra <strong>Install on host</strong> e executa o gerenciador de pacotes na máquina, pedindo a senha de sudo daquele host em um cartão mascarado que vai só para o host e não é armazenado. Quando o Hermes roda como root, o instalador roda direto; se o host não tem sudo, o painel imprime a linha exata para você executar.</p>
+<table>
+<thead>
+<tr>
+<th>Distribuição</th>
+<th>Pacotes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Debian / Ubuntu</td>
+<td><code>tigervnc-standalone-server xfce4-panel xfwm4 xfdesktop4 xfce4-settings xfce4-terminal dbus-x11 x11-xserver-utils x11-utils xauth fonts-dejavu-core</code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td><code>tigervnc-x11-server xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal dbus-daemon xsetroot xset xdpyinfo xprop xorg-x11-xauth setxkbmap dejavu-sans-fonts</code></td>
+</tr>
+<tr>
+<td>Arch</td>
+<td><code>tigervnc xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal xorg-xsetroot xorg-xset xorg-xdpyinfo xorg-xprop xorg-xauth xorg-setxkbmap ttf-dejavu</code></td>
+</tr>
+</tbody></table>
+<p>No Fedora, o binário <code>Xvnc</code> está em <code>tigervnc-x11-server</code>. E não é o metapacote <code>xfce4</code>: ele arrasta protetor de tela, gerenciador de energia e agente polkit — exatamente o que trava ou pede senha em um desktop headless.</p>
+<p>Na imagem Docker oficial (<code>nousresearch/hermes-agent</code>, que também roda o Hermes Cloud), o gateway roda sem privilégio e a imagem não tem <code>sudo</code>. O painel mostra a linha <code>apt-get</code> para um operador rodar uma vez como root no container, com <code>docker exec -u 0</code>. Para ter o ícone <strong>Browser</strong> no dock, inclua <code>chromium</code> nessa linha.</p>
+<pre><code class="language-bash">hermes computer-use <span class="token function">screen</span> status    <span class="token comment"># diz o que falta e imprime a linha exata</span>
+hermes computer-use <span class="token function">screen</span> <span class="token function">install</span>   <span class="token comment"># instala os pacotes no host</span>
+hermes computer-use <span class="token function">screen</span> start     <span class="token comment"># sobe a tela do agente</span>
+</code></pre><h2 id="as-configuracoes-que-importam" class="scroll-mt-24 group flex items-center justify-between">As Configurações que Importam <a href="#as-configuracoes-que-importam" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>São cinco chaves, todas em <code>bot_desktop</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>geometry</code></td>
+<td><code>1440x900</code></td>
+<td>Tamanho da tela; o viewer escala para caber no painel</td>
+</tr>
+<tr>
+<td><code>auto_start</code></td>
+<td><code>false</code></td>
+<td>Sobe a tela na primeira chamada de <code>computer_use</code> ou navegador com janela</td>
+</tr>
+<tr>
+<td><code>min_free_memory_mb</code></td>
+<td><code>1536</code></td>
+<td>Recusa iniciar abaixo disso; <code>0</code> desliga a checagem</td>
+</tr>
+<tr>
+<td><code>idle_stop_minutes</code></td>
+<td><code>30</code></td>
+<td>Para a tela sem uso nesse intervalo e fecha o driver ocioso; <code>0</code> mantém</td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code>, <code>terminal</code> ou <code>gateway</code>: onde a tela vive</td>
+</tr>
+</tbody></table>
+<p>O custo real, medido na imagem oficial, é este:</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Memória aproximada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gateway ocioso</td>
+<td>~300 MB</td>
+</tr>
+<tr>
+<td>Xvnc + Xfce</td>
+<td>~220 MB</td>
+</tr>
+<tr>
+<td>Chromium com janela aberta por humano</td>
+<td>0,5–1 GB (uma página: ~550 MB)</td>
+</tr>
+<tr>
+<td><strong>Total por tela aberta com navegador</strong></td>
+<td><strong>~1,1–1,5 GB</strong></td>
+</tr>
+<tr>
+<td>Piso prático</td>
+<td>4 GB roda o desktop; 8 GB deixa o takeover com navegador confortável</td>
+</tr>
+</tbody></table>
+<p>CPU não é o gargalo: desktop ocioso fica em torno de 0,01 núcleo e streaming ao vivo, em 0,03. O que pesa é memória, e de verdade é o navegador, não o desktop. Os pacotes ocupam cerca de 930 MB de disco no Debian 13.</p>
+<p>Antes de subir uma tela, o Hermes verifica se o host — ou o cgroup do container — tem <code>min_free_memory_mb</code> livre; abaixo disso, o painel explica o motivo e o comando se recusa. Tela sem uso para depois de 30 minutos e volta no uso seguinte, então você paga por um desktop apenas enquanto algo está nele. Uma tela assumida por um humano é mantida enquanto o viewer a usar; depois de quatro janelas sem uso, e no mínimo 10 minutos, ela também para e o controle volta ao agente.</p>
+<h2 id="o-caso-real-login-2fa-captcha-e-pagamento" class="scroll-mt-24 group flex items-center justify-between">O Caso Real: Login, 2FA, CAPTCHA e Pagamento <a href="#o-caso-real-login-2fa-captcha-e-pagamento" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O agente diz na resposta e <strong>encerra o turno</strong> quando chega a uma etapa que não deve fazer sozinho — login, 2FA, CAPTCHA, pagamento. O pedido chega no chat em que você estiver, seja Telegram, WhatsApp ou Desktop. Nada fica bloqueado do lado do agente: assumir é sempre uma ação sua, e ele nunca segura uma chamada de ferramenta aberta esperando você.</p>
+<p>Você abre a tela, clica em <strong>Take over</strong>, faz a etapa e clica em <strong>Hand back</strong>. O agente recaptura a tela e continua de onde parou, na mesma sessão autenticada — em vez de alguém resolver por fora e o trabalho recomeçar do zero.</p>
+<p>Duas ressalvas práticas. A primeira é o teclado: a tela roda com layout US; em teclado ABNT, Y/Z e símbolos chegam trocados durante o takeover. Digite a senha sabendo disso, ou mude o layout com <code>setxkbmap</code> naquele <code>DISPLAY</code>. A segunda é escolher o instrumento: para login recorrente, o cofre de credenciais é melhor que o takeover, porque a senha nunca passa pelo modelo nem pela tela. O takeover é para o que é irredutivelmente humano — o código que chega no celular, o CAPTCHA, a aprovação do pagamento.</p>
+<h2 id="a-sessao-de-navegador-que-sobrevive-ao-handoff" class="scroll-mt-24 group flex items-center justify-between">A Sessão de Navegador que Sobrevive ao Handoff <a href="#a-sessao-de-navegador-que-sobrevive-ao-handoff" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Enquanto a tela roda, o navegador do agente e o ícone <strong>Browser</strong> do dock são o mesmo Chromium, com um diretório de dados por agente em <code>&lt;HERMES_HOME&gt;/bot-desktop/browser-profile</code> (ou o caminho que você fixar em <code>browser.user_data_dir</code>). Na prática: o que você autentica durante o takeover é o que o agente usa depois, nas mesmas janelas e no mesmo cookie jar.</p>
+<p>Isso é o que torna o recurso útil — e o que exige política. Sessão que sobrevive ao handoff também sobrevive ao expediente: defina se o agente deve sair dos portais sensíveis ao fim do dia, quais perfis podem guardar cookie de banco e o que acontece quando alguém troca a senha. Em container, o perfil sobrevive a reinícios de um container persistente, some com um container efêmero e some quando você aprova a troca de imagem, porque a camada gravável é o que a troca substitui.</p>
+<h2 id="o-limite-de-seguranca-que-quase-ninguem-le" class="scroll-mt-24 group flex items-center justify-between">O Limite de Segurança que Quase Ninguém Lê <a href="#o-limite-de-seguranca-que-quase-ninguem-le" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A frase mais importante da documentação do Agent Screen é curta: <strong>telas são superfícies de trabalho, não fronteiras de segurança</strong>. Os agentes compartilham a conta de usuário do host, os arquivos e a rede — o mesmo modelo de outros produtos de agente hospedado.</p>
+<p>Na prática: o socket RFB, o display X, o perfil do navegador e o arquivo de lease pertencem ao usuário do gateway, e qualquer processo rodando como esse usuário — inclusive o tool <code>terminal</code> do próprio agente — alcança tudo isso sem passar pelo painel nem pelo lease. O lease é uma cerca no nível da ferramenta, não do sistema operacional. A porta de DevTools do Chromium fica em loopback e é alcançável por <strong>qualquer</strong> usuário local do host; rodar cada agente como um usuário de SO próprio está fora do escopo. O ticket de exibição é de uso único e vale 30 segundos, mas viaja como parâmetro de URL — o noVNC não negocia subprotocolos de WebSocket —, então um proxy reverso pode registrar no log um ticket já gasto. O clipboard nunca é empurrado da tela para os viewers, mas colar na tela funciona.</p>
+<p>A conclusão operacional é simples: se o host tem usuários locais não confiáveis, ou se o isolamento entre agentes é requisito de compliance, coloque os agentes em hosts separados. E não digite na tela um segredo que você não confiaria ao agente — ele roda como o mesmo usuário.</p>
+<h2 id="checklist-e-quando-nao-usar" class="scroll-mt-24 group flex items-center justify-between">Checklist e Quando Não Usar <a href="#checklist-e-quando-nao-usar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Para produzir:</p>
+<ol>
+<li>Confirme que o host é Linux e que o Computer Use está habilitado com <code>cua-driver</code>.</li>
+<li>Dimensione a memória: 4 GB para o desktop, 8 GB para takeover com navegador.</li>
+<li>Rode <code>hermes computer-use screen status</code> e instale pelo painel, não por receita copiada de blog.</li>
+<li>Deixe <code>auto_start: false</code>, abra a tela sob demanda e ligue <code>idle_stop_minutes</code>.</li>
+<li>Ative <strong>Auto-open Screen</strong> só nos agentes em que ver o trabalho agrega.</li>
+<li>Defina a política de sessão: quais portais podem persistir login, quem faz logout e quando.</li>
+<li>Trate o host como compartimento de confiança: um usuário de SO por host e hosts separados quando houver usuários não confiáveis.</li>
+</ol>
+<p>Não use o Agent Screen quando o que você quer é isolamento forte entre agentes, quando o host tem outras pessoas com login local, ou quando a tarefa pode ser resolvida pelo cofre de credenciais sem ninguém digitar nada. Também não espere o painel em macOS ou Windows: ali já existe display real, e o recurso não é oferecido.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Agent Screen substitui o acesso remoto tradicional?</strong><br>Para o trabalho do agente, sim: você vê e assume a tela em que ele opera. Para administrar o servidor, não — continue usando SSH.</p>
+<p><strong>O agente continua trabalhando se eu fechar o Hermes Desktop?</strong><br>Sim. A tela vive no host do gateway, não no seu notebook. Fechar o painel devolve o controle ao agente, e ele segue na mesma sessão.</p>
+<p><strong>O que acontece se eu perder a conexão no meio de um takeover?</strong><br>O controle continua seu até você reconectar e devolver, e o agente fica bloqueado fora da tela nesse intervalo. Se o painel não atualizar, use <strong>Hand back (force)</strong> ou <code>hermes computer-use screen stop --force</code>.</p>
+<p><strong>A senha que eu digito fica visível para o modelo?</strong><br>A tela não é fronteira de segurança: o agente roda como o mesmo usuário do SO e tem acesso ao display. Não digite segredos que você não confiaria a ele; para login recorrente, use o cofre de credenciais.</p>
+<p><strong>Funciona em WSL2?</strong><br>Sim. Há uma peculiaridade do WSLg: <code>/tmp/.X11-unix</code> é montado somente leitura e o <code>Xvnc</code> não consegue criar o socket; desmonte e recrie o diretório com permissão de escrita antes de iniciar.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Agent Screen resolve o que nenhuma automação consegue eliminar por completo: <strong>a etapa que exige um humano</strong>. Antes, essa etapa quebrava o fluxo — o agente parava, alguém entrava por fora e o trabalho recomeçava. Agora ela é um botão: assistir, assumir, devolver, continuar.</p>
+<p>Para uma operação pequena, o ganho é de tempo e de rastro: você vê o que o agente faz e intervém no ponto exato, sem abrir mão da sessão. Para uma operação maior, o ganho é de governança: a tela é onde o humano entra sem virar dono da senha, e o lease impede o agente de atropelar quem está no controle.</p>
+<p>O que não se deve pedir a ela é isolamento. A documentação é honesta: a tela é superfície de trabalho, não fronteira de segurança, e todos os agentes compartilham o usuário do host. Quem a trata como container seguro descobre o contrário no pior momento; quem a trata como janela de supervisão com controle reversível ganha o que faltava para operar sistemas que só um humano consegue autenticar.</p>
+<p>Se você quer ver esse tipo de arquitetura sendo montada na prática — o que delegar, o que revisar, o que custa — é o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermesagent.com/docs/user-guide/features/bot-screen">https://hermesagent.com/docs/user-guide/features/bot-screen</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/computer-use">https://hermesagent.com/docs/user-guide/features/computer-use</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/credential-vault">https://hermesagent.com/docs/user-guide/features/credential-vault</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/docker">https://hermesagent.com/docs/user-guide/docker</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/browser">https://hermesagent.com/docs/user-guide/features/browser</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7">https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Agent%20Screen%3A%20A%20Tela%20do%20Agente%20na%20VPS%20(e%20a%20Hora%20de%20Assumir%20o%20Controle)%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagent-screen-tela-do-agente-vps%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagent-screen-tela-do-agente-vps%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Agent%20Screen%3A%20A%20Tela%20do%20Agente%20na%20VPS%20(e%20a%20Hora%20de%20Assumir%20o%20Controle)&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagent-screen-tela-do-agente-vps%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/" data-related-slug="o-que-e-agente-de-ia-para-empresas-guia-completo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.</p>
+            </a>
+          
+            <a href="/blog/9-de-cada-10-empresas-vao-ficar-para-tras/" data-related-slug="9-de-cada-10-empresas-vao-ficar-para-tras" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Em 2027, sua empresa vai ter agentes ou desculpas</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">A virada de 2026 para 2027 não vai perdoar quem só assistiu. Veja as desculpas que travam donos de empresa, por que cada uma caiu por terra e o plano simples de 90 dias para colocar seu primeiro agente de IA para trabalhar sem virar refém de tecnologia.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"agent-screen-tela-do-agente-vps","title":"Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)","author":"Jean Pierre Schramm","tags":["Hermes Agent","Agent Screen","Computer Use","VPS","Governança","Operação"],"date":"2026-12-18","readingTime":"15 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

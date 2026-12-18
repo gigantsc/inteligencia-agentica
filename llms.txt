@@ -22,6 +22,12 @@
 - **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
+### [Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)](https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/)
+- **Data de Publicação:** 2026-12-18
+- **Tags:** Hermes Agent, Agent Screen, Computer Use, VPS, Governança, Operação
+- **Resumo:** O Agent Screen dá a cada agente um desktop Xfce próprio na VPS Linux, transmitido ao vivo para o Hermes Desktop. Você assiste ao que ele faz, assume o teclado e o mouse quando aparece login, 2FA, CAPTCHA ou pagamento, e devolve o controle para ele continuar na mesma sessão. Este guia mostra o que a tela é (e o que não é), como instalar, as cinco configurações que importam, o custo real em RAM e o limite de segurança que a documentação deixa explícito: tela é superfície de trabalho, não fronteira de isolamento.
+- **URL:** https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/
+
 ### [5 tarefas repetitivas que roubam o tempo do dono](https://inteligenciaagentica.com.br/blog/5-tarefas-repetitivas-roubando-tempo-do-dono/)
 - **Data de Publicação:** 2026-12-17
 - **Tags:** Agentes de IA, Produtividade, Gestão, Automação, Negócios

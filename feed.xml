@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Fri, 18 Dec 2026 01:33:26 GMT</lastBuildDate>
+        <lastBuildDate>Fri, 18 Dec 2026 11:10:44 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,204 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/agent-screen-tela-do-agente-vps/</guid>
+            <pubDate>Fri, 18 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O Agent Screen dá a cada agente um desktop Xfce próprio na VPS Linux, transmitido ao vivo para o Hermes Desktop. Você assiste ao que ele faz, assume o teclado e o mouse quando aparece login, 2FA, CAPTCHA ou pagamento, e devolve o controle para ele continuar na mesma sessão. Este guia mostra o que a tela é (e o que não é), como instalar, as cinco configurações que importam, o custo real em RAM e o limite de segurança que a documentação deixa explícito: tela é superfície de trabalho, não fronteira de isolamento.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> o Agent Screen dá a cada agente do Hermes um desktop Xfce próprio na máquina Linux onde ele roda e transmite essa tela ao vivo para o Hermes Desktop. Você assiste ao trabalho, clica em <strong>Take over</strong> quando o agente para num login, 2FA, CAPTCHA ou pagamento, resolve a etapa com teclado e mouse e clica em <strong>Hand back</strong>; o agente retoma na mesma sessão de navegador que você acabou de autenticar. A tela fica no servidor, não no seu notebook. O custo é memória (cerca de 1,1 a 1,5 GB por tela aberta com navegador) e o preço é governança: a documentação é explícita ao dizer que a tela é superfície de trabalho, não fronteira de segurança — todos os agentes compartilham o mesmo usuário do sistema operacional, e a porta de DevTools do Chromium é alcançável por qualquer usuário local do host.</p>
+</blockquote>
+<hr>
+<h2 id="a-cena-que-todo-dono-reconhece" class="scroll-mt-24 group flex items-center justify-between">A Cena que Todo Dono Reconhece <a href="#a-cena-que-todo-dono-reconhece" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O agente está no meio de uma tarefa real: emitir uma nota no portal do fornecedor, baixar um extrato no internet banking, protocolar algo no site do governo. Ele navega, preenche, chega até a confirmação — e para. O portal pede o código de seis dígitos que chega no celular do dono, ou um CAPTCHA, ou a confirmação de pagamento. Sem isso, a operação inteira fica parada esperando alguém.</p>
+<p>Na maioria das empresas, esse momento é resolvido de forma improvisada: alguém abre um VNC ou AnyDesk e faz o login &quot;por fora&quot;. O agente não vê o que foi feito, a sessão dele não é a mesma, e o trabalho recomeça do zero. O Agent Screen fecha essa lacuna: a tela em que o agente trabalha é a mesma que você assume.</p>
+<h2 id="o-que-e-o-agent-screen-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o Agent Screen (e o Que Ele Não É) <a href="#o-que-e-o-agent-screen-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Agent Screen é o desktop do agente. Em uma máquina Linux sem monitor — o caso normal de uma VPS —, o Hermes sobe um servidor gráfico Xfce por agente e faz o <code>computer_use</code> e o navegador com janela (<code>browser.headed: true</code>) atuarem nessa tela. O Hermes Desktop se conecta ao gateway e transmite a tela ao vivo, com teclado e mouse disponíveis mediante um clique.</p>
+<p>Não é acesso remoto ao seu computador: a tela vive no host do gateway, e se você fechar o notebook o agente continua trabalhando nela. Também não é um segundo agente — é a mesma sessão, o mesmo perfil de navegador e as mesmas credenciais que ele já usa no Telegram ou no terminal. Cada agente tem sua própria tela, perfil e cookies, o que permite saber qual agente estava em qual portal quando algo deu errado.</p>
+<h2 id="como-a-tela-funciona-por-dentro" class="scroll-mt-24 group flex items-center justify-between">Como a Tela Funciona por Dentro <a href="#como-a-tela-funciona-por-dentro" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Três peças explicam o funcionamento, e entendê-las evita a maior parte dos problemas de operação.</p>
+<p>A primeira é o <strong>Xvnc</strong>, do TigerVNC: servidor X e servidor RFB no mesmo processo, um por agente, escutando apenas em um socket Unix com permissão <code>0600</code>. Não há porta TCP nem senha de VNC — só processos do mesmo usuário do gateway alcançam aquele socket. O Xfce sobe componente por componente, sem <code>xfce4-session</code>, para nada tentar bloquear a tela ou conversar com o <code>logind</code>.</p>
+<p>A segunda é o <strong>túnel autenticado</strong>. O Hermes Desktop embute o noVNC e pede ao gateway um ticket de uso único, válido por 30 segundos, pela conexão autenticada que já existe. Com o ticket, abre um WebSocket irmão em <code>/api/display/ws</code>, e o gateway faz a ponte do fluxo RFB. Nada de novo é exposto à internet: funciona igual em conexão local, SSH, URL com token e Hermes Cloud.</p>
+<p>A terceira é o <strong>lease de controle</strong>, um arquivo em <code>&lt;HERMES_HOME&gt;/bot-desktop/</code>. Sem arquivo, o agente controla a tela. Se o arquivo existe mas não pode ser lido, o sistema falha fechado: o agente fica bloqueado até o próximo hand-off bem-sucedido. O gateway descarta teclado, ponteiro e clipboard de qualquer viewer que não detenha o lease no nível do byte RFB — o modo somente-leitura do noVNC é apenas a dica visual.</p>
+<p>Quando o terminal do gateway roda em sandbox (<code>terminal.backend: docker</code>, <code>ssh</code> ou Singularity), a tela vive <strong>dentro do sandbox</strong>, junto com o shell: o <code>computer_use</code> e o navegador do agente não atuam fora do limite que você desenhou.</p>
+<h2 id="ver-assumir-e-devolver" class="scroll-mt-24 group flex items-center justify-between">Ver, Assumir e Devolver <a href="#ver-assumir-e-devolver" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O uso cotidiano cabe em três verbos.</p>
+<p><strong>Ver.</strong> A tela é transmitida ao vivo, com prévia atualizada a cada poucos segundos enquanto o painel está visível. A opção <strong>Auto-open Screen</strong>, por agente e desligada por padrão, traz a aba para a frente na primeira chamada de <code>computer_use</code> ou de navegador com janela da execução — sem roubar o foco do teclado, no máximo uma vez a cada 30 segundos.</p>
+<p><strong>Assumir.</strong> O botão <strong>Take over</strong> transfere o controle para você: a borda fica vermelha e seu teclado e mouse passam a dirigir a tela do agente. Enquanto você está no controle, as ferramentas <code>computer_use</code> e de navegador do agente são recusadas com <code>human_has_control</code>, capturas incluídas. Se dois viewers tentarem assumir, o <strong>Take over</strong> mais recente vence e o anterior volta a assistir.</p>
+<p><strong>Devolver.</strong> <strong>Hand back</strong> devolve o controle ao agente, que recaptura a tela antes de continuar; fechar o painel também devolve. Conexão caída é diferente: se a Wi-Fi cair ou você fechar o notebook segurando o controle, o controle continua seu até você reconectar e devolver — o agente fica trancado fora de uma tela em que você talvez esteja no meio de um login. Depois de um reload, aparece o <strong>Hand back (force)</strong> para destravar. No terminal, <code>hermes computer-use screen stop --force</code> libera o lease e encerra a tela; sem <code>--force</code>, o comando se recusa a puxar o tapete de um takeover ao vivo.</p>
+<h3 id="onde-a-tela-aparece-no-hermes-desktop" class="scroll-mt-24 group flex items-center justify-between">Onde a Tela Aparece no Hermes Desktop <a href="#onde-a-tela-aparece-no-hermes-desktop" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<table>
+<thead>
+<tr>
+<th>Onde</th>
+<th>O que mostra</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Agents → agente → Scheduled Jobs</strong></td>
+<td>Prévia ao vivo no topo do painel, acima das rotinas, com quem detém o controle</td>
+<td>Acompanhar o agente que roda sozinho e perceber cedo quando ele travou</td>
+</tr>
+<tr>
+<td><strong>Agents → botão direito → Open Screen</strong></td>
+<td>A tela cheia daquele agente; o mesmo menu tem <strong>Auto-open Screen</strong></td>
+<td>Intervir durante uma execução específica</td>
+</tr>
+<tr>
+<td><strong>Sessions sidebar</strong>, agrupada por máquina/agente</td>
+<td>A mesma caixa <strong>Screen</strong> sob o cabeçalho de cada agente</td>
+<td>Assumir a partir da conversa, sem caçar o agente no menu</td>
+</tr>
+</tbody></table>
+<p>A tela é <strong>desligada por padrão</strong> e nada a inicia por você. O primeiro clique é em <strong>Start screen</strong>; a alternativa é <code>hermes computer-use screen start</code> no host, ou <code>bot_desktop.auto_start: true</code> para um host headless que deve subir a tela sozinho na primeira chamada de <code>computer_use</code> ou de navegador com janela.</p>
+<h2 id="requisitos-e-instalacao-na-vps" class="scroll-mt-24 group flex items-center justify-between">Requisitos e Instalação na VPS <a href="#requisitos-e-instalacao-na-vps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A tela exige um host Linux. macOS e Windows já têm display real, e o painel não é oferecido nessas plataformas. Também é preciso ter o Computer Use habilitado para o agente, com o <code>cua-driver</code> instalado.</p>
+<p>O instalador não coloca nada silenciosamente: <code>hermes update</code> e instalações novas deixam a máquina como está. Quando faltam os pacotes, o painel mostra <strong>Install on host</strong> e executa o gerenciador de pacotes na máquina, pedindo a senha de sudo daquele host em um cartão mascarado que vai só para o host e não é armazenado. Quando o Hermes roda como root, o instalador roda direto; se o host não tem sudo, o painel imprime a linha exata para você executar.</p>
+<table>
+<thead>
+<tr>
+<th>Distribuição</th>
+<th>Pacotes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Debian / Ubuntu</td>
+<td><code>tigervnc-standalone-server xfce4-panel xfwm4 xfdesktop4 xfce4-settings xfce4-terminal dbus-x11 x11-xserver-utils x11-utils xauth fonts-dejavu-core</code></td>
+</tr>
+<tr>
+<td>Fedora</td>
+<td><code>tigervnc-x11-server xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal dbus-daemon xsetroot xset xdpyinfo xprop xorg-x11-xauth setxkbmap dejavu-sans-fonts</code></td>
+</tr>
+<tr>
+<td>Arch</td>
+<td><code>tigervnc xfce4-panel xfwm4 xfdesktop xfce4-settings xfce4-terminal xorg-xsetroot xorg-xset xorg-xdpyinfo xorg-xprop xorg-xauth xorg-setxkbmap ttf-dejavu</code></td>
+</tr>
+</tbody></table>
+<p>No Fedora, o binário <code>Xvnc</code> está em <code>tigervnc-x11-server</code>. E não é o metapacote <code>xfce4</code>: ele arrasta protetor de tela, gerenciador de energia e agente polkit — exatamente o que trava ou pede senha em um desktop headless.</p>
+<p>Na imagem Docker oficial (<code>nousresearch/hermes-agent</code>, que também roda o Hermes Cloud), o gateway roda sem privilégio e a imagem não tem <code>sudo</code>. O painel mostra a linha <code>apt-get</code> para um operador rodar uma vez como root no container, com <code>docker exec -u 0</code>. Para ter o ícone <strong>Browser</strong> no dock, inclua <code>chromium</code> nessa linha.</p>
+<pre><code class="language-bash">hermes computer-use <span class="token function">screen</span> status    <span class="token comment"># diz o que falta e imprime a linha exata</span>
+hermes computer-use <span class="token function">screen</span> <span class="token function">install</span>   <span class="token comment"># instala os pacotes no host</span>
+hermes computer-use <span class="token function">screen</span> start     <span class="token comment"># sobe a tela do agente</span>
+</code></pre><h2 id="as-configuracoes-que-importam" class="scroll-mt-24 group flex items-center justify-between">As Configurações que Importam <a href="#as-configuracoes-que-importam" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>São cinco chaves, todas em <code>bot_desktop</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Chave</th>
+<th>Padrão</th>
+<th>O que faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>geometry</code></td>
+<td><code>1440x900</code></td>
+<td>Tamanho da tela; o viewer escala para caber no painel</td>
+</tr>
+<tr>
+<td><code>auto_start</code></td>
+<td><code>false</code></td>
+<td>Sobe a tela na primeira chamada de <code>computer_use</code> ou navegador com janela</td>
+</tr>
+<tr>
+<td><code>min_free_memory_mb</code></td>
+<td><code>1536</code></td>
+<td>Recusa iniciar abaixo disso; <code>0</code> desliga a checagem</td>
+</tr>
+<tr>
+<td><code>idle_stop_minutes</code></td>
+<td><code>30</code></td>
+<td>Para a tela sem uso nesse intervalo e fecha o driver ocioso; <code>0</code> mantém</td>
+</tr>
+<tr>
+<td><code>placement</code></td>
+<td><code>auto</code></td>
+<td><code>auto</code>, <code>terminal</code> ou <code>gateway</code>: onde a tela vive</td>
+</tr>
+</tbody></table>
+<p>O custo real, medido na imagem oficial, é este:</p>
+<table>
+<thead>
+<tr>
+<th>Componente</th>
+<th>Memória aproximada</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Gateway ocioso</td>
+<td>~300 MB</td>
+</tr>
+<tr>
+<td>Xvnc + Xfce</td>
+<td>~220 MB</td>
+</tr>
+<tr>
+<td>Chromium com janela aberta por humano</td>
+<td>0,5–1 GB (uma página: ~550 MB)</td>
+</tr>
+<tr>
+<td><strong>Total por tela aberta com navegador</strong></td>
+<td><strong>~1,1–1,5 GB</strong></td>
+</tr>
+<tr>
+<td>Piso prático</td>
+<td>4 GB roda o desktop; 8 GB deixa o takeover com navegador confortável</td>
+</tr>
+</tbody></table>
+<p>CPU não é o gargalo: desktop ocioso fica em torno de 0,01 núcleo e streaming ao vivo, em 0,03. O que pesa é memória, e de verdade é o navegador, não o desktop. Os pacotes ocupam cerca de 930 MB de disco no Debian 13.</p>
+<p>Antes de subir uma tela, o Hermes verifica se o host — ou o cgroup do container — tem <code>min_free_memory_mb</code> livre; abaixo disso, o painel explica o motivo e o comando se recusa. Tela sem uso para depois de 30 minutos e volta no uso seguinte, então você paga por um desktop apenas enquanto algo está nele. Uma tela assumida por um humano é mantida enquanto o viewer a usar; depois de quatro janelas sem uso, e no mínimo 10 minutos, ela também para e o controle volta ao agente.</p>
+<h2 id="o-caso-real-login-2fa-captcha-e-pagamento" class="scroll-mt-24 group flex items-center justify-between">O Caso Real: Login, 2FA, CAPTCHA e Pagamento <a href="#o-caso-real-login-2fa-captcha-e-pagamento" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O agente diz na resposta e <strong>encerra o turno</strong> quando chega a uma etapa que não deve fazer sozinho — login, 2FA, CAPTCHA, pagamento. O pedido chega no chat em que você estiver, seja Telegram, WhatsApp ou Desktop. Nada fica bloqueado do lado do agente: assumir é sempre uma ação sua, e ele nunca segura uma chamada de ferramenta aberta esperando você.</p>
+<p>Você abre a tela, clica em <strong>Take over</strong>, faz a etapa e clica em <strong>Hand back</strong>. O agente recaptura a tela e continua de onde parou, na mesma sessão autenticada — em vez de alguém resolver por fora e o trabalho recomeçar do zero.</p>
+<p>Duas ressalvas práticas. A primeira é o teclado: a tela roda com layout US; em teclado ABNT, Y/Z e símbolos chegam trocados durante o takeover. Digite a senha sabendo disso, ou mude o layout com <code>setxkbmap</code> naquele <code>DISPLAY</code>. A segunda é escolher o instrumento: para login recorrente, o cofre de credenciais é melhor que o takeover, porque a senha nunca passa pelo modelo nem pela tela. O takeover é para o que é irredutivelmente humano — o código que chega no celular, o CAPTCHA, a aprovação do pagamento.</p>
+<h2 id="a-sessao-de-navegador-que-sobrevive-ao-handoff" class="scroll-mt-24 group flex items-center justify-between">A Sessão de Navegador que Sobrevive ao Handoff <a href="#a-sessao-de-navegador-que-sobrevive-ao-handoff" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Enquanto a tela roda, o navegador do agente e o ícone <strong>Browser</strong> do dock são o mesmo Chromium, com um diretório de dados por agente em <code>&lt;HERMES_HOME&gt;/bot-desktop/browser-profile</code> (ou o caminho que você fixar em <code>browser.user_data_dir</code>). Na prática: o que você autentica durante o takeover é o que o agente usa depois, nas mesmas janelas e no mesmo cookie jar.</p>
+<p>Isso é o que torna o recurso útil — e o que exige política. Sessão que sobrevive ao handoff também sobrevive ao expediente: defina se o agente deve sair dos portais sensíveis ao fim do dia, quais perfis podem guardar cookie de banco e o que acontece quando alguém troca a senha. Em container, o perfil sobrevive a reinícios de um container persistente, some com um container efêmero e some quando você aprova a troca de imagem, porque a camada gravável é o que a troca substitui.</p>
+<h2 id="o-limite-de-seguranca-que-quase-ninguem-le" class="scroll-mt-24 group flex items-center justify-between">O Limite de Segurança que Quase Ninguém Lê <a href="#o-limite-de-seguranca-que-quase-ninguem-le" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A frase mais importante da documentação do Agent Screen é curta: <strong>telas são superfícies de trabalho, não fronteiras de segurança</strong>. Os agentes compartilham a conta de usuário do host, os arquivos e a rede — o mesmo modelo de outros produtos de agente hospedado.</p>
+<p>Na prática: o socket RFB, o display X, o perfil do navegador e o arquivo de lease pertencem ao usuário do gateway, e qualquer processo rodando como esse usuário — inclusive o tool <code>terminal</code> do próprio agente — alcança tudo isso sem passar pelo painel nem pelo lease. O lease é uma cerca no nível da ferramenta, não do sistema operacional. A porta de DevTools do Chromium fica em loopback e é alcançável por <strong>qualquer</strong> usuário local do host; rodar cada agente como um usuário de SO próprio está fora do escopo. O ticket de exibição é de uso único e vale 30 segundos, mas viaja como parâmetro de URL — o noVNC não negocia subprotocolos de WebSocket —, então um proxy reverso pode registrar no log um ticket já gasto. O clipboard nunca é empurrado da tela para os viewers, mas colar na tela funciona.</p>
+<p>A conclusão operacional é simples: se o host tem usuários locais não confiáveis, ou se o isolamento entre agentes é requisito de compliance, coloque os agentes em hosts separados. E não digite na tela um segredo que você não confiaria ao agente — ele roda como o mesmo usuário.</p>
+<h2 id="checklist-e-quando-nao-usar" class="scroll-mt-24 group flex items-center justify-between">Checklist e Quando Não Usar <a href="#checklist-e-quando-nao-usar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Para produzir:</p>
+<ol>
+<li>Confirme que o host é Linux e que o Computer Use está habilitado com <code>cua-driver</code>.</li>
+<li>Dimensione a memória: 4 GB para o desktop, 8 GB para takeover com navegador.</li>
+<li>Rode <code>hermes computer-use screen status</code> e instale pelo painel, não por receita copiada de blog.</li>
+<li>Deixe <code>auto_start: false</code>, abra a tela sob demanda e ligue <code>idle_stop_minutes</code>.</li>
+<li>Ative <strong>Auto-open Screen</strong> só nos agentes em que ver o trabalho agrega.</li>
+<li>Defina a política de sessão: quais portais podem persistir login, quem faz logout e quando.</li>
+<li>Trate o host como compartimento de confiança: um usuário de SO por host e hosts separados quando houver usuários não confiáveis.</li>
+</ol>
+<p>Não use o Agent Screen quando o que você quer é isolamento forte entre agentes, quando o host tem outras pessoas com login local, ou quando a tarefa pode ser resolvida pelo cofre de credenciais sem ninguém digitar nada. Também não espere o painel em macOS ou Windows: ali já existe display real, e o recurso não é oferecido.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Agent Screen substitui o acesso remoto tradicional?</strong><br>Para o trabalho do agente, sim: você vê e assume a tela em que ele opera. Para administrar o servidor, não — continue usando SSH.</p>
+<p><strong>O agente continua trabalhando se eu fechar o Hermes Desktop?</strong><br>Sim. A tela vive no host do gateway, não no seu notebook. Fechar o painel devolve o controle ao agente, e ele segue na mesma sessão.</p>
+<p><strong>O que acontece se eu perder a conexão no meio de um takeover?</strong><br>O controle continua seu até você reconectar e devolver, e o agente fica bloqueado fora da tela nesse intervalo. Se o painel não atualizar, use <strong>Hand back (force)</strong> ou <code>hermes computer-use screen stop --force</code>.</p>
+<p><strong>A senha que eu digito fica visível para o modelo?</strong><br>A tela não é fronteira de segurança: o agente roda como o mesmo usuário do SO e tem acesso ao display. Não digite segredos que você não confiaria a ele; para login recorrente, use o cofre de credenciais.</p>
+<p><strong>Funciona em WSL2?</strong><br>Sim. Há uma peculiaridade do WSLg: <code>/tmp/.X11-unix</code> é montado somente leitura e o <code>Xvnc</code> não consegue criar o socket; desmonte e recrie o diretório com permissão de escrita antes de iniciar.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Agent Screen resolve o que nenhuma automação consegue eliminar por completo: <strong>a etapa que exige um humano</strong>. Antes, essa etapa quebrava o fluxo — o agente parava, alguém entrava por fora e o trabalho recomeçava. Agora ela é um botão: assistir, assumir, devolver, continuar.</p>
+<p>Para uma operação pequena, o ganho é de tempo e de rastro: você vê o que o agente faz e intervém no ponto exato, sem abrir mão da sessão. Para uma operação maior, o ganho é de governança: a tela é onde o humano entra sem virar dono da senha, e o lease impede o agente de atropelar quem está no controle.</p>
+<p>O que não se deve pedir a ela é isolamento. A documentação é honesta: a tela é superfície de trabalho, não fronteira de segurança, e todos os agentes compartilham o usuário do host. Quem a trata como container seguro descobre o contrário no pior momento; quem a trata como janela de supervisão com controle reversível ganha o que faltava para operar sistemas que só um humano consegue autenticar.</p>
+<p>Se você quer ver esse tipo de arquitetura sendo montada na prática — o que delegar, o que revisar, o que custa — é o que discutimos toda semana na comunidade Inteligência Agêntica, com encontros ao vivo, biblioteca de automações e suporte direto: <strong><a href="https://inteligenciaagentica.com.br/#oferta">entrar na comunidade</a></strong>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermesagent.com/docs/user-guide/features/bot-screen">https://hermesagent.com/docs/user-guide/features/bot-screen</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/computer-use">https://hermesagent.com/docs/user-guide/features/computer-use</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/credential-vault">https://hermesagent.com/docs/user-guide/features/credential-vault</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/docker">https://hermesagent.com/docs/user-guide/docker</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/features/browser">https://hermesagent.com/docs/user-guide/features/browser</a></li>
+<li><a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7">https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/agent-screen-tela-do-agente-padrao-20261218.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[5 tarefas repetitivas que roubam o tempo do dono]]></title>
