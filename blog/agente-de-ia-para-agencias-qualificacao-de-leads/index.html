@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente de IA para agências: qualificação de leads no automático | Inteligência Agêntica</title>
+  <meta name="description" content="Veja como um agente de IA qualifica leads para agências com perguntas sobre perfil, orçamento e prazo, registra tudo de forma organizada e agenda a reunião comercial só com quem faz sentido.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/agente-de-ia-para-agencias-qualificacao-de-leads/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/agente-de-ia-para-agencias-qualificacao-de-leads/">
+  <meta property="og:title" content="Agente de IA para agências: qualificação de leads no automático">
+  <meta property="og:description" content="Veja como um agente de IA qualifica leads para agências com perguntas sobre perfil, orçamento e prazo, registra tudo de forma organizada e agenda a reunião comercial só com quem faz sentido.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-agencias-qualificacao-de-leads-padrao-20261217.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="agente de IA para agências">
+  <meta property="article:tag" content="qualificação de leads">
+  <meta property="article:tag" content="automação comercial">
+  <meta property="article:tag" content="agente de IA">
+  <meta property="article:tag" content="vendas">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/agente-de-ia-para-agencias-qualificacao-de-leads/">
+  <meta name="twitter:title" content="Agente de IA para agências: qualificação de leads no automático">
+  <meta name="twitter:description" content="Veja como um agente de IA qualifica leads para agências com perguntas sobre perfil, orçamento e prazo, registra tudo de forma organizada e agenda a reunião comercial só com quem faz sentido.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-agencias-qualificacao-de-leads-padrao-20261217.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agente de IA para agências: qualificação de leads no automático","description":"Veja como um agente de IA qualifica leads para agências com perguntas sobre perfil, orçamento e prazo, registra tudo de forma organizada e agenda a reunião comercial só com quem faz sentido.","image":"https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-agencias-qualificacao-de-leads-padrao-20261217.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/agente-de-ia-para-agencias-qualificacao-de-leads/"},"keywords":"agente de IA para agências, qualificação de leads com IA, agente de IA para qualificar leads, automação de pré-vendas, agendamento de reunião comercial"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Agente de IA para agências: qualificação de leads no automático","item":"https://inteligenciaagentica.com.br/blog/agente-de-ia-para-agencias-qualificacao-de-leads/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Agente de IA para agências: qualificação de leads no automático</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/agente-de-ia-para-agencias/" data-track-tag="true" data-tag-slug="agente-de-ia-para-agencias" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#agente de IA para agências</a><span class="text-white/15 px-1">/</span><a href="/tags/qualificacao-de-leads/" data-track-tag="true" data-tag-slug="qualificacao-de-leads" data-tag-location="article_header" class="hover:text-ciano transition-colors">#qualificação de leads</a><span class="text-white/15 px-1">/</span><a href="/tags/automacao-comercial/" data-track-tag="true" data-tag-slug="automacao-comercial" data-tag-location="article_header" class="hover:text-ciano transition-colors">#automação comercial</a><span class="text-white/15 px-1">/</span><a href="/tags/agente-de-ia/" data-track-tag="true" data-tag-slug="agente-de-ia" data-tag-location="article_header" class="hover:text-ciano transition-colors">#agente de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/vendas/" data-track-tag="true" data-tag-slug="vendas" data-tag-location="article_header" class="hover:text-ciano transition-colors">#vendas</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Agente de IA para agências: qualificação de leads no automático
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 17/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 11 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-agencias-qualificacao-de-leads-padrao-20261217.jpg" alt="Agente de IA para agências: qualificação de leads no automático" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (21)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-problema-lead-chegando-nao-e-lead-pronto-para-comprar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O problema: lead chegando não é lead pronto para comprar
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#lead-frio-versus-lead-qualificado-a-diferenca-na-pratica" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Lead frio versus lead qualificado: a diferença na prática
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#como-o-agente-qualifica-as-perguntas-certas-na-ordem-certa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Como o agente qualifica: as perguntas certas, na ordem certa
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#1-perfil-quem-e-essa-empresa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 1. Perfil: quem é essa empresa?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#2-necessidade-qual-problema-ela-quer-resolver" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 2. Necessidade: qual problema ela quer resolver?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#3-orcamento-existe-verba-para-investir" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 3. Orçamento: existe verba para investir?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#4-prazo-quando-ela-quer-comecar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 4. Prazo: quando ela quer começar?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#5-registro-organizado-nada-se-perde" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 5. Registro organizado: nada se perde
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#6-agendamento-da-reuniao-comercial" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 6. Agendamento da reunião comercial
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#7-follow-up-de-quem-nao-fechou-o-proximo-passo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> 7. Follow-up de quem não fechou o próximo passo
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#limites-do-agente-e-o-transbordo-para-o-comercial" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Limites do agente e o transbordo para o comercial
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#passo-a-passo-de-implantacao-na-sua-agencia" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Passo a passo de implantação na sua agência
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#quanto-custa-manter-um-agente-desses" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quanto custa manter um agente desses?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq-perguntas-frequentes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ: perguntas frequentes
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-agente-nao-vai-parecer-um-robo-frio-e-afastar-o-lead" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O agente não vai parecer um robô frio e afastar o lead?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#e-se-o-lead-tiver-orcamento-abaixo-do-nosso-minimo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> E se o lead tiver orçamento abaixo do nosso mínimo?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#preciso-trocar-meu-whatsapp-ou-meu-sistema-atual" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Preciso trocar meu WhatsApp ou meu sistema atual?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-agente-consegue-lidar-com-varios-leads-ao-mesmo-tempo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O agente consegue lidar com vários leads ao mesmo tempo?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#isso-substitui-meu-time-comercial" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Isso substitui meu time comercial?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito-comercial-vendendo-agente-qualificando" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito: comercial vendendo, agente qualificando
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> Um agente de IA para agências qualifica leads no automático fazendo as perguntas que hoje consomem o tempo do seu time comercial: qual é o perfil da empresa, qual é o orçamento disponível, qual é o prazo para começar e qual problema a pessoa quer resolver. Com base nas respostas, ele separa quem está pronto para uma conversa de vendas de quem ainda está só pesquisando, registra tudo de forma organizada e agenda a reunião comercial apenas com os leads que fazem sentido para a sua agência. Quem não está no momento certo recebe um follow-up educado, sem cair no esquecimento. O resultado prático é simples: seu comercial entra na reunião já sabendo com quem vai falar, e para de gastar horas preciosas com curioso, estudante e empresa sem verba.</p>
+</blockquote>
+<p>Se você já entende o conceito de agente e quer aprofundar a base, vale ler o <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/">guia completo sobre o que é agente de IA para empresas</a>. Neste artigo, o foco é outro: como usar isso na rotina comercial de uma agência.</p>
+<h2 id="o-problema-lead-chegando-nao-e-lead-pronto-para-comprar" class="scroll-mt-24 group flex items-center justify-between">O problema: lead chegando não é lead pronto para comprar <a href="#o-problema-lead-chegando-nao-e-lead-pronto-para-comprar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Agência que investe em anúncio, conteúdo ou indicação conhece bem a cena. O formulário enche, o WhatsApp apita, o direct do Instagram recebe mensagem, e alguém da equipe precisa parar o que está fazendo para responder, perguntar, entender o cenário e descobrir, muitas vezes depois de vinte minutos de conversa, que a pessoa não tem orçamento, quer resultado para ontem sem investir, ou nem é o perfil de cliente que a agência atende.</p>
+<p>O problema não é falta de lead. O problema é falta de filtro. Sem qualificação, o comercial vira atendente de triagem, a agenda enche de reunião improdutiva e o lead bom, aquele com empresa estruturada e verba para investir, espera na fila atrás de quem nunca vai fechar. Pior: quando a resposta demora, o lead bom esfria e procura o concorrente que respondeu primeiro.</p>
+<p>É exatamente nessa etapa, entre o primeiro contato e a reunião comercial, que o agente de IA trabalha melhor. Ele atende na hora, a qualquer hora, faz as perguntas certas sempre do mesmo jeito e entrega para o seu time só o que merece atenção humana.</p>
+<h2 id="lead-frio-versus-lead-qualificado-a-diferenca-na-pratica" class="scroll-mt-24 group flex items-center justify-between">Lead frio versus lead qualificado: a diferença na prática <a href="#lead-frio-versus-lead-qualificado-a-diferenca-na-pratica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Lead</th>
+<th>Sem qualificação</th>
+<th>Com agente de IA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Curioso pedindo preço</td>
+<td>Consome tempo do time</td>
+<td>Recebe resposta padrão e é filtrado</td>
+</tr>
+<tr>
+<td>Empresa com orçamento e prazo</td>
+<td>Espera na fila</td>
+<td>Chega qualificado para a reunião</td>
+</tr>
+<tr>
+<td>Pedido fora do escopo</td>
+<td>Descoberto na call</td>
+<td>Descartado com educação antes da call</td>
+</tr>
+<tr>
+<td>Lead que sumiu</td>
+<td>Esquecido no histórico</td>
+<td>Retomado por rotina de follow-up</td>
+</tr>
+</tbody></table>
+<p>Antes de automatizar, é importante ter clareza sobre o que separa um contato qualquer de uma oportunidade real. A tabela abaixo resume os sinais que o agente observa durante a conversa.</p>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Lead frio</th>
+<th>Lead qualificado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Perfil da empresa</td>
+<td>Não sabe dizer o que a empresa faz ou está começando do zero</td>
+<td>Tem empresa ativa, com produto ou serviço validado</td>
+</tr>
+<tr>
+<td>Problema</td>
+<td>Quer &quot;mais vendas&quot; de forma genérica, sem objetivo claro</td>
+<td>Descreve um problema concreto, como falta de pedidos ou agenda vazia</td>
+</tr>
+<tr>
+<td>Orçamento</td>
+<td>Não tem verba definida ou espera resultado sem investir</td>
+<td>Tem faixa de investimento em mente e entende que existe custo</td>
+</tr>
+<tr>
+<td>Prazo</td>
+<td>Sem urgência, &quot;um dia eu vejo isso&quot;</td>
+<td>Quer começar em semanas, não em meses indefinidos</td>
+</tr>
+<tr>
+<td>Decisão</td>
+<td>Precisa falar com sócio, chefe ou familiar antes de qualquer passo</td>
+<td>É quem decide ou participa diretamente da decisão</td>
+</tr>
+<tr>
+<td>Próximo passo</td>
+<td>Evita marcar conversa e só pede preço por mensagem</td>
+<td>Aceita uma reunião para entender a proposta</td>
+</tr>
+</tbody></table>
+<p>Repare que qualificar não é descartar pessoas. É entender em que momento cada uma está. O lead frio de hoje pode virar cliente daqui a três meses, desde que alguém mantenha contato. O agente cuida das duas frentes: acelera quem está pronto e acompanha quem ainda não está.</p>
+<h2 id="como-o-agente-qualifica-as-perguntas-certas-na-ordem-certa" class="scroll-mt-24 group flex items-center justify-between">Como o agente qualifica: as perguntas certas, na ordem certa <a href="#como-o-agente-qualifica-as-perguntas-certas-na-ordem-certa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O coração do processo é uma conversa bem desenhada. Não é um formulário frio com dez campos, e sim um diálogo curto, natural, no canal onde o lead já está, geralmente o WhatsApp. Se a sua agência já recebe contatos por lá, o artigo sobre <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/">agente de IA no WhatsApp para empresas</a> mostra como estruturar esse atendimento.</p>
+<h3 id="1-perfil-quem-e-essa-empresa" class="scroll-mt-24 group flex items-center justify-between">1. Perfil: quem é essa empresa? <a href="#1-perfil-quem-e-essa-empresa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>As primeiras perguntas identificam o básico: nome, empresa, segmento, cidade de atuação e tamanho aproximado da operação. Com isso, o agente já sabe se aquele contato está dentro do perfil que a agência atende. Uma agência focada em clínicas, por exemplo, não precisa gastar reunião com uma loja de roupas, por mais simpática que a pessoa seja.</p>
+<h3 id="2-necessidade-qual-problema-ela-quer-resolver" class="scroll-mt-24 group flex items-center justify-between">2. Necessidade: qual problema ela quer resolver? <a href="#2-necessidade-qual-problema-ela-quer-resolver" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Em seguida, o agente pergunta o que a pessoa busca: mais clientes, mais pedidos, uma campanha específica, presença nas redes sociais. A forma como o lead responde revela muito. Quem descreve um problema concreto costuma estar mais perto da compra do que quem só pergunta &quot;quanto custa?&quot; sem contexto nenhum.</p>
+<h3 id="3-orcamento-existe-verba-para-investir" class="scroll-mt-24 group flex items-center justify-between">3. Orçamento: existe verba para investir? <a href="#3-orcamento-existe-verba-para-investir" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Essa é a pergunta que muita gente tem vergonha de fazer, e é justamente a que mais economiza tempo. O agente aborda o tema com naturalidade, apresentando faixas de investimento típicas da agência e perguntando em qual delas a empresa se encaixa. Quem está muito abaixo do mínimo é orientado com educação, sem reunião marcada e sem constrangimento para nenhum dos lados.</p>
+<h3 id="4-prazo-quando-ela-quer-comecar" class="scroll-mt-24 group flex items-center justify-between">4. Prazo: quando ela quer começar? <a href="#4-prazo-quando-ela-quer-comecar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Prazo separa intenção de curiosidade. Quem quer começar agora ou no próximo mês recebe prioridade. Quem fala em &quot;mais para frente&quot; entra em uma trilha de acompanhamento, com mensagens espaçadas e conteúdo útil, até o momento certo chegar.</p>
+<h3 id="5-registro-organizado-nada-se-perde" class="scroll-mt-24 group flex items-center justify-between">5. Registro organizado: nada se perde <a href="#5-registro-organizado-nada-se-perde" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Cada resposta fica registrada de forma estruturada: nome, empresa, segmento, necessidade, faixa de orçamento, prazo e um resumo da conversa. Seu comercial abre o registro e, em segundos, entende o cenário antes de entrar na reunião. Acaba aquela situação de começar a chamada perguntando tudo de novo, como se o lead nunca tivesse falado com a agência.</p>
+<h3 id="6-agendamento-da-reuniao-comercial" class="scroll-mt-24 group flex items-center justify-between">6. Agendamento da reunião comercial <a href="#6-agendamento-da-reuniao-comercial" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Quando o lead atende aos critérios, o agente oferece horários disponíveis na agenda do comercial e confirma a reunião ali mesmo, na conversa. Sem troca infinita de mensagens do tipo &quot;pode ser amanhã?&quot;, sem link perdido, sem esquecimento. O lead recebe a confirmação e um lembrete antes do horário, o que reduz faltas.</p>
+<h3 id="7-follow-up-de-quem-nao-fechou-o-proximo-passo" class="scroll-mt-24 group flex items-center justify-between">7. Follow-up de quem não fechou o próximo passo <a href="#7-follow-up-de-quem-nao-fechou-o-proximo-passo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Nem todo lead qualificado agenda na primeira conversa. Às vezes a pessoa está no meio do expediente, ou quer pensar. O agente retoma o contato depois de um tempo, com uma mensagem curta e relevante, retomando o assunto de onde parou. É o follow-up que humano esquece de fazer na correria, feito com consistência, sem parecer cobrança chata.</p>
+<h2 id="limites-do-agente-e-o-transbordo-para-o-comercial" class="scroll-mt-24 group flex items-center justify-between">Limites do agente e o transbordo para o comercial <a href="#limites-do-agente-e-o-transbordo-para-o-comercial" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Critério</th>
+<th>Pergunta que o agente faz</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Problema</td>
+<td>O que a empresa precisa resolver hoje?</td>
+</tr>
+<tr>
+<td>Urgência</td>
+<td>Para quando precisa da solução?</td>
+</tr>
+<tr>
+<td>Orçamento</td>
+<td>Já existe verba aprovada para isso?</td>
+</tr>
+<tr>
+<td>Decisor</td>
+<td>Quem participa da decisão?</td>
+</tr>
+</tbody></table>
+<p>Um bom agente sabe a hora de sair de cena. Ele qualifica, organiza e agenda. Quem vende é o seu time.</p>
+<p>O transbordo para uma pessoa acontece em situações claras: quando o lead pede para falar com um humano, quando surge uma dúvida fora do roteiro, quando a negociação envolve condições especiais, ou quando o perfil é tão estratégico que merece atendimento imediato de um sócio ou gerente comercial. Nesses casos, o agente avisa a equipe, entrega o resumo da conversa e o humano assume sem o lead precisar repetir nada.</p>
+<p>Também vale deixar claro o que o agente não faz: ele não promete resultado, não inventa preço fora da tabela definida por você, não fecha contrato e não substitui a leitura humana de uma reunião de vendas. Ele é um pré-vendedor incansável e organizado, não um vendedor completo. Essa divisão de papéis é o que faz o processo funcionar sem perder o toque humano onde ele realmente importa.</p>
+<h2 id="passo-a-passo-de-implantacao-na-sua-agencia" class="scroll-mt-24 group flex items-center justify-between">Passo a passo de implantação na sua agência <a href="#passo-a-passo-de-implantacao-na-sua-agencia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Implantar não exige refazer a operação inteira. O caminho mais seguro é começar pequeno, validar e expandir.</p>
+<ol>
+<li>Defina o perfil de cliente ideal: segmento, tamanho de empresa e região que a agência atende bem.</li>
+<li>Liste as perguntas de qualificação: perfil, necessidade, orçamento, prazo e quem decide.</li>
+<li>Defina os critérios de aprovação: o que um lead precisa ter para merecer uma reunião comercial.</li>
+<li>Prepare as faixas de investimento que o agente pode apresentar, sem abrir preço fechado por mensagem.</li>
+<li>Conecte o agente ao canal principal de entrada, como WhatsApp ou formulário do site.</li>
+<li>Organize onde os registros vão ficar, para o comercial consultar antes de cada reunião.</li>
+<li>Configure a agenda com os horários reais disponíveis e os lembretes automáticos.</li>
+<li>Teste com um volume pequeno de leads, revise as conversas e ajuste as perguntas.</li>
+<li>Amplie para os demais canais depois que o fluxo estiver redondo.</li>
+</ol>
+<p>Em poucas semanas de ajuste fino, o agente passa a refletir o jeito que a sua agência já qualifica hoje, só que sem depender de alguém livre para responder na hora.</p>
+<h2 id="quanto-custa-manter-um-agente-desses" class="scroll-mt-24 group flex items-center justify-between">Quanto custa manter um agente desses? <a href="#quanto-custa-manter-um-agente-desses" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Sem promessas milagrosas, a estrutura de custo costuma ser enxuta. A licença da tecnologia pode ser zero quando se usa solução open source, ou seja, de código aberto. A hospedagem em um servidor virtual, a conhecida VPS, fica em poucos dólares por mês. O consumo de tokens, que é o que a inteligência artificial cobra pelo processamento das conversas, varia conforme o volume de leads atendidos. E para aprender a montar e operar esse tipo de agente com acompanhamento, a Comunidade Inteligência Agêntica custa R$497 por ano.</p>
+<p>Comparado ao custo de uma pessoa dedicada só à triagem, ou ao valor de reuniões improdutivas ocupando a agenda do comercial, a conta tende a fechar com folga para a maioria das agências.</p>
+<h2 id="faq-perguntas-frequentes" class="scroll-mt-24 group flex items-center justify-between">FAQ: perguntas frequentes <a href="#faq-perguntas-frequentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="o-agente-nao-vai-parecer-um-robo-frio-e-afastar-o-lead" class="scroll-mt-24 group flex items-center justify-between">O agente não vai parecer um robô frio e afastar o lead? <a href="#o-agente-nao-vai-parecer-um-robo-frio-e-afastar-o-lead" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Não, se a conversa for bem escrita. O agente usa linguagem natural, responde rápido e faz perguntas que fazem sentido para quem está do outro lado. Na prática, o lead prefere ser atendido em segundos, com atenção total, do que esperar horas por uma resposta apressada. E quando a conversa pede um humano, o transbordo acontece.</p>
+<h3 id="e-se-o-lead-tiver-orcamento-abaixo-do-nosso-minimo" class="scroll-mt-24 group flex items-center justify-between">E se o lead tiver orçamento abaixo do nosso mínimo? <a href="#e-se-o-lead-tiver-orcamento-abaixo-do-nosso-minimo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O agente agradece, explica com educação a faixa de investimento com que a agência trabalha e oferece um caminho alternativo, como acompanhar o conteúdo da agência ou retomar o contato quando houver verba. A pessoa sai bem tratada, sua equipe não perde tempo e a porta fica aberta para o futuro.</p>
+<h3 id="preciso-trocar-meu-whatsapp-ou-meu-sistema-atual" class="scroll-mt-24 group flex items-center justify-between">Preciso trocar meu WhatsApp ou meu sistema atual? <a href="#preciso-trocar-meu-whatsapp-ou-meu-sistema-atual" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Na maioria dos casos, não. O agente se conecta ao canal que a agência já usa e registra as informações onde o time já trabalha, ou em uma planilha ou sistema simples de acompanhamento. A ideia é somar uma camada de qualificação ao processo existente, não trocar tudo de uma vez.</p>
+<h3 id="o-agente-consegue-lidar-com-varios-leads-ao-mesmo-tempo" class="scroll-mt-24 group flex items-center justify-between">O agente consegue lidar com vários leads ao mesmo tempo? <a href="#o-agente-consegue-lidar-com-varios-leads-ao-mesmo-tempo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Sim, e esse é um dos maiores ganhos. Enquanto um humano atende uma conversa por vez, o agente conduz dezenas de conversas em paralelo, sem fila e sem esquecer de ninguém. Em campanhas com pico de contatos, isso evita que lead bom esfrie esperando resposta.</p>
+<h3 id="isso-substitui-meu-time-comercial" class="scroll-mt-24 group flex items-center justify-between">Isso substitui meu time comercial? <a href="#isso-substitui-meu-time-comercial" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Não. O agente substitui a triagem repetitiva, não a venda. Seu comercial continua fazendo reunião, entendendo o cliente, montando proposta e negociando. A diferença é que ele passa a falar apenas com quem já passou pelo filtro, com o contexto da conversa em mãos.</p>
+<h2 id="veredito-comercial-vendendo-agente-qualificando" class="scroll-mt-24 group flex items-center justify-between">Veredito: comercial vendendo, agente qualificando <a href="#veredito-comercial-vendendo-agente-qualificando" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Agência cresce quando o comercial passa o tempo vendendo, não fazendo triagem. Um agente de IA bem configurado assume a qualificação de leads no automático: pergunta o que precisa, separa quem está pronto, registra tudo, agenda a reunião e faz o follow-up de quem ainda não decidiu. Seu time entra em cena onde o humano faz diferença, na conversa de vendas.</p>
+<p>Se você quer aprender a montar agentes assim para a sua agência, com biblioteca de agentes prontos, encontros ao vivo e suporte, conheça a <a href="https://inteligenciaagentica.com.br/#oferta">Comunidade Inteligência Agêntica</a>. É o caminho mais curto entre entender o conceito e ter um agente trabalhando pela sua operação todos os dias.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs">https://hermes-agent.nousresearch.com/docs</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a></li>
+<li><a href="https://cloud.google.com/discover/what-are-ai-agents">https://cloud.google.com/discover/what-are-ai-agents</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Agente%20de%20IA%20para%20ag%C3%AAncias%3A%20qualifica%C3%A7%C3%A3o%20de%20leads%20no%20autom%C3%A1tico%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-de-ia-para-agencias-qualificacao-de-leads%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-de-ia-para-agencias-qualificacao-de-leads%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Agente%20de%20IA%20para%20ag%C3%AAncias%3A%20qualifica%C3%A7%C3%A3o%20de%20leads%20no%20autom%C3%A1tico&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-de-ia-para-agencias-qualificacao-de-leads%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/agente-de-ia-no-financeiro-e-administrativo/" data-related-slug="agente-de-ia-no-financeiro-e-administrativo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">agente de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Agente de IA no financeiro e no administrativo</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Como um agente de IA ajuda no financeiro e no administrativo com contas a pagar e a receber, cobrança educada, relatórios e conciliação assistida, sempre com aprovação humana para qualquer pagamento.</p>
+            </a>
+          
+            <a href="/blog/agente-de-ia-para-ecommerce/" data-related-slug="agente-de-ia-para-ecommerce" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">agente de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Agente de IA para e-commerce: atendimento, status do pedido e recuperação de vendas</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Veja como um agente de IA pode ajudar uma loja virtual com dúvidas de produto, frete, status do pedido, trocas e recuperação de carrinhos, com limites claros e transbordo para um humano.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"agente-de-ia-para-agencias-qualificacao-de-leads","title":"Agente de IA para agências: qualificação de leads no automático","author":"Jean Pierre Schramm","tags":["agente de IA para agências","qualificação de leads","automação comercial","agente de IA","vendas"],"date":"2026-12-17","readingTime":"11 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

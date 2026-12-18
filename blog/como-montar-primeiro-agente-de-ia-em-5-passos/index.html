@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Como montar seu primeiro agente de IA em 5 passos | Inteligência Agêntica</title>
+  <meta name="description" content="Um passo a passo prático para montar seu primeiro agente de IA sem programar: escolha uma tarefa, reúna as informações, defina limites, teste com revisão e expanda aos poucos.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/como-montar-primeiro-agente-de-ia-em-5-passos/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/como-montar-primeiro-agente-de-ia-em-5-passos/">
+  <meta property="og:title" content="Como montar seu primeiro agente de IA em 5 passos">
+  <meta property="og:description" content="Um passo a passo prático para montar seu primeiro agente de IA sem programar: escolha uma tarefa, reúna as informações, defina limites, teste com revisão e expanda aos poucos.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/como-montar-primeiro-agente-de-ia-em-5-passos-padrao-20261217.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="agentes de IA">
+  <meta property="article:tag" content="automação para empresas">
+  <meta property="article:tag" content="primeiro agente">
+  <meta property="article:tag" content="sem programar">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/como-montar-primeiro-agente-de-ia-em-5-passos/">
+  <meta name="twitter:title" content="Como montar seu primeiro agente de IA em 5 passos">
+  <meta name="twitter:description" content="Um passo a passo prático para montar seu primeiro agente de IA sem programar: escolha uma tarefa, reúna as informações, defina limites, teste com revisão e expanda aos poucos.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/como-montar-primeiro-agente-de-ia-em-5-passos-padrao-20261217.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Como montar seu primeiro agente de IA em 5 passos","description":"Um passo a passo prático para montar seu primeiro agente de IA sem programar: escolha uma tarefa, reúna as informações, defina limites, teste com revisão e expanda aos poucos.","image":"https://inteligenciaagentica.com.br/static/images/como-montar-primeiro-agente-de-ia-em-5-passos-padrao-20261217.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/como-montar-primeiro-agente-de-ia-em-5-passos/"},"keywords":"como montar um agente de IA, primeiro agente de IA, agente de IA sem programar, agente de IA para empresas"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Como montar seu primeiro agente de IA em 5 passos","item":"https://inteligenciaagentica.com.br/blog/como-montar-primeiro-agente-de-ia-em-5-passos/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Como montar seu primeiro agente de IA em 5 passos</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#agentes de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/automacao-para-empresas/" data-track-tag="true" data-tag-slug="automacao-para-empresas" data-tag-location="article_header" class="hover:text-ciano transition-colors">#automação para empresas</a><span class="text-white/15 px-1">/</span><a href="/tags/primeiro-agente/" data-track-tag="true" data-tag-slug="primeiro-agente" data-tag-location="article_header" class="hover:text-ciano transition-colors">#primeiro agente</a><span class="text-white/15 px-1">/</span><a href="/tags/sem-programar/" data-track-tag="true" data-tag-slug="sem-programar" data-tag-location="article_header" class="hover:text-ciano transition-colors">#sem programar</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Como montar seu primeiro agente de IA em 5 passos
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 17/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 10 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/como-montar-primeiro-agente-de-ia-em-5-passos-padrao-20261217.jpg" alt="Como montar seu primeiro agente de IA em 5 passos" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (23)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#voce-ja-sabe-o-que-e-um-agente-e-agora" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Você já sabe o que é um agente. E agora?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#antes-de-comecar-escolha-bem-o-terreno" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Antes de começar: escolha bem o terreno
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-5-passos-para-montar-seu-primeiro-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os 5 passos para montar seu primeiro agente
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#passo-1-escolha-uma-unica-tarefa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Passo 1: escolha uma única tarefa
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#passo-2-reuna-as-informacoes-que-o-agente-precisa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Passo 2: reúna as informações que o agente precisa
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#passo-3-defina-os-limites-com-clareza" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Passo 3: defina os limites com clareza
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#passo-4-teste-com-revisao-humana" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Passo 4: teste com revisão humana
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#passo-5-expanda-por-tarefa-nao-por-empolgacao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Passo 5: expanda por tarefa, não por empolgação
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#quanto-custa-comecar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quanto custa começar
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#erros-comuns-de-quem-comeca-grande-demais" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Erros comuns de quem começa grande demais
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#querer-automatizar-tudo-de-uma-vez" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Querer automatizar tudo de uma vez
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#pular-a-etapa-de-organizar-as-informacoes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Pular a etapa de organizar as informações
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#liberar-sem-periodo-de-revisao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Liberar sem período de revisão
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#nao-anotar-os-erros" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Não anotar os erros
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#checklist-final-do-primeiro-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Checklist final do primeiro agente
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq-perguntas-frequentes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ: perguntas frequentes
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#preciso-saber-programar-para-montar-um-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Preciso saber programar para montar um agente?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#quanto-tempo-leva-para-o-primeiro-agente-ficar-pronto" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quanto tempo leva para o primeiro agente ficar pronto?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-agente-vai-substituir-alguem-da-minha-equipe" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O agente vai substituir alguém da minha equipe?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#e-se-o-agente-responder-algo-errado-para-um-cliente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> E se o agente responder algo errado para um cliente?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#por-qual-tarefa-eu-devo-comecar" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Por qual tarefa eu devo começar?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito-proximo-passo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito: Próximo passo
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> Para montar seu primeiro agente de IA sem programar, siga cinco passos: escolha uma única tarefa repetitiva, reúna as informações que ele precisa, defina limites claros, teste com revisão humana e só depois expanda, uma tarefa de cada vez. O segredo está no recorte. Quem começa pequeno aprende rápido e corrige com pouco esforço. Quem tenta automatizar a empresa inteira de uma vez costuma travar e concluir, de forma injusta, que agente de IA não funciona para o seu negócio.</p>
+</blockquote>
+<h2 id="voce-ja-sabe-o-que-e-um-agente-e-agora" class="scroll-mt-24 group flex items-center justify-between">Você já sabe o que é um agente. E agora? <a href="#voce-ja-sabe-o-que-e-um-agente-e-agora" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se você chegou até aqui, provavelmente já entendeu a ideia geral: um agente de IA é um assistente digital que recebe uma tarefa, busca informações, toma decisões simples dentro de regras definidas e entrega um resultado, em vez de apenas responder perguntas em uma conversa. Se ainda quiser revisar os conceitos com calma, vale ler antes o nosso <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/">guia completo sobre o que é agente de IA para empresas</a>.</p>
+<p>A pergunta desta etapa é mais prática: por onde começar sem virar refém de programador e sem bagunçar a operação que já funciona? Trate o primeiro agente como um funcionário novo em período de experiência. Você não entrega a empresa inteira para quem acabou de chegar: entrega uma tarefa, explica como ela deve ser feita, acompanha de perto, corrige o que for preciso e aumenta a responsabilidade conforme a confiança cresce.</p>
+<h2 id="antes-de-comecar-escolha-bem-o-terreno" class="scroll-mt-24 group flex items-center justify-between">Antes de começar: escolha bem o terreno <a href="#antes-de-comecar-escolha-bem-o-terreno" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O primeiro agente funciona melhor em tarefas com três características. A primeira é repetição: a tarefa acontece toda semana ou todo dia, sempre de um jeito parecido. A segunda é regra clara: dá para explicar, em palavras simples, o que é um bom resultado e o que não pode acontecer. A terceira é risco controlado: se algo sair errado no começo, o impacto é pequeno e fácil de corrigir.</p>
+<p>Bons exemplos para começar: organizar pedidos que chegam por mensagem, preparar um resumo diário da operação, rascunhar respostas para perguntas frequentes ou conferir se um cadastro está completo. Maus exemplos: negociar preço, aprovar pagamento ou lidar sozinho com reclamação delicada.</p>
+<h2 id="os-5-passos-para-montar-seu-primeiro-agente" class="scroll-mt-24 group flex items-center justify-between">Os 5 passos para montar seu primeiro agente <a href="#os-5-passos-para-montar-seu-primeiro-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="passo-1-escolha-uma-unica-tarefa" class="scroll-mt-24 group flex items-center justify-between">Passo 1: escolha uma única tarefa <a href="#passo-1-escolha-uma-unica-tarefa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Pegue um papel e liste as tarefas que tomam tempo seu ou da sua equipe toda semana. Depois escolha apenas uma, a mais repetitiva e previsível da lista. Descreva essa tarefa em uma frase simples, como você explicaria para uma pessoa nova na equipe. Por exemplo: &quot;toda manhã, junte os pedidos recebidos, confira se têm nome, telefone e endereço, e monte uma lista organizada para a equipe separar&quot;.</p>
+<p>Repare que a frase tem começo, meio e fim. Ela diz quando a tarefa acontece, o que deve ser conferido e qual é a entrega. Se você não consegue descrever a tarefa assim, ela ainda está grande ou confusa demais para ser a primeira. Nesse caso, quebre a tarefa em partes menores e escolha a parte mais simples.</p>
+<h3 id="passo-2-reuna-as-informacoes-que-o-agente-precisa" class="scroll-mt-24 group flex items-center justify-between">Passo 2: reúna as informações que o agente precisa <a href="#passo-2-reuna-as-informacoes-que-o-agente-precisa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Um agente sem informação boa entrega resposta genérica, do mesmo jeito que um funcionário novo sem treinamento entrega trabalho pela metade. Junte, em um lugar só, tudo o que ele precisa saber: a descrição da tarefa, exemplos de como ela é feita hoje, modelos de mensagem que sua empresa já usa, lista de produtos ou serviços, perguntas frequentes dos clientes e regras internas que importam para aquela tarefa.</p>
+<p>Não precisa ser um documento perfeito. Um arquivo simples e atualizado vale mais do que uma pasta cheia de arquivos antigos e contraditórios. Se duas informações dizem coisas diferentes, o agente vai escolher uma delas, e nem sempre será a certa. Revisar o material antes de entregar faz parte do trabalho.</p>
+<h3 id="passo-3-defina-os-limites-com-clareza" class="scroll-mt-24 group flex items-center justify-between">Passo 3: defina os limites com clareza <a href="#passo-3-defina-os-limites-com-clareza" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Limite é o que separa um agente útil de um agente perigoso. Escreva, em linguagem simples, três listas curtas. A primeira lista diz o que o agente pode fazer sozinho, como consultar informações, organizar dados e preparar rascunhos. A segunda diz o que ele só pode fazer depois da sua aprovação, como enviar mensagem para cliente ou alterar um cadastro. A terceira diz o que ele nunca pode fazer, como prometer desconto, compartilhar dados de um cliente com outro ou apagar registros.</p>
+<p>Também defina o que ele deve fazer quando não souber a resposta. A regra mais segura é simples: na dúvida, parar e chamar uma pessoa, explicando o que faltou. Um agente que admite dúvida é muito mais confiável do que um agente que inventa uma resposta com aparência de certeza.</p>
+<h3 id="passo-4-teste-com-revisao-humana" class="scroll-mt-24 group flex items-center justify-between">Passo 4: teste com revisão humana <a href="#passo-4-teste-com-revisao-humana" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Nos primeiros dias, trate tudo o que o agente produzir como rascunho. Ele prepara, uma pessoa confere e só então o resultado segue adiante. Anote cada erro que aparecer, separando por tipo: faltou informação, a regra estava confusa, o exemplo era ruim ou o agente entendeu errado. Quase sempre, a correção está nas instruções e no material que você entregou, e não em alguma troca de ferramenta.</p>
+<p>O objetivo do teste é descobrir onde o agente acerta sempre, onde acerta às vezes e onde não deve atuar. Quando uma parte estiver consistente, libere essa parte sem conferência e mantenha a revisão nos pontos sensíveis. É assim, em camadas, que a autonomia cresce sem susto.</p>
+<p>Um caso comum é o atendimento pelo WhatsApp, que envolve conversa aberta e pede ainda mais cuidado com limites e revisão. Se esse é o seu plano, leia também o artigo sobre <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/">agente de IA no WhatsApp para automatizar o atendimento</a> antes de liberar o agente para falar com clientes sozinho.</p>
+<h3 id="passo-5-expanda-por-tarefa-nao-por-empolgacao" class="scroll-mt-24 group flex items-center justify-between">Passo 5: expanda por tarefa, não por empolgação <a href="#passo-5-expanda-por-tarefa-nao-por-empolgacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Depois que a primeira tarefa estiver rodando bem, escolha a segunda. Pode ser uma tarefa vizinha, que usa informações parecidas, ou uma tarefa nova de outra área. O importante é repetir o mesmo ciclo: descrever, reunir informações, definir limites, testar com revisão e liberar aos poucos.</p>
+<p>Expandir por tarefa tem uma vantagem enorme: cada avanço é pequeno e fácil de desfazer se algo der errado. Você sempre sabe o que mudou e onde está o problema.</p>
+<table>
+<thead>
+<tr>
+<th>Passo</th>
+<th>Pergunta que você responde</th>
+<th>Sinal de que pode avançar</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Escolher a tarefa</td>
+<td>Qual tarefa repetitiva vou entregar primeiro?</td>
+<td>A tarefa cabe em uma frase clara</td>
+</tr>
+<tr>
+<td>2. Reunir informações</td>
+<td>O que o agente precisa saber?</td>
+<td>Material revisado e sem contradição</td>
+</tr>
+<tr>
+<td>3. Definir limites</td>
+<td>O que ele pode, o que pede aprovação e o que nunca faz?</td>
+<td>As três listas estão escritas</td>
+</tr>
+<tr>
+<td>4. Testar com revisão</td>
+<td>Onde ele acerta e onde erra?</td>
+<td>Erros anotados e instruções corrigidas</td>
+</tr>
+<tr>
+<td>5. Expandir por tarefa</td>
+<td>Qual é a próxima tarefa?</td>
+<td>A tarefa anterior roda sem susto</td>
+</tr>
+</tbody></table>
+<h2 id="quanto-custa-comecar" class="scroll-mt-24 group flex items-center justify-between">Quanto custa começar <a href="#quanto-custa-comecar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Os custos variam conforme as ferramentas, mas dá para pensar em faixas genéricas. Existem soluções de código aberto com licença zero. Para manter o agente rodando, muita gente usa um servidor simples na nuvem, conhecido como VPS, que costuma custar poucos dólares por mês. Além disso, há o consumo dos modelos de IA, cobrado por uso, em tokens: quanto mais o agente trabalha, maior tende a ser essa conta, que varia bastante de empresa para empresa.</p>
+<p>Começar pequeno também protege o bolso: com uma tarefa só, você descobre o custo real do seu caso antes de escalar. E se quiser aprender com quem já está fazendo isso, com encontros ao vivo, agentes prontos para adaptar e suporte, a <a href="https://inteligenciaagentica.com.br/#oferta">Comunidade Inteligência Agêntica</a> custa R$497 por ano.</p>
+<h2 id="erros-comuns-de-quem-comeca-grande-demais" class="scroll-mt-24 group flex items-center justify-between">Erros comuns de quem começa grande demais <a href="#erros-comuns-de-quem-comeca-grande-demais" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="querer-automatizar-tudo-de-uma-vez" class="scroll-mt-24 group flex items-center justify-between">Querer automatizar tudo de uma vez <a href="#querer-automatizar-tudo-de-uma-vez" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>É o erro mais frequente: desenhar um agente que atende, vende, cobra, agenda e ainda faz relatório. O resultado é um projeto confuso e fácil de abandonar. Um agente bom em uma tarefa vale mais do que um mediano em dez.</p>
+<h3 id="pular-a-etapa-de-organizar-as-informacoes" class="scroll-mt-24 group flex items-center justify-between">Pular a etapa de organizar as informações <a href="#pular-a-etapa-de-organizar-as-informacoes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Sem material claro, o agente improvisa. Depois a culpa cai na tecnologia, quando o problema era a falta de instrução. Se um funcionário novo não conseguiria fazer a tarefa com o material que você separou, o agente também não vai conseguir.</p>
+<h3 id="liberar-sem-periodo-de-revisao" class="scroll-mt-24 group flex items-center justify-between">Liberar sem período de revisão <a href="#liberar-sem-periodo-de-revisao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Confiança se constrói com evidência. Liberar o agente sozinho desde o primeiro dia, principalmente falando com cliente ou mexendo com dinheiro, é trocar economia de tempo por risco desnecessário.</p>
+<h3 id="nao-anotar-os-erros" class="scroll-mt-24 group flex items-center justify-between">Não anotar os erros <a href="#nao-anotar-os-erros" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Cada erro anotado vira uma instrução melhor. Quem não anota, corrige o caso do dia e vê o mesmo erro voltar na semana seguinte. Uma lista simples de erros e correções acelera muito a evolução do agente.</p>
+<h2 id="checklist-final-do-primeiro-agente" class="scroll-mt-24 group flex items-center justify-between">Checklist final do primeiro agente <a href="#checklist-final-do-primeiro-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de considerar seu primeiro agente pronto, confira estes pontos:</p>
+<ul>
+<li>A tarefa escolhida é única, repetitiva e cabe em uma frase clara.</li>
+<li>As informações que o agente usa estão reunidas, revisadas e sem contradição.</li>
+<li>As três listas de limites estão escritas: pode fazer, pede aprovação, nunca faz.</li>
+<li>Existe uma regra para quando ele não souber: parar e chamar uma pessoa.</li>
+<li>Houve um período de teste com revisão humana e erros anotados.</li>
+<li>As instruções foram corrigidas a partir dos erros encontrados.</li>
+<li>A autonomia foi liberada em camadas, começando pelas partes mais seguras.</li>
+<li>A próxima tarefa já foi escolhida, mas só entra depois que a atual estiver estável.</li>
+</ul>
+<h2 id="faq-perguntas-frequentes" class="scroll-mt-24 group flex items-center justify-between">FAQ: perguntas frequentes <a href="#faq-perguntas-frequentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="preciso-saber-programar-para-montar-um-agente" class="scroll-mt-24 group flex items-center justify-between">Preciso saber programar para montar um agente? <a href="#preciso-saber-programar-para-montar-um-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Não para começar. Existem ferramentas que permitem montar e ajustar agentes com instruções em linguagem comum. Programar pode ajudar em projetos avançados, mas no primeiro agente o que mais pesa é conhecer bem a tarefa.</p>
+<h3 id="quanto-tempo-leva-para-o-primeiro-agente-ficar-pronto" class="scroll-mt-24 group flex items-center justify-between">Quanto tempo leva para o primeiro agente ficar pronto? <a href="#quanto-tempo-leva-para-o-primeiro-agente-ficar-pronto" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Depende da tarefa e da organização das suas informações. O que costuma demorar não é a montagem, e sim o período de teste e ajuste, que não deve ser pulado. Pense em semanas de aprendizado, não em um botão que resolve tudo em um dia.</p>
+<h3 id="o-agente-vai-substituir-alguem-da-minha-equipe" class="scroll-mt-24 group flex items-center justify-between">O agente vai substituir alguém da minha equipe? <a href="#o-agente-vai-substituir-alguem-da-minha-equipe" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>A proposta mais saudável é outra: o agente assume a parte repetitiva e previsível, e as pessoas ficam com o que pede julgamento, relacionamento e criatividade. Na prática, ele funciona como um apoio que libera tempo da equipe para trabalho de maior valor.</p>
+<h3 id="e-se-o-agente-responder-algo-errado-para-um-cliente" class="scroll-mt-24 group flex items-center justify-between">E se o agente responder algo errado para um cliente? <a href="#e-se-o-agente-responder-algo-errado-para-um-cliente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>É exatamente para isso que existem limites e revisão. No começo, ele prepara e uma pessoa aprova antes do envio. Com o tempo, você libera apenas os tipos de resposta que ele já provou dominar, e mantém a regra de chamar uma pessoa quando houver dúvida ou assunto sensível.</p>
+<h3 id="por-qual-tarefa-eu-devo-comecar" class="scroll-mt-24 group flex items-center justify-between">Por qual tarefa eu devo começar? <a href="#por-qual-tarefa-eu-devo-comecar" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Pela tarefa que se repete toda semana, tem regra clara e causa pouco estrago se algo sair errado no teste. Se duas tarefas empatam, escolha a que mais consome tempo da equipe. Evite começar por negociação, cobrança ou qualquer assunto que envolva dinheiro e emoção ao mesmo tempo.</p>
+<h2 id="veredito-proximo-passo" class="scroll-mt-24 group flex items-center justify-between">Veredito: Próximo passo <a href="#veredito-proximo-passo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Você não precisa de um projeto enorme para começar. Precisa de uma tarefa bem escolhida, informações organizadas, limites escritos e paciência para testar com revisão. Faça isso uma vez, aprenda com o processo e repita para a próxima tarefa.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs">https://hermes-agent.nousresearch.com/docs</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a></li>
+<li><a href="https://cloud.google.com/discover/what-are-ai-agents">https://cloud.google.com/discover/what-are-ai-agents</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Como%20montar%20seu%20primeiro%20agente%20de%20IA%20em%205%20passos%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fcomo-montar-primeiro-agente-de-ia-em-5-passos%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fcomo-montar-primeiro-agente-de-ia-em-5-passos%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Como%20montar%20seu%20primeiro%20agente%20de%20IA%20em%205%20passos&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fcomo-montar-primeiro-agente-de-ia-em-5-passos%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/9-de-cada-10-empresas-vao-ficar-para-tras/" data-related-slug="9-de-cada-10-empresas-vao-ficar-para-tras" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Em 2027, sua empresa vai ter agentes ou desculpas</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">A virada de 2026 para 2027 não vai perdoar quem só assistiu. Veja as desculpas que travam donos de empresa, por que cada uma caiu por terra e o plano simples de 90 dias para colocar seu primeiro agente de IA para trabalhar sem virar refém de tecnologia.</p>
+            </a>
+          
+            <a href="/blog/a-mentira-que-te-contaram-sobre-inteligencia-artificial/" data-related-slug="a-mentira-que-te-contaram-sobre-inteligencia-artificial" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">inteligência artificial nas empresas</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">A mentira que te contaram sobre inteligência artificial nas empresas</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Te venderam que IA na empresa é só ChatGPT para escrever texto, coisa de programador ou luxo de empresa grande. Nada disso é verdade: agente de IA executa tarefa de verdade, custa pouco e dono sem programar consegue colocar para rodar.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"como-montar-primeiro-agente-de-ia-em-5-passos","title":"Como montar seu primeiro agente de IA em 5 passos","author":"Jean Pierre Schramm","tags":["agentes de IA","automação para empresas","primeiro agente","sem programar"],"date":"2026-12-17","readingTime":"10 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agente de IA para imobiliárias: atendimento e agendamento | Inteligência Agêntica</title>
+  <meta name="description" content="Como um agente de IA ajuda imobiliárias no primeiro atendimento de leads de portais e anúncios, na qualificação por região e faixa de preço, no agendamento de visitas e no follow-up, sem substituir o corretor.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/agente-de-ia-para-imobiliarias/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/agente-de-ia-para-imobiliarias/">
+  <meta property="og:title" content="Agente de IA para imobiliárias: atendimento e agendamento">
+  <meta property="og:description" content="Como um agente de IA ajuda imobiliárias no primeiro atendimento de leads de portais e anúncios, na qualificação por região e faixa de preço, no agendamento de visitas e no follow-up, sem substituir o corretor.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-imobiliarias-padrao-20261217.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-17">
+  <meta property="article:modified_time" content="2026-12-17">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="agente de IA">
+  <meta property="article:tag" content="imobiliárias">
+  <meta property="article:tag" content="atendimento">
+  <meta property="article:tag" content="agendamento de visitas">
+  <meta property="article:tag" content="vendas">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/agente-de-ia-para-imobiliarias/">
+  <meta name="twitter:title" content="Agente de IA para imobiliárias: atendimento e agendamento">
+  <meta name="twitter:description" content="Como um agente de IA ajuda imobiliárias no primeiro atendimento de leads de portais e anúncios, na qualificação por região e faixa de preço, no agendamento de visitas e no follow-up, sem substituir o corretor.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-imobiliarias-padrao-20261217.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Agente de IA para imobiliárias: atendimento e agendamento","description":"Como um agente de IA ajuda imobiliárias no primeiro atendimento de leads de portais e anúncios, na qualificação por região e faixa de preço, no agendamento de visitas e no follow-up, sem substituir o corretor.","image":"https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-imobiliarias-padrao-20261217.jpg","datePublished":"2026-12-17","dateModified":"2026-12-17","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/agente-de-ia-para-imobiliarias/"},"keywords":"agente de ia para imobiliárias, primeiro atendimento imobiliária, agendamento de visitas com ia, qualificação de leads imobiliários, follow-up imobiliária"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Agente de IA para imobiliárias: atendimento e agendamento","item":"https://inteligenciaagentica.com.br/blog/agente-de-ia-para-imobiliarias/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Agente de IA para imobiliárias: atendimento e agendamento</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/agente-de-ia/" data-track-tag="true" data-tag-slug="agente-de-ia" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#agente de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/imobiliarias/" data-track-tag="true" data-tag-slug="imobiliarias" data-tag-location="article_header" class="hover:text-ciano transition-colors">#imobiliárias</a><span class="text-white/15 px-1">/</span><a href="/tags/atendimento/" data-track-tag="true" data-tag-slug="atendimento" data-tag-location="article_header" class="hover:text-ciano transition-colors">#atendimento</a><span class="text-white/15 px-1">/</span><a href="/tags/agendamento-de-visitas/" data-track-tag="true" data-tag-slug="agendamento-de-visitas" data-tag-location="article_header" class="hover:text-ciano transition-colors">#agendamento de visitas</a><span class="text-white/15 px-1">/</span><a href="/tags/vendas/" data-track-tag="true" data-tag-slug="vendas" data-tag-location="article_header" class="hover:text-ciano transition-colors">#vendas</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Agente de IA para imobiliárias: atendimento e agendamento
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 17/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 11 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/agente-de-ia-para-imobiliarias-padrao-20261217.jpg" alt="Agente de IA para imobiliárias: atendimento e agendamento" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (20)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-problema-nao-e-falta-de-lead-e-a-espera" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O problema não é falta de lead, é a espera
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-o-agente-faz-na-pratica" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que o agente faz na prática
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#primeiro-atendimento-fora-do-horario" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Primeiro atendimento fora do horário
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#qualificacao-por-regiao-faixa-de-preco-e-intencao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Qualificação por região, faixa de preço e intenção
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#regiao-e-tipo-de-imovel" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Região e tipo de imóvel
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#faixa-de-preco" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Faixa de preço
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#compra-ou-aluguel-e-prazo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Compra ou aluguel, e prazo
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#agendamento-e-confirmacao-de-visitas" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Agendamento e confirmação de visitas
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#follow-up-de-quem-visitou-e-de-quem-sumiu" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Follow-up de quem visitou e de quem sumiu
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#distribuicao-para-corretores-sem-bagunca" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Distribuição para corretores sem bagunça
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-limites-o-que-o-agente-nao-deve-fazer" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os limites: o que o agente não deve fazer
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#custo-e-implantacao-em-faixas-honestas" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Custo e implantação, em faixas honestas
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq-perguntas-frequentes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ: perguntas frequentes
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-agente-de-ia-substitui-o-corretor" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O agente de IA substitui o corretor?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#o-cliente-percebe-que-esta-falando-com-um-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O cliente percebe que está falando com um agente?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#e-se-o-agente-responder-algo-errado-sobre-o-imovel" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> E se o agente responder algo errado sobre o imóvel?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#funciona-para-imobiliaria-pequena-com-poucos-corretores" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Funciona para imobiliária pequena, com poucos corretores?
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#preciso-trocar-meu-sistema-atual-para-usar-um-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Preciso trocar meu sistema atual para usar um agente?
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito-para-uma-imobiliaria-o-agente-de-ia-faz-sentido-quando-resolve-um-problema-concreto-lead-de-portal-e-anuncio-esperando-resposta-visita-marcada-sem-confirmacao-follow-up-que-depende-de-memoria-e-distribuicao-de-contatos-sem-regra-clara-ele-nao-negocia-nao-promete-financiamento-e-nao-substitui-o-corretor-ele-garante-que-nenhuma-oportunidade-fique-sem-resposta-enquanto-a-equipe-faz-o-trabalho-que-so-gente-faz-bem-comece-por-uma-frente-como-o-primeiro-atendimento-fora-do-horario-meca-o-que-acontece-na-sua-operacao-e-amplie-com-calma" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito: Para uma imobiliária, o agente de IA faz sentido quando resolve um problema concreto: lead de portal e anúncio esperando resposta, visita marcada sem confirmação, follow-up que depende de memória e distribuição de contatos sem regra clara. Ele não negocia, não promete financiamento e não substitui o corretor. Ele garante que nenhuma oportunidade fique sem resposta enquanto a equipe faz o trabalho que só gente faz bem. Comece por uma frente, como o primeiro atendimento fora do horário, meça o que acontece na sua operação e amplie com calma.
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> Um agente de IA para imobiliárias serve, principalmente, para não deixar o lead esperando. Ele faz o primeiro atendimento quando a pessoa chega de um portal, de um anúncio ou do site, inclusive à noite e no fim de semana, pergunta o básico para qualificar o interesse (região, faixa de preço, compra ou aluguel), ajuda a agendar a visita e mantém o follow-up de quem ainda não decidiu. O corretor continua dono da negociação, da visita e do fechamento. Se você já entende o que é um agente e está avaliando onde ele entra na sua operação, este artigo mostra o desenho prático, os limites e os custos envolvidos, sem promessa milagrosa.</p>
+</blockquote>
+<p>Se ainda falta a base conceitual, vale ler antes o <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/">guia completo sobre o que é agente de IA para empresas</a>. Aqui, o foco é a rotina de uma imobiliária.</p>
+<h2 id="o-problema-nao-e-falta-de-lead-e-a-espera" class="scroll-mt-24 group flex items-center justify-between">O problema não é falta de lead, é a espera <a href="#o-problema-nao-e-falta-de-lead-e-a-espera" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem anuncia em portal ou rede social conhece a cena. A pessoa vê o imóvel, clica, manda mensagem e some. Muitas vezes ela não desistiu do imóvel: ela só chamou outra imobiliária que respondeu antes, ou perdeu o interesse enquanto esperava o horário comercial.</p>
+<p>O corretor, por outro lado, não consegue estar disponível o tempo todo. Ele está em visita, em reunião, dirigindo, ou simplesmente fora do expediente. Pedir que a equipe responda tudo na hora, todos os dias, costuma virar sobrecarga ou promessa que ninguém cumpre.</p>
+<p>É nesse vão que o agente de IA entra. Ele não vende o imóvel. Ele garante que toda pessoa que demonstra interesse receba uma resposta educada, com perguntas úteis, e que o corretor receba esse contato já organizado, em vez de uma conversa solta para interpretar depois.</p>
+<h2 id="o-que-o-agente-faz-na-pratica" class="scroll-mt-24 group flex items-center justify-between">O que o agente faz na prática <a href="#o-que-o-agente-faz-na-pratica" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Manual</th>
+<th>Com agente de IA</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primeiro contato</td>
+<td>Depende do corretor disponível</td>
+<td>Resposta em segundos, a qualquer hora</td>
+</tr>
+<tr>
+<td>Qualificação</td>
+<td>Perguntas soltas</td>
+<td>Renda, prazo e região coletados com padrão</td>
+</tr>
+<tr>
+<td>Agendamento de visita</td>
+<td>Troca de mensagens</td>
+<td>Horários livres oferecidos na conversa</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Depende da memória do corretor</td>
+<td>Retomada programada por imóvel e perfil</td>
+</tr>
+</tbody></table>
+<p>Pense no agente como um recepcionista muito bem treinado nas regras da sua imobiliária. Ele trabalha com o que você definiu: regiões atendidas, tipos de imóvel, faixas de preço, horários de visita e critérios para passar o lead para um corretor.</p>
+<p>Na rotina, o trabalho dele se divide em quatro frentes:</p>
+<table>
+<thead>
+<tr>
+<th>Frente</th>
+<th>O que o agente faz</th>
+<th>O que continua com o corretor</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Primeiro atendimento</td>
+<td>Responde na chegada do lead, agradece o contato e confirma qual imóvel despertou interesse</td>
+<td>Entrar na conversa quando há dúvida específica ou sinal forte de compra</td>
+</tr>
+<tr>
+<td>Qualificação</td>
+<td>Pergunta região, faixa de preço, compra ou aluguel, prazo e necessidade principal</td>
+<td>Avaliar perfil, documentação e condições reais de negociação</td>
+</tr>
+<tr>
+<td>Agendamento</td>
+<td>Oferece horários definidos pela imobiliária, registra a visita e envia confirmação e lembrete</td>
+<td>Conduzir a visita, apresentar o imóvel e tratar objeções</td>
+</tr>
+<tr>
+<td>Follow-up</td>
+<td>Retoma contato com quem visitou ou pediu informações e não respondeu</td>
+<td>Decidir a abordagem comercial e fechar a proposta</td>
+</tr>
+</tbody></table>
+<p>Repare que o agente cuida da parte repetitiva e sensível ao tempo. O corretor fica com a parte que exige leitura de contexto, confiança e negociação. Essa divisão é o que torna a ferramenta útil, em vez de uma tentativa de automatizar a venda inteira.</p>
+<h2 id="primeiro-atendimento-fora-do-horario" class="scroll-mt-24 group flex items-center justify-between">Primeiro atendimento fora do horário <a href="#primeiro-atendimento-fora-do-horario" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Grande parte da busca por imóvel acontece fora do expediente: no intervalo do almoço, à noite, no sábado de manhã. É justamente quando a equipe está menor ou ausente.</p>
+<p>Com o agente, a pessoa que chega pelo portal ou pelo anúncio recebe resposta na hora, mesmo que nenhum corretor esteja disponível. A conversa pode acontecer no canal que o cliente já usa, como o WhatsApp. Se esse canal é central na sua operação, o artigo sobre <a href="/blog/whatsapp-agentes-ia-automacao-atendimento-baileys/">agente de IA no WhatsApp para empresas</a> detalha como esse atendimento funciona.</p>
+<p>O ponto importante é a expectativa criada. O agente deve deixar claro que está registrando o interesse e que um corretor dará sequência. Ele pode adiantar as perguntas de qualificação e, quando fizer sentido, já propor horários de visita. Assim, quando o corretor assume, a conversa não começa do zero.</p>
+<h2 id="qualificacao-por-regiao-faixa-de-preco-e-intencao" class="scroll-mt-24 group flex items-center justify-between">Qualificação por região, faixa de preço e intenção <a href="#qualificacao-por-regiao-faixa-de-preco-e-intencao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Indicador</th>
+<th>O que medir</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Visitas agendadas</td>
+<td>Quantas saem da conversa para a agenda</td>
+</tr>
+<tr>
+<td>Tempo de resposta</td>
+<td>Segundos até o primeiro contato</td>
+</tr>
+<tr>
+<td>No-show</td>
+<td>Comparecimento aos horários marcados</td>
+</tr>
+<tr>
+<td>Leads sem retorno</td>
+<td>Quantos ficaram sem follow-up</td>
+</tr>
+</tbody></table>
+<p>Nem todo lead merece o mesmo esforço imediato, e tratar todos iguais desperdiça o tempo da equipe. A qualificação feita pelo agente é simples e direta, com perguntas curtas, uma de cada vez:</p>
+<h3 id="regiao-e-tipo-de-imovel" class="scroll-mt-24 group flex items-center justify-between">Região e tipo de imóvel <a href="#regiao-e-tipo-de-imovel" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>A pessoa quer aquele bairro específico ou aceita regiões vizinhas? Procura casa, apartamento, sala comercial ou terreno? Precisa de quantos quartos, vaga, área externa? Essas respostas evitam indicar imóvel fora do perfil e ajudam o corretor a preparar alternativas antes da visita.</p>
+<h3 id="faixa-de-preco" class="scroll-mt-24 group flex items-center justify-between">Faixa de preço <a href="#faixa-de-preco" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Perguntar a faixa de investimento ou de aluguel mensal logo no início evita o constrangimento de mostrar imóvel incompatível com o bolso do cliente. O agente pergunta com naturalidade, oferece faixas para facilitar a resposta e registra o que foi dito, sem discutir desconto ou condições.</p>
+<h3 id="compra-ou-aluguel-e-prazo" class="scroll-mt-24 group flex items-center justify-between">Compra ou aluguel, e prazo <a href="#compra-ou-aluguel-e-prazo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Compra e aluguel são conversas diferentes, com urgências diferentes. Saber se a pessoa quer mudar logo, se ainda está pesquisando ou se depende da venda de outro imóvel muda a prioridade do atendimento e o ritmo do follow-up.</p>
+<p>Com essas três informações, o lead chega ao corretor classificado. A equipe consegue priorizar quem está pronto para visitar e manter em acompanhamento quem ainda está pesquisando, sem perder ninguém de vista.</p>
+<h2 id="agendamento-e-confirmacao-de-visitas" class="scroll-mt-24 group flex items-center justify-between">Agendamento e confirmação de visitas <a href="#agendamento-e-confirmacao-de-visitas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Agendar visita parece simples, mas consome tempo: propor horário, esperar resposta, confirmar com o proprietário ou com a portaria, lembrar o cliente no dia. Quando isso falha, o corretor se desloca para uma visita que não acontece.</p>
+<p>O agente ajuda nessa engrenagem. Ele oferece apenas os horários que a imobiliária liberou, registra a escolha, envia a confirmação com endereço e orientações básicas e manda lembrete antes do compromisso. Se o cliente precisar remarcar, o agente recolhe a nova preferência e avisa o corretor responsável.</p>
+<p>Isso não elimina imprevistos, mas reduz o vai e vem de mensagens e deixa um registro claro de quem confirmou, quem remarcou e quem não respondeu. Para o gestor, essa visibilidade ajuda a entender onde as visitas estão travando: na agenda, na confirmação ou no interesse real do cliente.</p>
+<h2 id="follow-up-de-quem-visitou-e-de-quem-sumiu" class="scroll-mt-24 group flex items-center justify-between">Follow-up de quem visitou e de quem sumiu <a href="#follow-up-de-quem-visitou-e-de-quem-sumiu" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Visita feita não é venda feita. Depois de conhecer o imóvel, muita gente precisa pensar, conversar com a família ou comparar com outra opção. Sem um acompanhamento organizado, esse cliente esfria e a imobiliária só lembra dele quando ele já fechou com outra.</p>
+<p>O agente pode fazer o follow-up educado nos prazos que você definir: agradecer a visita, perguntar o que a pessoa achou, saber se quer ver outra opção na mesma região ou faixa de preço. Quem responde com interesse volta para o corretor. Quem pede para não ser mais contatado sai da lista, e isso também fica registrado.</p>
+<p>O mesmo vale para quem pediu informações e nunca respondeu. Uma retomada breve e respeitosa, com uma pergunta fácil de responder, costuma ser melhor do que o silêncio definitivo. O cuidado é não transformar follow-up em insistência: frequência e tom precisam ser definidos pela imobiliária, com bom senso.</p>
+<h2 id="distribuicao-para-corretores-sem-bagunca" class="scroll-mt-24 group flex items-center justify-between">Distribuição para corretores sem bagunça <a href="#distribuicao-para-corretores-sem-bagunca" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Em imobiliária com vários corretores, o lead novo pode gerar disputa ou, pior, ficar sem dono. O agente pode distribuir os contatos seguindo a regra que você escolher: por região, por tipo de imóvel, por escala de plantão ou por rodízio.</p>
+<p>Junto com o lead, o corretor recebe o resumo da conversa: imóvel de interesse, região, faixa de preço, compra ou aluguel, prazo e horário de visita, se já houver. Isso evita que o cliente precise repetir tudo e mostra profissionalismo logo no segundo contato.</p>
+<p>Para o dono, fica o histórico de leads, origem, qualificação e visitas, útil para decidir onde anunciar.</p>
+<h2 id="os-limites-o-que-o-agente-nao-deve-fazer" class="scroll-mt-24 group flex items-center justify-between">Os limites: o que o agente não deve fazer <a href="#os-limites-o-que-o-agente-nao-deve-fazer" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Aqui está a parte que separa um projeto sério de uma promessa vazia. O agente de IA não deve negociar preço, aceitar proposta, prometer desconto nem garantir aprovação de financiamento. Ele também não deve afirmar que um imóvel está disponível se essa informação não estiver atualizada na sua base, nem inventar característica que o imóvel não tem.</p>
+<p>Esses limites precisam estar escritos nas instruções do agente, com respostas padrão para quando o cliente insistir. Algo como: quem avalia proposta e condições é o corretor responsável, e ele dará retorno em horário comercial. Simples, honesto e seguro para a imobiliária.</p>
+<p>Também é prudente definir quando o agente passa a conversa para uma pessoa na hora: reclamação, urgência, pedido de documento, dúvida jurídica ou qualquer sinal de que o cliente está irritado. Automação boa sabe a hora de sair de cena.</p>
+<h2 id="custo-e-implantacao-em-faixas-honestas" class="scroll-mt-24 group flex items-center justify-between">Custo e implantação, em faixas honestas <a href="#custo-e-implantacao-em-faixas-honestas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se você está avaliando, provavelmente quer saber quanto isso custa. Em faixas genéricas, o desenho com ferramentas abertas costuma ser assim: licença zero no software open source, um servidor virtual (VPS) de poucos dólares por mês, e custo variável de uso do modelo de IA, cobrado por tokens, que cresce conforme o volume de conversas. Não há um valor único porque depende de quantos leads você atende e de quanto o agente conversa por dia.</p>
+<p>O investimento maior, na prática, é de organização: definir regiões, faixas, horários, regras de distribuição e limites do agente, e revisar as primeiras conversas para corrigir o tom. Quem pula essa etapa costuma culpar a ferramenta por um problema de processo.</p>
+<p>Se você quer aprender a montar e operar agentes assim na sua empresa, com acompanhamento e troca com outros donos de negócio, conheça a <a href="https://inteligenciaagentica.com.br/#oferta">Comunidade Inteligência Agêntica</a>, que custa R$497 por ano.</p>
+<h2 id="faq-perguntas-frequentes" class="scroll-mt-24 group flex items-center justify-between">FAQ: perguntas frequentes <a href="#faq-perguntas-frequentes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h3 id="o-agente-de-ia-substitui-o-corretor" class="scroll-mt-24 group flex items-center justify-between">O agente de IA substitui o corretor? <a href="#o-agente-de-ia-substitui-o-corretor" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Não. Ele cuida do primeiro atendimento, da qualificação básica, do agendamento e do follow-up. Visita, negociação, proposta e fechamento continuam com o corretor, que recebe o lead já organizado.</p>
+<h3 id="o-cliente-percebe-que-esta-falando-com-um-agente" class="scroll-mt-24 group flex items-center justify-between">O cliente percebe que está falando com um agente? <a href="#o-cliente-percebe-que-esta-falando-com-um-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>A recomendação é ser transparente: o agente se apresenta como atendimento automatizado da imobiliária e avisa que um corretor dará sequência. Transparência evita frustração e não impede a conversa de avançar.</p>
+<h3 id="e-se-o-agente-responder-algo-errado-sobre-o-imovel" class="scroll-mt-24 group flex items-center justify-between">E se o agente responder algo errado sobre o imóvel? <a href="#e-se-o-agente-responder-algo-errado-sobre-o-imovel" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>O risco diminui quando ele responde só com base nas informações cadastradas pela imobiliária e tem instrução clara de não inventar. Mesmo assim, revise as conversas no início e corrija a base sempre que um imóvel sair de pauta.</p>
+<h3 id="funciona-para-imobiliaria-pequena-com-poucos-corretores" class="scroll-mt-24 group flex items-center justify-between">Funciona para imobiliária pequena, com poucos corretores? <a href="#funciona-para-imobiliaria-pequena-com-poucos-corretores" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Funciona, e o ganho costuma ser justamente cobrir os horários em que ninguém consegue responder. A regra de distribuição fica mais simples e o follow-up deixa de depender da memória de uma pessoa só.</p>
+<h3 id="preciso-trocar-meu-sistema-atual-para-usar-um-agente" class="scroll-mt-24 group flex items-center justify-between">Preciso trocar meu sistema atual para usar um agente? <a href="#preciso-trocar-meu-sistema-atual-para-usar-um-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Nem sempre. Em muitos casos, o agente entra como camada de atendimento e passa os leads qualificados para o processo que você já tem. A decisão depende de onde seus leads chegam hoje e de como sua equipe trabalha.</p>
+<h2 id="veredito-para-uma-imobiliaria-o-agente-de-ia-faz-sentido-quando-resolve-um-problema-concreto-lead-de-portal-e-anuncio-esperando-resposta-visita-marcada-sem-confirmacao-follow-up-que-depende-de-memoria-e-distribuicao-de-contatos-sem-regra-clara-ele-nao-negocia-nao-promete-financiamento-e-nao-substitui-o-corretor-ele-garante-que-nenhuma-oportunidade-fique-sem-resposta-enquanto-a-equipe-faz-o-trabalho-que-so-gente-faz-bem-comece-por-uma-frente-como-o-primeiro-atendimento-fora-do-horario-meca-o-que-acontece-na-sua-operacao-e-amplie-com-calma" class="scroll-mt-24 group flex items-center justify-between">Veredito: Para uma imobiliária, o agente de IA faz sentido quando resolve um problema concreto: lead de portal e anúncio esperando resposta, visita marcada sem confirmação, follow-up que depende de memória e distribuição de contatos sem regra clara. Ele não negocia, não promete financiamento e não substitui o corretor. Ele garante que nenhuma oportunidade fique sem resposta enquanto a equipe faz o trabalho que só gente faz bem. Comece por uma frente, como o primeiro atendimento fora do horário, meça o que acontece na sua operação e amplie com calma. <a href="#veredito-para-uma-imobiliaria-o-agente-de-ia-faz-sentido-quando-resolve-um-problema-concreto-lead-de-portal-e-anuncio-esperando-resposta-visita-marcada-sem-confirmacao-follow-up-que-depende-de-memoria-e-distribuicao-de-contatos-sem-regra-clara-ele-nao-negocia-nao-promete-financiamento-e-nao-substitui-o-corretor-ele-garante-que-nenhuma-oportunidade-fique-sem-resposta-enquanto-a-equipe-faz-o-trabalho-que-so-gente-faz-bem-comece-por-uma-frente-como-o-primeiro-atendimento-fora-do-horario-meca-o-que-acontece-na-sua-operacao-e-amplie-com-calma" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li><a href="https://hermes-agent.nousresearch.com/docs">https://hermes-agent.nousresearch.com/docs</a></li>
+<li><a href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a></li>
+<li><a href="https://cloud.google.com/discover/what-are-ai-agents">https://cloud.google.com/discover/what-are-ai-agents</a></li>
+<li><a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Agente%20de%20IA%20para%20imobili%C3%A1rias%3A%20atendimento%20e%20agendamento%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-de-ia-para-imobiliarias%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-de-ia-para-imobiliarias%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Agente%20de%20IA%20para%20imobili%C3%A1rias%3A%20atendimento%20e%20agendamento&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-de-ia-para-imobiliarias%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/agente-de-ia-no-financeiro-e-administrativo/" data-related-slug="agente-de-ia-no-financeiro-e-administrativo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">agente de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Agente de IA no financeiro e no administrativo</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Como um agente de IA ajuda no financeiro e no administrativo com contas a pagar e a receber, cobrança educada, relatórios e conciliação assistida, sempre com aprovação humana para qualquer pagamento.</p>
+            </a>
+          
+            <a href="/blog/agente-de-ia-para-agencias-qualificacao-de-leads/" data-related-slug="agente-de-ia-para-agencias-qualificacao-de-leads" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">agente de IA para agências</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Agente de IA para agências: qualificação de leads no automático</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Veja como um agente de IA qualifica leads para agências com perguntas sobre perfil, orçamento e prazo, registra tudo de forma organizada e agenda a reunião comercial só com quem faz sentido.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"agente-de-ia-para-imobiliarias","title":"Agente de IA para imobiliárias: atendimento e agendamento","author":"Jean Pierre Schramm","tags":["agente de IA","imobiliárias","atendimento","agendamento de visitas","vendas"],"date":"2026-12-17","readingTime":"11 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>
