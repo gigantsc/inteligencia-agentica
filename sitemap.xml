@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/ferramentas-hermes-agent/</loc>
-    <lastmod>2026-12-18T11:10:39+00:00</lastmod>
+    <lastmod>2026-12-19T11:11:02+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -44,13 +44,19 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/blog/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/execucao-no-computador-do-operador-agente-vps-desktop/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -998,13 +1004,37 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/hermes-agent/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/gestao/</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/hermes-desktop/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/governanca/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/seguranca/</loc>
+    <lastmod>2026-12-19</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/operacao/</loc>
+    <lastmod>2026-12-19</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1016,18 +1046,6 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/vps/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/governanca/</loc>
-    <lastmod>2026-12-18</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/operacao/</loc>
     <lastmod>2026-12-18</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
@@ -1064,12 +1082,6 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/lgpd/</loc>
-    <lastmod>2026-12-17</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/seguranca/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Fri, 18 Dec 2026 11:10:44 GMT</lastBuildDate>
+        <lastBuildDate>Sat, 19 Dec 2026 11:11:09 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,185 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Execução no Seu Computador: o Agente da VPS com as Mãos no Seu PC]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/execucao-no-computador-do-operador-agente-vps-desktop/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/execucao-no-computador-do-operador-agente-vps-desktop/</guid>
+            <pubDate>Sat, 19 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O recurso Execution on This Computer deixa um agente que roda na VPS executar comandos, ler e gravar arquivos e até usar o mouse no computador de quem conversa com ele pelo Hermes Desktop. Este guia explica como a permissão funciona por agente, o que o agente passa a ver da sua máquina, por que conversa de WhatsApp ou Telegram nunca recebe esse acesso, o que acontece com comandos em segundo plano quando você desliga o botão e como montar o arranjo híbrido com responsabilidade.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> com o <strong>Execution on This Computer</strong> ligado, um agente do Hermes que roda na VPS passa a poder executar comandos, ler e gravar arquivos, buscar no disco e até controlar mouse e teclado <strong>no computador de quem está conversando com ele</strong>, através do Hermes Desktop. O acesso não é aberto: cada agente tem um botão próprio, o pedido chega como um cartão <strong>“Let <agente> usar este computador?”</strong>, a permissão fica gravada na máquina local (nunca na VPS), os comandos continuam passando pelas aprovações normais e <strong>conversa de WhatsApp, Telegram, Slack ou qualquer canal de mensageria nunca recebe esse acesso</strong>. O recurso resolve o problema clássico do agente 24/7 que mora no servidor mas precisa mexer numa pasta, abrir um arquivo ou clicar em algo que só existe no notebook do dono.</p>
+</blockquote>
+<hr>
+<h2 id="a-cena-que-todo-dono-reconhece" class="scroll-mt-24 group flex items-center justify-between">A Cena que Todo Dono Reconhece <a href="#a-cena-que-todo-dono-reconhece" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O agente está na VPS e roda muito bem sozinho: responde cliente, organiza planilha, dispara relatório, lê documento. Até o dia em que a tarefa exige o computador de alguém. A pasta de notas fiscais está no notebook da pessoa, não no servidor. O arquivo de conciliação que o financeiro baixou do banco está em <code>Downloads</code> na máquina dela. O sistema legado que só abre no Windows local não existe no Docker da VPS.</p>
+<p>A saída habitual é manual: baixar o arquivo, subir por FTP, mandar por WhatsApp, renomear, devolver. Cada transferência é um ponto onde a operação quebra e onde nasce a dúvida sobre quem mexeu no quê. O Execution on This Computer ataca essa costura — sem transformar a VPS no seu computador, nem seu computador em servidor.</p>
+<p>Dois vizinhos ajudam a situar: o <strong>Agent Screen</strong> dá ao agente uma tela própria na VPS — ali você assume o controle da máquina <strong>dele</strong>; o Computer Use local usa o computador onde o agente roda. Este recurso é o complemento dos dois: o agente está longe, mas ganha mãos na máquina <strong>de quem pede</strong>.</p>
+<h2 id="o-que-e-execucao-no-seu-computador-e-o-que-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É “Execução no Seu Computador” (e o Que Não É) <a href="#o-que-e-execucao-no-seu-computador-e-o-que-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação descreve o recurso com precisão: quando o Hermes Desktop está conectado a um agente em <strong>outra máquina</strong> — um gateway remoto, uma conexão SSH ou o Hermes Cloud —, as ferramentas desse agente normalmente agem na máquina onde ele roda. Com a opção ligada, o agente também pode agir no computador de onde você conversa: rodar comandos, ler, gravar, editar e buscar arquivos, tudo no mesmo chat.</p>
+<p>Três detalhes definem o comportamento real. Primeiro, o agente <strong>mantém a própria máquina como padrão</strong>: ele só age no seu computador quando você pede algo que está lá ou quando a tarefa realmente precisa daquela máquina. Segundo, não é um modo global que inverte tudo — é uma ponte por agente, com permissão própria. Terceiro, não é o mesmo que dar shell na VPS: o que existe é um caminho de execução que passa pelo aplicativo Desktop, que concede e revoga a autorização.</p>
+<p>Também não unifica os ambientes: os arquivos continuam em dois discos e a memória é do agente. O que se ganha é alcance pontual, com registro de quem permitiu.</p>
+<h2 id="a-arquitetura-em-duas-maquinas" class="scroll-mt-24 group flex items-center justify-between">A Arquitetura em Duas Máquinas <a href="#a-arquitetura-em-duas-maquinas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O arranjo tem sempre duas pontas. Na ponta remota, o Hermes roda com o gateway ativo; para uma conexão remota por URL, é preciso que o gateway esteja servindo o Webapp (porta <code>9120</code> por padrão), de preferência atrás de Tailscale Serve, Cloudflare Tunnel ou um proxy TLS. Expor essa porta direto na internet sem TLS é o erro clássico — e a documentação é dura nesse ponto: quem entra no Webapp assinado tem acesso de shell naquele host.</p>
+<p>Na ponta local, o Hermes Desktop mantém a conexão aberta. O registro de máquinas aceita quatro tipos, e entender essa tabela evita metade dos problemas de configuração:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de conexão</th>
+<th>O que é</th>
+<th>Autenticação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Local</strong></td>
+<td>O runtime Hermes gerenciado pelo próprio aplicativo</td>
+<td>automática</td>
+</tr>
+<tr>
+<td><strong>Remote machine</strong></td>
+<td>Um gateway Hermes acessível por HTTP(S): LAN, Tailscale ou internet</td>
+<td>token de sessão ou login</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>Instalação Hermes acessada por SSH; o app abre o túnel e se conecta ao gateway do host</td>
+<td>chave SSH + tickets por requisição</td>
+</tr>
+<tr>
+<td><strong>Hermes Cloud</strong></td>
+<td>Instância hospedada descoberta pela conta do Portal</td>
+<td>login no portal</td>
+</tr>
+</tbody></table>
+<p>Cada máquina registrada precisa de um nome de dispositivo único, e o Desktop mantém todas conectadas ao mesmo tempo. Um detalhe de segurança que costuma passar batido: a lista de conexões e o token de sessão ficam em <code>gateway-connections.json</code>, ao lado de <code>gateway-connection-tokens.json</code>, com permissão <code>0600</code> — e os segredos estão <strong>em texto puro dentro desses arquivos</strong>. A proteção é o sistema de permissões do sistema operacional, não um cofre de chaves.</p>
+<h2 id="o-primeiro-acesso-o-cartao-de-permissao-por-agente" class="scroll-mt-24 group flex items-center justify-between">O Primeiro Acesso: o Cartão de Permissão por Agente <a href="#o-primeiro-acesso-o-cartao-de-permissao-por-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A parte boa é que você não precisa configurar nada antes. Todo agente em outra máquina é <strong>oferecido</strong> o seu computador, e a primeira tentativa real de uso dispara um cartão no chat: <strong>“Let <agente> use this computer?”</strong>, com a descrição do que ele quer fazer. A partir daí existem dois caminhos.</p>
+<p><strong>Allow</strong> liga a opção para aquele agente e a ação segue; o Hermes não pergunta de novo para o mesmo agente. <strong>Don&#39;t allow</strong> mantém desligado, a ação é recusada, o agente recebe a informação de que você disse não, e novos chats com ele deixam de oferecer o seu computador. Enquanto você não responde, <strong>nada roda</strong> na sua máquina. Se o agente parar ou o chat for interrompido com o cartão aberto, o cartão desaparece e nada é salvo — você será perguntado de novo na próxima.</p>
+<p>Depois, o controle fica no Desktop, em dois lugares equivalentes: a linha <strong>This computer</strong>, dentro de <strong>What it can use</strong> na página do agente, e o mesmo botão em <strong>Ask before acting → More settings → This computer</strong>. Antes da primeira resposta, o botão aparece desligado com a legenda “Not asked yet”; ligá-lo por ali pula a pergunta.</p>
+<p>Três regras de higiene importam. A permissão é <strong>por agente</strong> — manter o agente de revisão de código na nuvem desligado não afeta os seus outros agentes. A permissão é <strong>gravada pelo aplicativo na sua máquina</strong>, nunca na máquina do agente, e o agente não consegue alterá-la. E existe um detalhe de atualização: builds antigas que traziam agentes ligados por padrão são reajustadas para “ainda não perguntado”, de modo que cada agente pergunte uma vez; o que você já havia desligado continua desligado.</p>
+<h2 id="o-parametro-device-e-o-que-o-agente-ve" class="scroll-mt-24 group flex items-center justify-between">O Parâmetro device e o Que o Agente Vê <a href="#o-parametro-device-e-o-que-o-agente-ve" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Por baixo do botão, o que muda é o contrato das ferramentas. <code>terminal</code>, <code>read_file</code>, <code>write_file</code>, <code>patch</code> e <code>search_files</code> ganham um parâmetro opcional <code>device</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Valor de <code>device</code></th>
+<th>Onde a ação acontece</th>
+<th>Quando é usado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>agent</code> (padrão)</td>
+<td>Na máquina onde o agente roda (VPS, SSH, Cloud)</td>
+<td>Trabalho normal, arquivos do servidor, automações 24/7</td>
+</tr>
+<tr>
+<td><code>user</code></td>
+<td>No seu computador, através do Hermes Desktop</td>
+<td>Quando você pede algo que está na sua máquina ou a tarefa exige</td>
+</tr>
+<tr>
+<td>ausente</td>
+<td>Igual a <code>agent</code></td>
+<td>Chats de mensageria e qualquer sessão sem permissão concedida</td>
+</tr>
+</tbody></table>
+<p>Junto com a permissão vem contexto. O system prompt do agente ganha uma seção curta <strong>“User’s computer”</strong> nomeando sistema operacional e versão, arquitetura, hostname, nome de usuário, pasta home, o shell usado e a pasta inicial. É por isso que um usuário de Windows conversando com um agente Linux na nuvem recebe comandos escritos para Windows, e não <code>apt-get</code>. O agente sabe onde está pisando.</p>
+<p>O shell é sempre POSIX, para que as ferramentas de arquivo funcionem igual em qualquer lugar. No Windows, isso significa <strong>Git Bash</strong>, do Git for Windows, com caminhos no formato <code>/c/Users/voce</code>; PowerShell continua acessível via <code>powershell.exe -NoProfile -Command ...</code>. Sem Git for Windows instalado, <strong>nada roda</strong>: a opção mostra aviso e o agente é informado disso. Não é um detalhe cosmético — é pré-requisito.</p>
+<h2 id="comandos-em-segundo-plano-arquivos-e-conectores" class="scroll-mt-24 group flex items-center justify-between">Comandos em Segundo Plano, Arquivos e Conectores <a href="#comandos-em-segundo-plano-arquivos-e-conectores" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O trabalho real raramente é um comando único. <code>terminal(background=true, device=&quot;user&quot;)</code> inicia o processo na sua máquina, e o <code>process_manage</code> passa a consultar, ler e encerrar esse processo lá. Outputs são limitados (a parte final é preservada) e o timeout é aplicado pelo aplicativo, que mata a árvore de processos quando estoura ou quando o turno do agente é interrompido.</p>
+<p>Aqui está a pegadinha mais importante do recurso, e ela não é óbvia: <strong>desligar o agente não é um botão de emergência</strong>. Desligar interrompe o acesso novo e os comandos em primeiro plano que ainda estão rodando, mas um comando em segundo plano já aprovado continua rodando na sua máquina — como um servidor iniciado com <code>nohup</code> — e o agente deixa de poder consultá-lo ou pará-lo. Se algo precisa morrer, encerre você mesmo (ou peça ao agente <strong>antes</strong> de desligar).</p>
+<p>Para arquivos, o caminho é o conector. Pedir “salve o anexo em <code>./invoices</code> no meu computador” faz o agente usar <code>device=&quot;user&quot;</code> nas ferramentas compatíveis. Caminho relativo começa no diretório do chat na sua máquina, e o CLI local precisa suportar <code>hermes connector-transfer</code>. Em downloads, <code>pull_to</code> nomeia uma pasta; um diretório inteiro exige pasta inexistente ou vazia, e não há registro de sincronização. Se você recusar, desconectar ou o CLI for incompatível, a transferência para — o Hermes <strong>não tenta de novo</strong> na máquina do agente.</p>
+<h2 id="computer-use-no-seu-computador" class="scroll-mt-24 group flex items-center justify-between">Computer Use no Seu Computador <a href="#computer-use-no-seu-computador" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando o Desktop encontra o <code>cua-driver</code> na sua máquina, o <code>computer_use</code> ganha o mesmo parâmetro. <code>computer_use(action=&quot;capture&quot;, device=&quot;user&quot;)</code> tira screenshot da <strong>sua</strong> tela, e cliques, digitação e rolagem acontecem ali, enquanto o botão do agente estiver ligado.</p>
+<p>O daemon roda como você: o Hermes sobe um <code>cua-driver serve</code> privado na primeira chamada, com socket na pasta temporária, e o encerra quando a sessão do chat termina. Ele opera sempre no modo padrão de permissões, <strong>mesmo com as aprovações do agente desativadas</strong> (<code>/yolo</code>), e o modo <code>bounded</code> é recusado nesse caminho. Screenshots são gravados em arquivo na sua máquina e lidos de volta pelo aplicativo; nada é capturado sem pedido. Se a máquina do agente não tem driver (caso de nuvem), o <code>computer_use</code> ainda é oferecido, mas só para <code>device=&quot;user&quot;</code>.</p>
+<p>O teste documentado é Linux com X11; vale em macOS e Windows onde o driver suporta. É o que permite ao agente da VPS preencher o sistema interno que só existe no Windows do escritório, com aprovação e dono.</p>
+<h2 id="as-travas-de-seguranca-que-importam" class="scroll-mt-24 group flex items-center justify-between">As Travas de Segurança que Importam <a href="#as-travas-de-seguranca-que-importam" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O modelo de segurança tem cinco camadas, cada uma contra um ataque diferente.</p>
+<p><strong>O aplicativo é a autoridade.</strong> Toda ação carrega uma concessão emitida pelo próprio Desktop para aquele chat e aquele agente; o aplicativo recusa qualquer outra coisa, e desligar o agente revoga as concessões na hora. A concessão dura o dia de trabalho. Você confia no agente que conectou — a concessão protege o botão Off, as outras conexões e os outros chats; <strong>quais comandos rodam</strong> continua sendo decisão das aprovações.</p>
+<p><strong>Só a janela que ligou o botão recebe pedidos.</strong> Outro visualizador do mesmo chat — o Webapp, uma segunda janela — nunca recebe as requisições e não pode respondê-las; pior, no Webapp o botão nem aparece.</p>
+<p><strong>Mensageria é terra de ninguém.</strong> Apenas chats do <strong>seu</strong> Desktop, CLI e TUI alcançam o seu computador. Abrir no Desktop uma conversa do agente no Slack, num grupo de Telegram ou num DM alheio só mostra a conversa: as mensagens vêm das pessoas daquela plataforma, então nem os turnos delas nem os subagentes que elas iniciam recebem o parâmetro <code>device</code>, e nada do que pedirem roda na sua máquina. A mesma regra vale depois de um <code>/handoff</code> de um chat do Desktop para uma plataforma de mensageria — dali em diante, ele não alcança mais o seu computador.</p>
+<p><strong>Desconexão falha fechada.</strong> Se o Desktop estiver fechado ou desconectado, chamadas com <code>device=&quot;user&quot;</code> falham com erro claro de “não conectado”; <strong>nada cai de volta</strong> para a máquina do agente. E as aprovações de comando perigoso continuam sendo julgadas pelo texto do comando antes do envio, exatamente como na máquina do agente.</p>
+<p><strong>O alcance é limitado por desenho.</strong> O recurso existe só no Desktop, nunca no web dashboard, e só para agentes em outra máquina — um agente que já roda no seu computador age ali naturalmente. É uma ponte, não uma promoção de privilégio.</p>
+<h2 id="local-vps-ou-hibrido-quando-faz-sentido" class="scroll-mt-24 group flex items-center justify-between">Local, VPS ou Híbrido: Quando Faz Sentido <a href="#local-vps-ou-hibrido-quando-faz-sentido" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A decisão de arquitetura é a mesma de qualquer operação: onde o trabalho deve morar. A tabela abaixo resume o critério que tenho usado com clientes.</p>
+<table>
+<thead>
+<tr>
+<th>Necessidade</th>
+<th>Melhor arranjo</th>
+<th>Por quê</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Atendimento, relatórios e rotinas 24/7</td>
+<td>Agente só na VPS</td>
+<td>Sem depender de notebook ligado; cron e gateway rodam no servidor</td>
+</tr>
+<tr>
+<td>Arquivos que só existem no PC do dono</td>
+<td>Agente na VPS + execução no computador</td>
+<td>Alcance pontual, sem transformar o PC em servidor</td>
+</tr>
+<tr>
+<td>Sistema legado que só abre no Windows local</td>
+<td>Agente na VPS + <code>computer_use device=&quot;user&quot;</code></td>
+<td>A ação acontece onde o software existe, com aprovação</td>
+</tr>
+<tr>
+<td>Dados sensíveis que não devem sair da máquina</td>
+<td>Agente local (ou local models)</td>
+<td>Nada trafega para fora; o agente já roda no equipamento</td>
+</tr>
+<tr>
+<td>Equipe inteira usando o mesmo agente</td>
+<td>Perfis separados + conexões por máquina</td>
+<td>Cada pessoa com seu perfil; a concessão é por agente e por desktop</td>
+</tr>
+<tr>
+<td>Agente de nuvem para trabalho compartilhado</td>
+<td>Manter <code>This computer</code> desligado</td>
+<td>Um agente usado por vários não deve alcançar o seu PC</td>
+</tr>
+</tbody></table>
+<p>O híbrido é o caso mais comum: cérebro no servidor, mãos onde o dado está. Mas se o agente precisa do seu computador em toda tarefa, a tarefa deveria rodar local — ou os arquivos deveriam estar num diretório compartilhado com controle de acesso.</p>
+<h2 id="checklist-de-implantacao-e-erros-comuns" class="scroll-mt-24 group flex items-center justify-between">Checklist de Implantação e Erros Comuns <a href="#checklist-de-implantacao-e-erros-comuns" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de ligar o botão, vale conferir a lista:</p>
+<ol>
+<li><strong>Gateway remoto atualizado e servindo o Webapp</strong> (<code>hermes webapp --status</code>), com TLS de verdade — Tailscale Serve, Cloudflare Tunnel ou proxy com certificado. Nunca <code>9120</code> aberto na internet.</li>
+<li><strong>Nome de dispositivo único</strong> no registro de máquinas; nomes repetidos são recusados na gravação.</li>
+<li><strong>Git Bash instalado</strong> se a máquina local for Windows; sem ele, comandos simplesmente não rodam.</li>
+<li><strong>Aprovações revisadas</strong> no agente (<code>Ask before acting</code>), porque <code>/yolo</code> também vale para a sua máquina.</li>
+<li><strong>Agente compartilhado desligado</strong> — qualquer agente usado por mais de uma pessoa deve ficar com <code>This computer</code> em Off.</li>
+<li><strong>Processos em segundo plano combinados</strong>: quem inicia, quem encerra e o que fazer se o botão for desligado no meio.</li>
+</ol>
+<p>Os erros que mais aparecem: achar que desligar o agente mata um servidor em background; esperar que um comando pedido no WhatsApp rode no notebook (não roda, e isso é proteção); procurar o botão no Webapp da VPS (não existe); e conectar o Desktop a um gateway cujo WebSocket está bloqueado por proxy.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O agente vê todos os meus arquivos?</strong> Ele lê o que pedir, com as mesmas ferramentas de arquivo, e o system prompt informa home e pasta inicial. Não há varredura automática: sem pedido, ele não abre nada.</p>
+<p><strong>Preciso deixar o Desktop aberto?</strong> Sim. A ponte só existe enquanto o aplicativo está conectado; sem ele, chamadas para o seu computador falham com erro explícito e não caem para a VPS.</p>
+<p><strong>Isso funciona no celular?</strong> Não para este recurso. O botão só aparece no Desktop, para agentes em outra máquina; o Hermes Mobile acessa o gateway, mas não concede o seu PC como dispositivo de execução.</p>
+<p><strong>Um subagente pode usar meu computador?</strong> Só quando a conversa é sua. Turnos vindos de canais de mensageria — e os subagentes que eles iniciam — não recebem o parâmetro de dispositivo. Se você fizer <code>/handoff</code> de um chat do Desktop para uma plataforma, o acesso também termina ali.</p>
+<p><strong>Desligar o botão é suficiente em emergência?</strong> Não para processos em background já aprovados. Desligar corta acesso novo e comandos em primeiro plano; o que já está rodando continua até você encerrar.</p>
+<p><strong>Existe auditoria do que foi executado?</strong> A execução passa pelas mesmas aprovações e pelo mesmo histórico de ferramentas; o que muda é o dispositivo de destino. Para trilha formal, combine com os Event Hooks e o egress proxy já cobertos no blog.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Execution on This Computer resolve um problema real de quem opera agente 24/7: a distância entre o cérebro no servidor e o dado que mora no computador de alguém. E faz isso com desenho conservador — permissão por agente, concedida na máquina local, cartão explícito na primeira vez, concessão diária, aprovações mantidas e mensageria barrada por padrão. É a peça que faltava para o híbrido funcionar sem improviso de pen drive e WhatsApp.</p>
+<p>O que exige disciplina é o entorno: Git Bash no Windows, gateway remoto atrás de TLS, agente compartilhado sempre desligado e consciência de que processos em background sobrevivem ao botão. Quem trata a ponte como atalho permanente vai criar a próxima dor de cabeça; quem a usa como exceção governada ganha alcance sem abrir mão do controle.</p>
+<p>Se você quer montar esse arranjo na sua operação — VPS estável, desktop com acesso concedido caso a caso e rotinas que não dependem de ninguém logado —, o caminho está na comunidade: <a href="https://inteligenciaagentica.com.br/#oferta">inteligenciaagentica.com.br/#oferta</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Execution on This Computer — documentação oficial: <a href="https://hermesagent.com/docs/user-guide/features/execution-on-this-computer">https://hermesagent.com/docs/user-guide/features/execution-on-this-computer</a></li>
+<li>Connecting Desktop to Many Hermes Instances: <a href="https://hermesagent.com/docs/user-guide/multi-connection-desktop">https://hermesagent.com/docs/user-guide/multi-connection-desktop</a></li>
+<li>Computer Use (cua-driver): <a href="https://hermesagent.com/docs/user-guide/features/computer-use">https://hermesagent.com/docs/user-guide/features/computer-use</a></li>
+<li>Hermes Desktop: <a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li>Security (aprovações e superfície de risco): <a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+<li>Secure Hermes on a Work Machine: <a href="https://hermesagent.com/docs/guides/secure-hermes-on-a-work-machine">https://hermesagent.com/docs/guides/secure-hermes-on-a-work-machine</a></li>
+<li>Hermes no Windows Nativo: <a href="https://hermesagent.com/docs/user-guide/windows-native">https://hermesagent.com/docs/user-guide/windows-native</a></li>
+<li>Repositório oficial: <a href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></li>
+<li>Release v1.0.7 (18/12/2026): <a href="https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7">https://github.com/NousResearch/hermes-agent/releases/tag/v1.0.7</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/execucao-no-computador-do-operador-padrao-20261219.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Agent Screen: A Tela do Agente na VPS (e a Hora de Assumir o Controle)]]></title>
