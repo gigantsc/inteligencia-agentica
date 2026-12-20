@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele | Inteligência Agêntica</title>
+  <meta name="description" content="O painel web antigo do Hermes (`hermes dashboard`, porta 9119) foi marcado como descontinuado na documentação oficial: quem assume o lugar é o Webapp do gateway (`hermes webapp`, porta 9120), a área de trabalho do Hermes Desktop aberta no navegador. Este guia explica o que muda na prática, quando o portão de login liga sozinho, os quatro provedores de entrada aceitos, o comportamento fail-closed quando falta credencial, a migração em dois comandos com rollback e a regra mais importante para uma empresa: todo mundo que entra no painel age como você.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/">
+  <meta property="og:title" content="Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele">
+  <meta property="og:description" content="O painel web antigo do Hermes (`hermes dashboard`, porta 9119) foi marcado como descontinuado na documentação oficial: quem assume o lugar é o Webapp do gateway (`hermes webapp`, porta 9120), a área de trabalho do Hermes Desktop aberta no navegador. Este guia explica o que muda na prática, quando o portão de login liga sozinho, os quatro provedores de entrada aceitos, o comportamento fail-closed quando falta credencial, a migração em dois comandos com rollback e a regra mais importante para uma empresa: todo mundo que entra no painel age como você.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-webapp-painel-navegador-quem-entra-padrao-20261220.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-20">
+  <meta property="article:modified_time" content="2026-12-20">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Hermes Webapp">
+  <meta property="article:tag" content="Segurança">
+  <meta property="article:tag" content="Governança">
+  <meta property="article:tag" content="Acesso Remoto">
+  <meta property="article:tag" content="Operação">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/">
+  <meta name="twitter:title" content="Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele">
+  <meta name="twitter:description" content="O painel web antigo do Hermes (`hermes dashboard`, porta 9119) foi marcado como descontinuado na documentação oficial: quem assume o lugar é o Webapp do gateway (`hermes webapp`, porta 9120), a área de trabalho do Hermes Desktop aberta no navegador. Este guia explica o que muda na prática, quando o portão de login liga sozinho, os quatro provedores de entrada aceitos, o comportamento fail-closed quando falta credencial, a migração em dois comandos com rollback e a regra mais importante para uma empresa: todo mundo que entra no painel age como você.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-webapp-painel-navegador-quem-entra-padrao-20261220.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele","description":"O painel web antigo do Hermes (`hermes dashboard`, porta 9119) foi marcado como descontinuado na documentação oficial: quem assume o lugar é o Webapp do gateway (`hermes webapp`, porta 9120), a área de trabalho do Hermes Desktop aberta no navegador. Este guia explica o que muda na prática, quando o portão de login liga sozinho, os quatro provedores de entrada aceitos, o comportamento fail-closed quando falta credencial, a migração em dois comandos com rollback e a regra mais importante para uma empresa: todo mundo que entra no painel age como você.","image":"https://inteligenciaagentica.com.br/static/images/hermes-webapp-painel-navegador-quem-entra-padrao-20261220.jpg","datePublished":"2026-12-20","dateModified":"2026-12-20","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/"},"keywords":"hermes webapp, hermes dashboard descontinuado, painel hermes no navegador, hermes webapp porta 9120, autenticacao webapp hermes, hermes gateway migrate backends, um dono por hermes, acesso remoto agente de ia seguro, tailscale serve hermes, cloudflare tunnel hermes webapp"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele","item":"https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/hermes-webapp/" data-track-tag="true" data-tag-slug="hermes-webapp" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Hermes Webapp</a><span class="text-white/15 px-1">/</span><a href="/tags/seguranca/" data-track-tag="true" data-tag-slug="seguranca" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Segurança</a><span class="text-white/15 px-1">/</span><a href="/tags/governanca/" data-track-tag="true" data-tag-slug="governanca" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Governança</a><span class="text-white/15 px-1">/</span><a href="/tags/acesso-remoto/" data-track-tag="true" data-tag-slug="acesso-remoto" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Acesso Remoto</a><span class="text-white/15 px-1">/</span><a href="/tags/operacao/" data-track-tag="true" data-tag-slug="operacao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Operação</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 20/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 17 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-webapp-painel-navegador-quem-entra-padrao-20261220.jpg" alt="Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (13)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-painel-que-ficou-velho-o-hermes-dashboard-esta-de-saida" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Painel que Ficou Velho: o hermes dashboard Está de Saída
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-e-o-webapp-e-o-que-ele-nao-e" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que É o Webapp (e o Que Ele Não É)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#a-regra-que-muda-tudo-um-dono-por-hermes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A Regra que Muda Tudo: Um Dono por Hermes
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#quando-o-portao-de-login-liga-e-quando-ele-nao-liga" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quando o Portão de Login Liga — e Quando Ele Não Liga
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-quatro-provedores-de-entrada" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os Quatro Provedores de Entrada
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#fail-closed-o-que-acontece-quando-falta-provedor" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Fail-Closed: o Que Acontece Quando Falta Provedor
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#colocando-o-painel-no-mundo-tailscale-serve-cloudflare-tunnel-ou-lan" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Colocando o Painel no Mundo: Tailscale Serve, Cloudflare Tunnel ou LAN
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#migrando-do-dashboard-antigo-para-o-webapp" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Migrando do Dashboard Antigo para o Webapp
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#dar-acesso-a-outra-pessoa-agente-perfil-ou-instancia" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Dar Acesso a Outra Pessoa: Agente, Perfil ou Instância
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#auditoria-saida-e-higiene-de-sessao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Auditoria, Saída e Higiene de Sessão
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> o painel web clássico do Hermes (<code>hermes dashboard</code>, na porta <code>9119</code>) está <strong>marcado como descontinuado e em processo de remoção</strong> na documentação oficial. O que ocupa o lugar dele é o <strong>Webapp do gateway</strong> (<code>hermes webapp</code>, porta <code>9120</code>): a área de trabalho do Hermes Desktop aberta dentro do navegador. A troca parece cosmética, mas muda três coisas de verdade na operação. Primeiro, o portão de login <strong>liga sozinho</strong> no instante em que o painel deixa de ser local — e não existe modo inseguro para desligá-lo. Segundo, se faltar um provedor de autenticação, o Webapp <strong>não sobe</strong> (falha fechada), em vez de abrir sem senha. Terceiro, e mais importante para quem tem equipe: <strong>todo mundo que entra no painel age como você</strong> — mesmas conversas, mesma memória, mesmas ferramentas, mesmo terminal. Neste guia você vê o que muda, como migrar do dashboard antigo em dois comandos com direito a rollback, e como decidir entre dar um perfil ou uma instância separada para cada pessoa.</p>
+</blockquote>
+<hr>
+<h2 id="o-painel-que-ficou-velho-o-hermes-dashboard-esta-de-saida" class="scroll-mt-24 group flex items-center justify-between">O Painel que Ficou Velho: o <code>hermes dashboard</code> Está de Saída <a href="#o-painel-que-ficou-velho-o-hermes-dashboard-esta-de-saida" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Durante meses, o painel web do Hermes foi a forma mais confortável de operar o agente sem decorar comandos: abrir <code>hermes dashboard</code>, cair em <code>http://127.0.0.1:9119</code> e gerenciar tudo por ali. A documentação oficial agora abre a página desse recurso com um aviso sem meias palavras: o dashboard autônomo está <strong>descontinuado e sendo removido</strong>, e a orientação é usar o <strong>Webapp do gateway</strong> (<code>hermes webapp</code>) ou o <strong>Hermes Desktop</strong>. O <code>hermes serve</code> também deixou de ser o caminho recomendado para hospedar conversas — o gateway passou a ser o backend suportado do Desktop, do Webapp e dos apps móveis.</p>
+<p>Isso não é detalhe de entusiasta. Quem montou a operação em cima do <code>9119</code> precisa saber que o endereço não desaparece sozinho, mas muda de dono: o Webapp pode assumir a mesma porta servindo outra interface. E quem nunca usou painel nenhum precisa entender por que vale a pena usar agora — o Webapp não é uma tela de configuração a mais, é o ambiente completo do agente dentro do navegador.</p>
+<p>A leitura correta é a de sempre em infraestrutura: quando o fornecedor aposenta uma peça, você planeja a troca com calma, com rollback na mão e com a pergunta que deveria ter feito desde o começo — quem entra nesse painel, e o que essa pessoa vê?</p>
+<h2 id="o-que-e-o-webapp-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o Webapp (e o Que Ele Não É) <a href="#o-que-e-o-webapp-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Webapp é o <strong>espaço de trabalho do Hermes Desktop servido pelo gateway</strong> em um listener HTTP/WebSocket próprio. Rodar <code>hermes webapp</code> liga esse listener; na configuração manual, os campos ficam sob <code>webapp:</code> no <code>config.yaml</code>, com <code>enabled</code>, <code>host</code>, <code>port</code> e <code>public_url</code>. O padrão é conservador de propósito: <code>host: 127.0.0.1</code> e <code>port: 9120</code>. Enquanto escuta só no loopback, o painel é alcançável apenas daquela máquina, não exige provedor de login e <code>hermes webapp</code> abre o navegador com um <strong>link privado de uso único</strong>.</p>
+<p>Não confunda com o dashboard antigo. Depois de uma migração, o endereço antigo passa a servir o Webapp, e as páginas do Web Dashboard <strong>não estão mais lá</strong> — Chat, Sessões, Arquivos, Analytics, Modelos, Logs, Cron, Skills, Plugins, MCP, Canais, Webhooks, Perfis, Config, Chaves e Sistema. O Webapp é outra interface. Também não é a mesma coisa que abrir o Desktop: os clientes nativos (CLI, TUI e o aplicativo Desktop) continuam conversando com o gateway pelo socket local e <strong>não passam pelo login do navegador</strong>.</p>
+<p>Há limites técnicos que evitam surpresa. Endereços que não sejam um IP real da máquina são recusados — nome de host, loopback fora do padrão (<code>127.0.0.2</code>), faixas de broadcast, multicast ou reservadas. Se a porta já estiver ocupada, o gateway atende apenas os clientes nativos e informa o conflito em <code>hermes webapp --status</code>. Em Docker, o <code>host</code> precisa ser <code>0.0.0.0</code>: o loopback do container não é alcançável pela porta publicada nem por um proxy em outro container.</p>
+<h2 id="a-regra-que-muda-tudo-um-dono-por-hermes" class="scroll-mt-24 group flex items-center justify-between">A Regra que Muda Tudo: Um Dono por Hermes <a href="#a-regra-que-muda-tudo-um-dono-por-hermes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A frase mais importante da documentação de autenticação do Webapp não fala de OAuth, de túnel nem de senha. Ela diz: <strong>o login só decide se um navegador ou aplicativo remoto pode abrir o Webapp; ele nunca cria uma segunda identidade</strong>. Todos que entram <strong>agem como você</strong>: veem e retomam as mesmas conversas, compartilham a mesma memória, dirigem o mesmo agente com as mesmas ferramentas e recebem o mesmo terminal daquela máquina. Não existem listas de conversas, memórias ou permissões por usuário dentro de um perfil — e nenhuma está planejada.</p>
+<p>Para uma empresa, isso deveria acender uma luz amarela. Se o seu agente tem acesso ao e-mail do financeiro, ao ERP, às planilhas de custo e ao terminal da VPS, entregar o painel a um colaborador é entregar <strong>o seu agente</strong> a ele — com o seu histórico, as suas instruções e os seus acessos. Não é um problema de confiança pessoal; é um problema de desenho. O Hermes é um agente pessoal com um dono, e a pergunta certa nunca é &quot;como dou permissão parcial?&quot;, e sim &quot;quem precisa de um agente próprio?&quot;.</p>
+<h2 id="quando-o-portao-de-login-liga-e-quando-ele-nao-liga" class="scroll-mt-24 group flex items-center justify-between">Quando o Portão de Login Liga — e Quando Ele Não Liga <a href="#quando-o-portao-de-login-liga-e-quando-ele-nao-liga" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comportamento é determinístico e vale memorizar, porque é ele que separa um painel doméstico de um painel exposto.</p>
+<table>
+<thead>
+<tr>
+<th>Configuração do Webapp</th>
+<th>Portão de login</th>
+<th>Como se entra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>host</code> em loopback (<code>127.0.0.1</code>, <code>::1</code>, <code>localhost</code>) e sem <code>public_url</code></td>
+<td><strong>Desligado</strong></td>
+<td><code>hermes webapp</code> abre um link privado de uso único</td>
+</tr>
+<tr>
+<td><code>host</code> em <code>0.0.0.0</code>, <code>::</code> ou um IP da máquina (LAN ou Tailscale)</td>
+<td><strong>Ligado</strong></td>
+<td>Abrir a URL e entrar por um provedor configurado</td>
+</tr>
+<tr>
+<td><code>public_url</code> apontando para origem fora do loopback (mesmo com <code>host</code> em <code>127.0.0.1</code>)</td>
+<td><strong>Ligado</strong></td>
+<td>Abrir a URL pública, atrás do túnel ou proxy, e entrar</td>
+</tr>
+</tbody></table>
+<p>Não existe atalho. A documentação fecha a porta: <strong>não há modo <code>--insecure</code> nem bind público sem autenticação</strong>. A antiga flag <code>--insecure</code> virou no-op. Se você quer acesso sem login a partir de outra máquina, a única forma aceita é manter o <code>host</code> em <code>127.0.0.1</code> sem <code>public_url</code> e chegar por um túnel SSH.</p>
+<p>Esse desenho agrada quem opera: o portão liga pelo simples fato de você publicar o painel. O esquecimento humano deixa de ser o vetor de falha.</p>
+<h2 id="os-quatro-provedores-de-entrada" class="scroll-mt-24 group flex items-center justify-between">Os Quatro Provedores de Entrada <a href="#os-quatro-provedores-de-entrada" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Com o portão ligado, o Hermes precisa de pelo menos um provedor. Quatro vêm embutidos.</p>
+<table>
+<thead>
+<tr>
+<th>Provedor</th>
+<th>Como funciona</th>
+<th>Quando faz sentido</th>
+<th>O que exigir de você</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nous Research (OAuth)</strong> — recomendado</td>
+<td>Login verificado contra a sua conta Nous Portal; registro criado por <code>hermes webapp register</code> e guardado em <code>webapp/sign-in-registration.json</code></td>
+<td>Acesso remoto em geral: Tailscale Serve, Cloudflare Tunnel, proxy TLS, Hermes Desktop e Hermes Mobile</td>
+<td>Estar logado no Portal (<code>hermes auth add nous</code>); tokens de acesso de 15 minutos</td>
+</tr>
+<tr>
+<td><strong>OIDC próprio</strong></td>
+<td>Qualquer provedor OpenID Connect conforme: Keycloak, Authentik, Zitadel, Authelia, Auth0, Okta, Google</td>
+<td>Empresa que já tem diretório de identidade e quer o painel sob a política dela</td>
+<td><code>issuer</code> e <code>client_id</code>, cliente público com PKCE (<code>S256</code>) e HTTPS fora do loopback</td>
+</tr>
+<tr>
+<td><strong>Token de sessão de deploy</strong></td>
+<td><code>HERMES_DASHBOARD_SESSION_TOKEN</code> vira credencial de primeira classe; sem tela de login</td>
+<td>Provisionamento declarativo (Nix/agenix, containers, Desktop remoto por token)</td>
+<td>Tratar o token como senha: quem tem o token tem acesso total</td>
+</tr>
+<tr>
+<td><strong>Usuário e senha</strong> — desencorajado</td>
+<td><code>hermes webapp password</code> grava usuário, hash <code>scrypt</code> e um segredo de assinatura; sessão de 12h por padrão</td>
+<td>Último recurso em rede isolada ou offline, sem IdP alcançável</td>
+<td>Nunca em host exposto à internet; segredo fixo, senão cada reinício desloga todos</td>
+</tr>
+</tbody></table>
+<p>O provedor básico tem detalhes que denunciam se alguém o configurou com cuidado. O hash usa <code>scrypt</code> e a chave de assinatura é vinculada ao usuário e à senha — trocar qualquer um dos dois encerra todas as sessões. O login é limitado por IP (10 tentativas por minuto, depois HTTP <code>429</code>) e devolve <code>401</code> genérico para usuário inexistente e senha errada, evitando enumeração de contas. Se o <code>secret</code> ficar vazio, cada reinício desloga todo mundo; por isso <code>hermes webapp password</code> salva um segredo persistente, e em Docker ou systemd você deve provisionar <code>HERMES_DASHBOARD_BASIC_AUTH_SECRET</code> com valor aleatório de verdade.</p>
+<p>Já o OIDC tem uma pegadinha de governança que vale ouro: <strong>toda conta que o seu provedor admitir no aplicativo age como dono da máquina</strong>. O Hermes avisa no boot e no <code>hermes doctor</code> porque não consegue inspecionar as regras de atribuição do seu IdP. A correção é no IdP: restrinja o aplicativo à sua conta.</p>
+<h2 id="fail-closed-o-que-acontece-quando-falta-provedor" class="scroll-mt-24 group flex items-center justify-between">Fail-Closed: o Que Acontece Quando Falta Provedor <a href="#fail-closed-o-que-acontece-quando-falta-provedor" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comportamento padrão quando o portão deveria ligar e não há provedor é o que você quer em infraestrutura séria: <strong>o Hermes não serve um Webapp remoto sem autenticação</strong>. O gateway continua de pé, atendendo CLI, TUI e Desktop local no loopback, mas o listener do Webapp fica desligado. <code>hermes webapp --status</code> imprime o motivo e, depois de corrigir, basta <code>hermes gateway restart</code>.</p>
+<p>Os códigos de saída contam a história para quem automatiza. Quando a própria configuração decidiu a recusa, o processo sai com <strong><code>78</code> (<code>EX_CONFIG</code>)</strong> — e as units geradas já vêm com <code>RestartPreventExitStatus=78</code>, então o serviço para de tentar reiniciar até você consertar. Quando um plugin que poderia registrar um provedor ainda não terminou de carregar, a saída é <strong><code>1</code></strong>, e as units tentam de novo. É a diferença entre &quot;está mal configurado, me acorde&quot; e &quot;espera um segundo, estou subindo&quot;.</p>
+<p>Um detalhe que já custou horas de suporte: o gateway lê as credenciais <strong>do próprio ambiente</strong>, do <code>~/.hermes/.env</code>, do <code>config.yaml</code> e do <code>webapp/sign-in-registration.json</code>. Credencial passada só para outro processo não chega. Se o login não aparece, o primeiro suspeito é onde a variável foi exportada.</p>
+<h2 id="colocando-o-painel-no-mundo-tailscale-serve-cloudflare-tunnel-ou-lan" class="scroll-mt-24 group flex items-center justify-between">Colocando o Painel no Mundo: Tailscale Serve, Cloudflare Tunnel ou LAN <a href="#colocando-o-painel-no-mundo-tailscale-serve-cloudflare-tunnel-ou-lan" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Com o portão ligado, falta escolher por onde o painel chega até você. A regra dura aparece em caixa de aviso: <strong>nunca faça port-forward da porta <code>9120</code> para a internet sem TLS na frente</strong>. O Webapp escuta HTTP puro no loopback; expor isso cru vaza tokens de sessão e o controle total do agente.</p>
+<table>
+<thead>
+<tr>
+<th>Caminho</th>
+<th>O que faz</th>
+<th>Cuidados que a doc exige</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tailscale Serve</strong></td>
+<td>HTTPS só dentro da sua tailnet em <code>https://&lt;máquina&gt;.&lt;tailnet&gt;.ts.net</code>, encaminhando para <code>127.0.0.1:9120</code></td>
+<td>Usar <code>tailscale serve</code>, <strong>nunca <code>tailscale funnel</code></strong> (o funnel publica na internet); habilitar certificados HTTPS registra o hostname em logs públicos de Certificate Transparency</td>
+</tr>
+<tr>
+<td><strong>Cloudflare Tunnel</strong></td>
+<td>Túnel de saída com URL própria, sem abrir porta no roteador, servindo Mobile, Desktop e navegador no mesmo endereço</td>
+<td>Usar túnel <strong>nomeado</strong>, nunca quick tunnel (<code>trycloudflare.com</code>), cuja URL muda a cada reinício e quebra o callback OAuth; não colocar Cloudflare Access na frente se você usa os apps Desktop/Mobile</td>
+</tr>
+<tr>
+<td><strong>LAN direta (<code>0.0.0.0</code>)</strong></td>
+<td>Painel na rede local, atrás do mesmo portão</td>
+<td>Em <code>http://</code> fora do loopback, o navegador desliga APIs de contexto seguro: Agent Screen, microfone, área de transferência e notificações param de funcionar</td>
+</tr>
+<tr>
+<td><strong>Proxy TLS próprio</strong></td>
+<td>Caddy, nginx ou Traefik terminando HTTPS</td>
+<td>Se o proxy roda em outro host ou container, listar o IP ou CIDR dele em <code>dashboard.trusted_proxies</code>; o Hermes rejeita <code>*</code> e <code>0.0.0.0/0</code></td>
+</tr>
+</tbody></table>
+<p>O encadeamento do Tailscale Serve vale decorar: <code>tailscale serve status</code> para não sobrescrever a rota da 443, <code>tailscale serve --bg 9120</code>, <code>hermes auth add nous</code>, <code>hermes webapp register --public-url https://&lt;máquina&gt;.&lt;tailnet&gt;.ts.net</code>, <code>hermes webapp --host 127.0.0.1 --port 9120 --no-open</code> e <code>hermes gateway restart --detach</code>. O <code>host</code> continua no loopback: quem publica é o túnel.</p>
+<p>Duas armadilhas merecem destaque. O Webapp lê <strong><code>webapp.public_url</code></strong>, e nunca <code>dashboard.public_url</code> ou <code>HERMES_DASHBOARD_PUBLIC_URL</code> — nomes legados do dashboard descontinuado. E, quando o proxy roda em outro host, apenas pares confiáveis podem informar <code>X-Forwarded-Proto</code> e <code>X-Forwarded-For</code>; sem isso, o <code>Secure</code> dos cookies e o limite de tentativas de login usam o IP do proxy, e a auditoria registra o proxy em vez do visitante.</p>
+<h2 id="migrando-do-dashboard-antigo-para-o-webapp" class="scroll-mt-24 group flex items-center justify-between">Migrando do Dashboard Antigo para o Webapp <a href="#migrando-do-dashboard-antigo-para-o-webapp" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A migração é a parte que assusta e a que a engenharia do Hermes resolveu melhor. <code>hermes gateway migrate --backends</code> <strong>só mostra o plano</strong> e verifica bloqueios; nada muda. Depois de revisar, <code>--apply</code> executa. Há ainda <code>--status</code> para ver a última execução, <code>--restore</code> para desfazer uma migração concluída, <code>--dry-run</code> para impedir mudanças mesmo com <code>--apply</code> e <code>-y</code> para pular a confirmação.</p>
+<p>O comportamento central: o Webapp <strong>assume o endereço existente</strong> do <code>hermes dashboard</code> ou do <code>hermes serve</code>. Se o dashboard roda em <code>:9119</code>, o Webapp se muda para <code>:9119</code>; instalações novas ficam em <code>:9120</code>. O login Nous OAuth é preservado: se o cliente do dashboard já funciona em <code>:9119</code>, o Hermes deixa de lado o registro obsoleto do <code>:9120</code>.</p>
+<p>A segurança em volta disso é o que dá tranquilidade. Antes de alterar qualquer coisa, o comando grava o estado atual em <code>backend_migration.json</code>, com backups de <code>config.yaml</code> e <code>.env</code> em modo <code>600</code>. Execução interrompida é revertida pela próxima — nunca continua de onde parou. Qualquer falha devolve exatamente o que aquela execução mudou. E há recusas explícitas (saída <code>3</code>) em cenários de dor de cabeça, como <code>config.yaml</code> sendo link simbólico ou outro backend antigo ainda rodando para o mesmo home.</p>
+<p>Depois da migração, o endereço antigo serve o Webapp e as páginas do dashboard somem dali. Em endereço com login, cada navegador entra mais uma vez; em loopback sem login, digitar o endereço mostra um aviso e o caminho passa a ser rodar <code>hermes webapp</code> naquela máquina. E <code>hermes dashboard</code> não sobe mais na porta do gateway: identifica o gateway, sai com código <code>78</code> e oferece <code>--port &lt;outra&gt;</code> — que seria, na prática, uma segunda cópia do Hermes com conversas próprias.</p>
+<p>Duas exceções honestas: agente rodado pelo Hermes Cloud <strong>nunca é movido</strong> (sai com <code>6</code>), e o <code>hermes update</code> apenas <strong>avisa</strong> que existe backend antigo — não migra, não para e não reinicia nada.</p>
+<h2 id="dar-acesso-a-outra-pessoa-agente-perfil-ou-instancia" class="scroll-mt-24 group flex items-center justify-between">Dar Acesso a Outra Pessoa: Agente, Perfil ou Instância <a href="#dar-acesso-a-outra-pessoa-agente-perfil-ou-instancia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se o painel inteiro é &quot;você&quot;, como resolver a vida real de uma empresa pequena com sócio, secretária e estagiário de operações? A resposta depende de uma pergunta: essas pessoas podem ver os dados umas das outras?</p>
+<table>
+<thead>
+<tr>
+<th>Necessidade</th>
+<th>Resposta correta</th>
+<th>O que fica separado</th>
+<th>O que <strong>não</strong> fica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Colega de confiança na mesma máquina</td>
+<td>Um <strong>agente</strong> por pessoa: <code>hermes profile create &lt;nome&gt;</code></td>
+<td>Configuração, conversas, memória e skills daquele agente</td>
+<td>O Webapp e o login: agentes multiplexados no gateway padrão compartilham a mesma interface, e qualquer pessoa logada pode trocar de agente</td>
+</tr>
+<tr>
+<td>Agente com painel e porta próprios</td>
+<td>Marcar <code>gateway.standalone: true</code> no agente</td>
+<td>Gateway, porta e configuração de login próprios</td>
+<td>A fronteira de segurança: agentes sob o mesmo usuário do sistema leem os arquivos uns dos outros pelo terminal</td>
+</tr>
+<tr>
+<td>Pessoas que não podem cruzar dados</td>
+<td>Uma <strong>instância</strong> separada: outro usuário do SO, container, VM ou máquina</td>
+<td>Tudo, inclusive login e armazenamento</td>
+<td>Nada compartilhado — é a fronteira que a política de segurança do projeto nomeia para separar dados de pessoas</td>
+</tr>
+</tbody></table>
+<p>O erro clássico é criar dois logins no mesmo painel esperando isolamento. Não existe. E <code>--isolated</code> no dashboard antigo também não resolvia: a documentação diz, com todas as letras, que aquilo é conveniência de roteamento, não isolamento entre inquilinos.</p>
+<h2 id="auditoria-saida-e-higiene-de-sessao" class="scroll-mt-24 group flex items-center justify-between">Auditoria, Saída e Higiene de Sessão <a href="#auditoria-saida-e-higiene-de-sessao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Painel com login precisa de rastro, e o Webapp tem. Cada início de login, sucesso, falha, falha de verificação de sessão e ação de controle de par é escrito como <strong>uma linha JSON</strong> em <code>$HERMES_HOME/logs/dashboard-auth.log</code>. Campos sensíveis — <code>access_token</code>, <code>refresh_token</code>, <code>code</code>, <code>code_verifier</code>, <code>state</code> e o cabeçalho <code>Authorization</code> — são redigidos antes de gravar.</p>
+<p>A saída também é controlada. <code>hermes webapp --sign-out</code> encerra todos os navegadores de uma vez: fecha os sockets ativos (inclusive telas do Agent Screen), revoga links de uso único e força nova autenticação em quem passou pelo portão. Aplicativos nativos que fizeram login por conta própria continuam logados.</p>
+<p>Os tempos de vida ajudam a calibrar o risco. O token do provedor Nous dura 15 minutos; o básico usa 12 horas por padrão. Os cookies de sessão são <code>HttpOnly</code>, com <code>SameSite=Lax</code> e <code>Secure</code> sempre que a conexão é HTTPS — inclusive quando o HTTPS vem de <code>X-Forwarded-Proto</code> de um proxy confiável.</p>
+<p>E a verificação final é um comando: <code>curl -s http://&lt;host&gt;:9120/api/status | jq &#39;.auth_required, .auth_providers&#39;</code> deve responder <code>true</code> e listar o provedor esperado (<code>nous</code>, <code>basic</code>, <code>self-hosted</code> ou <code>session-token</code>). Se vier <code>false</code>, você acha que publicou e não publicou.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Webapp substitui o Hermes Desktop?</strong> Não. Ele serve a mesma área de trabalho no navegador; o Desktop nativo continua existindo e conecta pelo socket local do gateway, sem passar pelo login do navegador.</p>
+<p><strong>Preciso de login para usar o painel no meu próprio notebook?</strong> Não. Com <code>host</code> em loopback e sem <code>public_url</code>, o portão fica desligado e <code>hermes webapp</code> abre um link privado de uso único. O login aparece no momento em que você publica o painel.</p>
+<p><strong>Existe alguma forma de abrir o painel sem senha na rede da empresa?</strong> Não existe modo inseguro. A saída aceita é manter o Webapp em loopback e chegar por túnel SSH, ou publicar com TLS e provedor de autenticação.</p>
+<p><strong>Posso dar login para meu sócio sem ele ver minhas conversas?</strong> Não no mesmo painel: qualquer pessoa autenticada age como o dono da máquina. Para separar, crie um agente por pessoa (<code>hermes profile create</code>) e, se os dados não podem se cruzar, uma instância separada.</p>
+<p><strong>O que acontece se eu migrar e me arrepender?</strong> <code>hermes gateway migrate --backends --restore</code> devolve <code>config.yaml</code> e <code>.env</code> a partir dos backups e recoloca o backend antigo no endereço dele. O comando recusa a reversão se esses arquivos mudaram depois da migração, para não apagar suas edições.</p>
+<p><strong>Meu agente na nuvem da Nous também migra?</strong> Não. Agentes rodados pelo Hermes Cloud são explicitamente excluídos da migração; o comando informa isso e não altera nada.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A troca do dashboard pelo Webapp não é vaidade de interface: é a passagem de um painel doméstico para uma superfície de acesso remoto com regras claras. O ganho é grande — área de trabalho completa no navegador, portão que liga sozinho ao publicar, falha fechada quando falta credencial, auditoria em JSON, migração com backup e rollback, e quatro caminhos de autenticação conforme a maturidade da empresa.</p>
+<p>O risco também é claro, e é humano, não técnico: <strong>um login no painel é o seu agente inteiro</strong>. Se a sua operação tem mais de uma pessoa, a decisão que importa não é qual provedor de login usar — é quantos agentes e quantas instâncias a sua empresa precisa antes de abrir a primeira porta. Para estruturar isso com método, o passo natural é montar o agente na VPS com acesso remoto e só depois distribuir acessos: é a sequência que trabalhamos no curso, com infraestrutura e governança — <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação Inteligência Agêntica</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Webapp Authentication: <a href="https://hermesagent.com/docs/user-guide/features/webapp-auth">https://hermesagent.com/docs/user-guide/features/webapp-auth</a></li>
+<li>Hermes Agent — Web Dashboard (aviso de descontinuação e migração): <a href="https://hermesagent.com/docs/user-guide/features/web-dashboard">https://hermesagent.com/docs/user-guide/features/web-dashboard</a></li>
+<li>Hermes Agent — Desktop (área de trabalho no navegador): <a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li>Hermes Agent — Profiles: <a href="https://hermesagent.com/docs/user-guide/profiles">https://hermesagent.com/docs/user-guide/profiles</a></li>
+<li>Hermes Agent — Security: <a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+<li>Hermes Agent — Docker (Webapp em container e atrás de proxy): <a href="https://hermesagent.com/docs/user-guide/docker">https://hermesagent.com/docs/user-guide/docker</a></li>
+<li>Hermes Agent — CLI Commands (<code>hermes webapp</code>, <code>hermes gateway migrate</code>): <a href="https://hermesagent.com/docs/reference/cli-commands">https://hermesagent.com/docs/reference/cli-commands</a></li>
+<li>Hermes Agent — Mobile: <a href="https://hermesagent.com/docs/user-guide/mobile">https://hermesagent.com/docs/user-guide/mobile</a></li>
+<li>Nous Portal (assinatura e Tool Gateway): <a href="https://hermesagent.com/docs/integrations/nous-portal">https://hermesagent.com/docs/integrations/nous-portal</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20Webapp%3A%20o%20Painel%20do%20Agente%20no%20Navegador%20%E2%80%94%20e%20Quem%20Pode%20Entrar%20Nele%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-webapp-painel-navegador-quem-pode-entrar%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-webapp-painel-navegador-quem-pode-entrar%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20Webapp%3A%20o%20Painel%20do%20Agente%20no%20Navegador%20%E2%80%94%20e%20Quem%20Pode%20Entrar%20Nele&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-webapp-painel-navegador-quem-pode-entrar%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/" data-related-slug="o-que-e-agente-de-ia-para-empresas-guia-completo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.</p>
+            </a>
+          
+            <a href="/blog/execucao-no-computador-do-operador-agente-vps-desktop/" data-related-slug="execucao-no-computador-do-operador-agente-vps-desktop" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Execução no Seu Computador: o Agente da VPS com as Mãos no Seu PC</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O recurso Execution on This Computer deixa um agente que roda na VPS executar comandos, ler e gravar arquivos e até usar o mouse no computador de quem conversa com ele pelo Hermes Desktop. Este guia explica como a permissão funciona por agente, o que o agente passa a ver da sua máquina, por que conversa de WhatsApp ou Telegram nunca recebe esse acesso, o que acontece com comandos em segundo plano quando você desliga o botão e como montar o arranjo híbrido com responsabilidade.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-webapp-painel-navegador-quem-pode-entrar","title":"Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele","author":"Jean Pierre Schramm","tags":["Hermes Agent","Hermes Webapp","Segurança","Governança","Acesso Remoto","Operação"],"date":"2026-12-20","readingTime":"17 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>

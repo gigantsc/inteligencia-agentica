@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Sat, 19 Dec 2026 11:11:09 GMT</lastBuildDate>
+        <lastBuildDate>Sun, 20 Dec 2026 11:12:06 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,198 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/</guid>
+            <pubDate>Sun, 20 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O painel web antigo do Hermes (`hermes dashboard`, porta 9119) foi marcado como descontinuado na documentação oficial: quem assume o lugar é o Webapp do gateway (`hermes webapp`, porta 9120), a área de trabalho do Hermes Desktop aberta no navegador. Este guia explica o que muda na prática, quando o portão de login liga sozinho, os quatro provedores de entrada aceitos, o comportamento fail-closed quando falta credencial, a migração em dois comandos com rollback e a regra mais importante para uma empresa: todo mundo que entra no painel age como você.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> o painel web clássico do Hermes (<code>hermes dashboard</code>, na porta <code>9119</code>) está <strong>marcado como descontinuado e em processo de remoção</strong> na documentação oficial. O que ocupa o lugar dele é o <strong>Webapp do gateway</strong> (<code>hermes webapp</code>, porta <code>9120</code>): a área de trabalho do Hermes Desktop aberta dentro do navegador. A troca parece cosmética, mas muda três coisas de verdade na operação. Primeiro, o portão de login <strong>liga sozinho</strong> no instante em que o painel deixa de ser local — e não existe modo inseguro para desligá-lo. Segundo, se faltar um provedor de autenticação, o Webapp <strong>não sobe</strong> (falha fechada), em vez de abrir sem senha. Terceiro, e mais importante para quem tem equipe: <strong>todo mundo que entra no painel age como você</strong> — mesmas conversas, mesma memória, mesmas ferramentas, mesmo terminal. Neste guia você vê o que muda, como migrar do dashboard antigo em dois comandos com direito a rollback, e como decidir entre dar um perfil ou uma instância separada para cada pessoa.</p>
+</blockquote>
+<hr>
+<h2 id="o-painel-que-ficou-velho-o-hermes-dashboard-esta-de-saida" class="scroll-mt-24 group flex items-center justify-between">O Painel que Ficou Velho: o <code>hermes dashboard</code> Está de Saída <a href="#o-painel-que-ficou-velho-o-hermes-dashboard-esta-de-saida" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Durante meses, o painel web do Hermes foi a forma mais confortável de operar o agente sem decorar comandos: abrir <code>hermes dashboard</code>, cair em <code>http://127.0.0.1:9119</code> e gerenciar tudo por ali. A documentação oficial agora abre a página desse recurso com um aviso sem meias palavras: o dashboard autônomo está <strong>descontinuado e sendo removido</strong>, e a orientação é usar o <strong>Webapp do gateway</strong> (<code>hermes webapp</code>) ou o <strong>Hermes Desktop</strong>. O <code>hermes serve</code> também deixou de ser o caminho recomendado para hospedar conversas — o gateway passou a ser o backend suportado do Desktop, do Webapp e dos apps móveis.</p>
+<p>Isso não é detalhe de entusiasta. Quem montou a operação em cima do <code>9119</code> precisa saber que o endereço não desaparece sozinho, mas muda de dono: o Webapp pode assumir a mesma porta servindo outra interface. E quem nunca usou painel nenhum precisa entender por que vale a pena usar agora — o Webapp não é uma tela de configuração a mais, é o ambiente completo do agente dentro do navegador.</p>
+<p>A leitura correta é a de sempre em infraestrutura: quando o fornecedor aposenta uma peça, você planeja a troca com calma, com rollback na mão e com a pergunta que deveria ter feito desde o começo — quem entra nesse painel, e o que essa pessoa vê?</p>
+<h2 id="o-que-e-o-webapp-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o Webapp (e o Que Ele Não É) <a href="#o-que-e-o-webapp-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Webapp é o <strong>espaço de trabalho do Hermes Desktop servido pelo gateway</strong> em um listener HTTP/WebSocket próprio. Rodar <code>hermes webapp</code> liga esse listener; na configuração manual, os campos ficam sob <code>webapp:</code> no <code>config.yaml</code>, com <code>enabled</code>, <code>host</code>, <code>port</code> e <code>public_url</code>. O padrão é conservador de propósito: <code>host: 127.0.0.1</code> e <code>port: 9120</code>. Enquanto escuta só no loopback, o painel é alcançável apenas daquela máquina, não exige provedor de login e <code>hermes webapp</code> abre o navegador com um <strong>link privado de uso único</strong>.</p>
+<p>Não confunda com o dashboard antigo. Depois de uma migração, o endereço antigo passa a servir o Webapp, e as páginas do Web Dashboard <strong>não estão mais lá</strong> — Chat, Sessões, Arquivos, Analytics, Modelos, Logs, Cron, Skills, Plugins, MCP, Canais, Webhooks, Perfis, Config, Chaves e Sistema. O Webapp é outra interface. Também não é a mesma coisa que abrir o Desktop: os clientes nativos (CLI, TUI e o aplicativo Desktop) continuam conversando com o gateway pelo socket local e <strong>não passam pelo login do navegador</strong>.</p>
+<p>Há limites técnicos que evitam surpresa. Endereços que não sejam um IP real da máquina são recusados — nome de host, loopback fora do padrão (<code>127.0.0.2</code>), faixas de broadcast, multicast ou reservadas. Se a porta já estiver ocupada, o gateway atende apenas os clientes nativos e informa o conflito em <code>hermes webapp --status</code>. Em Docker, o <code>host</code> precisa ser <code>0.0.0.0</code>: o loopback do container não é alcançável pela porta publicada nem por um proxy em outro container.</p>
+<h2 id="a-regra-que-muda-tudo-um-dono-por-hermes" class="scroll-mt-24 group flex items-center justify-between">A Regra que Muda Tudo: Um Dono por Hermes <a href="#a-regra-que-muda-tudo-um-dono-por-hermes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A frase mais importante da documentação de autenticação do Webapp não fala de OAuth, de túnel nem de senha. Ela diz: <strong>o login só decide se um navegador ou aplicativo remoto pode abrir o Webapp; ele nunca cria uma segunda identidade</strong>. Todos que entram <strong>agem como você</strong>: veem e retomam as mesmas conversas, compartilham a mesma memória, dirigem o mesmo agente com as mesmas ferramentas e recebem o mesmo terminal daquela máquina. Não existem listas de conversas, memórias ou permissões por usuário dentro de um perfil — e nenhuma está planejada.</p>
+<p>Para uma empresa, isso deveria acender uma luz amarela. Se o seu agente tem acesso ao e-mail do financeiro, ao ERP, às planilhas de custo e ao terminal da VPS, entregar o painel a um colaborador é entregar <strong>o seu agente</strong> a ele — com o seu histórico, as suas instruções e os seus acessos. Não é um problema de confiança pessoal; é um problema de desenho. O Hermes é um agente pessoal com um dono, e a pergunta certa nunca é &quot;como dou permissão parcial?&quot;, e sim &quot;quem precisa de um agente próprio?&quot;.</p>
+<h2 id="quando-o-portao-de-login-liga-e-quando-ele-nao-liga" class="scroll-mt-24 group flex items-center justify-between">Quando o Portão de Login Liga — e Quando Ele Não Liga <a href="#quando-o-portao-de-login-liga-e-quando-ele-nao-liga" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comportamento é determinístico e vale memorizar, porque é ele que separa um painel doméstico de um painel exposto.</p>
+<table>
+<thead>
+<tr>
+<th>Configuração do Webapp</th>
+<th>Portão de login</th>
+<th>Como se entra</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>host</code> em loopback (<code>127.0.0.1</code>, <code>::1</code>, <code>localhost</code>) e sem <code>public_url</code></td>
+<td><strong>Desligado</strong></td>
+<td><code>hermes webapp</code> abre um link privado de uso único</td>
+</tr>
+<tr>
+<td><code>host</code> em <code>0.0.0.0</code>, <code>::</code> ou um IP da máquina (LAN ou Tailscale)</td>
+<td><strong>Ligado</strong></td>
+<td>Abrir a URL e entrar por um provedor configurado</td>
+</tr>
+<tr>
+<td><code>public_url</code> apontando para origem fora do loopback (mesmo com <code>host</code> em <code>127.0.0.1</code>)</td>
+<td><strong>Ligado</strong></td>
+<td>Abrir a URL pública, atrás do túnel ou proxy, e entrar</td>
+</tr>
+</tbody></table>
+<p>Não existe atalho. A documentação fecha a porta: <strong>não há modo <code>--insecure</code> nem bind público sem autenticação</strong>. A antiga flag <code>--insecure</code> virou no-op. Se você quer acesso sem login a partir de outra máquina, a única forma aceita é manter o <code>host</code> em <code>127.0.0.1</code> sem <code>public_url</code> e chegar por um túnel SSH.</p>
+<p>Esse desenho agrada quem opera: o portão liga pelo simples fato de você publicar o painel. O esquecimento humano deixa de ser o vetor de falha.</p>
+<h2 id="os-quatro-provedores-de-entrada" class="scroll-mt-24 group flex items-center justify-between">Os Quatro Provedores de Entrada <a href="#os-quatro-provedores-de-entrada" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Com o portão ligado, o Hermes precisa de pelo menos um provedor. Quatro vêm embutidos.</p>
+<table>
+<thead>
+<tr>
+<th>Provedor</th>
+<th>Como funciona</th>
+<th>Quando faz sentido</th>
+<th>O que exigir de você</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Nous Research (OAuth)</strong> — recomendado</td>
+<td>Login verificado contra a sua conta Nous Portal; registro criado por <code>hermes webapp register</code> e guardado em <code>webapp/sign-in-registration.json</code></td>
+<td>Acesso remoto em geral: Tailscale Serve, Cloudflare Tunnel, proxy TLS, Hermes Desktop e Hermes Mobile</td>
+<td>Estar logado no Portal (<code>hermes auth add nous</code>); tokens de acesso de 15 minutos</td>
+</tr>
+<tr>
+<td><strong>OIDC próprio</strong></td>
+<td>Qualquer provedor OpenID Connect conforme: Keycloak, Authentik, Zitadel, Authelia, Auth0, Okta, Google</td>
+<td>Empresa que já tem diretório de identidade e quer o painel sob a política dela</td>
+<td><code>issuer</code> e <code>client_id</code>, cliente público com PKCE (<code>S256</code>) e HTTPS fora do loopback</td>
+</tr>
+<tr>
+<td><strong>Token de sessão de deploy</strong></td>
+<td><code>HERMES_DASHBOARD_SESSION_TOKEN</code> vira credencial de primeira classe; sem tela de login</td>
+<td>Provisionamento declarativo (Nix/agenix, containers, Desktop remoto por token)</td>
+<td>Tratar o token como senha: quem tem o token tem acesso total</td>
+</tr>
+<tr>
+<td><strong>Usuário e senha</strong> — desencorajado</td>
+<td><code>hermes webapp password</code> grava usuário, hash <code>scrypt</code> e um segredo de assinatura; sessão de 12h por padrão</td>
+<td>Último recurso em rede isolada ou offline, sem IdP alcançável</td>
+<td>Nunca em host exposto à internet; segredo fixo, senão cada reinício desloga todos</td>
+</tr>
+</tbody></table>
+<p>O provedor básico tem detalhes que denunciam se alguém o configurou com cuidado. O hash usa <code>scrypt</code> e a chave de assinatura é vinculada ao usuário e à senha — trocar qualquer um dos dois encerra todas as sessões. O login é limitado por IP (10 tentativas por minuto, depois HTTP <code>429</code>) e devolve <code>401</code> genérico para usuário inexistente e senha errada, evitando enumeração de contas. Se o <code>secret</code> ficar vazio, cada reinício desloga todo mundo; por isso <code>hermes webapp password</code> salva um segredo persistente, e em Docker ou systemd você deve provisionar <code>HERMES_DASHBOARD_BASIC_AUTH_SECRET</code> com valor aleatório de verdade.</p>
+<p>Já o OIDC tem uma pegadinha de governança que vale ouro: <strong>toda conta que o seu provedor admitir no aplicativo age como dono da máquina</strong>. O Hermes avisa no boot e no <code>hermes doctor</code> porque não consegue inspecionar as regras de atribuição do seu IdP. A correção é no IdP: restrinja o aplicativo à sua conta.</p>
+<h2 id="fail-closed-o-que-acontece-quando-falta-provedor" class="scroll-mt-24 group flex items-center justify-between">Fail-Closed: o Que Acontece Quando Falta Provedor <a href="#fail-closed-o-que-acontece-quando-falta-provedor" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O comportamento padrão quando o portão deveria ligar e não há provedor é o que você quer em infraestrutura séria: <strong>o Hermes não serve um Webapp remoto sem autenticação</strong>. O gateway continua de pé, atendendo CLI, TUI e Desktop local no loopback, mas o listener do Webapp fica desligado. <code>hermes webapp --status</code> imprime o motivo e, depois de corrigir, basta <code>hermes gateway restart</code>.</p>
+<p>Os códigos de saída contam a história para quem automatiza. Quando a própria configuração decidiu a recusa, o processo sai com <strong><code>78</code> (<code>EX_CONFIG</code>)</strong> — e as units geradas já vêm com <code>RestartPreventExitStatus=78</code>, então o serviço para de tentar reiniciar até você consertar. Quando um plugin que poderia registrar um provedor ainda não terminou de carregar, a saída é <strong><code>1</code></strong>, e as units tentam de novo. É a diferença entre &quot;está mal configurado, me acorde&quot; e &quot;espera um segundo, estou subindo&quot;.</p>
+<p>Um detalhe que já custou horas de suporte: o gateway lê as credenciais <strong>do próprio ambiente</strong>, do <code>~/.hermes/.env</code>, do <code>config.yaml</code> e do <code>webapp/sign-in-registration.json</code>. Credencial passada só para outro processo não chega. Se o login não aparece, o primeiro suspeito é onde a variável foi exportada.</p>
+<h2 id="colocando-o-painel-no-mundo-tailscale-serve-cloudflare-tunnel-ou-lan" class="scroll-mt-24 group flex items-center justify-between">Colocando o Painel no Mundo: Tailscale Serve, Cloudflare Tunnel ou LAN <a href="#colocando-o-painel-no-mundo-tailscale-serve-cloudflare-tunnel-ou-lan" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Com o portão ligado, falta escolher por onde o painel chega até você. A regra dura aparece em caixa de aviso: <strong>nunca faça port-forward da porta <code>9120</code> para a internet sem TLS na frente</strong>. O Webapp escuta HTTP puro no loopback; expor isso cru vaza tokens de sessão e o controle total do agente.</p>
+<table>
+<thead>
+<tr>
+<th>Caminho</th>
+<th>O que faz</th>
+<th>Cuidados que a doc exige</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Tailscale Serve</strong></td>
+<td>HTTPS só dentro da sua tailnet em <code>https://&lt;máquina&gt;.&lt;tailnet&gt;.ts.net</code>, encaminhando para <code>127.0.0.1:9120</code></td>
+<td>Usar <code>tailscale serve</code>, <strong>nunca <code>tailscale funnel</code></strong> (o funnel publica na internet); habilitar certificados HTTPS registra o hostname em logs públicos de Certificate Transparency</td>
+</tr>
+<tr>
+<td><strong>Cloudflare Tunnel</strong></td>
+<td>Túnel de saída com URL própria, sem abrir porta no roteador, servindo Mobile, Desktop e navegador no mesmo endereço</td>
+<td>Usar túnel <strong>nomeado</strong>, nunca quick tunnel (<code>trycloudflare.com</code>), cuja URL muda a cada reinício e quebra o callback OAuth; não colocar Cloudflare Access na frente se você usa os apps Desktop/Mobile</td>
+</tr>
+<tr>
+<td><strong>LAN direta (<code>0.0.0.0</code>)</strong></td>
+<td>Painel na rede local, atrás do mesmo portão</td>
+<td>Em <code>http://</code> fora do loopback, o navegador desliga APIs de contexto seguro: Agent Screen, microfone, área de transferência e notificações param de funcionar</td>
+</tr>
+<tr>
+<td><strong>Proxy TLS próprio</strong></td>
+<td>Caddy, nginx ou Traefik terminando HTTPS</td>
+<td>Se o proxy roda em outro host ou container, listar o IP ou CIDR dele em <code>dashboard.trusted_proxies</code>; o Hermes rejeita <code>*</code> e <code>0.0.0.0/0</code></td>
+</tr>
+</tbody></table>
+<p>O encadeamento do Tailscale Serve vale decorar: <code>tailscale serve status</code> para não sobrescrever a rota da 443, <code>tailscale serve --bg 9120</code>, <code>hermes auth add nous</code>, <code>hermes webapp register --public-url https://&lt;máquina&gt;.&lt;tailnet&gt;.ts.net</code>, <code>hermes webapp --host 127.0.0.1 --port 9120 --no-open</code> e <code>hermes gateway restart --detach</code>. O <code>host</code> continua no loopback: quem publica é o túnel.</p>
+<p>Duas armadilhas merecem destaque. O Webapp lê <strong><code>webapp.public_url</code></strong>, e nunca <code>dashboard.public_url</code> ou <code>HERMES_DASHBOARD_PUBLIC_URL</code> — nomes legados do dashboard descontinuado. E, quando o proxy roda em outro host, apenas pares confiáveis podem informar <code>X-Forwarded-Proto</code> e <code>X-Forwarded-For</code>; sem isso, o <code>Secure</code> dos cookies e o limite de tentativas de login usam o IP do proxy, e a auditoria registra o proxy em vez do visitante.</p>
+<h2 id="migrando-do-dashboard-antigo-para-o-webapp" class="scroll-mt-24 group flex items-center justify-between">Migrando do Dashboard Antigo para o Webapp <a href="#migrando-do-dashboard-antigo-para-o-webapp" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A migração é a parte que assusta e a que a engenharia do Hermes resolveu melhor. <code>hermes gateway migrate --backends</code> <strong>só mostra o plano</strong> e verifica bloqueios; nada muda. Depois de revisar, <code>--apply</code> executa. Há ainda <code>--status</code> para ver a última execução, <code>--restore</code> para desfazer uma migração concluída, <code>--dry-run</code> para impedir mudanças mesmo com <code>--apply</code> e <code>-y</code> para pular a confirmação.</p>
+<p>O comportamento central: o Webapp <strong>assume o endereço existente</strong> do <code>hermes dashboard</code> ou do <code>hermes serve</code>. Se o dashboard roda em <code>:9119</code>, o Webapp se muda para <code>:9119</code>; instalações novas ficam em <code>:9120</code>. O login Nous OAuth é preservado: se o cliente do dashboard já funciona em <code>:9119</code>, o Hermes deixa de lado o registro obsoleto do <code>:9120</code>.</p>
+<p>A segurança em volta disso é o que dá tranquilidade. Antes de alterar qualquer coisa, o comando grava o estado atual em <code>backend_migration.json</code>, com backups de <code>config.yaml</code> e <code>.env</code> em modo <code>600</code>. Execução interrompida é revertida pela próxima — nunca continua de onde parou. Qualquer falha devolve exatamente o que aquela execução mudou. E há recusas explícitas (saída <code>3</code>) em cenários de dor de cabeça, como <code>config.yaml</code> sendo link simbólico ou outro backend antigo ainda rodando para o mesmo home.</p>
+<p>Depois da migração, o endereço antigo serve o Webapp e as páginas do dashboard somem dali. Em endereço com login, cada navegador entra mais uma vez; em loopback sem login, digitar o endereço mostra um aviso e o caminho passa a ser rodar <code>hermes webapp</code> naquela máquina. E <code>hermes dashboard</code> não sobe mais na porta do gateway: identifica o gateway, sai com código <code>78</code> e oferece <code>--port &lt;outra&gt;</code> — que seria, na prática, uma segunda cópia do Hermes com conversas próprias.</p>
+<p>Duas exceções honestas: agente rodado pelo Hermes Cloud <strong>nunca é movido</strong> (sai com <code>6</code>), e o <code>hermes update</code> apenas <strong>avisa</strong> que existe backend antigo — não migra, não para e não reinicia nada.</p>
+<h2 id="dar-acesso-a-outra-pessoa-agente-perfil-ou-instancia" class="scroll-mt-24 group flex items-center justify-between">Dar Acesso a Outra Pessoa: Agente, Perfil ou Instância <a href="#dar-acesso-a-outra-pessoa-agente-perfil-ou-instancia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se o painel inteiro é &quot;você&quot;, como resolver a vida real de uma empresa pequena com sócio, secretária e estagiário de operações? A resposta depende de uma pergunta: essas pessoas podem ver os dados umas das outras?</p>
+<table>
+<thead>
+<tr>
+<th>Necessidade</th>
+<th>Resposta correta</th>
+<th>O que fica separado</th>
+<th>O que <strong>não</strong> fica</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Colega de confiança na mesma máquina</td>
+<td>Um <strong>agente</strong> por pessoa: <code>hermes profile create &lt;nome&gt;</code></td>
+<td>Configuração, conversas, memória e skills daquele agente</td>
+<td>O Webapp e o login: agentes multiplexados no gateway padrão compartilham a mesma interface, e qualquer pessoa logada pode trocar de agente</td>
+</tr>
+<tr>
+<td>Agente com painel e porta próprios</td>
+<td>Marcar <code>gateway.standalone: true</code> no agente</td>
+<td>Gateway, porta e configuração de login próprios</td>
+<td>A fronteira de segurança: agentes sob o mesmo usuário do sistema leem os arquivos uns dos outros pelo terminal</td>
+</tr>
+<tr>
+<td>Pessoas que não podem cruzar dados</td>
+<td>Uma <strong>instância</strong> separada: outro usuário do SO, container, VM ou máquina</td>
+<td>Tudo, inclusive login e armazenamento</td>
+<td>Nada compartilhado — é a fronteira que a política de segurança do projeto nomeia para separar dados de pessoas</td>
+</tr>
+</tbody></table>
+<p>O erro clássico é criar dois logins no mesmo painel esperando isolamento. Não existe. E <code>--isolated</code> no dashboard antigo também não resolvia: a documentação diz, com todas as letras, que aquilo é conveniência de roteamento, não isolamento entre inquilinos.</p>
+<h2 id="auditoria-saida-e-higiene-de-sessao" class="scroll-mt-24 group flex items-center justify-between">Auditoria, Saída e Higiene de Sessão <a href="#auditoria-saida-e-higiene-de-sessao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Painel com login precisa de rastro, e o Webapp tem. Cada início de login, sucesso, falha, falha de verificação de sessão e ação de controle de par é escrito como <strong>uma linha JSON</strong> em <code>$HERMES_HOME/logs/dashboard-auth.log</code>. Campos sensíveis — <code>access_token</code>, <code>refresh_token</code>, <code>code</code>, <code>code_verifier</code>, <code>state</code> e o cabeçalho <code>Authorization</code> — são redigidos antes de gravar.</p>
+<p>A saída também é controlada. <code>hermes webapp --sign-out</code> encerra todos os navegadores de uma vez: fecha os sockets ativos (inclusive telas do Agent Screen), revoga links de uso único e força nova autenticação em quem passou pelo portão. Aplicativos nativos que fizeram login por conta própria continuam logados.</p>
+<p>Os tempos de vida ajudam a calibrar o risco. O token do provedor Nous dura 15 minutos; o básico usa 12 horas por padrão. Os cookies de sessão são <code>HttpOnly</code>, com <code>SameSite=Lax</code> e <code>Secure</code> sempre que a conexão é HTTPS — inclusive quando o HTTPS vem de <code>X-Forwarded-Proto</code> de um proxy confiável.</p>
+<p>E a verificação final é um comando: <code>curl -s http://&lt;host&gt;:9120/api/status | jq &#39;.auth_required, .auth_providers&#39;</code> deve responder <code>true</code> e listar o provedor esperado (<code>nous</code>, <code>basic</code>, <code>self-hosted</code> ou <code>session-token</code>). Se vier <code>false</code>, você acha que publicou e não publicou.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Webapp substitui o Hermes Desktop?</strong> Não. Ele serve a mesma área de trabalho no navegador; o Desktop nativo continua existindo e conecta pelo socket local do gateway, sem passar pelo login do navegador.</p>
+<p><strong>Preciso de login para usar o painel no meu próprio notebook?</strong> Não. Com <code>host</code> em loopback e sem <code>public_url</code>, o portão fica desligado e <code>hermes webapp</code> abre um link privado de uso único. O login aparece no momento em que você publica o painel.</p>
+<p><strong>Existe alguma forma de abrir o painel sem senha na rede da empresa?</strong> Não existe modo inseguro. A saída aceita é manter o Webapp em loopback e chegar por túnel SSH, ou publicar com TLS e provedor de autenticação.</p>
+<p><strong>Posso dar login para meu sócio sem ele ver minhas conversas?</strong> Não no mesmo painel: qualquer pessoa autenticada age como o dono da máquina. Para separar, crie um agente por pessoa (<code>hermes profile create</code>) e, se os dados não podem se cruzar, uma instância separada.</p>
+<p><strong>O que acontece se eu migrar e me arrepender?</strong> <code>hermes gateway migrate --backends --restore</code> devolve <code>config.yaml</code> e <code>.env</code> a partir dos backups e recoloca o backend antigo no endereço dele. O comando recusa a reversão se esses arquivos mudaram depois da migração, para não apagar suas edições.</p>
+<p><strong>Meu agente na nuvem da Nous também migra?</strong> Não. Agentes rodados pelo Hermes Cloud são explicitamente excluídos da migração; o comando informa isso e não altera nada.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A troca do dashboard pelo Webapp não é vaidade de interface: é a passagem de um painel doméstico para uma superfície de acesso remoto com regras claras. O ganho é grande — área de trabalho completa no navegador, portão que liga sozinho ao publicar, falha fechada quando falta credencial, auditoria em JSON, migração com backup e rollback, e quatro caminhos de autenticação conforme a maturidade da empresa.</p>
+<p>O risco também é claro, e é humano, não técnico: <strong>um login no painel é o seu agente inteiro</strong>. Se a sua operação tem mais de uma pessoa, a decisão que importa não é qual provedor de login usar — é quantos agentes e quantas instâncias a sua empresa precisa antes de abrir a primeira porta. Para estruturar isso com método, o passo natural é montar o agente na VPS com acesso remoto e só depois distribuir acessos: é a sequência que trabalhamos no curso, com infraestrutura e governança — <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação Inteligência Agêntica</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Webapp Authentication: <a href="https://hermesagent.com/docs/user-guide/features/webapp-auth">https://hermesagent.com/docs/user-guide/features/webapp-auth</a></li>
+<li>Hermes Agent — Web Dashboard (aviso de descontinuação e migração): <a href="https://hermesagent.com/docs/user-guide/features/web-dashboard">https://hermesagent.com/docs/user-guide/features/web-dashboard</a></li>
+<li>Hermes Agent — Desktop (área de trabalho no navegador): <a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li>Hermes Agent — Profiles: <a href="https://hermesagent.com/docs/user-guide/profiles">https://hermesagent.com/docs/user-guide/profiles</a></li>
+<li>Hermes Agent — Security: <a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+<li>Hermes Agent — Docker (Webapp em container e atrás de proxy): <a href="https://hermesagent.com/docs/user-guide/docker">https://hermesagent.com/docs/user-guide/docker</a></li>
+<li>Hermes Agent — CLI Commands (<code>hermes webapp</code>, <code>hermes gateway migrate</code>): <a href="https://hermesagent.com/docs/reference/cli-commands">https://hermesagent.com/docs/reference/cli-commands</a></li>
+<li>Hermes Agent — Mobile: <a href="https://hermesagent.com/docs/user-guide/mobile">https://hermesagent.com/docs/user-guide/mobile</a></li>
+<li>Nous Portal (assinatura e Tool Gateway): <a href="https://hermesagent.com/docs/integrations/nous-portal">https://hermesagent.com/docs/integrations/nous-portal</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-webapp-painel-navegador-quem-entra-padrao-20261220.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Execução no Seu Computador: o Agente da VPS com as Mãos no Seu PC]]></title>

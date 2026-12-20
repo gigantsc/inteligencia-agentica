@@ -22,6 +22,12 @@
 - **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
+### [Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele](https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/)
+- **Data de Publicação:** 2026-12-20
+- **Tags:** Hermes Agent, Hermes Webapp, Segurança, Governança, Acesso Remoto, Operação
+- **Resumo:** O painel web antigo do Hermes (`hermes dashboard`, porta 9119) foi marcado como descontinuado na documentação oficial: quem assume o lugar é o Webapp do gateway (`hermes webapp`, porta 9120), a área de trabalho do Hermes Desktop aberta no navegador. Este guia explica o que muda na prática, quando o portão de login liga sozinho, os quatro provedores de entrada aceitos, o comportamento fail-closed quando falta credencial, a migração em dois comandos com rollback e a regra mais importante para uma empresa: todo mundo que entra no painel age como você.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/
+
 ### [Execução no Seu Computador: o Agente da VPS com as Mãos no Seu PC](https://inteligenciaagentica.com.br/blog/execucao-no-computador-do-operador-agente-vps-desktop/)
 - **Data de Publicação:** 2026-12-19
 - **Tags:** Hermes Agent, Execution on This Computer, Hermes Desktop, Governança, Segurança, Operação
