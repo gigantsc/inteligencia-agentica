@@ -15,19 +15,6 @@ draft: false
 
 ---
 
-## As três opções de título (e a escolhida)
-
-Antes de qualquer coisa, o combinado: três títulos fortes, cada um com um ângulo diferente, e uma decisão explícita.
-
-1. **"Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA"**
-   Ângulo: frontal e didático. Nomeia os harnesses, tira a culpa do encanamento e aponta o dedo para a habilidade que falta. Melhor para busca, porque junta o nome das ferramentas com a dor real do leitor.
-2. **"Você não trocou de agente, você trocou de desculpa"**
-   Ângulo: curto, cirúrgico, ótimo para rede social. Provoca de imediato, mas sozinho não entrega a ideia central para quem chega de fora.
-3. **"Toda sexta você migra de harness e na segunda o agente continua burro"**
-   Ângulo: narrativo, descreve o ciclo em uma frase. Excelente para abrir conversa, menos eficiente para busca.
-
-**Título escolhido: o primeiro.** Ele carrega o artigo inteiro na primeira linha e já entrega o diagnóstico, sem depender de contexto.
-
 ## Segunda, quarta, sexta
 
 Segunda-feira você instala. O repositório é bonito, o README promete autonomia, a comunidade é animada, você configura em quarenta minutos e se sente o dono do futuro. Terça o agente acerta umas coisas e você já imagina a operação rodando sozinha.
