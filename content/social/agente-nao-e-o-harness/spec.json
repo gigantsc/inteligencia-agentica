@@ -4,15 +4,17 @@
   "link": "https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/",
   "capa": "static/images/agente-nao-e-o-harness-padrao-20261221.jpg",
   "agendamento": {
-    "data": null,
+    "data": "2027-02-16T09:00:00-03:00",
     "redes": [
       "instagram"
     ],
     "integracao_id": "cmxs4gti00001o7daav2sqqa5",
-    "ids": [],
-    "media_id": null,
-    "media_path": null,
-    "status": "pendente_publicacao_do_artigo"
+    "ids": [
+      "cmxxte4jn003wo7da5wdv33jf"
+    ],
+    "media_id": "b7f32048-8d67-4401-929f-26ef5c2f99cc",
+    "media_path": "https://pub-6f5266326c984fba8e9d2a58e91f4491.r2.dev/bgwI7JGwTU.jpeg",
+    "status": "agendado"
   },
-  "observacoes": "Vaga livre confirmada na fila do Instagram da Inteligencia Agentica em 2027-02-16T09:00:00-03:00 (fila ocupada de 2026-12-22 a 2027-02-15). Agendar somente depois de confirmar o artigo no ar pela URL canonica."
+  "observacoes": "Agendado no Instagram da Inteligencia Agentica (integracao cmxs4gti00001o7daav2sqqa5) para 2027-02-16T09:00:00-03:00, primeira vaga livre apos a fila que vai ate 2027-02-15. Artigo publicado em https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/"
 }
