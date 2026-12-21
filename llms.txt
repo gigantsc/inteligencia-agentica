@@ -22,6 +22,12 @@
 - **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
+### [Hermes Desktop Multi-Conexão: Uma Janela para Todas as Máquinas da Operação](https://inteligenciaagentica.com.br/blog/hermes-desktop-multi-conexao-uma-janela-todas-maquinas/)
+- **Data de Publicação:** 2026-12-21
+- **Tags:** Hermes Agent, Hermes Desktop, Infraestrutura, Operação, Acesso Remoto, Multi-Agente
+- **Resumo:** O Hermes Desktop passou a manter um registro de máquinas: PC local, VPS, servidores na LAN, hosts por SSH e instâncias do Hermes Cloud na mesma janela, todos conectados ao mesmo tempo. Este guia mostra os quatro tipos de conexão, o passo a passo para colocar a primeira VPS na lista com TLS e login, o que muda no trilho de agentes e nos terminais, o escopo que a troca de máquina respeita, a atualização de frota inteira em um clique e onde os tokens ficam guardados — incluindo o que a multi-conexão deliberadamente não faz.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-desktop-multi-conexao-uma-janela-todas-maquinas/
+
 ### [Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele](https://inteligenciaagentica.com.br/blog/hermes-webapp-painel-navegador-quem-pode-entrar/)
 - **Data de Publicação:** 2026-12-20
 - **Tags:** Hermes Agent, Hermes Webapp, Segurança, Governança, Acesso Remoto, Operação

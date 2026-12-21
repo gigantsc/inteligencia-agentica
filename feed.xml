@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Sun, 20 Dec 2026 11:12:06 GMT</lastBuildDate>
+        <lastBuildDate>Mon, 21 Dec 2026 11:14:39 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,223 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes Desktop Multi-Conexão: Uma Janela para Todas as Máquinas da Operação]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-desktop-multi-conexao-uma-janela-todas-maquinas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-desktop-multi-conexao-uma-janela-todas-maquinas/</guid>
+            <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O Hermes Desktop passou a manter um registro de máquinas: PC local, VPS, servidores na LAN, hosts por SSH e instâncias do Hermes Cloud na mesma janela, todos conectados ao mesmo tempo. Este guia mostra os quatro tipos de conexão, o passo a passo para colocar a primeira VPS na lista com TLS e login, o que muda no trilho de agentes e nos terminais, o escopo que a troca de máquina respeita, a atualização de frota inteira em um clique e onde os tokens ficam guardados — incluindo o que a multi-conexão deliberadamente não faz.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> o Hermes Desktop deixou de ser &quot;a janela da máquina onde ele está instalado&quot; e passou a manter um <strong>registro de máquinas</strong>: PC local, VPS, servidores na LAN, hosts por SSH e instâncias do Hermes Cloud na mesma janela, <strong>todos conectados o tempo todo</strong>. Trocar de máquina é instantâneo, e cada agente continua morando na máquina dona dele, com as próprias conversas, memória, cron e canais. Este guia mostra os quatro tipos de conexão, como colocar a primeira VPS na lista com TLS e login, o que muda nos terminais, o escopo que a troca respeita, a atualização de frota em um clique e onde os tokens ficam. E também o que a multi-conexão <strong>não</strong> faz.</p>
+</blockquote>
+<hr>
+<h2 id="uma-janela-para-todas-as-maquinas-o-que-mudou" class="scroll-mt-24 group flex items-center justify-between">Uma Janela para Todas as Máquinas: o Que Mudou <a href="#uma-janela-para-todas-as-maquinas-o-que-mudou" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Até pouco tempo o Hermes Desktop tinha um modo de conexão por vez: ou falava com o backend local, ou apontava para um servidor remoto. Quem operava mais de uma máquina vivia o transe do administrador — uma janela para a VPS, outra para o servidor da loja — e o contexto era o que estivesse na tela naquele instante.</p>
+<p>O desenho novo inverte a lógica: tudo o que é conexão mora em <strong>um único lugar, <code>Settings → Machines</code></strong> (builds antigos tinham páginas separadas de <em>Gateway</em> e <em>Connections</em>, hoje unificadas). O registro mantém uma lista nomeada de máquinas rodando Hermes, e <strong>cada uma é discada na inicialização e permanece conectada</strong> enquanto a janela existir. Se a conexão cai, o app redisca em segundo plano; se a máquina some — desligada, VPN fora —, tenta em ritmo mais lento, no máximo a cada cinco minutos, e volta sozinha. Agentes em segundo plano continuam transmitindo enquanto você olha outra máquina.</p>
+<p>Três portas levam à página: <strong>Ctrl/Cmd + vírgula</strong> → <strong>Machines</strong>, o botão de tomada no fim do trilho de agentes (<em>&quot;Connect another Hermes gateway…&quot;</em>) e a paleta de comandos (<strong>Ctrl/Cmd + K</strong>, digite <em>Machines</em>). O botão aparece mesmo antes de você ter um segundo agente — descobrir que dá para conectar uma VPS não deveria depender de já ter uma.</p>
+<h2 id="por-que-isso-importa-para-quem-opera-nao-so-para-quem-programa" class="scroll-mt-24 group flex items-center justify-between">Por Que Isso Importa para Quem Opera, Não Só para Quem Programa <a href="#por-que-isso-importa-para-quem-opera-nao-so-para-quem-programa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A pergunta que ouço é outra: &quot;eu preciso disso?&quot;. Depende de quantas máquinas a operação já tem. Se o agente roda no notebook e resolve, a multi-conexão é conveniência. Mas a operação real de uma empresa pequena quase nunca cabe numa máquina: o PC com as planilhas, a VPS que atende WhatsApp 24 horas, o servidor da loja com o estoque.</p>
+<p>Antes, cada uma era um mundo separado, com painel e memória próprios. Você era o elo entre elas — e o elo humano é sempre o gargalo. Com o registro, o painel é único e o trabalho continua onde foi feito: o relatório das 7h fica na VPS, com o cron e a memória da VPS; o agente do servidor da loja não se confunde com o analista do escritório, mesmo que os dois se chamem <code>default</code>. A hierarquia na tela é literal: <strong>máquina → agente → sessões</strong>.</p>
+<p>O ganho menos óbvio é <strong>diagnóstico</strong>: cada linha mostra a versão do Hermes daquela máquina e um indicador que fica verde aberto, laranja discando e cinza caído. Máquina que não responde aparece marcada, em vez de derrubar o painel.</p>
+<h2 id="os-quatro-tipos-de-conexao-e-o-registro-de-maquinas" class="scroll-mt-24 group flex items-center justify-between">Os Quatro Tipos de Conexão e o Registro de Máquinas <a href="#os-quatro-tipos-de-conexao-e-o-registro-de-maquinas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O registro aceita quatro naturezas de conexão. Escolher errado aqui é a causa mais comum de frustração.</p>
+<table>
+<thead>
+<tr>
+<th>Tipo</th>
+<th>O que é, segundo a documentação</th>
+<th>Autenticação</th>
+<th>Quando faz sentido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Local</strong></td>
+<td>&quot;O runtime do Hermes gerenciado por este aplicativo.&quot;</td>
+<td>automática</td>
+<td>O notebook ou PC principal: sempre existe, sempre um só</td>
+</tr>
+<tr>
+<td><strong>Máquina remota</strong></td>
+<td>Máquina rodando Hermes alcançável por HTTP(S) — LAN, Tailscale ou internet</td>
+<td>token de sessão (padrão) ou login</td>
+<td>A VPS de produção, o servidor da loja</td>
+</tr>
+<tr>
+<td><strong>SSH</strong></td>
+<td>Instalação alcançada por SSH; o app abre o túnel e se anexa ao gateway do host, iniciando-o se preciso</td>
+<td>chave SSH + tickets por requisição</td>
+<td>Servidor que você já administra por terminal e não quer publicar porta</td>
+</tr>
+<tr>
+<td><strong>Hermes Cloud</strong></td>
+<td>Instância hospedada descoberta pela sua conta</td>
+<td>login no portal</td>
+<td>Quem não quer administrar gateway, túnel nem proxy</td>
+</tr>
+</tbody></table>
+<p>Três regras evitam bagunça. Primeira: <strong>nome de dispositivo único</strong> (&quot;Homelab&quot;, &quot;VPS produção&quot;), até 64 caracteres, sem diferenciar maiúsculas. O nome aparece no trilho, nos identificadores de agente e nos resultados de atualização. Segunda: a <strong>entrada local é gerenciada pelo app</strong> (selo <em>App-managed</em>) e não pode ser removida; remover outra conexão derruba backends e túneis dela, mas <strong>não toca na instância</strong>. Terceira: <strong>uma conexão é sempre a Primary</strong>, o padrão para chamadas que não nomeiam máquina.</p>
+<p>O registro recusa duplicidade ao salvar: remotas e Cloud são deduplicadas pela URL normalizada — <strong>entre os dois tipos</strong> —, e SSH por <code>usuário@host:porta</code> mais o agente remoto. Na primeira execução de um build com o registro, as configurações antigas viram entradas nomeadas, o arquivo legado fica intacto e nomes que colidem ganham sufixo (<code>Homelab 2</code>).</p>
+<h2 id="colocando-a-primeira-maquina-remota-na-lista" class="scroll-mt-24 group flex items-center justify-between">Colocando a Primeira Máquina Remota na Lista <a href="#colocando-a-primeira-maquina-remota-na-lista" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>São duas metades: preparar o servidor e cadastrar o servidor. A ordem importa, porque o app <strong>não sobe gateway remoto</strong> — ele se anexa a um que já roda.</p>
+<p>No servidor precisa existir o <strong>gateway com o listener do Webapp habilitado</strong>: <code>hermes webapp --no-open</code>, porta padrão <code>9120</code>, em loopback. Como o painel deixa de ser local, o portão de login liga, e entra o provedor: <code>hermes auth add nous</code> para entrar na conta, <code>hermes webapp register --public-url https://&lt;seu-host&gt;</code> para registrar o endereço, <code>hermes webapp --status</code> para conferir. Se o Webapp já estava no ar, <code>hermes gateway restart --detach</code> recarrega URL e cliente OAuth.</p>
+<p>Falta o transporte, e a regra é dura: <strong>nunca faça port-forward da <code>9120</code> para a internet sem TLS na frente</strong>, porque um backend remoto autenticado lê e escreve o seu <code>.env</code> e executa comandos do agente. As rotas seguras são <strong>Tailscale Serve</strong> (<code>tailscale serve --bg 9120</code>, conferindo antes <code>tailscale serve status</code> para não atropelar a 443) e <strong>Cloudflare Tunnel</strong> apontando para <code>http://127.0.0.1:9120</code>; proxy com TLS (Caddy, nginx, Traefik) funciona igual. Usuário e senha existem, mas são último recurso: senha compartilhada, sem MFA, nunca em host exposto.</p>
+<p>No Desktop, o cadastro cabe em seis passos: <strong>Settings → Machines → Saved connections</strong>, <strong>Add connection</strong>, <strong>Remote machine</strong>, nome e <strong>Machine URL</strong> (<code>https://homelab.tailnet.ts.net</code> ou <code>http://homelab.lan:9120</code>, com prefixo de proxy aceito), autenticação, salvar e <strong>Test</strong>.</p>
+<p>Na autenticação há uma sutileza que economiza uma tarde. O padrão é <strong>Session token</strong>: você cola o token da máquina remota, e ao editar o campo vazio significa &quot;mantenha o salvo&quot;. A outra opção é <strong>Sign in</strong>, o caminho OAuth, em que o app sonda a URL e normalmente renomeia o botão para <em>&quot;Sign in with &lt;provedor&gt;&quot;</em>. O formulário <strong>nunca</strong> tem campos de usuário e senha — não existe senha de VPS guardada no Desktop. E o <strong>Test</strong> sonda HTTP <strong>e</strong> WebSocket: <em>&quot;Reachable&quot;</em> significa que o chat vai funcionar.</p>
+<h2 id="o-trilho-de-agentes-vira-trilho-de-frota" class="scroll-mt-24 group flex items-center justify-between">O Trilho de Agentes Vira Trilho de Frota <a href="#o-trilho-de-agentes-vira-trilho-de-frota" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Com mais de uma máquina, o trilho colorido deixa de ser &quot;os agentes desta máquina&quot; e vira <strong>trilho de frota</strong>: os agentes de todas as máquinas na mesma tira, cada grupo encabeçado pelo glifo do tipo.</p>
+<p>Isso resolve o problema do nome repetido. Quase toda instalação tem um <code>default</code>; duas instalações, dois. Quando o mesmo nome existe em várias máquinas, aparece como <strong><code>@nome-dispositivo</code></strong> — o <code>research</code> do Homelab vira <code>@research-homelab</code> —, e um agente exclusivo mantém o nome puro.</p>
+<p>Clicar no quadrado de outra máquina escolhe um agente <strong>naquela</strong> máquina, caindo naquele par gateway/perfil com um rascunho novo ali. Backend fechado gira o quadrado enquanto disca; alvo morto falha com mensagem e <strong>não mexe no que você tinha na frente</strong>. Os grupos mantêm a ordem do registro, e acima de treze quadrados a tira condensa num menu seccionado.</p>
+<h2 id="terminal-no-lugar-certo-cada-aba-tem-dono" class="scroll-mt-24 group flex items-center justify-between">Terminal no Lugar Certo: Cada Aba Tem Dono <a href="#terminal-no-lugar-certo-cada-aba-tem-dono" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Terminal é onde a multi-conexão deixa de ser interface e vira risco. A regra é explícita: <strong>terminais rodam na máquina que você escolheu</strong>. Um terminal novo abre na máquina da frente; a setinha ao lado do <strong>+</strong>, ou o clique direito nele, abre um na <em>This device</em> ou em qualquer máquina salva.</p>
+<p>Cada aba carrega o nome da máquina quando não é a local, e uma aba <strong>mantém a máquina para sempre</strong> — não existe aba que migra. É o que impede o acidente clássico de rodar um comando destrutivo na produção achando que estava no notebook. Em SSH o shell é de login sobre a conexão; em máquina por URL ou Cloud é o terminal do <strong>host</strong> daquele gateway, rodando como o usuário do gateway remoto segundo o <code>terminal</code> dele, aberto com ticket de uso único que o login da conexão emite. Máquina com Hermes antigo demais para ter terminal de host avisa na aba, em vez de abrir shell local fingindo ser remoto.</p>
+<h2 id="escopo-o-que-pertence-a-maquina-e-o-que-pertence-ao-agente" class="scroll-mt-24 group flex items-center justify-between">Escopo: o Que Pertence à Máquina e o Que Pertence ao Agente <a href="#escopo-o-que-pertence-a-maquina-e-o-que-pertence-ao-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Abrir um agente disca <strong>a máquina dele</strong>: conversas, sessões e memória vivem na máquina dona do agente, como se você usasse aquela instância direto. Cada par conexão/perfil ganha socket próprio, e o Desktop guarda o descritor do gateway discado para que a próxima abertura entre na mesma conexão.</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Escopo</th>
+<th>Consequência prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sessões, memória, cron, canais, arquivos</td>
+<td><code>(gateway, perfil)</code> da máquina do agente</td>
+<td>Trocar de máquina não leva conversa junto nem deixa canal da anterior no menu</td>
+</tr>
+<tr>
+<td>Terminal</td>
+<td>a máquina escolhida, fixa por aba</td>
+<td>Cada aba nomeia sua máquina; remover a máquina fecha as abas</td>
+</tr>
+<tr>
+<td>Capabilities (Skills / Tools / MCP)</td>
+<td>o agente escolhido no seletor <strong>Configuring</strong></td>
+<td>Edita skills, toolsets e MCP <strong>daquela</strong> máquina sem trocar o workspace</td>
+</tr>
+<tr>
+<td>Aprovações de ferramenta</td>
+<td>o backend dono da sessão</td>
+<td>O botão de aprovar volta para quem pediu, não para o agente selecionado</td>
+</tr>
+<tr>
+<td>Menções diretas e delegação</td>
+<td>local à máquina, por padrão</td>
+<td>Cruzar máquina muda filesystem, credenciais, ferramentas e confiança</td>
+</tr>
+</tbody></table>
+<p>A última linha é decisão de projeto, não limitação: <strong>cruzar fronteira de backend deve ser ponte explícita, não efeito colateral de compartilhar uma janela</strong>. Um agente que delega para outra máquina move arquivos e credenciais entre contextos de confiança diferentes. A multi-conexão é painel único, não pool de execução distribuída.</p>
+<p>Sobre persistência: para agente <strong>local</strong>, a primeira abertura roda <code>hermes gateway ensure</code> — anexa ao gateway daquele agente ou instala um gateway persistente, que <strong>continua rodando depois que você fecha o app</strong>. Gateways <strong>remotos</strong> o Desktop nunca cria nem mata: cada um é dono do próprio ciclo de vida.</p>
+<h2 id="atualizar-a-frota-inteira-em-um-clique" class="scroll-mt-24 group flex items-center justify-between">Atualizar a Frota Inteira em Um Clique <a href="#atualizar-a-frota-inteira-em-um-clique" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quem administra várias máquinas conhece a dor de descobrir que uma delas está três versões atrás — geralmente a que ninguém abriu na semana. O registro ataca isso com inventário e fan-out.</p>
+<p>Cada linha de <strong>Settings → Machines</strong> mostra a versão da máquina, lida dela mesma. Máquina atrasada ganha selo <strong>Update available (v1.0.2 → v1.0.3)</strong> e botão próprio; Cloud mostra <strong>Updated by Hermes Cloud</strong> e <strong>sem</strong> botão. Máquina inalcançável lê <strong>Version unknown</strong>, em vez de mentir que está em dia — honestidade pequena que decide se dá para confiar no painel. Essas checagens nunca acordam ninguém: o Hermes só pergunta para máquinas com conexão já aberta, para não abrir túnel SSH apenas para ler versão.</p>
+<p>Com mais de uma conexão, <strong>Update all instances</strong> pergunta a versão de todas, lista o que vai acontecer com cada uma e atualiza <strong>só as atrasadas</strong>. A distribuição segue o tipo:</p>
+<table>
+<thead>
+<tr>
+<th>Tipo de conexão</th>
+<th>Quem executa</th>
+<th>Observação</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Local</td>
+<td>o pipeline do próprio app</td>
+<td>Mesmo fluxo de Settings → Updates</td>
+</tr>
+<tr>
+<td>Remota e SSH</td>
+<td>a própria máquina, via backend dela</td>
+<td>O update roda <strong>lá</strong>, não aqui</td>
+</tr>
+<tr>
+<td>SSH anexada ao gateway do host</td>
+<td>ninguém: pulada com aviso</td>
+<td>O Desktop não reinicia aquele gateway; rode <code>hermes update</code> no host</td>
+</tr>
+<tr>
+<td>Hermes Cloud</td>
+<td>a plataforma</td>
+<td>Pulada com a nota <em>&quot;Managed by Hermes Cloud&quot;</em></td>
+</tr>
+<tr>
+<td>Docker e Nix</td>
+<td>recusa educada, por linha</td>
+<td>Backends que gerenciam update por fora</td>
+</tr>
+</tbody></table>
+<p>Cada instância relata de forma independente, então uma máquina inalcançável não trava o lote. Na prática o botão raramente é necessário: existindo mais de um alvo, os caminhos normais do app — <strong>Update now</strong>, <strong>⌘K → Update Hermes</strong>, o toast de atualização — disparam o mesmo fan-out, do backend ativo para as demais máquinas e deixando o Desktop por último.</p>
+<h2 id="seguranca-onde-os-tokens-moram-e-o-que-a-conexao-nao-cruza" class="scroll-mt-24 group flex items-center justify-between">Segurança: Onde os Tokens Moram e o Que a Conexão Não Cruza <a href="#seguranca-onde-os-tokens-moram-e-o-que-a-conexao-nao-cruza" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A multi-conexão concentra credenciais de várias máquinas numa lista, e a documentação é transparente sobre o preço. A lista fica em <strong><code>gateway-connections.json</code></strong> na home do Hermes — rótulos, URLs, hosts SSH, token de sessão e cabeçalhos extras —, e as credenciais de login OAuth em <strong><code>gateway-connection-tokens.json</code></strong>. Os dois são <strong>owner-only (<code>0600</code>)</strong>, escritos pelo processo principal do Electron e pelo servidor do Webapp; o renderer e os plugins nunca veem os bytes dos tokens.</p>
+<p>O ponto desconfortável: <strong>os segredos estão em texto puro nesses arquivos</strong>, e a proteção é a permissão de arquivo, não o cofre do sistema. O motivo é técnico — o servidor do Webapp precisa ler a credencial, então ela não passa pelo keychain.</p>
+<p>Três consequências práticas. Primeira: <strong>o backup da home agora inclui credenciais de todas as máquinas</strong> — trate o arquivo como cofre. Segunda: o SDK de plugins expõe <code>host.connections()</code> com rótulos, tipos e o id do Primary, <strong>nunca</strong> material de token. Terceira: remover uma conexão também limpa credenciais e sessão de cookie dela — remover é revogar. E um limite que merece repetição: <strong>um backend remoto autenticado pode ler e escrever o seu <code>.env</code> e executar comandos</strong>.</p>
+<h2 id="quando-a-multi-conexao-nao-resolve" class="scroll-mt-24 group flex items-center justify-between">Quando a Multi-Conexão Não Resolve <a href="#quando-a-multi-conexao-nao-resolve" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Ferramenta boa se conhece pelos limites que admite. Quatro casos merecem atenção antes de redesenhar a operação em cima disso.</p>
+<p><strong>Não é pool de execução.</strong> Delegação e menções seguem locais por padrão, porque cruzar backend muda filesystem, credenciais, ferramentas e confiança. Trabalho distribuído continua exigindo desenho próprio (Kanban, worktrees, A2A, API server) — a janela única é ergonomia, não orquestração.</p>
+<p><strong>Não conserta proxy mal configurado.</strong> Se o Test passa no HTTP e o agente aparece mas não abre, o suspeito é o WebSocket: proxy, firewall ou guarda de origem bloqueando <code>/api/ws</code> — o sintoma mais comum atrás de Cloudflare Tunnel.</p>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;Connection test failed&quot;</td>
+<td>gateway Webapp não alcançável naquela URL</td>
+<td>conferir <code>hermes webapp --status</code>, túnel/proxy e validade do token</td>
+</tr>
+<tr>
+<td>Agente aparece e não abre</td>
+<td>perna WebSocket falhando (HTTP ok)</td>
+<td>liberar <code>/api/ws</code> e revisar a guarda de origem do gateway</td>
+</tr>
+<tr>
+<td>Máquina sumiu do roster</td>
+<td>backend fora do ar</td>
+<td>o roster lista com erro e segue rediscando em segundo plano</td>
+</tr>
+<tr>
+<td>&quot;Update Hermes Desktop to chat…&quot;</td>
+<td>app anterior à pilha de multi-conexão</td>
+<td>atualizar o próprio aplicativo</td>
+</tr>
+<tr>
+<td>&quot;Could not save the connection&quot;</td>
+<td>nome faltando/repetido, URL ou host SSH malformado</td>
+<td>a mensagem nomeia a violação exata</td>
+</tr>
+</tbody></table>
+<p><strong>Não é atalho para dar acesso a pessoas.</strong> A conexão é do app, no seu computador, com os seus tokens. Quem precisa de agente próprio precisa de <strong>perfil</strong> próprio — e, se os dados não podem se cruzar, de instância separada.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso de VPS para usar multi-conexão?</strong> Não. O registro aceita LAN, Tailscale e Hermes Cloud. A VPS é o caso mais comum porque é onde o agente fica ligado 24 horas.</p>
+<p><strong>E se a VPS cair enquanto eu trabalho?</strong> O painel segue utilizável nas outras. A máquina caída mantém os quadrados com ponto âmbar, e o app redisca no máximo a cada cinco minutos. Falha de inicialização permanente fica estacionada até retentativa explícita.</p>
+<p><strong>Fechar o Desktop para os agentes da VPS?</strong> Não. Gateways remotos têm ciclo de vida próprio e o Desktop nunca os cria nem mata — cron, canais e sessões continuam de pé. Agentes locais também sobrevivem, porque o gateway por agente é serviço persistente.</p>
+<p><strong>As conversas ficam misturadas?</strong> Aparecem todas, mas organizadas: o agrupamento <strong>Machine &amp; agent</strong> dá a cada máquina uma seção recolhível com subseções por agente.</p>
+<p><strong>Posso conectar a mesma máquina duas vezes?</strong> Não por acidente: remotas e Cloud são deduplicadas pela URL normalizada, inclusive entre os tipos; SSH por <code>usuário@host:porta</code> mais agente.</p>
+<p><strong>Preciso de login para acessar a VPS pelo Desktop?</strong> Sim, pelo mesmo motivo do Webapp: painel publicado liga o portão. Entre por <strong>Sign in</strong> (OAuth/OIDC) ou <strong>Session token</strong>.</p>
+<p><strong>O Windows serve como máquina remota?</strong> Serve, com uma ressalva: hosts Linux e macOS com <code>hermes gateway tickets</code> se anexam ao gateway do host, e as conversas seguem quando você fecha o Desktop; hosts Windows mantêm o caminho privado <code>serve --isolated</code>, e <code>--no-ssh-gateway-attach</code> força esse modo em todos.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A multi-conexão é a mudança mais subestimada do Hermes Desktop, e é subestimada porque parece arrumação de interface. Não é: ela resolve o problema estrutural de quem tem operação de verdade — várias máquinas, um dono, e a necessidade de saber em segundos o que está onde, em que versão e se está no ar.</p>
+<p>Os ganhos são concretos: troca instantânea porque tudo já está conectado, identificadores <code>@nome-dispositivo</code> que eliminam a ambiguidade de dois <code>default</code>, terminais presos à máquina da aba, Capabilities que edita skills e MCP da máquina certa sem trocar o workspace e atualização de frota com relato independente por instância.</p>
+<p>Os limites também são claros: não é pool de execução, não substitui gateway e TLS, não conserta proxy mal configurado e não é caminho para dar acesso a pessoas. Aceitá-los é o que separa uma operação de uma aventura. Se a sua empresa já tem mais de uma máquina rodando agente — e quase todas têm, mesmo que ninguém tenha contado —, este é o momento de organizar o inventário antes de crescer. É a sequência que percorremos na formação: infraestrutura primeiro, painel depois, governança sempre. Para ver o caminho completo, <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação Inteligência Agêntica</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Connecting Desktop to Many Hermes Instances: <a href="https://hermesagent.com/docs/user-guide/multi-connection-desktop">https://hermesagent.com/docs/user-guide/multi-connection-desktop</a></li>
+<li>Hermes Agent — Hermes Desktop (backend remoto): <a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li>Hermes Agent — Webapp Authentication: <a href="https://hermesagent.com/docs/user-guide/features/webapp-auth">https://hermesagent.com/docs/user-guide/features/webapp-auth</a></li>
+<li>Hermes Agent — Profiles: <a href="https://hermesagent.com/docs/user-guide/profiles">https://hermesagent.com/docs/user-guide/profiles</a></li>
+<li>Hermes Agent — Running Many Gateways at Once: <a href="https://hermesagent.com/docs/user-guide/multi-profile-gateways">https://hermesagent.com/docs/user-guide/multi-profile-gateways</a></li>
+<li>Hermes Agent — Bot Mode (roster de agentes): <a href="https://hermesagent.com/docs/user-guide/bot-mode">https://hermesagent.com/docs/user-guide/bot-mode</a></li>
+<li>Hermes Agent — Desktop Native Sign-In: <a href="https://hermesagent.com/docs/guides/desktop-native-signin">https://hermesagent.com/docs/guides/desktop-native-signin</a></li>
+<li>Hermes Agent — Security: <a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+<li>Hermes Agent — Execution on This Computer: <a href="https://hermesagent.com/docs/user-guide/features/execution-on-this-computer">https://hermesagent.com/docs/user-guide/features/execution-on-this-computer</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-desktop-multi-conexao-padrao-20261221.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes Webapp: o Painel do Agente no Navegador — e Quem Pode Entrar Nele]]></title>
