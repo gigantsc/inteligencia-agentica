@@ -32,7 +32,7 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/ferramentas-hermes-agent/</loc>
-    <lastmod>2026-12-21T11:14:34+00:00</lastmod>
+    <lastmod>2026-12-21T15:30:41+00:00</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -51,6 +51,12 @@
   <url>
     <loc>https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -998,7 +1004,7 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/agentes-de-ia/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1023,6 +1029,30 @@
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/gestao/</loc>
     <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/openclaw/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/contexto/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/mcp/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://inteligenciaagentica.com.br/tags/engenharia-de-prompt/</loc>
+    <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>
   </url>
@@ -1237,12 +1267,6 @@
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://inteligenciaagentica.com.br/tags/mcp/</loc>
-    <lastmod>2026-12-10</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
     <loc>https://inteligenciaagentica.com.br/tags/interface/</loc>
     <lastmod>2026-12-09</lastmod>
     <changefreq>weekly</changefreq>
@@ -1316,12 +1340,6 @@
   </url>
   <url>
     <loc>https://inteligenciaagentica.com.br/tags/privacidade/</loc>
-    <lastmod>2026-12-01</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.5</priority>
-  </url>
-  <url>
-    <loc>https://inteligenciaagentica.com.br/tags/openclaw/</loc>
     <lastmod>2026-12-01</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.5</priority>

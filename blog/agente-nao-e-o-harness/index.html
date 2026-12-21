@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA | Inteligência Agêntica</title>
+  <meta name="description" content="Trocar de harness a cada frustração virou esporte. O agente não falha porque o encanamento é ruim, ele falha porque o modelo é pequeno para a tarefa, o contexto virou depósito de regras contraditórias e ninguém ajustou as instruções ao temperamento do LLM. Aqui está a anatomia real de um agente, os três erros que se repetem em toda migração e um checklist de três blocos para você decidir com técnica, não com ansiedade.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/">
+  <meta property="og:title" content="Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA">
+  <meta property="og:description" content="Trocar de harness a cada frustração virou esporte. O agente não falha porque o encanamento é ruim, ele falha porque o modelo é pequeno para a tarefa, o contexto virou depósito de regras contraditórias e ninguém ajustou as instruções ao temperamento do LLM. Aqui está a anatomia real de um agente, os três erros que se repetem em toda migração e um checklist de três blocos para você decidir com técnica, não com ansiedade.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/agente-nao-e-o-harness-padrao-20261221.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-21">
+  <meta property="article:modified_time" content="2026-12-21">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="agentes de IA">
+  <meta property="article:tag" content="harness">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="OpenClaw">
+  <meta property="article:tag" content="contexto">
+  <meta property="article:tag" content="MCP">
+  <meta property="article:tag" content="engenharia de prompt">
+  <meta property="article:tag" content="opinião">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/">
+  <meta name="twitter:title" content="Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA">
+  <meta name="twitter:description" content="Trocar de harness a cada frustração virou esporte. O agente não falha porque o encanamento é ruim, ele falha porque o modelo é pequeno para a tarefa, o contexto virou depósito de regras contraditórias e ninguém ajustou as instruções ao temperamento do LLM. Aqui está a anatomia real de um agente, os três erros que se repetem em toda migração e um checklist de três blocos para você decidir com técnica, não com ansiedade.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/agente-nao-e-o-harness-padrao-20261221.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA","description":"Trocar de harness a cada frustração virou esporte. O agente não falha porque o encanamento é ruim, ele falha porque o modelo é pequeno para a tarefa, o contexto virou depósito de regras contraditórias e ninguém ajustou as instruções ao temperamento do LLM. Aqui está a anatomia real de um agente, os três erros que se repetem em toda migração e um checklist de três blocos para você decidir com técnica, não com ansiedade.","image":"https://inteligenciaagentica.com.br/static/images/agente-nao-e-o-harness-padrao-20261221.jpg","datePublished":"2026-12-21","dateModified":"2026-12-21","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/"},"keywords":"harness de agentes de IA, trocar de harness, agente de IA não funciona, SOUL.md, memory.md, janela de contexto, modelo pequeno agente de IA, MCP agentes, Hermes Agent, OpenClaw"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA","item":"https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261205b">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/agentes-de-ia/" data-track-tag="true" data-tag-slug="agentes-de-ia" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#agentes de IA</a><span class="text-white/15 px-1">/</span><a href="/tags/harness/" data-track-tag="true" data-tag-slug="harness" data-tag-location="article_header" class="hover:text-ciano transition-colors">#harness</a><span class="text-white/15 px-1">/</span><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/openclaw/" data-track-tag="true" data-tag-slug="openclaw" data-tag-location="article_header" class="hover:text-ciano transition-colors">#OpenClaw</a><span class="text-white/15 px-1">/</span><a href="/tags/contexto/" data-track-tag="true" data-tag-slug="contexto" data-tag-location="article_header" class="hover:text-ciano transition-colors">#contexto</a><span class="text-white/15 px-1">/</span><a href="/tags/mcp/" data-track-tag="true" data-tag-slug="mcp" data-tag-location="article_header" class="hover:text-ciano transition-colors">#MCP</a><span class="text-white/15 px-1">/</span><a href="/tags/engenharia-de-prompt/" data-track-tag="true" data-tag-slug="engenharia-de-prompt" data-tag-location="article_header" class="hover:text-ciano transition-colors">#engenharia de prompt</a><span class="text-white/15 px-1">/</span><a href="/tags/opiniao/" data-track-tag="true" data-tag-slug="opiniao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#opinião</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 21/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 15 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/agente-nao-e-o-harness-padrao-20261221.jpg" alt="Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (17)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#as-tres-opcoes-de-titulo-e-a-escolhida" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> As três opções de título (e a escolhida)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#segunda-quarta-sexta" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Segunda, quarta, sexta
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-e-de-fato-um-agente" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que é, de fato, um agente
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#do-sintoma-a-camada-certa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Do sintoma à camada certa
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-tres-erros-que-se-repetem-em-toda-migracao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os três erros que se repetem em toda migração
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#erro-1-modelo-pequeno-carregando-tarefa-grande" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Erro 1: modelo pequeno carregando tarefa grande
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#erro-2-contexto-como-deposito-de-contradicoes" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Erro 2: contexto como depósito de contradições
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#erro-3-ignorar-o-temperamento-do-modelo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Erro 3: ignorar o temperamento do modelo
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#quando-trocar-de-harness-e-decisao-tecnica-de-verdade" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quando trocar de harness é decisão técnica de verdade
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-checklist-de-tres-blocos" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O checklist de três blocos
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#a-diagnostico-do-cerebro-modelo-de-ia" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> A. Diagnóstico do Cérebro (Modelo de IA)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#b-diagnostico-da-higiene-de-contexto-md-prompts-e-mcps" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> B. Diagnóstico da Higiene de Contexto (.md, prompts e MCPs)
+                </a>
+              </li>
+            
+              <li class="ml-4 text-gray-400">
+                <a href="#c-diagnostico-real-do-harness-arquitetura" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> C. Diagnóstico Real do Harness (Arquitetura)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#pare-de-colecionar-icones" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Pare de colecionar ícones
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> Um harness é encanamento. Ele entrega contexto, ferramentas e memória para um modelo de IA que é quem pensa. Trocar de harness não conserta um modelo pequeno demais para a tarefa, um <code>SOUL.md</code> cheio de regras contraditórias, uma memória que virou depósito ou instruções escritas sem conhecer o temperamento da família de modelo que você usa. Na maioria dos casos, migrar só reinicia o ciclo com os mesmos vícios, agora com uma interface mais bonita. Antes de baixar outro agente, faça o diagnóstico em três blocos: cérebro, higiene de contexto e arquitetura. Trocar de ferramenta é decisão de engenharia, não de ansiedade.</p>
+</blockquote>
+<hr>
+<h2 id="as-tres-opcoes-de-titulo-e-a-escolhida" class="scroll-mt-24 group flex items-center justify-between">As três opções de título (e a escolhida) <a href="#as-tres-opcoes-de-titulo-e-a-escolhida" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de qualquer coisa, o combinado: três títulos fortes, cada um com um ângulo diferente, e uma decisão explícita.</p>
+<ol>
+<li><strong>&quot;Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA&quot;</strong><br>Ângulo: frontal e didático. Nomeia os harnesses, tira a culpa do encanamento e aponta o dedo para a habilidade que falta. Melhor para busca, porque junta o nome das ferramentas com a dor real do leitor.</li>
+<li><strong>&quot;Você não trocou de agente, você trocou de desculpa&quot;</strong><br>Ângulo: curto, cirúrgico, ótimo para rede social. Provoca de imediato, mas sozinho não entrega a ideia central para quem chega de fora.</li>
+<li><strong>&quot;Toda sexta você migra de harness e na segunda o agente continua burro&quot;</strong><br>Ângulo: narrativo, descreve o ciclo em uma frase. Excelente para abrir conversa, menos eficiente para busca.</li>
+</ol>
+<p><strong>Título escolhido: o primeiro.</strong> Ele carrega o artigo inteiro na primeira linha e já entrega o diagnóstico, sem depender de contexto.</p>
+<h2 id="segunda-quarta-sexta" class="scroll-mt-24 group flex items-center justify-between">Segunda, quarta, sexta <a href="#segunda-quarta-sexta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Segunda-feira você instala. O repositório é bonito, o README promete autonomia, a comunidade é animada, você configura em quarenta minutos e se sente o dono do futuro. Terça o agente acerta umas coisas e você já imagina a operação rodando sozinha.</p>
+<p>Quarta ele erra feio. Repete uma instrução que você já tinha corrigido, ignora um arquivo importante, inventa um passo, esquece o padrão que você explicou três vezes. Você abre a conversa, olha aquilo e solta a frase: &quot;esse agente é burro&quot;.</p>
+<p>Quinta você pesquisa alternativas. Sexta migra. No domingo, no grupo, escreve que &quot;essa ferramenta ainda não amadureceu&quot;. Na segunda seguinte, instala a próxima. Quatro dias, um ciclo completo, e zero minuto investido na pergunta que importa: o que eu deixei de ensinar?</p>
+<p>Isso não é busca por ferramenta melhor. É fuga com disfarce técnico.</p>
+<p>Pense em quem troca de carro todo mês. O carro anterior não prestava porque o banco ficava desconfortável, o novo tem banco elétrico, mas ninguém ajustou a posição. Depois o problema passou a ser o retrovisor, e o próximo carro virá com câmera. No fim do ano a pessoa passou por sete concessionárias, gastou uma fortuna e continua dirigindo mal, porque nunca aprendeu a ler o painel, regular o assento e olhar o espelho. Harness é carro. Instrução, contexto e critério de avaliação são a sua direção.</p>
+<h2 id="o-que-e-de-fato-um-agente" class="scroll-mt-24 group flex items-center justify-between">O que é, de fato, um agente <a href="#o-que-e-de-fato-um-agente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Enquanto essa anatomia não estiver clara, toda discussão sobre harness é palpite. Um agente funcional tem cinco camadas. Só uma delas pensa.</p>
+<table>
+<thead>
+<tr>
+<th>Camada</th>
+<th>Onde ela mora</th>
+<th>O que ela faz</th>
+<th>Sintoma quando está ruim</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Cérebro</strong></td>
+<td>Modelo de IA (LLM) escolhido na configuração</td>
+<td>Interpreta, raciocina, decide a próxima ação</td>
+<td>Não sustenta tarefa longa, erra passo intermediário, &quot;esquece&quot; regra</td>
+</tr>
+<tr>
+<td><strong>Identidade</strong></td>
+<td>System prompt, <code>SOUL.md</code>, arquivos de persona</td>
+<td>Define quem o agente é, como fala, o que nunca faz</td>
+<td>Tom genérico, desobediência, respostas que não parecem suas</td>
+</tr>
+<tr>
+<td><strong>Memória e contexto do usuário</strong></td>
+<td><code>user.md</code>, <code>memory.md</code>, histórico, arquivos de projeto</td>
+<td>Guarda quem você é, o que já foi decidido, o padrão da casa</td>
+<td>Repete pergunta respondida, contradiz decisão anterior, começa do zero</td>
+</tr>
+<tr>
+<td><strong>Braços e pernas</strong></td>
+<td>Plugins, CLIs, servidores MCP, ferramentas</td>
+<td>Executam de verdade: ler arquivo, chamar API, rodar comando, mover dado</td>
+<td>Agente &quot;planeja&quot; mas não executa, ou executa no lugar errado</td>
+</tr>
+<tr>
+<td><strong>Encanamento</strong></td>
+<td>O harness (Hermes Agent, OpenClaw, Muse, OpenBot e afins)</td>
+<td>Orquestra: monta o contexto, roteia ferramentas, controla o loop, injeta memória</td>
+<td>Ferramenta não é chamada, contexto vem errado, loop trava, token queima à toa</td>
+</tr>
+</tbody></table>
+<p>A <strong>janela de contexto</strong> é a mesa de trabalho do modelo. Ela tem tamanho fixo, e tudo o que o agente &quot;sabe&quot; naquele turno precisa caber ali: identidade, memória, histórico, descrição das ferramentas, o seu pedido e o resultado das ferramentas que já rodaram. Quem escolhe o que é colocado na mesa é o harness, mas quem lê a mesa é o modelo. Mesa entupida de coisa irrelevante significa menos espaço para o que importa, e aí o começo da conversa cai no chão. É por isso que &quot;quanto mais contexto, melhor&quot; é uma intuição errada e cara.</p>
+<p>Repare no ponto central: o harness não pensa. Ele não decide que seu cliente é qualificado, não escolhe o tom da cobrança, não entende que aquele e-mail é urgente. Ele entrega ao modelo o contexto, as ferramentas e o formato de loop. A decisão sai do modelo, dentro do que você instruiu. Quando o resultado é ruim, a pergunta técnica correta não é &quot;qual harness é melhor&quot;, é &quot;o que chegou na frente do modelo e o que ele tinha capacidade de processar&quot;.</p>
+<p>Uma analogia que resolve a discussão em cinco segundos: <strong>trocar de panela não salva o cozinheiro.</strong> Panela ruim atrapalha, panela boa ajuda, panela antiaderente é um alívio. Mas se o tempero está errado, o fogo está alto e o cozinheiro não sabe a ordem dos ingredientes, nenhuma panela no mundo transforma aquilo em jantar. Cozinha é o modelo, ingrediente é o contexto, tempero é a instrução, fogão é o harness. Quem cozinha é você.</p>
+<h3 id="do-sintoma-a-camada-certa" class="scroll-mt-24 group flex items-center justify-between">Do sintoma à camada certa <a href="#do-sintoma-a-camada-certa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>A tabela abaixo encurta a discussão de grupo. Localize o sintoma e olhe a camada indicada.</p>
+<table>
+<thead>
+<tr>
+<th>O que você vê</th>
+<th>Camada a investigar primeiro</th>
+<th>Ação prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Erra no meio de uma tarefa longa e &quot;esquece&quot; regra</td>
+<td>Cérebro (modelo)</td>
+<td>Rodar o mesmo prompt em um modelo de capacidade superior e comparar</td>
+</tr>
+<tr>
+<td>Tom genérico, respostas que não parecem suas</td>
+<td>Identidade (<code>SOUL.md</code>)</td>
+<td>Reescrever a persona em regras curtas, sem contradição</td>
+</tr>
+<tr>
+<td>Repete pergunta já respondida, começa do zero</td>
+<td>Memória (<code>user.md</code>, <code>memory.md</code>)</td>
+<td>Limpar decisão vencida e gravar o padrão da casa por escrito</td>
+</tr>
+<tr>
+<td>Planeja mas não executa, ou executa no lugar errado</td>
+<td>Ferramentas e MCP</td>
+<td>Reduzir ferramentas conectadas e testar uma por vez</td>
+</tr>
+<tr>
+<td>Contexto chega errado, loop trava, token queima</td>
+<td>Harness (arquitetura)</td>
+<td>Medir o que é injetado por turno antes de trocar de ferramenta</td>
+</tr>
+</tbody></table>
+<h2 id="os-tres-erros-que-se-repetem-em-toda-migracao" class="scroll-mt-24 group flex items-center justify-between">Os três erros que se repetem em toda migração <a href="#os-tres-erros-que-se-repetem-em-toda-migracao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se você reconhecer os três abaixo na sua operação, migrar de harness vai mudar apenas o cenário do erro.</p>
+<h3 id="erro-1-modelo-pequeno-carregando-tarefa-grande" class="scroll-mt-24 group flex items-center justify-between">Erro 1: modelo pequeno carregando tarefa grande <a href="#erro-1-modelo-pequeno-carregando-tarefa-grande" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Rodar modelo local é uma decisão legítima e tem seu valor. O problema começa quando a pessoa coloca um modelo compacto para executar uma tarefa que exige raciocínio em várias etapas, com cinquenta regras no prompt, quinze MCPs conectados e um objetivo que muda no meio do caminho.</p>
+<p>Um modelo pequeno não vira grande porque você escreveu &quot;pense com cuidado antes de responder&quot;. Ele vai falhar em algum ponto: escolher a ferramenta errada, perder a regra número trinta e sete, encerrar cedo, inventar um passo intermediário. Aí a pessoa atribui a falha ao harness, quando o gargalo está no cérebro que ela escolheu para economizar.</p>
+<p>Regra prática: tarefa de uma etapa com saída previsível tolera modelo compacto. Tarefa com planejamento, ferramentas encadeadas e julgamento de prioridade pede modelo de capacidade superior. Simples assim, e sem promessa de mágica.</p>
+<h3 id="erro-2-contexto-como-deposito-de-contradicoes" class="scroll-mt-24 group flex items-center justify-between">Erro 2: contexto como depósito de contradições <a href="#erro-2-contexto-como-deposito-de-contradicoes" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Este é o mais comum e o mais invisível. O <code>SOUL.md</code> começa enxuto, com cinco regras boas. Depois você adiciona a regra do cliente novo. Depois a exceção de sexta-feira. Depois a correção de tom. Depois a instrução que você copiou de um vídeo. Depois o <code>memory.md</code> recebe uma decisão que contradiz o que está no prompt.</p>
+<p>Em três meses o arquivo tem noventa linhas, três delas se anulam, e ninguém sabe qual vence. O agente não fica mais inteligente com mais texto: ele fica mais confuso. Instrução antiga compete com instrução nova, e a atenção do modelo se dilui ao longo de um contexto cada vez maior. Sintoma clássico: nas primeiras mensagens ele obedece, no meio da tarefa começa a escorregar.</p>
+<p>Higiene de contexto é manutenção, não configuração de uma vez. Quem não revisa o que injeta está gerenciando um arquivo morto que fala com o cliente.</p>
+<h3 id="erro-3-ignorar-o-temperamento-do-modelo" class="scroll-mt-24 group flex items-center justify-between">Erro 3: ignorar o temperamento do modelo <a href="#erro-3-ignorar-o-temperamento-do-modelo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<p>Famílias de LLM não se comportam igual. Umas seguem instrução literal e precisam de objetivo explícito. Outras são mais expansivas e pedem limite de escopo. Umas respondem bem a exemplos de entrada e saída. Outras funcionam melhor com critério de aceite. Umas precisam de instrução de parada clara, senão continuam trabalhando depois do resultado pronto.</p>
+<p>Quem migra de harness raramente migra de prompt. O mesmo bloco de instrução, escrito para o modelo anterior, é colado no novo, e o resultado piora. A conclusão vira &quot;essa ferramenta é pior&quot;. Não é. É um motor diferente com a mesma injeção mal calibrada.</p>
+<p>Ajustar temperamento é trabalho chato e barato: um exemplo bom de saída, um critério de quando parar, uma frase dizendo o formato esperado. Três linhas que resolvem o que vinte tentativas de migração não resolveram.</p>
+<h2 id="quando-trocar-de-harness-e-decisao-tecnica-de-verdade" class="scroll-mt-24 group flex items-center justify-between">Quando trocar de harness é decisão técnica de verdade <a href="#quando-trocar-de-harness-e-decisao-tecnica-de-verdade" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Aqui eu não vou fingir que harness é tudo igual. Existem gargalos reais em que migrar é engenharia, e quem faz isso está certo. Três exemplos legítimos:</p>
+<ul>
+<li><strong>Isolamento de memória por cliente ou por agente.</strong> Se você atende vinte clientes e a memória de um vaza para o contexto de outro, isso é falha de arquitetura, não de prompt. Risco de confidencialidade não se resolve escrevendo &quot;não misture os clientes&quot; em maiúsculas.</li>
+<li><strong>Suporte insuficiente a MCP e roteamento de subagentes.</strong> Se o seu fluxo precisa de ferramentas externas padronizadas ou de dividir trabalho entre agentes especialistas e o harness não oferece isso de forma estável, você bateu em um limite do encanamento.</li>
+<li><strong>Desperdício de token injetado a cada turno.</strong> Quando cada mensagem carrega contexto irrelevante e o custo sobe sem ganho de qualidade, ou quando não há controle razoável do que entra no contexto, a arquitetura está cobrando imposto do seu bolso.</li>
+</ul>
+<p>Fora desses casos, trocar de harness é reiniciar o ciclo com os mesmos vícios, em uma interface nova e com o mesmo <code>SOUL.md</code> desorganizado carregado nas costas. A ferramenta mudou. O operador, não.</p>
+<h2 id="o-checklist-de-tres-blocos" class="scroll-mt-24 group flex items-center justify-between">O checklist de três blocos <a href="#o-checklist-de-tres-blocos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Responda com honestidade, sem se dar desconto. Marque o que for verdade hoje.</p>
+<h3 id="a-diagnostico-do-cerebro-modelo-de-ia" class="scroll-mt-24 group flex items-center justify-between">A. Diagnóstico do Cérebro (Modelo de IA) <a href="#a-diagnostico-do-cerebro-modelo-de-ia" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"> O modelo que eu uso é compacto ou local e a minha tarefa exige planejamento em várias etapas com ferramentas encadeadas.</li>
+<li><input disabled="" type="checkbox"> Eu nunca comparei o mesmo prompt em dois modelos diferentes para saber onde está o limite.</li>
+<li><input disabled="" type="checkbox"> Meu prompt tem mais de trinta regras e eu espero que um modelo pequeno dê conta de todas.</li>
+<li><input disabled="" type="checkbox"> Eu não sei dizer, em uma frase, qual capacidade o meu modelo tem e qual ele não tem.</li>
+<li><input disabled="" type="checkbox"> Eu troquei de harness antes de trocar de modelo para testar a hipótese.</li>
+</ul>
+<h3 id="b-diagnostico-da-higiene-de-contexto-md-prompts-e-mcps" class="scroll-mt-24 group flex items-center justify-between">B. Diagnóstico da Higiene de Contexto (.md, prompts e MCPs) <a href="#b-diagnostico-da-higiene-de-contexto-md-prompts-e-mcps" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Meu <code>SOUL.md</code>, <code>user.md</code> ou <code>memory.md</code> cresceu por acúmulo e nunca passou por uma revisão de contradições.</li>
+<li><input disabled="" type="checkbox"> Existem regras antigas no prompt que ninguém sabe se ainda valem.</li>
+<li><input disabled="" type="checkbox"> Tenho MCPs ou plugins conectados que não uso, só porque estavam no tutorial.</li>
+<li><input disabled="" type="checkbox"> O padrão do meu negócio (tom, formato, o que nunca fazer) está na minha cabeça e não escrito em lugar nenhum que o agente leia.</li>
+<li><input disabled="" type="checkbox"> Eu nunca testei o agente com um caso difícil de propósito, com critério claro de acerto.</li>
+<li><input disabled="" type="checkbox"> Quando ele erra, eu corrijo na conversa e não no arquivo, então o erro volta amanhã.</li>
+</ul>
+<h3 id="c-diagnostico-real-do-harness-arquitetura" class="scroll-mt-24 group flex items-center justify-between">C. Diagnóstico Real do Harness (Arquitetura) <a href="#c-diagnostico-real-do-harness-arquitetura" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h3>
+<ul>
+<li><input disabled="" type="checkbox"> Preciso de isolamento de memória por cliente e o harness atual não entrega isso com segurança.</li>
+<li><input disabled="" type="checkbox"> Meu fluxo depende de MCP ou de roteamento entre subagentes e o suporte atual é instável ou inexistente.</li>
+<li><input disabled="" type="checkbox"> O contexto injetado a cada turno queima token sem ganho perceptível de qualidade.</li>
+<li><input disabled="" type="checkbox"> A ferramenta não tem mecanismo confiável de execução, permissão e registro do que foi feito.</li>
+<li><input disabled="" type="checkbox"> Eu consigo apontar, com nome e sintoma, a limitação arquitetural que me impede de avançar.</li>
+</ul>
+<p><strong>Regra de decisão:</strong> se você marcou X no bloco A ou B (qualquer item, um só já basta), feche a aba de download de outro agente e vá arrumar sua casa. Só o bloco C, com item nomeado e sintoma descrito, justifica migração.</p>
+<h2 id="pare-de-colecionar-icones" class="scroll-mt-24 group flex items-center justify-between">Pare de colecionar ícones <a href="#pare-de-colecionar-icones" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Você não tem um problema de ferramenta. Tem um problema de instrução, de contexto e de critério de avaliação. Ferramenta é a parte fácil, é a única que vem pronta no instalador. O resto é o que separa quem faz agente trabalhar de quem faz coleção de ícone na barra de tarefas.</p>
+<p>Três ações para hoje, sem instalar nada:</p>
+<ol>
+<li>Abra o seu arquivo de identidade e apague toda regra que você não consegue justificar em uma frase. Se não sabe justificar, não deve estar lá.</li>
+<li>Escreva o padrão da sua casa em um lugar que o agente leia: tom, formato de saída, o que nunca fazer, quando parar.</li>
+<li>Pegue a tarefa que mais falha e rode o mesmo pedido em dois modelos. Anote onde cada um quebra. Você acabou de trocar palpite por diagnóstico.</li>
+</ol>
+<p>Quem faz isso para de migrar toda sexta e começa a entregar resultado. Quem não faz vai continuar culpando o encanamento, com uma pasta de downloads cheia de harness que nunca foram ensinados a trabalhar.</p>
+<p>Se quiser encurtar esse caminho com método em vez de tentativa e erro, os conteúdos e cursos em <a href="https://inteligenciaagentica.com.br/#oferta">inteligenciaagentica.com.br</a> existem exatamente para isso: ensinar a conversar com a IA, montar contexto limpo e avaliar resultado antes de trocar de ferramenta. Para aprofundar o que acontece quando o contexto cresce demais, leia também <a href="/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/">por que o seu agente fica mais burro com compressão de contexto</a> e, se a dúvida for o caminho de instalação, <a href="/blog/agente-de-ia-open-source-ou-plataforma-pronta/">agente de IA open source ou plataforma pronta</a>.</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Então harness não importa?</strong> Importa, como encanamento importa. O que não se sustenta é a ordem que a maioria tenta: trocar o encanamento antes de verificar se o cérebro dá conta, se o contexto está limpo e se a instrução foi calibrada.</p>
+<p><strong>Como sei se o gargalo é o modelo e não a ferramenta?</strong> Rode a mesma tarefa, com o mesmo prompt, em dois modelos de capacidade diferente, no mesmo harness. Se o modelo maior resolve, o gargalo é o cérebro. Se os dois falham igual, o problema está na instrução ou no contexto.</p>
+<p><strong>Trocar de harness nunca melhora nada?</strong> Melhora quando existe limitação arquitetural nomeável: isolamento de memória entre clientes, suporte instável a MCP e subagentes, ou contexto que queima token sem ganho. Fora disso, você troca de cenário e mantém os vícios.</p>
+<p><strong>Preciso de modelo caro para tudo?</strong> Não. O caminho sensato é rotear: modelo compacto para tarefa de uma etapa com saída previsível, modelo de capacidade superior para planejamento e ferramentas encadeadas.</p>
+<p><strong>Meu <code>SOUL.md</code> tem noventa linhas. Apago tudo?</strong> Não é sobre tamanho, é sobre contradição. Revise regra por regra e mantenha só o que você justifica em uma frase.</p>
+<p><strong>Quanto tempo leva o diagnóstico dos três blocos?</strong> Uma tarde. Comparar dois modelos na tarefa que mais falha leva menos de uma hora, e revisar identidade e memória leva outra.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O vício de trocar de harness é caro porque parece trabalho técnico. Você instala, configura, testa, escreve no grupo, e sente que avançou. No fim do mês a operação está igual, com uma interface nova e o mesmo arquivo de identidade desorganizado.</p>
+<p>A ordem certa é inversa da que a maioria segue: primeiro o cérebro, depois a higiene de contexto, por último a arquitetura. Modelo adequado à tarefa, contexto enxuto e sem contradição, instrução calibrada para o temperamento da família de modelo. Só quando essas três camadas estão em ordem é que uma limitação de harness aparece com nome e sintoma, e é aí que migrar deixa de ser fuga e passa a ser engenharia.</p>
+<p>A regra final é simples: se você marcou qualquer item dos blocos A ou B do checklist, o download de outro agente não é a sua próxima ação. A sua próxima ação está dentro da sua própria pasta de configuração. Para percorrer esse caminho com método, <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação Inteligência Agêntica</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Anthropic, Effective context engineering for AI agents: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents</a></li>
+<li>Anthropic, Building effective agents: <a href="https://www.anthropic.com/engineering/building-effective-agents">https://www.anthropic.com/engineering/building-effective-agents</a></li>
+<li>Cognition, Don&#39;t Build Multi-Agents: <a href="https://cognition.ai/blog/dont-build-multi-agents">https://cognition.ai/blog/dont-build-multi-agents</a></li>
+<li>Chroma Research, Context Rot: <a href="https://research.trychroma.com/context-rot">https://research.trychroma.com/context-rot</a></li>
+<li>Liu et al., Lost in the Middle: How Language Models Use Long Contexts (TACL): <a href="https://arxiv.org/abs/2307.03172">https://arxiv.org/abs/2307.03172</a></li>
+<li>Model Context Protocol, especificação: <a href="https://modelcontextprotocol.io/">https://modelcontextprotocol.io/</a></li>
+<li>OpenAI, A practical guide to building agents: <a href="https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf">https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf</a></li>
+<li>Hermes Agent, Memory: <a href="https://hermesagent.com/docs/user-guide/features/memory">https://hermesagent.com/docs/user-guide/features/memory</a></li>
+<li>Hermes Agent, Security: <a href="https://hermesagent.com/docs/user-guide/security">https://hermesagent.com/docs/user-guide/security</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=N%C3%A3o%20%C3%A9%20o%20Hermes%2C%20n%C3%A3o%20%C3%A9%20o%20OpenClaw%3A%20o%20problema%20%C3%A9%20que%20voc%C3%AA%20n%C3%A3o%20sabe%20falar%20com%20a%20IA%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-nao-e-o-harness%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-nao-e-o-harness%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=N%C3%A3o%20%C3%A9%20o%20Hermes%2C%20n%C3%A3o%20%C3%A9%20o%20OpenClaw%3A%20o%20problema%20%C3%A9%20que%20voc%C3%AA%20n%C3%A3o%20sabe%20falar%20com%20a%20IA&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fagente-nao-e-o-harness%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/" data-related-slug="o-que-e-agente-de-ia-para-empresas-guia-completo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.</p>
+            </a>
+          
+            <a href="/blog/hermes-desktop-multi-conexao-uma-janela-todas-maquinas/" data-related-slug="hermes-desktop-multi-conexao-uma-janela-todas-maquinas" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Hermes Desktop Multi-Conexão: Uma Janela para Todas as Máquinas da Operação</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Hermes Desktop passou a manter um registro de máquinas: PC local, VPS, servidores na LAN, hosts por SSH e instâncias do Hermes Cloud na mesma janela, todos conectados ao mesmo tempo. Este guia mostra os quatro tipos de conexão, o passo a passo para colocar a primeira VPS na lista com TLS e login, o que muda no trilho de agentes e nos terminais, o escopo que a troca de máquina respeita, a atualização de frota inteira em um clique e onde os tokens ficam guardados — incluindo o que a multi-conexão deliberadamente não faz.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"agente-nao-e-o-harness","title":"Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA","author":"Jean Pierre Schramm","tags":["agentes de IA","harness","Hermes Agent","OpenClaw","contexto","MCP","engenharia de prompt","opinião"],"date":"2026-12-21","readingTime":"15 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261205b" defer></script>
+</body>
+</html>
