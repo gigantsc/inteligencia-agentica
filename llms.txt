@@ -22,6 +22,12 @@
 - **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
+### [Agente Parou de Responder? O Erro do state.db-wal e Como Recuperar as Conversas](https://inteligenciaagentica.com.br/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/)
+- **Data de Publicação:** 2026-12-22
+- **Tags:** Hermes Agent, Banco de Dados, Operação 24/7, Recuperação, Infraestrutura, SQLite
+- **Resumo:** Quando o Hermes avisa que outro processo ainda segura uma cópia antiga do write-ahead log do state.db, ele parou de escrever de propósito para não perder nada. Este guia mostra por que isso acontece, o conserto em três passos com o hermes doctor, as quatro coisas que nunca se deve fazer, como interpretar os arquivos que aparecem ao lado do banco, o que fazer quando o arquivo em si está danificado (hermes sessions recover e repair) e como o índice de busca se comporta quando quebra.
+- **URL:** https://inteligenciaagentica.com.br/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/
+
 ### [Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA](https://inteligenciaagentica.com.br/blog/agente-nao-e-o-harness/)
 - **Data de Publicação:** 2026-12-21
 - **Tags:** agentes de IA, harness, Hermes Agent, OpenClaw, contexto, MCP, engenharia de prompt, opinião

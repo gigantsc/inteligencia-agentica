@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Mon, 21 Dec 2026 22:10:31 GMT</lastBuildDate>
+        <lastBuildDate>Tue, 22 Dec 2026 11:05:55 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,237 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Agente Parou de Responder? O Erro do state.db-wal e Como Recuperar as Conversas]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/</guid>
+            <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[Quando o Hermes avisa que outro processo ainda segura uma cópia antiga do write-ahead log do state.db, ele parou de escrever de propósito para não perder nada. Este guia mostra por que isso acontece, o conserto em três passos com o hermes doctor, as quatro coisas que nunca se deve fazer, como interpretar os arquivos que aparecem ao lado do banco, o que fazer quando o arquivo em si está danificado (hermes sessions recover e repair) e como o índice de busca se comporta quando quebra.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> quando o Hermes responde que &quot;outro processo ainda segura uma cópia antiga do write-ahead log do state.db&quot;, ele <strong>parou de escrever de propósito para não perder nada</strong>. O conserto é parar todos os processos daquele agente, perguntar ao <code>hermes doctor</code> quem ainda segura o log e subir o Hermes de novo: a conversa retoma de onde parou. Este guia mostra por que isso acontece, o passo a passo, as quatro coisas que você nunca deve fazer (a mais comum — apagar o <code>state.db-wal</code> — é a única que transforma recusa em perda real), como interpretar os arquivos que aparecem ao lado do banco e o que fazer quando o problema é corrupção no próprio arquivo.</p>
+</blockquote>
+<hr>
+<h2 id="o-aviso-que-aparece-no-meio-do-expediente" class="scroll-mt-24 group flex items-center justify-between">O Aviso que Aparece no Meio do Expediente <a href="#o-aviso-que-aparece-no-meio-do-expediente" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Você manda a mensagem no Telegram, o agente não responde, e quando abre o terminal ou o Desktop encontra a mesma frase em cada turno: <em>&quot;another Hermes process still holds an old copy of the session database&#39;s write-ahead log, so Hermes stopped writing to keep the file safe…&quot;</em>. A página oficial que o aviso cita abre com uma frase tranquilizadora: <strong>nada foi perdido</strong>; a recusa existe precisamente para que nada se perca.[1]</p>
+<p>A leitura correta é a oposta do que o susto sugere. O agente não caiu, não &quot;esqueceu&quot; e não perdeu histórico. Ele decidiu parar de gravar porque dois escritores estavam prestes a mexer no mesmo caderno ao mesmo tempo. É como um escritório com quatro pessoas anotando no mesmo livro-caixa: quando alguém anuncia &quot;vou reescrever o livro&quot;, quem ainda está lendo a página antiga para de escrever e avisa, em vez de anotar em cima do texto novo.</p>
+<p>O gatilho quase sempre é uma operação de manutenção feita no momento errado: um <code>hermes sessions optimize</code> com o gateway no ar, uma atualização, uma restauração de snapshot ou uma cópia feita com o Desktop aberto. Um aviso como esse, sozinho, <strong>não é sinal de arquivo danificado</strong> — a documentação é explícita ao dizer que um handle antigo de log não é evidência de corrupção, e recomenda tentar os três passos antes de qualquer outra coisa.[1] A pergunta prática é uma só — <strong>quem está segurando o log antigo?</strong> — e o caminho até a resposta é curto, desde que na ordem certa.</p>
+<h2 id="por-que-o-agente-para-de-escrever-um-arquivo-varios-donos" class="scroll-mt-24 group flex items-center justify-between">Por Que o Agente Para de Escrever: um Arquivo, Vários Donos <a href="#por-que-o-agente-para-de-escrever-um-arquivo-varios-donos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O Hermes guarda cada conversa em <strong>um arquivo SQLite por agente, o <code>state.db</code></strong>, com dois arquivos auxiliares que o próprio SQLite administra: o <code>state.db-wal</code> (o <em>write-ahead log</em>, onde os commits pousam antes de ir para o arquivo principal) e o <code>state.db-shm</code>, o índice de memória compartilhada. Vários processos do Hermes usam o mesmo arquivo ao mesmo tempo — gateway, aplicativo Desktop, painel/dashboard, cron e os comandos de linha de comando — e fazem isso com segurança porque o SQLite cuida do bloqueio por conta própria.[1]</p>
+<p>O que não é seguro é uma coisa só: <strong>reescrever o banco enquanto outro processo ainda está escrevendo nele</strong>. Quando isso acontece, os processos que ainda mantêm uma cópia <em>velha</em> do log param de escrever de propósito, e é aí que a mensagem aparece. Um <code>-wal</code> grande é normal enquanto o gateway ou o Desktop está rodando; ele encolhe sozinho no próximo checkpoint.[1] O problema não é o tamanho do log, e sim um handle antigo apontando para uma versão aposentada dele.</p>
+<p>O desenho é a mesma proteção que existe em qualquer operação séria de caixa: é melhor o caixa fechar a gaveta e chamar o gerente do que continuar lançando em cima de um balanço que está sendo refeito. Para quem opera agente 24 horas, o recado é direto: <strong>manutenção no banco não é trabalho para ser feito no meio do expediente do agente</strong>.</p>
+<h2 id="o-conserto-em-tres-passos" class="scroll-mt-24 group flex items-center justify-between">O Conserto em Três Passos <a href="#o-conserto-em-tres-passos" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação oficial resume o conserto em três passos, e a ordem importa. Reiniciar só o gateway não resolve — <strong>um único processo que continue segurando o log antigo mantém todos os novos recusando</strong>.[1]</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Passo</th>
+<th>Comando ou ação</th>
+<th>Como saber que terminou</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Parar todo processo Hermes daquele agente</td>
+<td><code>hermes gateway stop</code> (ou <code>-p &lt;perfil&gt;</code>), fechar o Desktop pelo menu, <code>hermes dashboard --stop</code>, pausar cron e serviços próprios</td>
+<td>Nenhum processo daquele agente em execução</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Perguntar ao doctor quem ainda segura o log</td>
+<td><code>hermes doctor</code> (ou <code>hermes doctor -p &lt;perfil&gt;</code>)</td>
+<td>A linha <code>PID N (command)</code> não aparece mais</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Subir o Hermes de novo e reenviar a mensagem</td>
+<td>abrir primeiro um processo — o gateway ou o Desktop</td>
+<td>A conversa retoma de onde parou</td>
+</tr>
+</tbody></table>
+<p>O passo 1 exige disciplina: não basta &quot;reiniciar o gateway&quot;. Fechar o Desktop pelo menu, derrubar o dashboard e pausar o cron são parte do mesmo passo, porque qualquer um deles segurando o log antigo é o suficiente para o novo gateway continuar se recusando. Em instalação com perfil nomeado, o mesmo comando pede <code>-p &lt;perfil&gt;</code>.</p>
+<p>O passo 3 também tem uma regra prática: <strong>suba um processo só primeiro</strong> e mande a mensagem uma vez. Se ele aceitar, os demais podem voltar. Se ainda recusar, pare tudo de novo e volte ao passo 2 — a linha do doctor dirá exatamente qual processo escapou.</p>
+<h2 id="quem-ainda-esta-segurando-o-log-o-que-o-doctor-mostra" class="scroll-mt-24 group flex items-center justify-between">Quem Ainda Está Segurando o Log: o que o Doctor Mostra <a href="#quem-ainda-esta-segurando-o-log-o-que-o-doctor-mostra" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Enquanto qualquer processo segura o log aposentado, o <code>hermes doctor</code> imprime cada detentor no formato <code>PID N (command)</code>, com a mesma orientação de conserto, e <strong>pula suas sondas de saúde e qualquer trabalho de <code>--fix</code></strong> para não virar mais um escritor.[1] Você para os processos listados e roda o doctor de novo até a linha sumir.</p>
+<p>Na prática, os detentores são quase sempre os mesmos: um dashboard esquecido aberto em outra janela de terminal (<code>hermes dashboard --stop</code> resolve), um <code>hermes serve --profile &lt;nome&gt;</code> rodando em segundo plano, o Desktop aberto em outra sessão de usuário, um cron job no meio da execução ou um serviço customizado que você mesmo criou. Vale olhar também para a aba do gerenciador de tarefas: processos <code>hermes</code> antigos que sobreviveram a uma atualização aparecem ali com o PID exato que o doctor reporta.</p>
+<p>Um detalhe importante está na própria página: <strong>não rode <code>hermes doctor --fix</code> com os processos rodando</strong>. O doctor se recusa a fazer o checkpoint enquanto enxerga um detentor do log, mas em um host onde ele não consegue inspecionar processos o caminho do conserto é exatamente o segundo escritor que causou o problema.[1]</p>
+<p>E tem uma armadilha de raciocínio: <strong>não peça ao próprio agente para consertar</strong>. A sessão do agente mora no mesmo banco; ele vai esbarrar na mesma recusa. O conserto é sempre feito de fora, por um terminal, com o gateway parado.</p>
+<h2 id="as-quatro-coisas-que-voce-nao-deve-fazer" class="scroll-mt-24 group flex items-center justify-between">As Quatro Coisas que Você Não Deve Fazer <a href="#as-quatro-coisas-que-voce-nao-deve-fazer" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quatro atalhos parecem razoáveis e são justamente os que transformam uma recusa inofensiva em perda real de histórico.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Não faça</th>
+<th>Por que faz mal</th>
+<th>O que fazer em vez disso</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>hermes doctor --fix</code> com processos no ar</td>
+<td>Em host onde o doctor não vê processos, o <code>--fix</code> vira o segundo escritor</td>
+<td>Parar tudo primeiro; só então rodar o conserto</td>
+</tr>
+<tr>
+<td>Apagar <code>state.db-wal</code> ou <code>state.db-shm</code></td>
+<td>O log guarda conversas já confirmadas que ainda não foram para o <code>state.db</code>; deletá-lo é a única ação que vira perda de dados</td>
+<td>Deixar os dois em paz: encolhem sozinhos no próximo checkpoint</td>
+</tr>
+<tr>
+<td>Copiar só o <code>state.db</code> (<code>cp</code>)</td>
+<td>Os três arquivos formam uma imagem única; copiar um só captura um estado pela metade</td>
+<td>Usar <code>hermes backup</code> ou <code>hermes sessions recover</code>; para restaurar, snapshot de <code>state-snapshots/</code></td>
+</tr>
+<tr>
+<td>Pedir ao agente que conserte</td>
+<td>A sessão dele está no mesmo banco e vai bater na mesma recusa</td>
+<td>Terminal separado, com o gateway parado</td>
+</tr>
+</tbody></table>
+<p>Existe ainda uma quinta armadilha, menos óbvia: <strong>restaurar um <code>.bak</code> de corrupção por cima do banco</strong>. Cópias com nomes como <code>state.db.corrupt.&lt;timestamp&gt;.bak</code> ou <code>*.malformed-backup</code> são o registro de um arquivo que o Hermes encontrou danificado — elas contêm o mesmo dano. A orientação da documentação é não restaurá-las sobre o <code>state.db</code>, guardar para relato e descartar quando tudo voltar ao normal.[1]</p>
+<h2 id="manutencao-que-se-recusa-a-rodar-e-por-que-isso-e-bom" class="scroll-mt-24 group flex items-center justify-between">Manutenção que se Recusa a Rodar (e Por que Isso é Bom) <a href="#manutencao-que-se-recusa-a-rodar-e-por-que-isso-e-bom" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>As manutenções do banco — <code>hermes sessions optimize</code>, <code>hermes sessions optimize-storage</code> e <code>hermes sessions prune</code> — reescrevem o armazenamento inteiro (VACUUM, reconstrução do índice de busca, remoção em massa). Rodar uma delas com um gateway vivo é justamente como uma frota de agentes acaba na recusa descrita acima; por isso agora elas <strong>checam antes e se recusam enquanto outro processo segura o banco</strong>, mostrando o PID de cada um e a orientação de parar tudo antes de repetir.[1]</p>
+<p>O comportamento fino vale conhecer:</p>
+<table>
+<thead>
+<tr>
+<th>Situação</th>
+<th>O que acontece</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Prévia com <code>--dry-run</code></td>
+<td>Nunca é bloqueada</td>
+</tr>
+<tr>
+<td><code>--force</code></td>
+<td>Roda mesmo assim; use só quando souber que os processos listados estão ociosos</td>
+</tr>
+<tr>
+<td><code>optimize-storage</code> sob <code>--force</code></td>
+<td>Continua vigiando durante a execução e pausa entre blocos quando outro processo segura o banco — fica bem mais lento</td>
+</tr>
+<tr>
+<td><code>prune</code> com o gateway rodando</td>
+<td>Exceção: o gateway é dono do <code>state.db</code>, então o prune mostra a prévia em visão somente leitura e é o próprio gateway quem apaga as sessões selecionadas, pulando as que têm turno em andamento</td>
+</tr>
+</tbody></table>
+<p>Para quem administra a operação, a consequência é de agenda: <strong><code>optimize</code>, <code>optimize-storage</code> e <code>prune</code> são tarefas de janela de manutenção</strong>. Pare os processos, rode, suba de novo. Esse hábito — que já vale para atualizações — elimina de uma vez a maior parte dos incidentes de log aposentado.</p>
+<p>Uma janela de manutenção bem feita cabe em um roteiro de quatro linhas: confirmar com <code>hermes gateway status</code> que o gateway está de pé e que ele é o único serviço que você vai precisar parar; rodar <code>hermes gateway stop</code>, fechar o Desktop e derrubar o dashboard; executar a manutenção e conferir com <code>hermes doctor</code> que não sobrou detentor; subir o gateway de novo e disparar uma mensagem de teste no canal para confirmar que o turno grava normalmente. O que não se faz é agendar esse roteiro para o horário de pico do atendimento: é justamente ali que uma parada de manutenção mal planejada vira uma fila de clientes sem resposta.</p>
+<h2 id="os-arquivos-que-aparecem-ao-lado-do-statedb" class="scroll-mt-24 group flex items-center justify-between">Os Arquivos que Aparecem ao Lado do state.db <a href="#os-arquivos-que-aparecem-ao-lado-do-statedb" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Depois de um susto desses, é comum encontrar arquivos novos na pasta do agente e não saber o que é lixo e o que é evidência. A documentação classifica cada um.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Arquivo ou pasta</th>
+<th>O que é</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>state.db-wal</code>, <code>state.db-shm</code></td>
+<td>Log de escrita e índice de memória compartilhada em uso. Um <code>-wal</code> grande é normal com gateway ou Desktop rodando</td>
+<td>Não tocar; encolhem sozinhos no próximo checkpoint</td>
+</tr>
+<tr>
+<td><code>state.db.retired-wal-&lt;timestamp&gt;-&lt;pid&gt;/</code></td>
+<td>Captura que o Hermes fez da cópia do log que um processo ainda segurava quando se recusou a escrever, com um <code>manifest.json</code> que a descreve</td>
+<td>Guardar. É evidência forense, não backup para restaurar às cegas: se faltarem conversas de pouco antes do incidente, anexe a pasta a um relato de bug</td>
+</tr>
+<tr>
+<td><code>state.db.pre-update-emergency-&lt;timestamp&gt;.bak</code></td>
+<td>Snapshot que o atualizador do Desktop tira antes de tocar no banco</td>
+<td>Guardar até usar o app atualizado por um tempo; restaurar só com tudo parado e após <code>--inspect-only</code></td>
+</tr>
+<tr>
+<td><code>state.db.corrupt.&lt;timestamp&gt;.bak</code>, <code>*.malformed-backup</code></td>
+<td>Cópias de um arquivo que o Hermes achou danificado antes de reparar ou quarentenar</td>
+<td>Não restaurar sobre o <code>state.db</code> — é o mesmo dano. Guardar para relato e apagar quando normalizar</td>
+</tr>
+<tr>
+<td><code>state-snapshots/</code></td>
+<td>Snapshots rápidos que o <code>hermes update</code> e o <code>hermes backup</code> tiram</td>
+<td>Restaurar com todos os processos parados</td>
+</tr>
+</tbody></table>
+<h2 id="quando-os-tres-passos-nao-bastam-hermes-sessions-recover" class="scroll-mt-24 group flex items-center justify-between">Quando os Três Passos Não Bastam: <code>hermes sessions recover</code> <a href="#quando-os-tres-passos-nao-bastam-hermes-sessions-recover" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se todos os processos estão parados, o doctor não lista mais nenhum detentor e o gateway continua se recusando a escrever, o suspeito passa a ser <strong>o próprio arquivo</strong>. A instrução é parar tudo de novo e inspecionar sem escrever:[1]</p>
+<pre><code class="language-bash">hermes sessions recover <span class="token parameter variable">--source</span> ~/.hermes/state.db --inspect-only
+</code></pre><p>O <code>--inspect-only</code> nunca modifica o arquivo. Se o relatório disser que o banco é recuperável, siga o comando que ele imprime ou restaure o snapshot mais novo de <code>state-snapshots/</code>. Para extrair as linhas legíveis de um banco danificado, o trabalho é feito offline, sobre uma cópia preservada, com o banco original e os sidecars mantidos juntos:[1]</p>
+<pre><code class="language-bash">hermes sessions recover <span class="token parameter variable">--source</span> saved/state.db --inspect-only
+hermes sessions recover <span class="token parameter variable">--source</span> saved/state.db <span class="token parameter variable">--output</span> recovered.db
+</code></pre><p>Se a recuperação normal falhar, <code>--allow-partial</code> tenta salvar as faixas legíveis, sempre com um <strong>caminho de saída novo</strong> — e o relatório <code>partial.db.recovery.json</code> lista as faixas puladas. Vale ler: um resultado &quot;verificado&quot; ainda pode estar sem dados. A recuperação nunca substitui o banco ativo, e <code>--allow-partial</code> não se combina com <code>--inspect-only</code>.[1] O último recurso — quando os próprios esquemas das tabelas estão ilegíveis — é a escavação por páginas pelo shell <code>sqlite3</code> 3.55.0 ou mais novo com <code>sqlite_dbpage</code>, que precisa estar no <code>PATH</code>; a recuperação comum roda pela biblioteca SQLite do Python e dispensa o shell.[1]</p>
+<p>Existe também o caminho de reparo assistido, sempre com tudo parado: <code>hermes sessions repair --check-only</code> para checar e <code>hermes sessions repair</code> para executar. O <code>repair</code> cria um backup SQLite por padrão e faz o trabalho estrutural pelo caminho de snapshot e promoção guardado do repositório. Depois, a verificação recomendada confere a sonda de saúde, o marcador de índice obsoleto, o conjunto de gatilhos e as contagens canônicas de linhas — e a regra final é rígida: <strong>nunca apagar linhas canônicas para fazer um erro de índice derivado desaparecer</strong>.[2]</p>
+<h2 id="o-indice-de-busca-tambem-pode-quebrar-ftsstale-fallback-like-e-quarentena" class="scroll-mt-24 group flex items-center justify-between">O Índice de Busca Também Pode Quebrar: <code>fts_stale</code>, Fallback LIKE e Quarentena <a href="#o-indice-de-busca-tambem-pode-quebrar-ftsstale-fallback-like-e-quarentena" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <code>state.db</code> guarda duas classes de dado bem diferentes: as tabelas <code>sessions</code> e <code>messages</code> são o <strong>transcrito canônico</strong>; as tabelas <code>messages_fts*</code> e seus gatilhos são um <strong>índice de busca derivado</strong>.[2] Essa distinção é o que permite ao Hermes continuar operando quando o índice quebra.</p>
+<p>Se uma escrita ou busca no índice de busca relata corrupção, o armazenamento grava um marcador durável <code>fts_stale</code>, remove os gatilhos de sincronização na mesma transação, repete as escritas canônicas sem os destinos derivados e passa a atender buscas pelas linhas canônicas com um fallback <code>LIKE</code>. A operação ao vivo <strong>nunca</strong> dispara um <code>FTS5(&#39;rebuild&#39;)</code>; se a reconstrução guardada não puder rodar depois, o índice fica desligado, as escritas continuam disponíveis e o <code>hermes doctor</code> informa o comando de reparo explícito.[2]</p>
+<p>Já quando a escrita relata <code>SQLITE_CORRUPT</code> ou <code>SQLITE_NOTADB</code> puros — &quot;database disk image is malformed&quot;, &quot;file is not a database&quot; —, o dano está numa B-tree canônica, no esquema ou na lista livre, e o Hermes <strong>quarentena</strong> o handle: a escrita que falhou propaga o erro, escritas seguintes falham de imediato sem tocar no arquivo e o handle não reabre depois de fechado. O gateway e o caminho de flush do agente tratam a quarentena como arquivo substituído: os transcritos pendentes vão para <code>sessions/&lt;id&gt;.jsonl</code> e para o spool <code>pending_messages/</code> em vez da fila de retentativa.[2]</p>
+<p>A página do guia de desenvolvedor conta um caso real que justifica a cautela: um handle que continuou escrevendo por cerca de 50 minutos depois do primeiro erro estrutural fez checkpoint de 15 páginas nos números errados no desligamento e transformou um arquivo danificado-mas-legível em um arquivo que não abria mais.[2] <strong>Parar as escritas é a proteção.</strong> Em Python 3.12+ a quarentena também desliga o checkpoint de última conexão do SQLite, para o <code>-wal</code> sobreviver ao fechamento como evidência; em Python 3.11 esse interruptor não existe, então copie <code>state.db</code>, <code>state.db-wal</code> e <code>state.db-shm</code> juntos antes de reiniciar qualquer coisa.[2]</p>
+<h2 id="guia-de-plantao-sintoma-causa-e-o-primeiro-comando" class="scroll-mt-24 group flex items-center justify-between">Guia de Plantão: Sintoma, Causa e o Primeiro Comando <a href="#guia-de-plantao-sintoma-causa-e-o-primeiro-comando" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Para o momento do incidente, a tabela abaixo resume o diagnóstico mais provável de cada mensagem. A regra geral: <strong>diante de qualquer sintoma deste guia, o primeiro gesto é parar os processos, não reiniciar no escuro.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+<th>Primeiro comando</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Todo turno responde com o aviso do &quot;old copy of the write-ahead log&quot;</td>
+<td>Outro processo ainda segura o log antigo</td>
+<td><code>hermes gateway stop</code>, fechar Desktop, <code>hermes dashboard --stop</code>, depois <code>hermes doctor</code></td>
+</tr>
+<tr>
+<td><code>hermes sessions optimize</code> (ou <code>optimize-storage</code>) recusa com PIDs</td>
+<td>Há processo usando o <code>state.db</code></td>
+<td>Parar os PIDs listados e repetir; <code>--dry-run</code> para prévia</td>
+</tr>
+<tr>
+<td>Busca não acha conversas antigas, mas o agente responde normalmente</td>
+<td>Índice de busca desligado (<code>fts_stale</code>)</td>
+<td><code>hermes doctor</code>; depois, com tudo parado, <code>hermes sessions repair --check-only</code></td>
+</tr>
+<tr>
+<td>Agente para de gravar após erro de disco ou &quot;malformed&quot;</td>
+<td>Handle em quarentena por corrupção</td>
+<td><code>hermes gateway stop</code> e <code>hermes sessions recover --source ... --inspect-only</code></td>
+</tr>
+<tr>
+<td>Conversas sumiram depois de atualizar o Desktop</td>
+<td>Banco trocado no meio de um update</td>
+<td>Conferir <code>state.db.pre-update-emergency-*.bak</code> e <code>state-snapshots/</code>; restaurar com tudo parado</td>
+</tr>
+<tr>
+<td>Conversa &quot;voltou no tempo&quot; depois de um reinício</td>
+<td>Linhas de roteamento perdidas no gateway</td>
+<td><code>hermes sessions repair-routing</code> (prévia; <code>--apply</code> com o gateway parado)</td>
+</tr>
+</tbody></table>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Perdi as conversas quando apareceu o aviso do write-ahead log?</strong> Não. A própria documentação afirma que nada é perdido e que a recusa existe para evitar perda. Você só precisa destravar o log antigo seguindo os três passos.</p>
+<p><strong>Preciso desligar o agente para sempre?</strong> Não. O conserto é uma parada curta: parar os processos daquele agente, rodar o doctor, subir de novo. Conversas, memória, skills e cron continuam intactos.</p>
+<p><strong>Posso simplesmente apagar o <code>state.db-wal</code> para destravar?</strong> Nunca. É o único gesto que transforma a recusa em perda real de dados, porque o log carrega conversas confirmadas que ainda não foram gravadas no <code>state.db</code>.</p>
+<p><strong>Qual a diferença entre <code>hermes doctor</code> e <code>hermes doctor --fix</code>?</strong> O doctor só diagnostica e mostra os PIDs que seguram o log; o <code>--fix</code> executa reparos e por isso só deve rodar com todos os processos parados — senão vira o segundo escritor.</p>
+<p><strong><code>hermes sessions recover</code> substitui o banco ativo?</strong> Não. Ele é offline e não destrutivo: escreve em um banco separado que você indica em <code>--output</code>. O banco ativo fica como está até você decidir o que fazer com o recuperado.</p>
+<p><strong>Onde ficam os backups para restaurar se o arquivo corromper?</strong> Em <code>state-snapshots/</code> (snapshots rápidos do update e do backup) e no arquivo <code>.bak</code> de emergência que o atualizador do Desktop cria antes de mexer no banco. Restaure sempre com todos os processos parados.</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O aviso do <code>state.db-wal</code> é o tipo de erro que assusta mais do que machuca. Ele aparece no pior momento — o agente para de atender — mas é uma <strong>falha fechada</strong>: o Hermes prefere parar de escrever a arriscar gravar em cima de um log que outra instância ainda está usando. Entender isso já resolve metade do problema: o reflexo de &quot;reiniciar o gateway&quot; não funciona, e o de &quot;apagar o log&quot; é o único que realmente destrói dados.</p>
+<p>Para uma operação que depende do agente 24 horas, o aprendizado é de rotina, não de pânico. Manutenção de banco — <code>optimize</code>, <code>optimize-storage</code>, <code>prune</code>, atualização, restauração — é trabalho de janela com os processos parados. O <code>hermes doctor</code> é o primeiro comando a rodar em qualquer incidente, e o <code>hermes sessions recover --inspect-only</code> é o passo seguinte quando o arquivo é o suspeito. Com essa disciplina, o pior cenário deixa de ser um dia perdido e passa a ser uma parada de minutos com o histórico inteiro preservado.</p>
+<p>É exatamente essa camada de operação que a formação Inteligência Agêntica percorre: agente no ar não é só instalação, é continuidade. Para ver o caminho completo, <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Session storage recovery: <a href="https://hermesagent.com/docs/user-guide/session-storage-recovery">https://hermesagent.com/docs/user-guide/session-storage-recovery</a></li>
+<li>Hermes Agent — State database and FTS recovery: <a href="https://hermesagent.com/docs/developer-guide/state-db-recovery">https://hermesagent.com/docs/developer-guide/state-db-recovery</a></li>
+<li>Hermes Agent — Session storage (developer guide): <a href="https://hermesagent.com/docs/developer-guide/session-storage">https://hermesagent.com/docs/developer-guide/session-storage</a></li>
+<li>Hermes Agent — CLI commands (<code>hermes sessions</code>, <code>hermes doctor</code>, <code>hermes backup</code>): <a href="https://hermesagent.com/docs/reference/cli-commands">https://hermesagent.com/docs/reference/cli-commands</a></li>
+<li>Hermes Agent — Snapshots and rollback: <a href="https://hermesagent.com/docs/user-guide/checkpoints-and-rollback">https://hermesagent.com/docs/user-guide/checkpoints-and-rollback</a></li>
+<li>Hermes Agent — Sessions: <a href="https://hermesagent.com/docs/user-guide/sessions">https://hermesagent.com/docs/user-guide/sessions</a></li>
+<li>Hermes Agent — FAQ (backup vs export): <a href="https://hermesagent.com/docs/reference/faq">https://hermesagent.com/docs/reference/faq</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/agente-parou-de-responder-state-db-wal-padrao-20261222.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Não é o Hermes, não é o OpenClaw: o problema é que você não sabe falar com a IA]]></title>
