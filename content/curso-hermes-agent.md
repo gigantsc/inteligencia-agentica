@@ -331,7 +331,7 @@ A formação paga Inteligência Agêntica tem 14 módulos, 45 aulas, 9 guias rá
 
 ### Como acessar a formação?
 
-O acesso é pela página da formação em inteligenciaagentica.com.br/#oferta, que leva ao checkout. São R$ 97 por mês ou R$ 497 por ano. O curso gratuito em texto não exige inscrição nem pagamento em nenhuma etapa.
+O acesso é pela página da formação em inteligenciaagentica.com.br/#oferta, que leva ao checkout. São R$ 497 por ano. O curso gratuito em texto não exige inscrição nem pagamento em nenhuma etapa.
 
 ### O curso Hermes Agent em Português é gratuito?
 
@@ -359,7 +359,7 @@ O que não está incluído no curso gratuito, e faz parte da formação paga:
 - IA Tutor respondendo dúvida dentro da aula.
 - Bônus: CineMaker, Omnivoice, AICin, Curso Infraestrutura Escalável e IA Tutor.
 
-**Formação Inteligência Agêntica (opcional, paga).** São 14 módulos, 45 aulas, 9 guias rápidos e 3 extras, totalizando 57 conteúdos, em videoaula, com encontros semanais ao vivo e grupo de WhatsApp. Investimento: **R$ 97 por mês** ou **R$ 497 por ano**. Detalhes na [página da oferta](/#oferta) e no [checkout na Hotmart](https://hotmart.com/pt-br/marketplace/produtos/inteligencia-agentica/L107410278Y).
+**Formação Inteligência Agêntica (opcional, paga).** São 14 módulos, 45 aulas, 9 guias rápidos e 3 extras, totalizando 57 conteúdos, em videoaula, com encontros semanais ao vivo e grupo de WhatsApp. Investimento: **R$ 497 por ano**. Detalhes na [página da oferta](/#oferta) e no [checkout na Hotmart](https://hotmart.com/pt-br/marketplace/produtos/inteligencia-agentica/L107410278Y).
 
 ## 15. Comece agora
 
@@ -367,7 +367,7 @@ O melhor ponto de partida é a primeira aula: [Guia Definitivo do Hermes Agent, 
 
 Se preferir companhia, apareça no [encontro ao vivo de quinta às 19:30](/ao-vivo/). É gratuito, aberto e serve para destravar exatamente o ponto em que você parou.
 
-E se em algum momento você quiser o caminho guiado, com videoaula, comunidade e suporte próximo, a formação Inteligência Agêntica está em [inteligenciaagentica.com.br/#oferta](/#oferta), com inscrição pela [Hotmart](https://hotmart.com/pt-br/marketplace/produtos/inteligencia-agentica/L107410278Y). São R$ 97 por mês ou R$ 497 por ano.
+E se em algum momento você quiser o caminho guiado, com videoaula, comunidade e suporte próximo, a formação Inteligência Agêntica está em [inteligenciaagentica.com.br/#oferta](/#oferta), com inscrição pela [Hotmart](https://hotmart.com/pt-br/marketplace/produtos/inteligencia-agentica/L107410278Y). São R$ 497 por ano.
 
 ---
 
@@ -399,7 +399,7 @@ E se em algum momento você quiser o caminho guiado, com videoaula, comunidade e
   7. **Como funciona a memória?** São nove tipos de memória, que guardam quem é o usuário, as regras da empresa, o histórico da conversa e o que foi aprendido em execuções anteriores. Isso evita repetir contexto. Memória não é contexto infinito: existe compressão, e a aula mostra os limites.
   8. **É possível criar equipes de agentes?** Sim. O Bot Mode cria agentes nomeados que delegam entre si. O Kanban distribui cartões com aprovação humana. Os Profiles isolam memória e credencial por departamento, e a Fábrica de Swarms orquestra especialistas em paralelo.
   9. **O que o curso Inteligência Agêntica ensina?** A formação paga tem 14 módulos, 45 aulas, 9 guias rápidos e 3 extras, em videoaula, com encontros semanais e grupo de WhatsApp. Cobre instalação guiada, primeiro agente, VPS, automação, multiagentes, DevOps e projetos.
-  10. **Como acessar a formação?** Pela página inteligenciaagentica.com.br/#oferta, que leva ao checkout. São R$ 97 por mês ou R$ 497 por ano. O curso gratuito em texto não exige inscrição nem pagamento.
+  10. **Como acessar a formação?** Pela página inteligenciaagentica.com.br/#oferta, que leva ao checkout. São R$ 497 por ano. O curso gratuito em texto não exige inscrição nem pagamento.
   11. **O curso Hermes Agent em Português é gratuito?** Sim, 100% gratuito e sem cadastro. São 10 módulos e 40 aulas em texto no blog, mais os encontros ao vivo de quinta às 19:30. Não existe versão parcial nem cobrança. O material pago é a formação Inteligência Agêntica, opcional.
   12. **O que não está incluído no curso gratuito?** Videoaulas, templates, comunidade de alunos, grupo de WhatsApp, encontros exclusivos e IA Tutor ficam na formação paga. O curso gratuito entrega o texto completo das 40 aulas e os encontros abertos de quinta.
 

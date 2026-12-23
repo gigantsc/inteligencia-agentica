@@ -1442,7 +1442,7 @@ function generateLlmsTxt(posts) {
 - **CineMaker (Vídeos Longos IA):** ${siteConfig.url}/cinemaker/ (Produtora completa de vídeos com IA)
 - **MediaFlowMZ (Lives TikTok Shop):** ${siteConfig.url}/mediaflowmz/ (Automação de lives infinitas e IA)
 - **Blog Técnico:** ${siteConfig.url}/blog/
-- **Assinatura / Comunidade:** ${siteConfig.url}/#oferta (Planos Mensal R$ 97 / Anual R$ 497)
+- **Assinatura / Comunidade:** ${siteConfig.url}/#oferta (Plano anual R$ 497/ano)
 - **Política de Privacidade (LGPD):** ${siteConfig.url}/privacidade/ (tratamento de dados pessoais, cookies e comunicações de marketing)
 - **Pilares:** 4 encontros ao vivo por mês, biblioteca viva de automações semanais, tutoriais de VPS e Docker Swarm.
 
