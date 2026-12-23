@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente | Inteligência Agêntica</title>
+  <meta name="description" content="O Hermes já fala português na interface, mas não fala português do Brasil: o idioma vem como pt, e o ajuste fino é seu. Este guia mostra o que o display.language traduz e o que nunca traduz, o comando para trocar o idioma, as quatro camadas de texto que o Hermes consulta, como criar um overlay com o vocabulário da sua empresa sem escrever código, como empacotar um language pack em plugin, as regras de placeholders que o validador cobra e o que fazer quando um texto insiste em aparecer em inglês.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/">
+  <meta property="og:title" content="Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente">
+  <meta property="og:description" content="O Hermes já fala português na interface, mas não fala português do Brasil: o idioma vem como pt, e o ajuste fino é seu. Este guia mostra o que o display.language traduz e o que nunca traduz, o comando para trocar o idioma, as quatro camadas de texto que o Hermes consulta, como criar um overlay com o vocabulário da sua empresa sem escrever código, como empacotar um language pack em plugin, as regras de placeholders que o validador cobra e o que fazer quando um texto insiste em aparecer em inglês.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/hermes-em-portugues-interface-language-packs-padrao-20261223.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-23">
+  <meta property="article:modified_time" content="2026-12-23">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="Interface">
+  <meta property="article:tag" content="Português">
+  <meta property="article:tag" content="Configuração">
+  <meta property="article:tag" content="Language Packs">
+  <meta property="article:tag" content="Operação">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/">
+  <meta name="twitter:title" content="Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente">
+  <meta name="twitter:description" content="O Hermes já fala português na interface, mas não fala português do Brasil: o idioma vem como pt, e o ajuste fino é seu. Este guia mostra o que o display.language traduz e o que nunca traduz, o comando para trocar o idioma, as quatro camadas de texto que o Hermes consulta, como criar um overlay com o vocabulário da sua empresa sem escrever código, como empacotar um language pack em plugin, as regras de placeholders que o validador cobra e o que fazer quando um texto insiste em aparecer em inglês.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/hermes-em-portugues-interface-language-packs-padrao-20261223.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente","description":"O Hermes já fala português na interface, mas não fala português do Brasil: o idioma vem como pt, e o ajuste fino é seu. Este guia mostra o que o display.language traduz e o que nunca traduz, o comando para trocar o idioma, as quatro camadas de texto que o Hermes consulta, como criar um overlay com o vocabulário da sua empresa sem escrever código, como empacotar um language pack em plugin, as regras de placeholders que o validador cobra e o que fazer quando um texto insiste em aparecer em inglês.","image":"https://inteligenciaagentica.com.br/static/images/hermes-em-portugues-interface-language-packs-padrao-20261223.jpg","datePublished":"2026-12-23","dateModified":"2026-12-23","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/"},"keywords":"hermes em português, display.language, hermes language pack, traduzir interface hermes, hermes pt-br, hermes plugins validate, hermes config set display.language, idioma do agente de ia, hermes locales, personalizar mensagens do agente"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente","item":"https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261222a">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <a href="/curso-hermes-agent/" data-ia-nav="course">Curso</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <a href="/curso-hermes-agent/" data-ia-nav="course">Curso Hermes Agent (gratuito)</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/interface/" data-track-tag="true" data-tag-slug="interface" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Interface</a><span class="text-white/15 px-1">/</span><a href="/tags/portugues/" data-track-tag="true" data-tag-slug="portugues" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Português</a><span class="text-white/15 px-1">/</span><a href="/tags/configuracao/" data-track-tag="true" data-tag-slug="configuracao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Configuração</a><span class="text-white/15 px-1">/</span><a href="/tags/language-packs/" data-track-tag="true" data-tag-slug="language-packs" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Language Packs</a><span class="text-white/15 px-1">/</span><a href="/tags/operacao/" data-track-tag="true" data-tag-slug="operacao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Operação</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 23/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 15 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/hermes-em-portugues-interface-language-packs-padrao-20261223.jpg" alt="Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (13)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-a-interface-traduz-e-o-que-continua-em-ingles" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O que a Interface Traduz — e o que Continua em Inglês
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#portugues-ja-existe-pt-sim-pt-br-nao" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Português Já Existe: pt Sim, pt-br Não
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#quatro-camadas-como-o-hermes-escolhe-a-palavra-certa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Quatro Camadas: Como o Hermes Escolhe a Palavra Certa
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#trocar-o-idioma-um-comando-e-um-efeito-imediato" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Trocar o Idioma: um Comando e um Efeito Imediato
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-cada-texto-aparece-cli-gateway-tui-e-desktop" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde Cada Texto Aparece: CLI, Gateway, TUI e Desktop
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#overlay-pessoal-o-vocabulario-da-sua-empresa-sem-codigo" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Overlay Pessoal: o Vocabulário da Sua Empresa Sem Código
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#pacote-completo-o-language-pack-em-plugin" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Pacote Completo: o Language Pack em Plugin
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#regras-de-escrita-que-o-validador-cobra" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Regras de Escrita que o Validador Cobra
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#validar-instalar-e-recarregar-o-roteiro-de-tres-linhas" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Validar, Instalar e Recarregar: o Roteiro de Três Linhas
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#sintoma-causa-e-o-que-fazer" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Sintoma, Causa e o que Fazer
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> o Hermes já vem com <strong>17 idiomas de interface</strong>, e o português está entre eles com o código <code>pt</code> — não existe <code>pt-br</code> de fábrica, mas você pode criar um. O ajuste <code>display.language</code> traduz apenas um conjunto pequeno de mensagens estáticas (o cartão de aprovação no terminal, alguns avisos do gateway, dicas e verbos das ferramentas); <strong>respostas do agente, saída de ferramentas, logs e nomes de comandos continuam em inglês</strong>, e para o agente responder em português você fala isso no prompt ou no <code>SOUL.md</code>. Para além do idioma, o recurso de <em>language packs</em> permite sobrepor palavras — trocar &quot;Approve once&quot; por &quot;Aprovar uma vez&quot; ou reescrever um aviso no tom da sua empresa — por um arquivo YAML, sem programar: a camada é um plugin ou um arquivo em <code>~/.hermes/locales/</code>, validado com <code>hermes plugins validate</code>.</p>
+</blockquote>
+<hr>
+<h2 id="o-que-a-interface-traduz-e-o-que-continua-em-ingles" class="scroll-mt-24 group flex items-center justify-between">O que a Interface Traduz — e o que Continua em Inglês <a href="#o-que-a-interface-traduz-e-o-que-continua-em-ingles" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A confusão mais comum começa na primeira aprovação. Você instala o Hermes, pede uma tarefa e o terminal pergunta, em inglês, se você quer aprovar aquela chamada de ferramenta. A pergunta parece parte do &quot;cérebro&quot; do agente, mas não é: é <strong>texto estático da interface</strong>, e é exatamente essa fatia que o ajuste <code>display.language</code> traduz.[2]</p>
+<p>A documentação oficial é explícita sobre o limite. O <code>display.language</code> cobre o prompt de aprovação da CLI e um punhado de respostas de comandos com barra no gateway — os avisos de <em>restart-drain</em> (quando o gateway anuncia que vai drenar N agentes ativos), o &quot;approval expired&quot; e o &quot;goal cleared&quot;, por exemplo. Ficam <strong>de fora</strong>: respostas do agente, linhas de log, saída de ferramentas, tracebacks de erro e as descrições dos comandos com barra. Tudo isso permanece em inglês.[2]</p>
+<p>E o agente, responde em português? Responde se você mandar. A orientação é direta: para o agente responder em outro idioma, diga isso no seu prompt ou na mensagem de sistema.[2] Na prática, para uma operação que atende clientes, isso mora no <code>SOUL.md</code> — o arquivo que define a voz do agente e que você já configurou na aula 4.4 do curso. É a diferença entre <strong>traduzir o aplicativo</strong> e <strong>ensinar o funcionário</strong>: o language pack cuida do letreiro, o <code>SOUL.md</code> cuida do atendimento.[3]</p>
+<table>
+<thead>
+<tr>
+<th>O que é traduzido pelo idioma</th>
+<th>O que nunca é traduzido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cartão de aprovação da CLI (<code>Approve once</code>, <code>Always approve</code>, <code>Cancel</code>)</td>
+<td>Respostas do agente ao usuário</td>
+</tr>
+<tr>
+<td>Avisos do gateway (drenagem, aprovação expirada, meta concluída)</td>
+<td>Saída das ferramentas e do terminal</td>
+</tr>
+<tr>
+<td>Verbos de atividade das ferramentas e dicas da interface</td>
+<td>Linhas de log e tracebacks de erro</td>
+</tr>
+<tr>
+<td>Strings da TUI e do Desktop, quando o pacote traz os arquivos deles</td>
+<td>Descrições e nomes dos comandos com barra</td>
+</tr>
+</tbody></table>
+<h2 id="portugues-ja-existe-pt-sim-pt-br-nao" class="scroll-mt-24 group flex items-center justify-between">Português Já Existe: <code>pt</code> Sim, <code>pt-br</code> Não <a href="#portugues-ja-existe-pt-sim-pt-br-nao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A lista de fábrica tem 17 idiomas, e o português está lá — com o código <strong><code>pt</code></strong>. A pegadinha é que não há um <code>pt-br</code> separado: o pacote embarcado cobre uma coluna só para a língua portuguesa, sem as variações de vocabulário que separam o Brasil de Portugal. Para uma empresa brasileira há dois caminhos: usar <code>pt</code> e conviver com as escolhas do catálogo, ou criar um overlay <code>pt-br</code> que só reescreve o que incomoda.[2][1]</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Idioma</th>
+<th>Código</th>
+<th>Idioma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>en</code></td>
+<td>Inglês (padrão)</td>
+<td><code>af</code></td>
+<td>Africâner</td>
+</tr>
+<tr>
+<td><code>zh</code></td>
+<td>Chinês simplificado</td>
+<td><code>ko</code></td>
+<td>Coreano</td>
+</tr>
+<tr>
+<td><code>zh-hant</code></td>
+<td>Chinês tradicional</td>
+<td><code>it</code></td>
+<td>Italiano</td>
+</tr>
+<tr>
+<td><code>ja</code></td>
+<td>Japonês</td>
+<td><code>ga</code></td>
+<td>Irlandês</td>
+</tr>
+<tr>
+<td><code>de</code></td>
+<td>Alemão</td>
+<td><code>pt</code></td>
+<td>Português</td>
+</tr>
+<tr>
+<td><code>es</code></td>
+<td>Espanhol</td>
+<td><code>ru</code></td>
+<td>Russo</td>
+</tr>
+<tr>
+<td><code>fr</code></td>
+<td>Francês</td>
+<td><code>hu</code></td>
+<td>Húngaro</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Turco</td>
+<td><code>ar</code></td>
+<td>Árabe</td>
+</tr>
+<tr>
+<td><code>uk</code></td>
+<td>Ucraniano</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Um detalhe prático: o identificador do overlay é livre, no padrão BCP-47 em minúsculas. A própria documentação cita <code>pt-br</code> como exemplo válido de <code>id</code> de pacote — o que significa que você pode registrar um pacote ou overlay chamado <code>pt-br</code> e escolhê-lo no lugar do <code>pt</code>.[1]</p>
+<h2 id="quatro-camadas-como-o-hermes-escolhe-a-palavra-certa" class="scroll-mt-24 group flex items-center justify-between">Quatro Camadas: Como o Hermes Escolhe a Palavra Certa <a href="#quatro-camadas-como-o-hermes-escolhe-a-palavra-certa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando o Hermes precisa de um texto da interface, ele percorre quatro camadas em ordem, de cima para baixo, e usa a primeira que responder. Isso vale para cada chave, individualmente.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Camada</th>
+<th>Onde fica</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Pacotes de idioma em plugin</td>
+<td><code>~/.hermes/plugins/&lt;pacote&gt;/locales/</code></td>
+<td>Traduzir de vez; o último pacote carregado vence em caso de conflito</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Seu overlay</td>
+<td><code>&lt;HERMES_HOME&gt;/locales/&lt;idioma&gt;.yaml</code></td>
+<td>Reescrever só o que você quiser, por agente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Embarcado</td>
+<td><code>locales/&lt;idioma&gt;.yaml</code> que vem com o Hermes</td>
+<td>A base de fábrica</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Inglês</td>
+<td>As mesmas três camadas, em inglês</td>
+<td>Fallback antes de devolver a chave crua</td>
+</tr>
+</tbody></table>
+<p>Duas propriedades desse desenho importam. Primeiro: <strong>toda camada pode ser parcial</strong> — um overlay pode conter apenas a chave <code>approval.denied</code> e nada mais; o resto continuará vindo do catálogo embarcado.[1] Segundo: a camada de overlay é <strong>por agente</strong> (cada casa do Hermes tem a sua pasta <code>locales/</code>), o que permite que o agente do financeiro fale &quot;Aprovar pagamento&quot; enquanto o do suporte fala &quot;Aprovar resposta&quot;.[1][6]</p>
+<h2 id="trocar-o-idioma-um-comando-e-um-efeito-imediato" class="scroll-mt-24 group flex items-center justify-between">Trocar o Idioma: um Comando e um Efeito Imediato <a href="#trocar-o-idioma-um-comando-e-um-efeito-imediato" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho curto é uma linha, e o próprio Hermes valida o identificador:</p>
+<pre><code class="language-bash">hermes config <span class="token builtin class-name">set</span> display.language pt
+</code></pre><p>Se você digitar um código que nenhuma camada fornece, o comando <strong>recusa e lista os idiomas disponíveis</strong>, sugerindo instalar um pacote ou soltar um arquivo de overlay. Se o valor ficar irresolúvel em tempo de execução — por exemplo, você desinstalou o pacote que o fornecia —, o Hermes cai para o inglês em vez de quebrar.[1][2]</p>
+<p>O valor gravado é <code>display.language</code> no <code>config.yaml</code>:</p>
+<pre><code class="language-yaml"><span class="token key atrule">display</span><span class="token punctuation">:</span>
+  <span class="token key atrule">language</span><span class="token punctuation">:</span> pt
+</code></pre><p>Existe ainda o atalho por sessão: a variável <code>HERMES_LANGUAGE</code> no <code>.env</code> <strong>sobrepõe</strong> o valor da configuração.[2][8] É útil para testar um idioma em uma execução específica, sem mexer no que está valendo para o agente.</p>
+<h2 id="onde-cada-texto-aparece-cli-gateway-tui-e-desktop" class="scroll-mt-24 group flex items-center justify-between">Onde Cada Texto Aparece: CLI, Gateway, TUI e Desktop <a href="#onde-cada-texto-aparece-cli-gateway-tui-e-desktop" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Um pacote pode cobrir três superfícies diferentes. O arquivo <code>&lt;idioma&gt;.yaml</code> é o núcleo (as strings do lado Python: aprovação, respostas do gateway, verbos de ferramenta, dicas). O <code>&lt;idioma&gt;.tui.yaml</code> cobre a interface <code>hermes --tui</code>. O <code>&lt;idioma&gt;.desktop.yaml</code> cobre o aplicativo Desktop.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Superfície</th>
+<th>O que cobre</th>
+<th>Arquivo do pacote</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Núcleo (Python): CLI e gateway</td>
+<td>Cartões de aprovação, respostas de comandos com barra, dicas, verbos</td>
+<td><code>&lt;idioma&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>TUI (<code>hermes --tui</code>)</td>
+<td>Textos do terminal interativo</td>
+<td><code>&lt;idioma&gt;.tui.yaml</code></td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>Strings do app, incluindo áreas do <em>redesign</em></td>
+<td><code>&lt;idioma&gt;.desktop.yaml</code></td>
+</tr>
+</tbody></table>
+<p>No Desktop, o seletor de idioma fica nas configurações do aplicativo e lista, na versão redesenhada, inglês, chinês simplificado e tradicional, japonês, árabe (com layout invertido da direita para a esquerda) e russo.[9] Os seletores da TUI e do Desktop listam as línguas embarcadas, as que você criou em overlay e as de qualquer pacote instalado, pelo nome nativo (endônimo).[1] Depois de instalar ou alterar um pacote, <strong>reinicie gateways e TUIs em execução</strong> para que o novo texto entre em vigor.[1]</p>
+<h2 id="overlay-pessoal-o-vocabulario-da-sua-empresa-sem-codigo" class="scroll-mt-24 group flex items-center justify-between">Overlay Pessoal: o Vocabulário da Sua Empresa Sem Código <a href="#overlay-pessoal-o-vocabulario-da-sua-empresa-sem-codigo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho mais barato para mudar um texto é um arquivo YAML parcial dentro da pasta do agente. Nada de plugin, nada de Python. A referência oficial mostra o arquivo <code>~/.hermes/locales/en.yaml</code> com apenas a chave que se quer mudar — e é assim que se troca o tom de um aviso:[1]</p>
+<pre><code class="language-yaml"><span class="token comment"># ~/.hermes/locales/en.yaml — só as chaves que você quer mudar</span>
+<span class="token key atrule">approval</span><span class="token punctuation">:</span>
+  <span class="token key atrule">denied</span><span class="token punctuation">:</span> <span class="token string">"      ✗ Nope."</span>
+</code></pre><p>O mesmo vale para o português: crie <code>~/.hermes/locales/pt.yaml</code> (ou <code>pt-br.yaml</code>) com as chaves do catálogo que deseja sobrescrever. As chaves são <strong>aninhadas e achatadas em pontos</strong> — <code>approval.denied</code>, <code>gateway.goal_cleared</code> — e a orientação é copiar o <code>en.yaml</code> embarcado, traduzir os valores e apagar tudo o que você não quer sobrescrever.[1]</p>
+<p>E há um bônus de negócio: um arquivo de overlay para um idioma que o Hermes <strong>não</strong> embarca também torna aquele idioma selecionável.[1] Ou seja, <code>pt-br</code> deixa de ser &quot;não suportado&quot; no instante em que existe <code>~/.hermes/locales/pt-br.yaml</code> no lugar. Em instalação com perfis nomeados, o caminho passa pela pasta do perfil (<code>~/.hermes/profiles/&lt;nome&gt;/locales/</code>), o que mantém a personalização isolada de cada agente.[1][6]</p>
+<p>Para um time, a lista do que costuma valer a pena reescrever é curta: os três botões do cartão de aprovação (para quem nunca usou terminal, &quot;Always approve&quot; assusta mais que &quot;Sempre aprovar&quot;), o aviso de aprovação expirada (que rende uma instrução clara, &quot;pedido expirou: envie de novo&quot;) e o aviso de meta concluída.[2] Fora isso, o texto é funcional. O ganho está menos na tradução e mais na <strong>padronização</strong> — todo mundo lendo a mesma frase, no mesmo lugar.</p>
+<h2 id="pacote-completo-o-language-pack-em-plugin" class="scroll-mt-24 group flex items-center justify-between">Pacote Completo: o Language Pack em Plugin <a href="#pacote-completo-o-language-pack-em-plugin" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando a personalização precisa ser distribuída — vários agentes, várias máquinas, vários perfis — o formato certo é um <em>language pack</em> em plugin. Ele <strong>não exige código Python</strong>: é um <code>plugin.yaml</code> e uma pasta <code>locales/</code>. A estrutura mínima:[1]</p>
+<pre><code>hermes-lang-pt-br/
+  plugin.yaml
+  locales/
+    pt-br.yaml           <span class="token comment"># núcleo: strings do lado Python</span>
+    pt-br.tui.yaml       <span class="token comment"># opcional: textos da TUI</span>
+    pt-br.desktop.yaml   <span class="token comment"># opcional: textos do Desktop</span>
+</code></pre><p>O <code>plugin.yaml</code> declara os idiomas que o pacote fornece:</p>
+<pre><code class="language-yaml"><span class="token key atrule">name</span><span class="token punctuation">:</span> hermes<span class="token punctuation">-</span>lang<span class="token punctuation">-</span>pt<span class="token punctuation">-</span>br
+<span class="token key atrule">version</span><span class="token punctuation">:</span> 1.0.0
+<span class="token key atrule">description</span><span class="token punctuation">:</span> Portuguese (Brazil) language pack for Hermes
+<span class="token key atrule">provides_locales</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> pt<span class="token punctuation">-</span>br          <span class="token comment"># identificador em minúsculas, estilo BCP-47</span>
+    <span class="token key atrule">endonym</span><span class="token punctuation">:</span> Português (Brasil)
+    <span class="token key atrule">rtl</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>          <span class="token comment"># true para escritas da direita para a esquerda</span>
+</code></pre><p>Cada entrada de <code>provides_locales</code> pode ser apenas o identificador (<code>- pl</code>); nesse caso, o endônimo assume o próprio id. Ao declarar <code>provides_locales</code>, o carregador registra automaticamente todo <code>locales/&lt;idioma&gt;[.tui|.desktop].yaml</code> que encontrar.[1]</p>
+<p>A instalação é a de qualquer plugin — por URL direta ou por nome de catálogo — e o validador aceita qualquer pacote de idioma com a mesma sintaxe das demais extensões:[1][4][5]</p>
+<pre><code class="language-bash">hermes plugins <span class="token function">install</span> https://github.com/teknium1/hermes-lang-pl
+hermes config <span class="token builtin class-name">set</span> display.language pl
+</code></pre><p>Onde os catálogos mais completos ficam: o arquivo de chaves da TUI e o do Desktop são exportados no repositório do Hermes como <code>locales/_keys.tui.json</code> e <code>locales/_keys.desktop.json</code> — é contra eles que o validador confere as chaves das duas superfícies.[1] Para plugins que já têm código Python, existe ainda o registro programático, com <code>ctx.register_locale(...)</code> e <code>ctx.register_locale_dir(...)</code>, e a garantia de que o registro é desfeito quando o plugin é descarregado — sem nunca mudar o <code>display.language</code> escolhido.[1]</p>
+<h2 id="regras-de-escrita-que-o-validador-cobra" class="scroll-mt-24 group flex items-center justify-between">Regras de Escrita que o Validador Cobra <a href="#regras-de-escrita-que-o-validador-cobra" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O texto do pacote é YAML estrito e o validador (<code>hermes plugins validate</code>) transforma erros de digitação em erros de validação. As regras que mais derrubam gente:[1]</p>
+<table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Certo</th>
+<th>Errado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Valores são sempre texto</td>
+<td><code>goal_cleared: &quot;Meta concluída&quot;</code></td>
+<td><code>goal_cleared: 1</code> ou <code>true</code> ou lista</td>
+</tr>
+<tr>
+<td>Placeholders nomeados preservados</td>
+<td><code>&quot;⏳ Drenando {count} agente(s)...&quot;</code></td>
+<td><code>&quot;⏳ Drenando agente(s)...&quot;</code></td>
+</tr>
+<tr>
+<td>Placeholders posicionais, na TUI/Desktop</td>
+<td><code>&quot;{0} de {1} sessões&quot;</code></td>
+<td><code>&quot;{count} de {total}&quot;</code></td>
+</tr>
+<tr>
+<td>Palavras reservadas de YAML fora das chaves</td>
+<td><code>on_off: &quot;texto&quot;</code></td>
+<td>chave <code>on</code>, <code>off</code>, <code>yes</code>, <code>no</code></td>
+</tr>
+</tbody></table>
+<p>A regra dos placeholders é a mais traiçoeira. No núcleo, o Hermes usa <strong>placeholders nomeados</strong> exatamente como o inglês os usa: se faltar um <code>{name}</code> ou se ele estiver grafado errado, aquele texto específico <strong>cai de volta para o inglês</strong> — sem aviso na tela, só o comportamento silenciosamente errado.[1] Já nas entradas de TUI e Desktop cujo valor em inglês é uma função (recebe argumentos), o YAML traz strings com placeholders <strong>posicionais</strong>: <code>&quot;{0} of {1} sessions&quot;</code>.[1]</p>
+<p>Na parte do Desktop que chama de <em>redesign</em>, algumas strings vivem fora do catálogo principal e são traduzidas sob <code>redesign.&lt;área&gt;.*</code> — por exemplo, <code>redesign.settingsHome.sections.account.title</code> ou <code>redesign.connections.page.title</code>. Itens de lista usam a posição como último segmento da chave (<code>redesign.pinnedEmpty.0</code>). E toda chave desconhecida é inofensiva, mas não faz efeito: o validador apenas avisa que ela não existe no catálogo inglês daquela superfície.[1]</p>
+<h2 id="validar-instalar-e-recarregar-o-roteiro-de-tres-linhas" class="scroll-mt-24 group flex items-center justify-between">Validar, Instalar e Recarregar: o Roteiro de Três Linhas <a href="#validar-instalar-e-recarregar-o-roteiro-de-tres-linhas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de subir qualquer pacote, rode o validador na pasta dele:</p>
+<pre><code class="language-bash">hermes plugins validate ./hermes-lang-pt-br
+</code></pre><p>O validador confere que cada id declarado tem o arquivo <code>locales/&lt;id&gt;.yaml</code>, que cada arquivo faz <em>parse</em> e que é <strong>somente texto</strong> (um valor que não é texto é erro, não aviso) — e lista, como aviso, as chaves que não existem no catálogo inglês daquela superfície. As checagens de <code>.tui.yaml</code> e <code>.desktop.yaml</code> só rodam quando a exportação <code>_keys.*.json</code> correspondente está disponível.[1]</p>
+<p>Depois: instalar o pacote (ou copiar a pasta para <code>~/.hermes/plugins/</code>), trocar o idioma com <code>hermes config set display.language &lt;id&gt;</code> e <strong>reiniciar gateways e TUIs</strong>.[1] Se o pacote estiver instalado mas o comando recusar o código, cheque <code>hermes plugins list</code> para ver se está habilitado.[1]</p>
+<h2 id="sintoma-causa-e-o-que-fazer" class="scroll-mt-24 group flex items-center justify-between">Sintoma, Causa e o que Fazer <a href="#sintoma-causa-e-o-que-fazer" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação lista três sintomas clássicos de quem mexe com idioma pela primeira vez — e a causa de todos é a mesma: o texto não está chegando pela camada certa.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Unknown language ... for display.language</code></td>
+<td>Pacote não instalado ou não habilitado, ou o id não bate com o nome do arquivo</td>
+<td><code>hermes plugins list</code>; conferir que <code>id</code> casa com <code>locales/&lt;id&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>Um texto traduzido continua em inglês</td>
+<td>Chave não existe no catálogo inglês daquela superfície, ou os placeholders diferem do original</td>
+<td><code>hermes plugins validate</code>: as chaves desconhecidas aparecem listadas</td>
+</tr>
+<tr>
+<td>Idioma aparece na lista, mas TUI/Desktop segue em inglês</td>
+<td>O pacote não tem <code>&lt;id&gt;.tui.yaml</code> / <code>&lt;id&gt;.desktop.yaml</code></td>
+<td>Criar os arquivos da superfície; ela mostra inglês mais o que o pacote fornecer</td>
+</tr>
+<tr>
+<td>O texto muda, os avisos do gateway insistem</td>
+<td>Gateways/TUIs rodando com o pacote antigo em memória</td>
+<td>Reiniciar gateways e TUIs</td>
+</tr>
+</tbody></table>
+<p>Há uma quarta situação que não é falha, e sim expectativa: trocar o idioma e esperar que <strong>o agente</strong> responda em português. Não acontece — e não é bug. O texto da interface é uma coisa; a língua em que o modelo escreve é outra, e essa se ajusta no prompt, na mensagem de sistema ou no <code>SOUL.md</code>.[2][3]</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Hermes fala português?</strong> Sim. O português está na lista de 17 idiomas de interface com o código <code>pt</code>; o que não existe de fábrica é um pacote <code>pt-br</code> separado. Você pode criar o seu em overlay ou pacote.[2][1]</p>
+<p><strong>Preciso instalar algo para usar português?</strong> Não. Basta <code>hermes config set display.language pt</code>. Instalar pacote só faz sentido se você quiser sobrescrever textos ou cobrir a TUI e o Desktop com sua própria tradução.[1]</p>
+<p><strong>Muda o idioma das respostas do agente?</strong> Não. Respostas, saída de ferramentas, logs e tracebacks continuam como estão. Para o agente responder em português, escreva isso no prompt ou no <code>SOUL.md</code>.[2][3]</p>
+<p><strong>Onde fica meu arquivo de personalização?</strong> Em <code>&lt;HERMES_HOME&gt;/locales/&lt;idioma&gt;.yaml</code> — no agente padrão, <code>~/.hermes/locales/</code>; em perfil nomeado, <code>~/.hermes/profiles/&lt;nome&gt;/locales/</code>. Ele pode conter apenas as chaves que você quer mudar.[1][6]</p>
+<p><strong>Preciso programar para fazer um pacote?</strong> Não. Um language pack é um <code>plugin.yaml</code> com <code>provides_locales</code> e arquivos <code>locales/&lt;id&gt;.yaml</code>; a documentação diz explicitamente que não precisa de código Python.[1]</p>
+<p><strong>Como testo se meu pacote está correto?</strong> <code>hermes plugins validate ./caminho-do-pacote</code>. Ele acusa ids sem arquivo, YAML inválido, valores que não são texto (erro) e chaves desconhecidas (aviso).[1]</p>
+<p><strong>Posso usar um código diferente de <code>pt</code>?</strong> Sim. Os identificadores são livres no estilo BCP-47 em minúsculas — a documentação cita <code>pt-br</code> e <code>zh-hant</code> como exemplos. Um overlay com id novo também torna aquele idioma selecionável.[1]</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O ajuste de idioma do Hermes é pequeno no tamanho e grande no mal-entendido: ele <strong>traduz o aplicativo, não o funcionário</strong>. Entender essa fronteira poupa horas de procura por um botão que não existe — o idioma das respostas mora no prompt e no <code>SOUL.md</code>, não no <code>display.language</code>.</p>
+<p>Com essa fronteira clara, o restante é arrumação. Em uma linha (<code>hermes config set display.language pt</code>) você tira o inglês do cartão de aprovação e dos avisos do gateway. Se quiser ir além, um YAML parcial em <code>~/.hermes/locales/</code> renomeia os textos que o seu time lê todo dia; se precisar distribuir para vários agentes e máquinas, um language pack em plugin resolve sem uma linha de Python — e o <code>hermes plugins validate</code> é o porteiro que impede o erro de digitação de virar texto em inglês no meio da operação.</p>
+<p>Para uma empresa que está colocando agentes nas mãos de gente que não é de tecnologia, esse tipo de acabamento é o que separa &quot;ferramenta de programador&quot; de &quot;ferramenta de time&quot;. É exatamente esse tipo de ajuste que a formação Inteligência Agêntica percorre, do primeiro ao último detalhe de operação: <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Language Packs: <a href="https://hermesagent.com/docs/user-guide/features/language-packs">https://hermesagent.com/docs/user-guide/features/language-packs</a></li>
+<li>Hermes Agent — Configuration (<code>display.language</code>): <a href="https://hermesagent.com/docs/user-guide/configuration">https://hermesagent.com/docs/user-guide/configuration</a></li>
+<li>Hermes Agent — Personality &amp; SOUL.md: <a href="https://hermesagent.com/docs/user-guide/features/personality">https://hermesagent.com/docs/user-guide/features/personality</a></li>
+<li>Hermes Agent — Plugins: <a href="https://hermesagent.com/docs/user-guide/features/plugins">https://hermesagent.com/docs/user-guide/features/plugins</a></li>
+<li>Hermes Agent — Plugin Catalog: <a href="https://hermesagent.com/docs/user-guide/features/plugin-catalog">https://hermesagent.com/docs/user-guide/features/plugin-catalog</a></li>
+<li>Hermes Agent — Profiles: <a href="https://hermesagent.com/docs/user-guide/profiles">https://hermesagent.com/docs/user-guide/profiles</a></li>
+<li>Hermes Agent — CLI commands: <a href="https://hermesagent.com/docs/reference/cli-commands">https://hermesagent.com/docs/reference/cli-commands</a></li>
+<li>Hermes Agent — Environment variables (<code>HERMES_LANGUAGE</code>): <a href="https://hermesagent.com/docs/reference/environment-variables">https://hermesagent.com/docs/reference/environment-variables</a></li>
+<li>Hermes Agent — Desktop: <a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li>Hermes Agent — Plugin SDK guide (Ship a language pack): <a href="https://hermesagent.com/docs/developer-guide/plugins/sdk-guide">https://hermesagent.com/docs/developer-guide/plugins/sdk-guide</a></li>
+<li>Language pack de exemplo (polonês): <a href="https://github.com/teknium1/hermes-lang-pl">https://github.com/teknium1/hermes-lang-pl</a></li>
+</ul>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=Hermes%20em%20Portugu%C3%AAs%3A%20Como%20Traduzir%20a%20Interface%2C%20os%20Avisos%20e%20o%20Vocabul%C3%A1rio%20do%20Seu%20Agente%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-em-portugues-interface-avisos-language-packs%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-em-portugues-interface-avisos-language-packs%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=Hermes%20em%20Portugu%C3%AAs%3A%20Como%20Traduzir%20a%20Interface%2C%20os%20Avisos%20e%20o%20Vocabul%C3%A1rio%20do%20Seu%20Agente&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fhermes-em-portugues-interface-avisos-language-packs%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/" data-related-slug="o-que-e-agente-de-ia-para-empresas-guia-completo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.</p>
+            </a>
+          
+            <a href="/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/" data-related-slug="agente-parou-de-responder-state-db-wal-recuperar-conversas" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Agente Parou de Responder? O Erro do state.db-wal e Como Recuperar as Conversas</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Quando o Hermes avisa que outro processo ainda segura uma cópia antiga do write-ahead log do state.db, ele parou de escrever de propósito para não perder nada. Este guia mostra por que isso acontece, o conserto em três passos com o hermes doctor, as quatro coisas que nunca se deve fazer, como interpretar os arquivos que aparecem ao lado do banco, o que fazer quando o arquivo em si está danificado (hermes sessions recover e repair) e como o índice de busca se comporta quando quebra.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/curso-hermes-agent/">Curso Hermes Agent (gratuito)</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"hermes-em-portugues-interface-avisos-language-packs","title":"Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente","author":"Jean Pierre Schramm","tags":["Hermes Agent","Interface","Português","Configuração","Language Packs","Operação"],"date":"2026-12-23","readingTime":"15 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261222a" defer></script>
+</body>
+</html>

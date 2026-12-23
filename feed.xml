@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Wed, 23 Dec 2026 01:38:28 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 23 Dec 2026 11:07:46 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,312 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/</guid>
+            <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O Hermes já fala português na interface, mas não fala português do Brasil: o idioma vem como pt, e o ajuste fino é seu. Este guia mostra o que o display.language traduz e o que nunca traduz, o comando para trocar o idioma, as quatro camadas de texto que o Hermes consulta, como criar um overlay com o vocabulário da sua empresa sem escrever código, como empacotar um language pack em plugin, as regras de placeholders que o validador cobra e o que fazer quando um texto insiste em aparecer em inglês.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> o Hermes já vem com <strong>17 idiomas de interface</strong>, e o português está entre eles com o código <code>pt</code> — não existe <code>pt-br</code> de fábrica, mas você pode criar um. O ajuste <code>display.language</code> traduz apenas um conjunto pequeno de mensagens estáticas (o cartão de aprovação no terminal, alguns avisos do gateway, dicas e verbos das ferramentas); <strong>respostas do agente, saída de ferramentas, logs e nomes de comandos continuam em inglês</strong>, e para o agente responder em português você fala isso no prompt ou no <code>SOUL.md</code>. Para além do idioma, o recurso de <em>language packs</em> permite sobrepor palavras — trocar &quot;Approve once&quot; por &quot;Aprovar uma vez&quot; ou reescrever um aviso no tom da sua empresa — por um arquivo YAML, sem programar: a camada é um plugin ou um arquivo em <code>~/.hermes/locales/</code>, validado com <code>hermes plugins validate</code>.</p>
+</blockquote>
+<hr>
+<h2 id="o-que-a-interface-traduz-e-o-que-continua-em-ingles" class="scroll-mt-24 group flex items-center justify-between">O que a Interface Traduz — e o que Continua em Inglês <a href="#o-que-a-interface-traduz-e-o-que-continua-em-ingles" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A confusão mais comum começa na primeira aprovação. Você instala o Hermes, pede uma tarefa e o terminal pergunta, em inglês, se você quer aprovar aquela chamada de ferramenta. A pergunta parece parte do &quot;cérebro&quot; do agente, mas não é: é <strong>texto estático da interface</strong>, e é exatamente essa fatia que o ajuste <code>display.language</code> traduz.[2]</p>
+<p>A documentação oficial é explícita sobre o limite. O <code>display.language</code> cobre o prompt de aprovação da CLI e um punhado de respostas de comandos com barra no gateway — os avisos de <em>restart-drain</em> (quando o gateway anuncia que vai drenar N agentes ativos), o &quot;approval expired&quot; e o &quot;goal cleared&quot;, por exemplo. Ficam <strong>de fora</strong>: respostas do agente, linhas de log, saída de ferramentas, tracebacks de erro e as descrições dos comandos com barra. Tudo isso permanece em inglês.[2]</p>
+<p>E o agente, responde em português? Responde se você mandar. A orientação é direta: para o agente responder em outro idioma, diga isso no seu prompt ou na mensagem de sistema.[2] Na prática, para uma operação que atende clientes, isso mora no <code>SOUL.md</code> — o arquivo que define a voz do agente e que você já configurou na aula 4.4 do curso. É a diferença entre <strong>traduzir o aplicativo</strong> e <strong>ensinar o funcionário</strong>: o language pack cuida do letreiro, o <code>SOUL.md</code> cuida do atendimento.[3]</p>
+<table>
+<thead>
+<tr>
+<th>O que é traduzido pelo idioma</th>
+<th>O que nunca é traduzido</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cartão de aprovação da CLI (<code>Approve once</code>, <code>Always approve</code>, <code>Cancel</code>)</td>
+<td>Respostas do agente ao usuário</td>
+</tr>
+<tr>
+<td>Avisos do gateway (drenagem, aprovação expirada, meta concluída)</td>
+<td>Saída das ferramentas e do terminal</td>
+</tr>
+<tr>
+<td>Verbos de atividade das ferramentas e dicas da interface</td>
+<td>Linhas de log e tracebacks de erro</td>
+</tr>
+<tr>
+<td>Strings da TUI e do Desktop, quando o pacote traz os arquivos deles</td>
+<td>Descrições e nomes dos comandos com barra</td>
+</tr>
+</tbody></table>
+<h2 id="portugues-ja-existe-pt-sim-pt-br-nao" class="scroll-mt-24 group flex items-center justify-between">Português Já Existe: <code>pt</code> Sim, <code>pt-br</code> Não <a href="#portugues-ja-existe-pt-sim-pt-br-nao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A lista de fábrica tem 17 idiomas, e o português está lá — com o código <strong><code>pt</code></strong>. A pegadinha é que não há um <code>pt-br</code> separado: o pacote embarcado cobre uma coluna só para a língua portuguesa, sem as variações de vocabulário que separam o Brasil de Portugal. Para uma empresa brasileira há dois caminhos: usar <code>pt</code> e conviver com as escolhas do catálogo, ou criar um overlay <code>pt-br</code> que só reescreve o que incomoda.[2][1]</p>
+<table>
+<thead>
+<tr>
+<th>Código</th>
+<th>Idioma</th>
+<th>Código</th>
+<th>Idioma</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>en</code></td>
+<td>Inglês (padrão)</td>
+<td><code>af</code></td>
+<td>Africâner</td>
+</tr>
+<tr>
+<td><code>zh</code></td>
+<td>Chinês simplificado</td>
+<td><code>ko</code></td>
+<td>Coreano</td>
+</tr>
+<tr>
+<td><code>zh-hant</code></td>
+<td>Chinês tradicional</td>
+<td><code>it</code></td>
+<td>Italiano</td>
+</tr>
+<tr>
+<td><code>ja</code></td>
+<td>Japonês</td>
+<td><code>ga</code></td>
+<td>Irlandês</td>
+</tr>
+<tr>
+<td><code>de</code></td>
+<td>Alemão</td>
+<td><code>pt</code></td>
+<td>Português</td>
+</tr>
+<tr>
+<td><code>es</code></td>
+<td>Espanhol</td>
+<td><code>ru</code></td>
+<td>Russo</td>
+</tr>
+<tr>
+<td><code>fr</code></td>
+<td>Francês</td>
+<td><code>hu</code></td>
+<td>Húngaro</td>
+</tr>
+<tr>
+<td><code>tr</code></td>
+<td>Turco</td>
+<td><code>ar</code></td>
+<td>Árabe</td>
+</tr>
+<tr>
+<td><code>uk</code></td>
+<td>Ucraniano</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Um detalhe prático: o identificador do overlay é livre, no padrão BCP-47 em minúsculas. A própria documentação cita <code>pt-br</code> como exemplo válido de <code>id</code> de pacote — o que significa que você pode registrar um pacote ou overlay chamado <code>pt-br</code> e escolhê-lo no lugar do <code>pt</code>.[1]</p>
+<h2 id="quatro-camadas-como-o-hermes-escolhe-a-palavra-certa" class="scroll-mt-24 group flex items-center justify-between">Quatro Camadas: Como o Hermes Escolhe a Palavra Certa <a href="#quatro-camadas-como-o-hermes-escolhe-a-palavra-certa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando o Hermes precisa de um texto da interface, ele percorre quatro camadas em ordem, de cima para baixo, e usa a primeira que responder. Isso vale para cada chave, individualmente.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Ordem</th>
+<th>Camada</th>
+<th>Onde fica</th>
+<th>Para que serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Pacotes de idioma em plugin</td>
+<td><code>~/.hermes/plugins/&lt;pacote&gt;/locales/</code></td>
+<td>Traduzir de vez; o último pacote carregado vence em caso de conflito</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Seu overlay</td>
+<td><code>&lt;HERMES_HOME&gt;/locales/&lt;idioma&gt;.yaml</code></td>
+<td>Reescrever só o que você quiser, por agente</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Embarcado</td>
+<td><code>locales/&lt;idioma&gt;.yaml</code> que vem com o Hermes</td>
+<td>A base de fábrica</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Inglês</td>
+<td>As mesmas três camadas, em inglês</td>
+<td>Fallback antes de devolver a chave crua</td>
+</tr>
+</tbody></table>
+<p>Duas propriedades desse desenho importam. Primeiro: <strong>toda camada pode ser parcial</strong> — um overlay pode conter apenas a chave <code>approval.denied</code> e nada mais; o resto continuará vindo do catálogo embarcado.[1] Segundo: a camada de overlay é <strong>por agente</strong> (cada casa do Hermes tem a sua pasta <code>locales/</code>), o que permite que o agente do financeiro fale &quot;Aprovar pagamento&quot; enquanto o do suporte fala &quot;Aprovar resposta&quot;.[1][6]</p>
+<h2 id="trocar-o-idioma-um-comando-e-um-efeito-imediato" class="scroll-mt-24 group flex items-center justify-between">Trocar o Idioma: um Comando e um Efeito Imediato <a href="#trocar-o-idioma-um-comando-e-um-efeito-imediato" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho curto é uma linha, e o próprio Hermes valida o identificador:</p>
+<pre><code class="language-bash">hermes config <span class="token builtin class-name">set</span> display.language pt
+</code></pre><p>Se você digitar um código que nenhuma camada fornece, o comando <strong>recusa e lista os idiomas disponíveis</strong>, sugerindo instalar um pacote ou soltar um arquivo de overlay. Se o valor ficar irresolúvel em tempo de execução — por exemplo, você desinstalou o pacote que o fornecia —, o Hermes cai para o inglês em vez de quebrar.[1][2]</p>
+<p>O valor gravado é <code>display.language</code> no <code>config.yaml</code>:</p>
+<pre><code class="language-yaml"><span class="token key atrule">display</span><span class="token punctuation">:</span>
+  <span class="token key atrule">language</span><span class="token punctuation">:</span> pt
+</code></pre><p>Existe ainda o atalho por sessão: a variável <code>HERMES_LANGUAGE</code> no <code>.env</code> <strong>sobrepõe</strong> o valor da configuração.[2][8] É útil para testar um idioma em uma execução específica, sem mexer no que está valendo para o agente.</p>
+<h2 id="onde-cada-texto-aparece-cli-gateway-tui-e-desktop" class="scroll-mt-24 group flex items-center justify-between">Onde Cada Texto Aparece: CLI, Gateway, TUI e Desktop <a href="#onde-cada-texto-aparece-cli-gateway-tui-e-desktop" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Um pacote pode cobrir três superfícies diferentes. O arquivo <code>&lt;idioma&gt;.yaml</code> é o núcleo (as strings do lado Python: aprovação, respostas do gateway, verbos de ferramenta, dicas). O <code>&lt;idioma&gt;.tui.yaml</code> cobre a interface <code>hermes --tui</code>. O <code>&lt;idioma&gt;.desktop.yaml</code> cobre o aplicativo Desktop.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Superfície</th>
+<th>O que cobre</th>
+<th>Arquivo do pacote</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Núcleo (Python): CLI e gateway</td>
+<td>Cartões de aprovação, respostas de comandos com barra, dicas, verbos</td>
+<td><code>&lt;idioma&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>TUI (<code>hermes --tui</code>)</td>
+<td>Textos do terminal interativo</td>
+<td><code>&lt;idioma&gt;.tui.yaml</code></td>
+</tr>
+<tr>
+<td>Desktop</td>
+<td>Strings do app, incluindo áreas do <em>redesign</em></td>
+<td><code>&lt;idioma&gt;.desktop.yaml</code></td>
+</tr>
+</tbody></table>
+<p>No Desktop, o seletor de idioma fica nas configurações do aplicativo e lista, na versão redesenhada, inglês, chinês simplificado e tradicional, japonês, árabe (com layout invertido da direita para a esquerda) e russo.[9] Os seletores da TUI e do Desktop listam as línguas embarcadas, as que você criou em overlay e as de qualquer pacote instalado, pelo nome nativo (endônimo).[1] Depois de instalar ou alterar um pacote, <strong>reinicie gateways e TUIs em execução</strong> para que o novo texto entre em vigor.[1]</p>
+<h2 id="overlay-pessoal-o-vocabulario-da-sua-empresa-sem-codigo" class="scroll-mt-24 group flex items-center justify-between">Overlay Pessoal: o Vocabulário da Sua Empresa Sem Código <a href="#overlay-pessoal-o-vocabulario-da-sua-empresa-sem-codigo" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho mais barato para mudar um texto é um arquivo YAML parcial dentro da pasta do agente. Nada de plugin, nada de Python. A referência oficial mostra o arquivo <code>~/.hermes/locales/en.yaml</code> com apenas a chave que se quer mudar — e é assim que se troca o tom de um aviso:[1]</p>
+<pre><code class="language-yaml"><span class="token comment"># ~/.hermes/locales/en.yaml — só as chaves que você quer mudar</span>
+<span class="token key atrule">approval</span><span class="token punctuation">:</span>
+  <span class="token key atrule">denied</span><span class="token punctuation">:</span> <span class="token string">"      ✗ Nope."</span>
+</code></pre><p>O mesmo vale para o português: crie <code>~/.hermes/locales/pt.yaml</code> (ou <code>pt-br.yaml</code>) com as chaves do catálogo que deseja sobrescrever. As chaves são <strong>aninhadas e achatadas em pontos</strong> — <code>approval.denied</code>, <code>gateway.goal_cleared</code> — e a orientação é copiar o <code>en.yaml</code> embarcado, traduzir os valores e apagar tudo o que você não quer sobrescrever.[1]</p>
+<p>E há um bônus de negócio: um arquivo de overlay para um idioma que o Hermes <strong>não</strong> embarca também torna aquele idioma selecionável.[1] Ou seja, <code>pt-br</code> deixa de ser &quot;não suportado&quot; no instante em que existe <code>~/.hermes/locales/pt-br.yaml</code> no lugar. Em instalação com perfis nomeados, o caminho passa pela pasta do perfil (<code>~/.hermes/profiles/&lt;nome&gt;/locales/</code>), o que mantém a personalização isolada de cada agente.[1][6]</p>
+<p>Para um time, a lista do que costuma valer a pena reescrever é curta: os três botões do cartão de aprovação (para quem nunca usou terminal, &quot;Always approve&quot; assusta mais que &quot;Sempre aprovar&quot;), o aviso de aprovação expirada (que rende uma instrução clara, &quot;pedido expirou: envie de novo&quot;) e o aviso de meta concluída.[2] Fora isso, o texto é funcional. O ganho está menos na tradução e mais na <strong>padronização</strong> — todo mundo lendo a mesma frase, no mesmo lugar.</p>
+<h2 id="pacote-completo-o-language-pack-em-plugin" class="scroll-mt-24 group flex items-center justify-between">Pacote Completo: o Language Pack em Plugin <a href="#pacote-completo-o-language-pack-em-plugin" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Quando a personalização precisa ser distribuída — vários agentes, várias máquinas, vários perfis — o formato certo é um <em>language pack</em> em plugin. Ele <strong>não exige código Python</strong>: é um <code>plugin.yaml</code> e uma pasta <code>locales/</code>. A estrutura mínima:[1]</p>
+<pre><code>hermes-lang-pt-br/
+  plugin.yaml
+  locales/
+    pt-br.yaml           <span class="token comment"># núcleo: strings do lado Python</span>
+    pt-br.tui.yaml       <span class="token comment"># opcional: textos da TUI</span>
+    pt-br.desktop.yaml   <span class="token comment"># opcional: textos do Desktop</span>
+</code></pre><p>O <code>plugin.yaml</code> declara os idiomas que o pacote fornece:</p>
+<pre><code class="language-yaml"><span class="token key atrule">name</span><span class="token punctuation">:</span> hermes<span class="token punctuation">-</span>lang<span class="token punctuation">-</span>pt<span class="token punctuation">-</span>br
+<span class="token key atrule">version</span><span class="token punctuation">:</span> 1.0.0
+<span class="token key atrule">description</span><span class="token punctuation">:</span> Portuguese (Brazil) language pack for Hermes
+<span class="token key atrule">provides_locales</span><span class="token punctuation">:</span>
+  <span class="token punctuation">-</span> <span class="token key atrule">id</span><span class="token punctuation">:</span> pt<span class="token punctuation">-</span>br          <span class="token comment"># identificador em minúsculas, estilo BCP-47</span>
+    <span class="token key atrule">endonym</span><span class="token punctuation">:</span> Português (Brasil)
+    <span class="token key atrule">rtl</span><span class="token punctuation">:</span> <span class="token boolean important">false</span>          <span class="token comment"># true para escritas da direita para a esquerda</span>
+</code></pre><p>Cada entrada de <code>provides_locales</code> pode ser apenas o identificador (<code>- pl</code>); nesse caso, o endônimo assume o próprio id. Ao declarar <code>provides_locales</code>, o carregador registra automaticamente todo <code>locales/&lt;idioma&gt;[.tui|.desktop].yaml</code> que encontrar.[1]</p>
+<p>A instalação é a de qualquer plugin — por URL direta ou por nome de catálogo — e o validador aceita qualquer pacote de idioma com a mesma sintaxe das demais extensões:[1][4][5]</p>
+<pre><code class="language-bash">hermes plugins <span class="token function">install</span> https://github.com/teknium1/hermes-lang-pl
+hermes config <span class="token builtin class-name">set</span> display.language pl
+</code></pre><p>Onde os catálogos mais completos ficam: o arquivo de chaves da TUI e o do Desktop são exportados no repositório do Hermes como <code>locales/_keys.tui.json</code> e <code>locales/_keys.desktop.json</code> — é contra eles que o validador confere as chaves das duas superfícies.[1] Para plugins que já têm código Python, existe ainda o registro programático, com <code>ctx.register_locale(...)</code> e <code>ctx.register_locale_dir(...)</code>, e a garantia de que o registro é desfeito quando o plugin é descarregado — sem nunca mudar o <code>display.language</code> escolhido.[1]</p>
+<h2 id="regras-de-escrita-que-o-validador-cobra" class="scroll-mt-24 group flex items-center justify-between">Regras de Escrita que o Validador Cobra <a href="#regras-de-escrita-que-o-validador-cobra" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O texto do pacote é YAML estrito e o validador (<code>hermes plugins validate</code>) transforma erros de digitação em erros de validação. As regras que mais derrubam gente:[1]</p>
+<table>
+<thead>
+<tr>
+<th>Regra</th>
+<th>Certo</th>
+<th>Errado</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Valores são sempre texto</td>
+<td><code>goal_cleared: &quot;Meta concluída&quot;</code></td>
+<td><code>goal_cleared: 1</code> ou <code>true</code> ou lista</td>
+</tr>
+<tr>
+<td>Placeholders nomeados preservados</td>
+<td><code>&quot;⏳ Drenando {count} agente(s)...&quot;</code></td>
+<td><code>&quot;⏳ Drenando agente(s)...&quot;</code></td>
+</tr>
+<tr>
+<td>Placeholders posicionais, na TUI/Desktop</td>
+<td><code>&quot;{0} de {1} sessões&quot;</code></td>
+<td><code>&quot;{count} de {total}&quot;</code></td>
+</tr>
+<tr>
+<td>Palavras reservadas de YAML fora das chaves</td>
+<td><code>on_off: &quot;texto&quot;</code></td>
+<td>chave <code>on</code>, <code>off</code>, <code>yes</code>, <code>no</code></td>
+</tr>
+</tbody></table>
+<p>A regra dos placeholders é a mais traiçoeira. No núcleo, o Hermes usa <strong>placeholders nomeados</strong> exatamente como o inglês os usa: se faltar um <code>{name}</code> ou se ele estiver grafado errado, aquele texto específico <strong>cai de volta para o inglês</strong> — sem aviso na tela, só o comportamento silenciosamente errado.[1] Já nas entradas de TUI e Desktop cujo valor em inglês é uma função (recebe argumentos), o YAML traz strings com placeholders <strong>posicionais</strong>: <code>&quot;{0} of {1} sessions&quot;</code>.[1]</p>
+<p>Na parte do Desktop que chama de <em>redesign</em>, algumas strings vivem fora do catálogo principal e são traduzidas sob <code>redesign.&lt;área&gt;.*</code> — por exemplo, <code>redesign.settingsHome.sections.account.title</code> ou <code>redesign.connections.page.title</code>. Itens de lista usam a posição como último segmento da chave (<code>redesign.pinnedEmpty.0</code>). E toda chave desconhecida é inofensiva, mas não faz efeito: o validador apenas avisa que ela não existe no catálogo inglês daquela superfície.[1]</p>
+<h2 id="validar-instalar-e-recarregar-o-roteiro-de-tres-linhas" class="scroll-mt-24 group flex items-center justify-between">Validar, Instalar e Recarregar: o Roteiro de Três Linhas <a href="#validar-instalar-e-recarregar-o-roteiro-de-tres-linhas" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Antes de subir qualquer pacote, rode o validador na pasta dele:</p>
+<pre><code class="language-bash">hermes plugins validate ./hermes-lang-pt-br
+</code></pre><p>O validador confere que cada id declarado tem o arquivo <code>locales/&lt;id&gt;.yaml</code>, que cada arquivo faz <em>parse</em> e que é <strong>somente texto</strong> (um valor que não é texto é erro, não aviso) — e lista, como aviso, as chaves que não existem no catálogo inglês daquela superfície. As checagens de <code>.tui.yaml</code> e <code>.desktop.yaml</code> só rodam quando a exportação <code>_keys.*.json</code> correspondente está disponível.[1]</p>
+<p>Depois: instalar o pacote (ou copiar a pasta para <code>~/.hermes/plugins/</code>), trocar o idioma com <code>hermes config set display.language &lt;id&gt;</code> e <strong>reiniciar gateways e TUIs</strong>.[1] Se o pacote estiver instalado mas o comando recusar o código, cheque <code>hermes plugins list</code> para ver se está habilitado.[1]</p>
+<h2 id="sintoma-causa-e-o-que-fazer" class="scroll-mt-24 group flex items-center justify-between">Sintoma, Causa e o que Fazer <a href="#sintoma-causa-e-o-que-fazer" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A documentação lista três sintomas clássicos de quem mexe com idioma pela primeira vez — e a causa de todos é a mesma: o texto não está chegando pela camada certa.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Unknown language ... for display.language</code></td>
+<td>Pacote não instalado ou não habilitado, ou o id não bate com o nome do arquivo</td>
+<td><code>hermes plugins list</code>; conferir que <code>id</code> casa com <code>locales/&lt;id&gt;.yaml</code></td>
+</tr>
+<tr>
+<td>Um texto traduzido continua em inglês</td>
+<td>Chave não existe no catálogo inglês daquela superfície, ou os placeholders diferem do original</td>
+<td><code>hermes plugins validate</code>: as chaves desconhecidas aparecem listadas</td>
+</tr>
+<tr>
+<td>Idioma aparece na lista, mas TUI/Desktop segue em inglês</td>
+<td>O pacote não tem <code>&lt;id&gt;.tui.yaml</code> / <code>&lt;id&gt;.desktop.yaml</code></td>
+<td>Criar os arquivos da superfície; ela mostra inglês mais o que o pacote fornecer</td>
+</tr>
+<tr>
+<td>O texto muda, os avisos do gateway insistem</td>
+<td>Gateways/TUIs rodando com o pacote antigo em memória</td>
+<td>Reiniciar gateways e TUIs</td>
+</tr>
+</tbody></table>
+<p>Há uma quarta situação que não é falha, e sim expectativa: trocar o idioma e esperar que <strong>o agente</strong> responda em português. Não acontece — e não é bug. O texto da interface é uma coisa; a língua em que o modelo escreve é outra, e essa se ajusta no prompt, na mensagem de sistema ou no <code>SOUL.md</code>.[2][3]</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O Hermes fala português?</strong> Sim. O português está na lista de 17 idiomas de interface com o código <code>pt</code>; o que não existe de fábrica é um pacote <code>pt-br</code> separado. Você pode criar o seu em overlay ou pacote.[2][1]</p>
+<p><strong>Preciso instalar algo para usar português?</strong> Não. Basta <code>hermes config set display.language pt</code>. Instalar pacote só faz sentido se você quiser sobrescrever textos ou cobrir a TUI e o Desktop com sua própria tradução.[1]</p>
+<p><strong>Muda o idioma das respostas do agente?</strong> Não. Respostas, saída de ferramentas, logs e tracebacks continuam como estão. Para o agente responder em português, escreva isso no prompt ou no <code>SOUL.md</code>.[2][3]</p>
+<p><strong>Onde fica meu arquivo de personalização?</strong> Em <code>&lt;HERMES_HOME&gt;/locales/&lt;idioma&gt;.yaml</code> — no agente padrão, <code>~/.hermes/locales/</code>; em perfil nomeado, <code>~/.hermes/profiles/&lt;nome&gt;/locales/</code>. Ele pode conter apenas as chaves que você quer mudar.[1][6]</p>
+<p><strong>Preciso programar para fazer um pacote?</strong> Não. Um language pack é um <code>plugin.yaml</code> com <code>provides_locales</code> e arquivos <code>locales/&lt;id&gt;.yaml</code>; a documentação diz explicitamente que não precisa de código Python.[1]</p>
+<p><strong>Como testo se meu pacote está correto?</strong> <code>hermes plugins validate ./caminho-do-pacote</code>. Ele acusa ids sem arquivo, YAML inválido, valores que não são texto (erro) e chaves desconhecidas (aviso).[1]</p>
+<p><strong>Posso usar um código diferente de <code>pt</code>?</strong> Sim. Os identificadores são livres no estilo BCP-47 em minúsculas — a documentação cita <code>pt-br</code> e <code>zh-hant</code> como exemplos. Um overlay com id novo também torna aquele idioma selecionável.[1]</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O ajuste de idioma do Hermes é pequeno no tamanho e grande no mal-entendido: ele <strong>traduz o aplicativo, não o funcionário</strong>. Entender essa fronteira poupa horas de procura por um botão que não existe — o idioma das respostas mora no prompt e no <code>SOUL.md</code>, não no <code>display.language</code>.</p>
+<p>Com essa fronteira clara, o restante é arrumação. Em uma linha (<code>hermes config set display.language pt</code>) você tira o inglês do cartão de aprovação e dos avisos do gateway. Se quiser ir além, um YAML parcial em <code>~/.hermes/locales/</code> renomeia os textos que o seu time lê todo dia; se precisar distribuir para vários agentes e máquinas, um language pack em plugin resolve sem uma linha de Python — e o <code>hermes plugins validate</code> é o porteiro que impede o erro de digitação de virar texto em inglês no meio da operação.</p>
+<p>Para uma empresa que está colocando agentes nas mãos de gente que não é de tecnologia, esse tipo de acabamento é o que separa &quot;ferramenta de programador&quot; de &quot;ferramenta de time&quot;. É exatamente esse tipo de ajuste que a formação Inteligência Agêntica percorre, do primeiro ao último detalhe de operação: <a href="https://inteligenciaagentica.com.br/#oferta">conheça a formação</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Language Packs: <a href="https://hermesagent.com/docs/user-guide/features/language-packs">https://hermesagent.com/docs/user-guide/features/language-packs</a></li>
+<li>Hermes Agent — Configuration (<code>display.language</code>): <a href="https://hermesagent.com/docs/user-guide/configuration">https://hermesagent.com/docs/user-guide/configuration</a></li>
+<li>Hermes Agent — Personality &amp; SOUL.md: <a href="https://hermesagent.com/docs/user-guide/features/personality">https://hermesagent.com/docs/user-guide/features/personality</a></li>
+<li>Hermes Agent — Plugins: <a href="https://hermesagent.com/docs/user-guide/features/plugins">https://hermesagent.com/docs/user-guide/features/plugins</a></li>
+<li>Hermes Agent — Plugin Catalog: <a href="https://hermesagent.com/docs/user-guide/features/plugin-catalog">https://hermesagent.com/docs/user-guide/features/plugin-catalog</a></li>
+<li>Hermes Agent — Profiles: <a href="https://hermesagent.com/docs/user-guide/profiles">https://hermesagent.com/docs/user-guide/profiles</a></li>
+<li>Hermes Agent — CLI commands: <a href="https://hermesagent.com/docs/reference/cli-commands">https://hermesagent.com/docs/reference/cli-commands</a></li>
+<li>Hermes Agent — Environment variables (<code>HERMES_LANGUAGE</code>): <a href="https://hermesagent.com/docs/reference/environment-variables">https://hermesagent.com/docs/reference/environment-variables</a></li>
+<li>Hermes Agent — Desktop: <a href="https://hermesagent.com/docs/user-guide/desktop">https://hermesagent.com/docs/user-guide/desktop</a></li>
+<li>Hermes Agent — Plugin SDK guide (Ship a language pack): <a href="https://hermesagent.com/docs/developer-guide/plugins/sdk-guide">https://hermesagent.com/docs/developer-guide/plugins/sdk-guide</a></li>
+<li>Language pack de exemplo (polonês): <a href="https://github.com/teknium1/hermes-lang-pl">https://github.com/teknium1/hermes-lang-pl</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/hermes-em-portugues-interface-language-packs-padrao-20261223.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Agente Parou de Responder? O Erro do state.db-wal e Como Recuperar as Conversas]]></title>

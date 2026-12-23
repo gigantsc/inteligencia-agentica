@@ -23,6 +23,12 @@
 - **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
+### [Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente](https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/)
+- **Data de Publicação:** 2026-12-23
+- **Tags:** Hermes Agent, Interface, Português, Configuração, Language Packs, Operação
+- **Resumo:** O Hermes já fala português na interface, mas não fala português do Brasil: o idioma vem como pt, e o ajuste fino é seu. Este guia mostra o que o display.language traduz e o que nunca traduz, o comando para trocar o idioma, as quatro camadas de texto que o Hermes consulta, como criar um overlay com o vocabulário da sua empresa sem escrever código, como empacotar um language pack em plugin, as regras de placeholders que o validador cobra e o que fazer quando um texto insiste em aparecer em inglês.
+- **URL:** https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/
+
 ### [Agente Parou de Responder? O Erro do state.db-wal e Como Recuperar as Conversas](https://inteligenciaagentica.com.br/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/)
 - **Data de Publicação:** 2026-12-22
 - **Tags:** Hermes Agent, Banco de Dados, Operação 24/7, Recuperação, Infraestrutura, SQLite
