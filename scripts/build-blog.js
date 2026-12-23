@@ -1307,6 +1307,7 @@ function generateSitemapXml(posts) {
     { route: '/cinemaker/', file: 'cinemaker/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/mediaflowmz/', file: 'mediaflowmz/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/ferramentas-hermes-agent/', file: 'ferramentas-hermes-agent/index.html', changefreq: 'weekly', priority: 0.9 },
+    { route: '/curso-hermes-agent/', file: 'curso-hermes-agent/index.html', changefreq: 'weekly', priority: 0.9 },
     { route: '/privacidade/', file: 'privacidade/index.html', changefreq: 'yearly', priority: 0.3 },
   ];
 
@@ -1436,6 +1437,7 @@ function generateLlmsTxt(posts) {
 - **Website:** ${siteConfig.url}/
 - **Casos Reais de Agentes de IA:** ${siteConfig.url}/cases/ (326 casos práticos divididos por setores empresariais)
 - **Ferramentas Hermes (Curadoria):** ${siteConfig.url}/ferramentas-hermes-agent/${toolsCount}
+- **Curso Hermes Agent em Português (gratuito):** ${siteConfig.url}/curso-hermes-agent/ (curso gratuito com 10 módulos e 40 aulas em texto sobre Hermes Agent)
 - **Encontros ao Vivo:** ${siteConfig.url}/ao-vivo/ (Mentorias e plantões semanais gratuitos toda quinta-feira)
 - **CineMaker (Vídeos Longos IA):** ${siteConfig.url}/cinemaker/ (Produtora completa de vídeos com IA)
 - **MediaFlowMZ (Lives TikTok Shop):** ${siteConfig.url}/mediaflowmz/ (Automação de lives infinitas e IA)

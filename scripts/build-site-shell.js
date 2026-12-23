@@ -21,7 +21,7 @@ const FOOTER_FILE = path.join(ROOT, 'partials', 'site-footer.html');
 const CHECK_ONLY = process.argv.includes('--check');
 // Muda a versão sempre que site-shell.css ou site-shell.js mudar: o Cloudflare
 // serve /static/* como immutable por 30 dias, então a query é o cache-buster.
-const SHELL_VERSION = '20261205b';
+const SHELL_VERSION = '20261222a';
 const SHELL_CSS = `/static/site-shell.css?v=${SHELL_VERSION}`;
 const SHELL_JS = `/static/site-shell.js?v=${SHELL_VERSION}`;
 const EXCLUDED_DIRS = new Set(['node_modules', '.git', 'static', 'content', 'partials', 'templates', 'scripts']);

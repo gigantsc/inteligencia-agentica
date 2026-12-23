@@ -81,6 +81,7 @@
   else if (pathname.indexOf('/ferramentas-hermes-agent') === 0) active = 'tools';
   else if (pathname.indexOf('/cases') === 0) active = 'cases';
   else if (pathname.indexOf('/blog') === 0 || pathname.indexOf('/tags/') === 0) active = 'blog';
+  else if (pathname.indexOf('/curso-hermes-agent') === 0) active = 'course';
   else if (pathname.indexOf('/mediaflowmz') === 0 || pathname.indexOf('/cinemaker') === 0) active = 'products';
   else if (pathname.indexOf('/ao-vivo') === 0) active = 'live';
 
