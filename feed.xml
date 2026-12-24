@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Wed, 23 Dec 2026 15:22:23 GMT</lastBuildDate>
+        <lastBuildDate>Thu, 24 Dec 2026 11:05:05 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,270 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[Voice Mode: Como o Agente Ouve Áudio, Fala e Responde por Voz — no Telegram, no Discord e no Terminal]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/voice-mode-agente-ouve-fala-voz-telegram-discord-terminal/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/voice-mode-agente-ouve-fala-voz-telegram-discord-terminal/</guid>
+            <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O Hermes já ouve e fala: áudio recebido em Telegram, Discord, WhatsApp, Slack e Signal é transcrito automaticamente, e o Voice Mode permite conversar por voz no terminal, nos mensageiros e em canais de voz do Discord. Este guia mostra as três superfícies de voz, a diferença entre áudio de cliente e comando de operador, o custo real (transcrição local e Edge TTS são gratuitos), onde se ajusta o idioma para português, como funcionam barge-in e a palavra de parada, o wake word "Hey Hermes" e os cinco erros de quem liga voz pela primeira vez.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> o Hermes não é só texto — ele <strong>ouve e fala</strong>. Mensagens de áudio recebidas em Telegram, Discord, WhatsApp, Slack e Signal são transcritas automaticamente e entregues ao agente como texto normal; o Voice Mode acrescenta conversa por voz no terminal (Ctrl+B), respostas em áudio nos mensageiros e entrada em canais de voz do Discord. A transcrição local (faster-whisper) dispensa chave de API e a voz de saída padrão (Edge TTS) é gratuita; o que custa é a voz premium e o modo de conversa em tempo real. O ponto de gestão é separar duas coisas que costumam ser confundidas: <strong>áudio do cliente é transcrição para o agente ler; comando de voz do operador é interface</strong>.</p>
+</blockquote>
+<hr>
+<h2 id="o-que-o-voice-mode-resolve-e-o-que-ele-nao-resolve" class="scroll-mt-24 group flex items-center justify-between">O Que o Voice Mode Resolve — e o Que Ele Não Resolve <a href="#o-que-o-voice-mode-resolve-e-o-que-ele-nao-resolve" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A cena é conhecida: o cliente manda um áudio de 40 segundos no WhatsApp e alguém precisa ouvir, entender e responder. Do outro lado, o dono da operação passa o dia com os dois braços ocupados — mesa, carro, depósito — e digitar é pior do que falar. O Voice Mode do Hermes existe para os dois lados dessa moeda, e é importante não misturá-los.[1]</p>
+<p>Do lado da entrada, o agente recebe o áudio do cliente <strong>transcrito</strong>. Do lado do operador, existe uma interface de voz de verdade: você fala, ele responde falando. As três superfícies oficiais são a CLI/TUI (tecla de gravação, detecção de silêncio), as respostas em áudio no Telegram e no Discord, e o bot entrando em um canal de voz do Discord para conversar com quem está na sala.[1]</p>
+<p>O que o recurso <strong>não</strong> é: telefonia. Ele não atende ligação telefônica nem faz call center. A documentação descreve entrada por microfone local, por mensagem de voz em mensageiros e por canal de voz do Discord — não discagem nem número de telefone. Também não é um &quot;modo conversa&quot; que dispensa o setup: antes de tudo, o agente precisa funcionar por texto (a documentação manda usar <code>hermes</code> uma vez e confirmar que ele responde antes de ligar voz).[1]</p>
+<h2 id="as-tres-superficies-de-voz" class="scroll-mt-24 group flex items-center justify-between">As Três Superfícies de Voz <a href="#as-tres-superficies-de-voz" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Superfície</th>
+<th>Como se usa</th>
+<th>O que precisa estar pronto</th>
+<th>Para quem serve</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>CLI e TUI</strong></td>
+<td><code>/voice on</code> e tecla de gravação (padrão <code>ctrl+b</code>)</td>
+<td>PortAudio, <code>sounddevice</code> + <code>numpy</code>, STT e TTS</td>
+<td>Operador no computador, mãos ocupadas</td>
+</tr>
+<tr>
+<td><strong>Telegram e Discord (DM ou canal de texto)</strong></td>
+<td><code>/voice on</code> (só responde em áudio quando você manda áudio) ou <code>/voice tts</code> (responde em áudio sempre)</td>
+<td>Gateway rodando, bot configurado</td>
+<td>Resposta rápida pelo celular</td>
+</tr>
+<tr>
+<td><strong>Canal de voz do Discord</strong></td>
+<td><code>/voice join</code> com você já dentro da sala</td>
+<td>Permissões Connect e Speak, intent de conteúdo, <code>libopus</code>, código <code>discord.py[voice]</code></td>
+<td>Reunião pequena com o agente na sala</td>
+</tr>
+</tbody></table>
+<p>No terminal, o ciclo é: aperta a tecla, ouve um bipe (880 Hz), fala, o nível de áudio aparece na tela, três segundos de silêncio encerram a gravação (dois bipes, 660 Hz) e o texto vai para o agente. Se o TTS estiver ligado, a resposta é falada — e a gravação <strong>recomeça sozinha</strong>, para você falar de novo sem tocar em nada. O ciclo termina quando você interrompe ou quando três gravações seguidas não detectam fala; se ninguém falar por 15 segundos, a gravação para por conta própria.[1]</p>
+<p>Nos mensageiros, o modo fica gravado entre reinícios do gateway. <code>/voice on</code> é o modo econômico: só devolve áudio quando você mandou áudio. <code>/voice tts</code> devolve áudio para toda mensagem — útil para quem está dirigindo, barulhento para um grupo de trabalho. <code>/voice status</code> mostra em que modo está.[1]</p>
+<p>No Discord, o bot entra no mesmo canal de voz em que você está. Ele escuta o fluxo de cada participante separadamente, corta a fala após 1,5 segundo de silêncio (depois de pelo menos 0,5 segundo de fala), transcreve, roda o pipeline completo do agente — sessão, ferramentas, memória — e fala a resposta de volta. As transcrições aparecem no canal de texto como <code>[Voice] @usuario: ...</code>, junto com a resposta escrita. E o bot <strong>pausa o próprio ouvido</strong> enquanto fala, para não reprocessar a própria voz.[1]</p>
+<p>Vale entender o limite de acesso: no Discord, só interagem por voz os usuários listados em <code>DISCORD_ALLOWED_USERS</code> (ou nos papéis permitidos). Áudio de qualquer outra pessoa é ignorado.[1]</p>
+<h2 id="o-caminho-do-audio-stt-turno-e-tts" class="scroll-mt-24 group flex items-center justify-between">O Caminho do Áudio: STT, Turno e TTS <a href="#o-caminho-do-audio-stt-turno-e-tts" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Todo áudio que entra percorre o mesmo caminho de três etapas. Primeiro, <strong>STT</strong> (fala vira texto): o provedor padrão é o local, <code>faster-whisper</code>, sem chave de API; se ele faltar, o Hermes instala na própria ambiente e baixa o modelo uma vez. A ordem de preferência é local → Groq → OpenAI, e o modelo local <code>base</code> tem cerca de 150 MB.[1][2]</p>
+<p>Segundo, o <strong>turno do agente</strong>: o texto cai na conversa igual a uma mensagem digitada, com as mesmas ferramentas, aprovações e memória. Aqui há um detalhe que economiza dinheiro: os turnos falados podem rodar em um modelo mais rápido, configurado no slot <code>auxiliary.voice_chat</code> — e o raciocínio vem desligado por padrão nesses turnos, porque resposta falada quer velocidade, não reflexão.[1]</p>
+<p>Terceiro, o <strong>TTS</strong> (texto vira fala). Com TTS ligado, a resposta é falada frase por frase enquanto o modelo gera, não depois: o pipeline separa deltas de texto em frases completas, tira markdown, emoji e blocos de raciocínio, e toca cada frase — o primeiro som sai antes de o modelo terminar de escrever.[1]</p>
+<p>Como a resposta vai ser ouvida, o Hermes anexa àquela mensagem uma orientação para o modelo falar como quem fala: uma a três frases curtas, sem markdown, sem tabela, sem ler URL em voz alta (&quot;os detalhes estão no chat&quot;). Essa nota viaja na mensagem do usuário, nunca no prompt de sistema — o cache de prompt não é afetado. Quem preferir que a dicção se comporte como texto digitado desliga em <code>voice.concise_responses: false</code>.[1]</p>
+<h2 id="audio-de-cliente-nao-e-comando-de-voz" class="scroll-mt-24 group flex items-center justify-between">Áudio de Cliente Não É Comando de Voz <a href="#audio-de-cliente-nao-e-comando-de-voz" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Essa é a distinção que mais economiza erro de configuração. O áudio que o cliente manda no WhatsApp não pede nenhum Voice Mode: ele é <strong>transcrito por padrão</strong> em Telegram, Discord, WhatsApp, Slack e Signal, e entra na conversa como texto. O agente vê o transcrito como se fosse mensagem escrita.[2]</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Áudio recebido (mensageiro)</th>
+<th>Comando de voz (Voice Mode)</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Origem</td>
+<td>Cliente ou equipe manda no chat</td>
+<td>Operador fala no microfone ou no canal de voz</td>
+</tr>
+<tr>
+<td>O que acontece</td>
+<td>Transcrição automática → turno normal</td>
+<td>Gravação → transcrição → turno → resposta falada</td>
+</tr>
+<tr>
+<td>Precisa requisição do agente</td>
+<td>Não, é o fluxo de entrada</td>
+<td>Sim (<code>/voice on</code>, <code>/voice tts</code>, <code>/voice join</code>)</td>
+</tr>
+<tr>
+<td>Quem configura</td>
+<td>Quem opera o gateway (<code>stt</code>)</td>
+<td>Quem usa o agente (<code>/voice</code>)</td>
+</tr>
+</tbody></table>
+<p>Dois ajustes práticos de transcrição. O primeiro: se você desligar <code>stt.enabled: false</code>, o Hermes <strong>ainda guarda o arquivo de áudio</strong> e passa o caminho para o agente na mensagem (<code>[User sent audio: &lt;path&gt;]</code>) — útil para quem quer classificar, arquivar ou fazer diarização antes.[1] O segundo: áudios longos. OpenAI e Groq aceitam até 25 MB por requisição; Mistral e xAI, 500 MB; Gemini, 70 MB; ElevenLabs, perto de 5 GB. Acima do limite, o Hermes reconverte para AAC 16 kHz mono e, se ainda não couber, corta nas pausas e junta o texto na ordem. Transcrição local não tem limite de upload.[1]</p>
+<h2 id="quanto-custa-colocar-voz-na-operacao" class="scroll-mt-24 group flex items-center justify-between">Quanto Custa Colocar Voz na Operação <a href="#quanto-custa-colocar-voz-na-operacao" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A tabela de custos é boa notícia para quem já paga uma assinatura de LLM: <strong>dá para operar voz com zero de API adicional</strong>. O par gratuito é transcrição local (faster-whisper) com Edge TTS (voz de saída, 322 vozes em 74 idiomas, sem chave).[1]</p>
+<table>
+<thead>
+<tr>
+<th>Função</th>
+<th>Opção</th>
+<th>Custo</th>
+<th>Chave</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Transcrição (STT)</td>
+<td>Local (faster-whisper)</td>
+<td>Grátis</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Transcrição (STT)</td>
+<td>Groq Whisper</td>
+<td>Camada gratuita</td>
+<td><code>GROQ_API_KEY</code></td>
+</tr>
+<tr>
+<td>Transcrição (STT)</td>
+<td>OpenAI Whisper</td>
+<td>Pago</td>
+<td><code>VOICE_TOOLS_OPENAI_KEY</code></td>
+</tr>
+<tr>
+<td>Fala (TTS)</td>
+<td>Edge TTS (padrão)</td>
+<td>Grátis</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Fala (TTS)</td>
+<td>NeuTTS / KittenTTS / Piper</td>
+<td>Grátis (local)</td>
+<td>Nenhuma</td>
+</tr>
+<tr>
+<td>Fala (TTS)</td>
+<td>ElevenLabs</td>
+<td>Pago</td>
+<td><code>ELEVENLABS_API_KEY</code></td>
+</tr>
+</tbody></table>
+<p>Quem paga assinatura do Nous Portal ganha OpenAI TTS pelo Tool Gateway, sem chave separada de OpenAI — e em instalação nova <code>hermes setup --portal</code> já liga os dois.[1][8]</p>
+<p>O que <strong>pesa no bolso</strong> é o modo de conversa em tempo real do Desktop, em que um modelo de fala dedicado (GPT-Live, Grok Voice, Gemini Live, ElevenLabs Realtime) assume a conversa e delega o trabalho para o Hermes. Ali a cobrança é por minuto: por exemplo, US$ 0,05/minuto em chave OpenAI e US$ 0,08/minuto no ElevenLabs Realtime, além de tokens; a chamada do ElevenLabs tem teto de 10 minutos. A documentação é explícita sobre um cuidado de migração: quem já tinha configuração antiga fica fixado no modo encadeado (<code>chained</code>) na atualização, para que nada comece a faturar modelo de voz sem pedir.[1]</p>
+<p>Regra de bolso para empresa: <strong>voz interna grátis (local + Edge); voz para o cliente (premium) só onde ela vende</strong> — e o modo ao vivo só para quem está com fone, no computador.</p>
+<h2 id="portugues-onde-se-ajusta-o-idioma-do-audio" class="scroll-mt-24 group flex items-center justify-between">Português: Onde Se Ajusta o Idioma do Áudio <a href="#portugues-onde-se-ajusta-o-idioma-do-audio" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A transcrição não adivinha o idioma sem ajuda. O ajuste global é uma linha no <code>config.yaml</code>: <code>stt.language: &quot;pt&quot;</code>, um palpite no formato ISO-639-1. Os provedores herdam esse valor; a precedência é <code>stt.local.language</code> → <code>stt.language</code> → <code>HERMES_LOCAL_STT_LANGUAGE</code> → detecção automática. Atenção à pegadinha: <strong>em branco não significa &quot;detectar&quot;</strong> — significa herdar o <code>stt.language</code>, que vem com <code>&quot;en&quot;</code> por padrão. Para transcrição automática, você precisa apagar o palpite explicitamente.[1][2][10]</p>
+<table>
+<thead>
+<tr>
+<th>Ajuste</th>
+<th>Onde</th>
+<th>Efeito</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>stt.language: &quot;pt&quot;</code></td>
+<td><code>config.yaml</code></td>
+<td>Dica global de idioma para transcrição</td>
+</tr>
+<tr>
+<td><code>stt.provider: local</code></td>
+<td><code>config.yaml</code></td>
+<td>Fixa transcrição local, sem chave (prioridade local → groq → openai)</td>
+</tr>
+<tr>
+<td><code>tts.edge.voice</code></td>
+<td><code>config.yaml</code></td>
+<td>Escolhe a voz de saída em português (lista em <code>hermes tools</code>)</td>
+</tr>
+<tr>
+<td><code>voice.instructions</code></td>
+<td><code>config.yaml</code></td>
+<td>Diz ao modelo como falar: idioma, tamanho, pronúncia de nomes</td>
+</tr>
+<tr>
+<td><code>voice.stop_phrases</code></td>
+<td><code>config.yaml</code></td>
+<td>Palavras que encerram a conversa falada, em qualquer idioma</td>
+</tr>
+</tbody></table>
+<p>O <code>voice.instructions</code> é o lugar mais direto para &quot;responda sempre em português&quot; — ele acompanha cada turno falado e é acrescentado à persona dos motores ao vivo. Mensagens digitadas nunca o veem; é uma instrução de voz, não de chat.[1]</p>
+<p>Um cuidado específico de língua: o wake word (&quot;Hey Hermes&quot;) é reconhecido por som, e a documentação avisa que uma frase que o modelo de palavras-chave não consegue soletrar — como nomes acentuados — é simplesmente ignorada, com aviso no log.[4]</p>
+<h2 id="barge-in-andquotstopandquot-e-respostas-falaveis" class="scroll-mt-24 group flex items-center justify-between">Barge-in, &quot;Stop&quot; e Respostas Faláveis <a href="#barge-in-andquotstopandquot-e-respostas-falaveis" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Conversa por voz tem uma regra diferente do chat: quem fala por cima, manda. O <strong>barge-in</strong> mantém o microfone vivo do fim da sua fala até o fim da resposta do agente. Se você falar enquanto ele pensa, aquele turno é interrompido e sua fala vira a próxima mensagem; se falar enquanto ele responde, a reprodução corta no instante em que você começa. E o agente <strong>sabe</strong> que foi interrompido — a próxima mensagem carrega uma nota curta dizendo que a resposta foi cortada, para ele retomar ou reagir em vez de agir como se nada tivesse acontecido.[1]</p>
+<p>O limiar do barge-in se calibra pelo silêncio da sala, nunca pelo próprio áudio tocando: <code>voice.barge_in_threshold_multiplier</code> (3,0) e <code>voice.barge_in_grace_seconds</code> (0,5) ajustam a sensibilidade — fone ruim pode pedir 1,5.[1]</p>
+<p>Para encerrar a conversa falada sem tocar em nada, a palavra de parada é falada — e a regra é rígida: só vale quando a fala inteira é a palavra configurada (padrão &quot;stop&quot;), de modo que &quot;stop doing that and try X&quot; segue para o agente normalmente. A lista aceita outros idiomas: <code>[&quot;pare&quot;, &quot;tchau&quot;]</code> funciona com <code>stt.language: pt</code>. Digits também: digitar a palavra isolada encerra a conversa por voz ativa, e fora de uma conversa por voz &quot;pare&quot; é mensagem comum.[1]</p>
+<h2 id="wake-word-andquothey-hermesandquot-maos-livres-no-pc" class="scroll-mt-24 group flex items-center justify-between">Wake Word &quot;Hey Hermes&quot;: Mãos Livres no PC <a href="#wake-word-andquothey-hermesandquot-maos-livres-no-pc" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Se a ideia é chamar o agente do outro lado da mesa, o wake word faz isso: com <code>wake_word.enabled: true</code> (ou <code>/wake on</code>), um detector leve escuta o microfone e, ao ouvir a frase, abre uma sessão nova, grava uma fala e responde. O detector roda <strong>no dispositivo</strong>: nenhum áudio sai da máquina antes de você de fato pedir algo. Vem desligado por padrão.[4]</p>
+<p>Os motores gratuitos são o openWakeWord (que já embarca o modelo &quot;hey hermes&quot;) e o sherpa, de vocabulário aberto — nesse você digita a frase que quiser, &quot;hey coder&quot;, &quot;computador&quot;, o que for. Há ainda o Porcupine (Picovoice), com camada grátis e chave, cujo keyword padrão é &quot;jarvis&quot;, não &quot;hey hermes&quot;. A escolha automática segue a plataforma: Windows x64, Apple Silicon e Linux suportados usam openWakeWord; Windows ARM64 nativo e macOS Intel caem para o sherpa.[4]</p>
+<p>Três limites merecem estar na parede. Primeiro: <strong>não funciona no gateway</strong> — wake word é de superfícies locais (CLI, TUI, Desktop); Telegram e Discord não têm microfone. Segundo: <strong>um microfone por vez</strong> — o detector libera o microfone enquanto grava um comando. Terceiro: exige STT e TTS prontos, senão a chave se recusa a armar.[4]</p>
+<p>Ajustes contra disparo falso: <code>sensitivity</code> (padrão 0,6; mais alto = mais rígido) e, no openWakeWord, <code>confirmation_frames</code> (padrão 3 — três quadros seguidos acima do limiar, o que derruba o estalo de conversa ambiente). No Desktop, cada agente pode responder à sua própria frase (<code>hey &lt;perfil&gt;</code>) e o aplicativo troca de agente ao ouvir. Numa máquina remota sem microfone, o Desktop captura o áudio pelo cliente e manda quadros pelo WebSocket autenticado — a detecção continua no backend.[4]</p>
+<h2 id="configuracao-minima-que-funciona" class="scroll-mt-24 group flex items-center justify-between">Configuração Mínima Que Funciona <a href="#configuracao-minima-que-funciona" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O caminho mais curto para ter voz decente em português, sem gastar chave de nuvem:</p>
+<pre><code class="language-yaml"><span class="token comment"># ~/.hermes/config.yaml</span>
+<span class="token key atrule">stt</span><span class="token punctuation">:</span>
+  <span class="token key atrule">provider</span><span class="token punctuation">:</span> local        <span class="token comment"># transcrição local, sem chave de API</span>
+  <span class="token key atrule">language</span><span class="token punctuation">:</span> <span class="token string">"pt"</span>         <span class="token comment"># dica global de idioma (ISO-639-1)</span>
+  <span class="token key atrule">local</span><span class="token punctuation">:</span>
+    <span class="token key atrule">model</span><span class="token punctuation">:</span> base          <span class="token comment"># ~150 MB; small é melhor, large-v3 é o topo</span>
+<span class="token key atrule">tts</span><span class="token punctuation">:</span>
+  <span class="token key atrule">provider</span><span class="token punctuation">:</span> edge         <span class="token comment"># voz padrão gratuita (322 vozes, 74 idiomas)</span>
+  <span class="token key atrule">edge</span><span class="token punctuation">:</span>
+    <span class="token key atrule">voice</span><span class="token punctuation">:</span> <span class="token string">"pt-BR-FranciscaNeural"</span>   <span class="token comment"># exemplo; confirme a lista em hermes tools</span>
+<span class="token key atrule">voice</span><span class="token punctuation">:</span>
+  <span class="token key atrule">instructions</span><span class="token punctuation">:</span> <span class="token string">"Fale em português do Brasil, respostas curtas."</span>
+  <span class="token key atrule">stop_phrases</span><span class="token punctuation">:</span> <span class="token punctuation">[</span><span class="token string">"pare"</span><span class="token punctuation">,</span> <span class="token string">"tchau"</span><span class="token punctuation">]</span>
+</code></pre><p>Depois, reiniciar o gateway e, no chat, <code>/voice on</code>. Para o Discord, além de convidar o bot com as permissões de Connect e Speak, são necessários opus instalado na máquina do gateway (<code>libopus0</code> no Ubuntu) e a intent de conteúdo de mensagem habilitada no portal do desenvolvedor. Se estiver rodando Hermes em Docker num desktop Linux, o container também precisa de acesso ao socket de áudio do host.[1][7][9]</p>
+<h2 id="os-cinco-erros-de-quem-liga-voz-pela-primeira-vez" class="scroll-mt-24 group flex items-center justify-between">Os Cinco Erros de Quem Liga Voz pela Primeira Vez <a href="#os-cinco-erros-de-quem-liga-voz-pela-primeira-vez" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>Causa provável</th>
+<th>Correção</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>&quot;No audio device found&quot; no terminal</td>
+<td>PortAudio ausente</td>
+<td><code>sudo apt install portaudio19-dev</code> ou <code>brew install portaudio</code></td>
+</tr>
+<tr>
+<td>Bot entra no canal de voz e não escuta</td>
+<td>Usuário fora de <code>DISCORD_ALLOWED_USERS</code>, mutado, ou sem o evento de fala nos primeiros segundos</td>
+<td>Incluir o ID na lista; falar logo após entrar</td>
+</tr>
+<tr>
+<td>Bot ouve e não responde</td>
+<td>Transcrição indisponível ou modelo sem acesso</td>
+<td>Instalar <code>faster-whisper</code> ou definir <code>GROQ_API_KEY</code>; ver <code>~/.hermes/logs/gateway.log</code></td>
+</tr>
+<tr>
+<td>Responde em texto, mas não fala no canal</td>
+<td>TTS falhando (chave, cota)</td>
+<td>Conferir a chave; Edge TTS é o fallback gratuito</td>
+</tr>
+<tr>
+<td>Transcrição sai como frase fantasma</td>
+<td>Ruído ambiente ou silêncio longo; o Whisper &quot;inventa&quot; texto</td>
+<td>O filtro pega 26 frases conhecidas em vários idiomas; baixe o ambiente e revise <code>silence_threshold</code></td>
+</tr>
+</tbody></table>
+<p>Há mais um, que não é falha: no macOS o detector pode mostrar &quot;escutando&quot; e nunca acordar. O microfone é concedido por processo, e o ouvinte roda no backend Python — sem permissão própria, o sistema entrega um fluxo que só traz silêncio. A correção é habilitar o backend em Privacidade e Segurança → Microfone e alternar o wake word.[4]</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>O agente entende áudio no WhatsApp?</strong> Sim. Mensagens de voz em Telegram, Discord, WhatsApp, Slack e Signal são transcritas automaticamente e entram na conversa como texto comum. Não precisa usar comando nenhum.[2]</p>
+<p><strong>Preciso pagar alguma coisa para ouvrir voz?</strong> Não. Transcrição local e Edge TTS são gratuitos e sem chave. Pagam-se ElevenLabs, OpenAI e outros provedores premium; assinatura Nous Portal já cobre OpenAI TTS pelo Tool Gateway.[1][8]</p>
+<p><strong>Como faço o agente responder em áudio no Telegram?</strong> Use <code>/voice on</code> (responde em áudio só quando você manda áudio) ou <code>/voice tts</code> (responde em áudio em toda mensagem). A preferência persiste entre reinícios do gateway.[1]</p>
+<p><strong>Como faço ele falar em português?</strong> Três lugares: <code>stt.language: \&quot;pt\&quot;</code> para a transcrição entender o idioma, <code>tts.edge.voice</code> para escolher a voz, e <code>voice.instructions</code> para pedir resposta curta em português do Brasil. O botão de idioma da interface não muda a fala do agente.[1]</p>
+<p><strong>O bot pode ficar sentado num canal de voz do Discord a noite toda?</strong> Pode, desde que esteja no canal com as permissões Connect e Speak, e o microfone de cada pessoa só vale para quem está autorizado. Com duas ou mais pessoas na sala, o modo Grok Voice exige um nome de ativação para começar um trabalho.[1]</p>
+<p><strong>O wake word funciona no Telegram?</strong> Não. Ele roda apenas nas superfícies locais (CLI, TUI e Desktop) e exige microfone na máquina onde o backend roda.[4]</p>
+<p><strong>Posso dizer &quot;pare&quot; em português para encerrar?</strong> Sim. <code>voice.stop_phrases</code> aceita qualquer idioma; só vale quando a fala inteira é a palavra.[1]</p>
+<p><strong>Consegue atender ligação telefônica?</strong> Não. A documentação descreve microfone local, mensagens de voz e canal do Discord. Para consumo de telefonia, o desenho é outra coisa.[1]</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Voice Mode é uma daquelas features que a maioria desliga depois de três dias — por escolha de configuração, não por defeito. O ganho está menos em &quot;conversar com o robô&quot; e mais em dois casos concretos: <strong>o áudio do cliente deixa de ficar na fila</strong> porque a transcrição o entrega na conversa como qualquer texto, e <strong>o operador com as mãos ocupadas</strong> continua despachando por voz em vez de parar para digitar.</p>
+<p>O desenho de custos também está do lado certo para uma empresa pequena: transcrição local e Edge TTS saem de graça, e a cobrança por minuto só aparece se você instalar um motor de fala em tempo real no Desktop. Comece pela configuração mínima com <code>stt.language</code> em português, teste com <code>/voice on</code> no chat antes de mexer no Discord, e trate o wake word como o que ele é: um recurso de escritório, não de gateway.</p>
+<p>Se o tema é colocar prática de IA no seu negócio, com desenho antes do hype, veja <a href="https://inteligenciaagentica.com.br/#oferta">a formação Inteligência Agêntica</a>.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ul>
+<li>Hermes Agent — Voice Mode: <a href="https://hermesagent.com/docs/user-guide/features/voice-mode">https://hermesagent.com/docs/user-guide/features/voice-mode</a></li>
+<li>Hermes Agent — Voice &amp; TTS (transcrição em Telegram, Discord, WhatsApp, Slack e Signal): <a href="https://hermesagent.com/docs/user-guide/features/tts">https://hermesagent.com/docs/user-guide/features/tts</a></li>
+<li>Hermes Agent — Guia: Use Voice Mode with Hermes: <a href="https://hermesagent.com/docs/guides/use-voice-mode-with-hermes">https://hermesagent.com/docs/guides/use-voice-mode-with-hermes</a></li>
+<li>Hermes Agent — Wake Word (&quot;Hey Hermes&quot;): <a href="https://hermesagent.com/docs/user-guide/features/wake-word">https://hermesagent.com/docs/user-guide/features/wake-word</a></li>
+<li>Hermes Agent — Configuration: <a href="https://hermesagent.com/docs/user-guide/configuration">https://hermesagent.com/docs/user-guide/configuration</a></li>
+<li>Hermes Agent — Telegram Setup: <a href="https://hermesagent.com/docs/user-guide/messaging/telegram">https://hermesagent.com/docs/user-guide/messaging/telegram</a></li>
+<li>Hermes Agent — Discord Setup: <a href="https://hermesagent.com/docs/user-guide/messaging/discord">https://hermesagent.com/docs/user-guide/messaging/discord</a></li>
+<li>Hermes Agent — Nous Tool Gateway: <a href="https://hermesagent.com/docs/user-guide/features/tool-gateway">https://hermesagent.com/docs/user-guide/features/tool-gateway</a></li>
+<li>Hermes Agent — Docker (ponte de áudio no desktop Linux): <a href="https://hermesagent.com/docs/user-guide/docker">https://hermesagent.com/docs/user-guide/docker</a></li>
+<li>Hermes Agent — Environment variables: <a href="https://hermesagent.com/docs/reference/environment-variables">https://hermesagent.com/docs/reference/environment-variables</a></li>
+</ul>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/voice-mode-agente-ouve-fala-voz-padrao-20261224.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente]]></title>

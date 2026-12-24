@@ -23,6 +23,12 @@
 - **Resumo:** Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.
 - **URL:** https://inteligenciaagentica.com.br/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/
 
+### [Voice Mode: Como o Agente Ouve Áudio, Fala e Responde por Voz — no Telegram, no Discord e no Terminal](https://inteligenciaagentica.com.br/blog/voice-mode-agente-ouve-fala-voz-telegram-discord-terminal/)
+- **Data de Publicação:** 2026-12-24
+- **Tags:** Hermes Agent, Voice Mode, Áudio, WhatsApp, Telegram, Discord, Operação
+- **Resumo:** O Hermes já ouve e fala: áudio recebido em Telegram, Discord, WhatsApp, Slack e Signal é transcrito automaticamente, e o Voice Mode permite conversar por voz no terminal, nos mensageiros e em canais de voz do Discord. Este guia mostra as três superfícies de voz, a diferença entre áudio de cliente e comando de operador, o custo real (transcrição local e Edge TTS são gratuitos), onde se ajusta o idioma para português, como funcionam barge-in e a palavra de parada, o wake word "Hey Hermes" e os cinco erros de quem liga voz pela primeira vez.
+- **URL:** https://inteligenciaagentica.com.br/blog/voice-mode-agente-ouve-fala-voz-telegram-discord-terminal/
+
 ### [Hermes em Português: Como Traduzir a Interface, os Avisos e o Vocabulário do Seu Agente](https://inteligenciaagentica.com.br/blog/hermes-em-portugues-interface-avisos-language-packs/)
 - **Data de Publicação:** 2026-12-23
 - **Tags:** Hermes Agent, Interface, Português, Configuração, Language Packs, Operação
