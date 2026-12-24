@@ -103,7 +103,7 @@ Conversa por voz tem uma regra diferente do chat: quem fala por cima, manda. O *
 
 O limiar do barge-in se calibra pelo silêncio da sala, nunca pelo próprio áudio tocando: `voice.barge_in_threshold_multiplier` (3,0) e `voice.barge_in_grace_seconds` (0,5) ajustam a sensibilidade — fone ruim pode pedir 1,5.[1]
 
-Para encerrar a conversa falada sem tocar em nada, a palavra de parada é falada — e a regra é rígida: só vale quando a fala inteira é a palavra configurada (padrão "stop"), de modo que "stop doing that and try X" segue para o agente normalmente. A lista aceita outros idiomas: `["pare", "tchau"]` funciona com `stt.language: pt`. Digits também: digitar a palavra isolada encerra a conversa por voz ativa, e fora de uma conversa por voz "pare" é mensagem comum.[1]
+Para encerrar a conversa falada sem tocar em nada, a palavra de parada é falada — e a regra é rígida: só vale quando a fala inteira é a palavra configurada (padrão "stop"), de modo que "stop doing that and try X" segue para o agente normalmente. A lista aceita outros idiomas: `["pare", "tchau"]` funciona com `stt.language: pt`. Digitar a palavra isolada vale o mesmo nas três superfícies, e fora de uma conversa por voz "pare" é mensagem comum.[1]
 
 ## Wake Word "Hey Hermes": Mãos Livres no PC
 
