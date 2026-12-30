@@ -6,7 +6,7 @@
     "description": "App desktop 24/7 para orquestrar Hermes, Claude Code, Codex e outros agentes de CLI no mesmo lugar.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 34696,
+    "stars": 35093,
     "url": "https://github.com/iOfficeAI/AionUi",
     "featured": true,
     "tags": [
@@ -22,7 +22,7 @@
     "description": "Interface web completa para conversar com o Hermes pelo navegador ou celular, com sessões, histórico e memória.",
     "category": "Interfaces & Dashboards",
     "language": "Python",
-    "stars": 19753,
+    "stars": 19944,
     "url": "https://github.com/nesquena/hermes-webui",
     "featured": true,
     "tags": [
@@ -39,7 +39,7 @@
     "description": "Companheiro desktop nativo do Hermes: chat, notificações e acesso rápido aos perfis sem abrir o terminal.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 14686,
+    "stars": 14728,
     "url": "https://github.com/fathah/hermes-desktop",
     "featured": true,
     "tags": [
@@ -55,7 +55,7 @@
     "description": "Mission Control para acompanhar e comandar vários agentes Hermes em paralelo.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 633,
+    "stars": 635,
     "url": "https://github.com/agent37-platform/minions",
     "featured": true,
     "tags": [
@@ -71,7 +71,7 @@
     "description": "Escritório virtual em pixel art animado e em tempo real para acompanhar seus agentes Hermes.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 19,
+    "stars": 26,
     "url": "https://github.com/gigantsc/hermes-desk-office",
     "featured": true,
     "tags": [
@@ -87,7 +87,7 @@
     "description": "Coleção de servidores MCP de referência para arquivos, Git, bancos e busca, mantida pela equipe do protocolo.",
     "category": "MCP Servers",
     "language": "TypeScript",
-    "stars": 92632,
+    "stars": 93312,
     "url": "https://github.com/modelcontextprotocol/servers",
     "featured": true,
     "tags": [
@@ -103,7 +103,7 @@
     "description": "O agente open source que cresce com você: memória, skills, ferramentas e múltiplos canais.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 268989,
+    "stars": 278023,
     "url": "https://github.com/NousResearch/hermes-agent",
     "featured": true,
     "tags": [
@@ -119,7 +119,7 @@
     "description": "Grafo de código pré-indexado que reduz tokens e chamadas de ferramenta em tarefas de código.",
     "category": "Skills & Agentes",
     "language": "TypeScript",
-    "stars": 79748,
+    "stars": 81495,
     "url": "https://github.com/colbymchenry/codegraph",
     "featured": true,
     "tags": [
@@ -135,7 +135,7 @@
     "description": "Destila o jeito de pensar de um especialista em skills reutilizáveis para qualquer agente.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 27059,
+    "stars": 27537,
     "url": "https://github.com/titanwings/distilly",
     "featured": true,
     "tags": [
@@ -151,7 +151,7 @@
     "description": "Camada de ultrawork com colegas de IA conectados ao seu agente.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 6456,
+    "stars": 6966,
     "url": "https://github.com/rlaope/oh-my-hermes",
     "featured": true,
     "tags": [
@@ -167,7 +167,7 @@
     "description": "Autoaperfeiçoamento do Hermes com DSPy e GEPA para otimizar skills, prompts e código.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 5854,
+    "stars": 6181,
     "url": "https://github.com/NousResearch/hermes-agent-self-evolution",
     "featured": true,
     "tags": [
@@ -183,7 +183,7 @@
     "description": "Catálogo com mais de 350 skills, plugins e provedores de memória para Hermes.",
     "category": "Skills & Agentes",
     "language": "Markdown",
-    "stars": 725,
+    "stars": 750,
     "url": "https://github.com/ZeroPointRepo/awesome-hermes-skills",
     "featured": true,
     "tags": [
@@ -199,7 +199,7 @@
     "description": "RAG de monorepo com grafo de código para consultar, entender e editar bases grandes.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 5471,
+    "stars": 5492,
     "url": "https://github.com/vitali87/code-graph-rag",
     "featured": true,
     "tags": [
@@ -215,7 +215,7 @@
     "description": "Memória de longo prazo zero-cloud, em SQLite e com uma única dependência Python.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 3772,
+    "stars": 3882,
     "url": "https://github.com/mnemosyne-oss/mnemosyne",
     "featured": true,
     "tags": [
@@ -231,7 +231,7 @@
     "description": "Roda o Hermes como funcionário gerenciado dentro de uma empresa Paperclip.",
     "category": "Automação & Infra",
     "language": "TypeScript",
-    "stars": 2098,
+    "stars": 2137,
     "url": "https://github.com/NousResearch/hermes-paperclip-adapter",
     "featured": true,
     "tags": [
@@ -247,7 +247,7 @@
     "description": "Workspace web nativo com chat, terminal, memória, skills e inspetor de sessões em um só painel.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 6872,
+    "stars": 6907,
     "url": "https://github.com/outsourc-e/hermes-workspace",
     "featured": false,
     "tags": [
@@ -263,7 +263,7 @@
     "description": "Painel desktop multilíngue para gerenciar motores OpenClaw e Hermes com assistente de IA embutido.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 2927,
+    "stars": 2929,
     "url": "https://github.com/qingchencloud/clawpanel",
     "featured": false,
     "tags": [
@@ -279,7 +279,7 @@
     "description": "Extensão de navegador que conecta o contexto da página aberta ao Hermes local pelo painel lateral.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 1911,
+    "stars": 1979,
     "url": "https://github.com/abundantbeing/hermes-browser-extension",
     "featured": false,
     "tags": [
@@ -295,7 +295,7 @@
     "description": "Monitor visual do estado interno do agente: memória, contexto e atividade em tempo real.",
     "category": "Interfaces & Dashboards",
     "language": "Python",
-    "stars": 1873,
+    "stars": 1882,
     "url": "https://github.com/joeynyc/hermes-hudui",
     "featured": false,
     "tags": [
@@ -311,7 +311,7 @@
     "description": "Dashboard auto-hospedado com terminal web, explorador de arquivos, cron e métricas da stack Hermes.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 904,
+    "stars": 905,
     "url": "https://github.com/xaspx/hermes-control-interface",
     "featured": false,
     "tags": [
@@ -327,7 +327,7 @@
     "description": "Sistema operacional agent-native que usa o Hermes como interface principal do computador.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 680,
+    "stars": 681,
     "url": "https://github.com/iamlukethedev/Herald-OS",
     "featured": false,
     "tags": [
@@ -343,7 +343,7 @@
     "description": "Roster de agentes nomeados com chats, avatares, rotinas e mensagens bot-a-bot no desktop.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 675,
+    "stars": 678,
     "url": "https://github.com/NousResearch/Hermes-Bot-Mode",
     "featured": false,
     "tags": [
@@ -359,7 +359,7 @@
     "description": "Suíte de escritório com IA para Word, Excel, PowerPoint e PDF, com build para macOS.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 646,
+    "stars": 653,
     "url": "https://github.com/criptogus/HermesOffice",
     "featured": false,
     "tags": [
@@ -375,7 +375,7 @@
     "description": "App nativo do Hermes para Android, iPhone e iPad, com chat e gestão de sessões.",
     "category": "Interfaces & Dashboards",
     "language": "Dart",
-    "stars": 648,
+    "stars": 717,
     "url": "https://github.com/rusty4444/ares",
     "featured": false,
     "tags": [
@@ -391,7 +391,7 @@
     "description": "Escritório virtual 2D auto-hospedado em que cada agente ocupa uma mesa e mostra o que está fazendo.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 476,
+    "stars": 538,
     "url": "https://github.com/eliautobot/my-virtual-office",
     "featured": false,
     "tags": [
@@ -407,7 +407,7 @@
     "description": "Equipe de agentes Hermes, cada um com sua própria tela, em um computador dedicado.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 393,
+    "stars": 400,
     "url": "https://github.com/nickvasilescu/bot-hq",
     "featured": false,
     "tags": [
@@ -423,7 +423,7 @@
     "description": "Estúdio open source de imagem, vídeo e áudio com chat de agente rodando no seu Hermes.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 260,
+    "stars": 271,
     "url": "https://github.com/nickvasilescu/parallax",
     "featured": false,
     "tags": [
@@ -439,7 +439,7 @@
     "description": "Central nativa para macOS e iOS que reúne Hermes, Grok Bot, ChatGPT e outros agentes.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 230,
+    "stars": 480,
     "url": "https://github.com/qybaihe/botark",
     "featured": false,
     "tags": [
@@ -455,7 +455,7 @@
     "description": "Escritório 3D com divisões, reuniões e atas geradas automaticamente para a frota de agentes.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 184,
+    "stars": 199,
     "url": "https://github.com/JuniorXcoder/hermes-virtual-office",
     "featured": false,
     "tags": [
@@ -471,7 +471,7 @@
     "description": "UI generativa: gráficos, tabelas, planos e calculadoras desenhados direto no chat do Hermes.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 184,
+    "stars": 265,
     "url": "https://github.com/sagarmainkar/hermes-genui",
     "featured": false,
     "tags": [
@@ -487,7 +487,7 @@
     "description": "Cliente desktop para Mac, Windows e Linux que acessa o Hermes sem depender do navegador.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 153,
+    "stars": 224,
     "url": "https://github.com/kaishi00/hermes-conduit-desktop",
     "featured": false,
     "tags": [
@@ -503,7 +503,7 @@
     "description": "Cidade 3D viva para agentes OpenClaw e Hermes, com prédios e atividades mapeadas.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 131,
+    "stars": 144,
     "url": "https://github.com/eliautobot/my-virtual-world",
     "featured": false,
     "tags": [
@@ -519,7 +519,7 @@
     "description": "Quadro branco agentivo: descreva o plano e o Hermes organiza o roteiro no canvas.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 115,
+    "stars": 136,
     "url": "https://github.com/Adolanium/hermes-whiteboard",
     "featured": false,
     "tags": [
@@ -535,7 +535,7 @@
     "description": "Escritório em pixel art que anima seus agentes enquanto eles trabalham.",
     "category": "Interfaces & Dashboards",
     "language": "Python",
-    "stars": 99,
+    "stars": 102,
     "url": "https://github.com/teknium1/hermes-pixel-office",
     "featured": false,
     "tags": [
@@ -551,7 +551,7 @@
     "description": "Plugin do Obsidian que transforma o vault em chat com Hermes ou CodeBuddy, com resposta em streaming.",
     "category": "Interfaces & Dashboards",
     "language": "TypeScript",
-    "stars": 82,
+    "stars": 83,
     "url": "https://github.com/jiang198012/workbuddian",
     "featured": false,
     "tags": [
@@ -567,7 +567,7 @@
     "description": "Tema de paisagem dithered com aurora, montanhas e lago que acompanha o horário.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 61,
+    "stars": 64,
     "url": "https://github.com/Adolanium/hermes-borealis",
     "featured": false,
     "tags": [
@@ -599,7 +599,7 @@
     "description": "Cliente Android nativo do gateway Hermes, com gestão de sessões, modelos e canais.",
     "category": "Interfaces & Dashboards",
     "language": "Kotlin",
-    "stars": 50,
+    "stars": 51,
     "url": "https://github.com/adebnar/hermes-android",
     "featured": false,
     "tags": [
@@ -615,7 +615,7 @@
     "description": "Tema de céu dinâmico para o Hermes Desktop, com painéis de vidro e cards copiáveis.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 45,
+    "stars": 68,
     "url": "https://github.com/Peteryhs/zephyr",
     "featured": false,
     "tags": [
@@ -647,7 +647,7 @@
     "description": "Acesso ao Hermes pelo relógio Amazfit: voz, respostas no pulso e aprovação de comandos.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 30,
+    "stars": 32,
     "url": "https://github.com/bruceleroyjr/hermes-watch",
     "featured": false,
     "tags": [
@@ -679,7 +679,7 @@
     "description": "Mapa ao vivo de estações que mostra chamadas de ferramentas, passos de modelo e subagentes.",
     "category": "Interfaces & Dashboards",
     "language": "JavaScript",
-    "stars": 23,
+    "stars": 35,
     "url": "https://github.com/huwhitememes/panoptes",
     "featured": false,
     "tags": [
@@ -743,7 +743,7 @@
     "description": "Servidor MCP com documentação atualizada de bibliotecas dentro do contexto do agente.",
     "category": "MCP Servers",
     "language": "TypeScript",
-    "stars": 66048,
+    "stars": 67173,
     "url": "https://github.com/upstash/context7",
     "featured": false,
     "tags": [
@@ -759,7 +759,7 @@
     "description": "Servidor MCP que dá ao agente controle real de navegador via Playwright.",
     "category": "MCP Servers",
     "language": "TypeScript",
-    "stars": 40687,
+    "stars": 41686,
     "url": "https://github.com/microsoft/playwright-mcp",
     "featured": false,
     "tags": [
@@ -775,7 +775,7 @@
     "description": "Servidor MCP oficial do GitHub para issues, pull requests, código e ações.",
     "category": "MCP Servers",
     "language": "Go",
-    "stars": 35054,
+    "stars": 35650,
     "url": "https://github.com/github/github-mcp-server",
     "featured": false,
     "tags": [
@@ -791,7 +791,7 @@
     "description": "Toolkit MCP de código com busca semântica e edição cirúrgica de símbolos.",
     "category": "MCP Servers",
     "language": "Python",
-    "stars": 32036,
+    "stars": 32640,
     "url": "https://github.com/oraios/serena",
     "featured": false,
     "tags": [
@@ -807,7 +807,7 @@
     "description": "Framework Python para criar servidores e clientes MCP com poucas linhas de código.",
     "category": "MCP Servers",
     "language": "Python",
-    "stars": 28892,
+    "stars": 29183,
     "url": "https://github.com/PrefectHQ/fastmcp",
     "featured": false,
     "tags": [
@@ -823,7 +823,7 @@
     "description": "Servidor MCP para bancos de dados com consultas e ferramentas declarativas.",
     "category": "MCP Servers",
     "language": "Go",
-    "stars": 17156,
+    "stars": 17389,
     "url": "https://github.com/googleapis/mcp-toolbox",
     "featured": false,
     "tags": [
@@ -839,7 +839,7 @@
     "description": "Servidor MCP oficial do Firecrawl para buscar, raspar e estruturar páginas web.",
     "category": "MCP Servers",
     "language": "JavaScript",
-    "stars": 8016,
+    "stars": 8176,
     "url": "https://github.com/firecrawl/firecrawl-mcp-server",
     "featured": false,
     "tags": [
@@ -855,7 +855,7 @@
     "description": "Servidor MCP oficial do Notion para ler e escrever páginas e bases de dados.",
     "category": "MCP Servers",
     "language": "TypeScript",
-    "stars": 4742,
+    "stars": 4764,
     "url": "https://github.com/makenotion/notion-mcp-server",
     "featured": false,
     "tags": [
@@ -871,7 +871,7 @@
     "description": "Gateway que centraliza, autentica e expõe vários servidores MCP para o agente.",
     "category": "MCP Servers",
     "language": "Go",
-    "stars": 1664,
+    "stars": 1673,
     "url": "https://github.com/docker/mcp-gateway",
     "featured": false,
     "tags": [
@@ -887,7 +887,7 @@
     "description": "Plugin e servidor MCP de edição de vídeo: cortes, legendas e montagem assistidos pelo agente.",
     "category": "MCP Servers",
     "language": "Python",
-    "stars": 219,
+    "stars": 211,
     "url": "https://github.com/Cassette-Editor/oh-my-cassette",
     "featured": false,
     "tags": [
@@ -919,7 +919,7 @@
     "description": "Plugin com servidores MCP e skills do NVIDIA App e NVIDIA Broadcast para Windows.",
     "category": "MCP Servers",
     "language": "Python",
-    "stars": 26,
+    "stars": 32,
     "url": "https://github.com/NousResearch/hermes-nvidia",
     "featured": false,
     "tags": [
@@ -935,7 +935,7 @@
     "description": "Framework de skills e metodologia de desenvolvimento para agentes.",
     "category": "Skills & Agentes",
     "language": "Shell",
-    "stars": 334395,
+    "stars": 345959,
     "url": "https://github.com/obra/superpowers",
     "featured": false,
     "tags": [
@@ -951,7 +951,7 @@
     "description": "Plugins de metas, ponte entre agentes, seleção de modelo e controle de custo.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 560,
+    "stars": 573,
     "url": "https://github.com/42-evey/hermes-plugins",
     "featured": false,
     "tags": [
@@ -967,7 +967,7 @@
     "description": "Skills que ensinam o Hermes a escrever os próprios prompts analíticos.",
     "category": "Skills & Agentes",
     "language": "PowerShell",
-    "stars": 524,
+    "stars": 531,
     "url": "https://github.com/Cranot/super-hermes",
     "featured": false,
     "tags": [
@@ -983,7 +983,7 @@
     "description": "Sistema de autoaperfeiçoamento que monitora desempenho, acha skills fracas e as corrige.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 201,
+    "stars": 200,
     "url": "https://github.com/Yonkoo11/hermes-dojo",
     "featured": false,
     "tags": [
@@ -999,7 +999,7 @@
     "description": "Diz \"faça um bot de X\" e o plugin cria o bot completo, com nome, avatar e rotina.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 170,
+    "stars": 177,
     "url": "https://github.com/BkashJEE/hermes-bot-forge",
     "featured": false,
     "tags": [
@@ -1015,7 +1015,7 @@
     "description": "Roteamento determinístico de ferramentas, com fallback opcional para modelo local.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 146,
+    "stars": 156,
     "url": "https://github.com/AtlasOmnia/hermes-tool-router",
     "featured": false,
     "tags": [
@@ -1031,7 +1031,7 @@
     "description": "Coleção de skills e plugins de pesquisa, criatividade e produtividade.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 140,
+    "stars": 149,
     "url": "https://github.com/moonlight-lupin/agent-skills",
     "featured": false,
     "tags": [
@@ -1047,7 +1047,7 @@
     "description": "Pacote curado de skills, plugins, integrações e utilitários para o dia a dia.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 90,
+    "stars": 96,
     "url": "https://github.com/AtlasOmnia/hermes-custom-pack",
     "featured": false,
     "tags": [
@@ -1063,7 +1063,7 @@
     "description": "Plugin-estúdio: imagens, clipes, voz, músicas e efeitos no próprio computador.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 54,
+    "stars": 60,
     "url": "https://github.com/Keys-Wasserman/hermes-imagination-studio",
     "featured": false,
     "tags": [
@@ -1079,7 +1079,7 @@
     "description": "Coleção de skills reutilizáveis mantida pela comunidade.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 37,
+    "stars": 50,
     "url": "https://github.com/alblez/hermes-skills",
     "featured": false,
     "tags": [
@@ -1094,7 +1094,7 @@
     "description": "Enxame de agentes desenha e constrói um site multipágina ao vivo no canvas.",
     "category": "Skills & Agentes",
     "language": "TypeScript",
-    "stars": 37,
+    "stars": 41,
     "url": "https://github.com/Pukujan/swarm-studio",
     "featured": false,
     "tags": [
@@ -1110,7 +1110,7 @@
     "description": "Editor de vídeo local em que o agente faz a maior parte do corte e da legenda.",
     "category": "Skills & Agentes",
     "language": "TypeScript",
-    "stars": 64,
+    "stars": 94,
     "url": "https://github.com/tonbistudio/sous-chef",
     "featured": false,
     "tags": [
@@ -1126,7 +1126,7 @@
     "description": "Stack de rigor de engenharia adaptada como plugin do Hermes.",
     "category": "Skills & Agentes",
     "language": "TypeScript",
-    "stars": 29,
+    "stars": 39,
     "url": "https://github.com/Cloeille/pstack",
     "featured": false,
     "tags": [
@@ -1142,7 +1142,7 @@
     "description": "Biblioteca de skills compartilhada entre perfis, com histórico git e checagem de drift.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 28,
+    "stars": 30,
     "url": "https://github.com/Chrisyk/hermes-commons",
     "featured": false,
     "tags": [
@@ -1158,7 +1158,7 @@
     "description": "Edição segura de Word, PowerPoint e Excel com alterações rastreadas e recibos.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 24,
+    "stars": 25,
     "url": "https://github.com/DECRUX9812/hermes-office",
     "featured": false,
     "tags": [
@@ -1174,7 +1174,7 @@
     "description": "Checagens estáticas de segurança para plugins, sem executar código.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 17,
+    "stars": 15,
     "url": "https://github.com/mauricemohr88-debug/hermes-plugin-guard",
     "featured": false,
     "tags": [
@@ -1205,7 +1205,7 @@
     "title": "IdeaCut",
     "description": "Estúdio criativo que transforma conversas e gravações em vídeos editáveis.",
     "category": "Skills & Agentes",
-    "language": "JavaScript",
+    "language": "Python",
     "stars": 7,
     "url": "https://github.com/ranggaoscar/ideacut",
     "featured": false,
@@ -1222,7 +1222,7 @@
     "description": "Regras da casa que bloqueiam chamadas de ferramenta fora da política definida.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 6,
+    "stars": 7,
     "url": "https://github.com/AIverflow/hermes-house-rules",
     "featured": false,
     "tags": [
@@ -1254,7 +1254,7 @@
     "description": "Perfil persistente de marketing com trabalho de dono e evidências.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 3,
+    "stars": 7,
     "url": "https://github.com/takiw3/hermes-marketing-agent",
     "featured": false,
     "tags": [
@@ -1334,7 +1334,7 @@
     "description": "Replay de tarefas com e sem cada skill para medir o ganho real antes de manter.",
     "category": "Skills & Agentes",
     "language": "Python",
-    "stars": 1,
+    "stars": 2,
     "url": "https://github.com/saatvik333/hermes-skill-court",
     "featured": false,
     "tags": [
@@ -1398,7 +1398,7 @@
     "description": "Motor RAG que extrai, indexa e consulta documentos com citação de fontes.",
     "category": "Memória & RAG",
     "language": "Go",
-    "stars": 95279,
+    "stars": 97095,
     "url": "https://github.com/infiniflow/ragflow",
     "featured": false,
     "tags": [
@@ -1414,7 +1414,7 @@
     "description": "Camada de memória plugável para agentes, com extração de fatos e busca semântica.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 70176,
+    "stars": 71174,
     "url": "https://github.com/mem0ai/mem0",
     "featured": false,
     "tags": [
@@ -1430,7 +1430,7 @@
     "description": "Banco vetorial de alta performance para busca semântica e RAG.",
     "category": "Memória & RAG",
     "language": "Rust",
-    "stars": 35918,
+    "stars": 36239,
     "url": "https://github.com/qdrant/qdrant",
     "featured": false,
     "tags": [
@@ -1446,7 +1446,7 @@
     "description": "Grafo de conhecimento temporal em tempo real para memória de agentes.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 33375,
+    "stars": 34059,
     "url": "https://github.com/getzep/graphiti",
     "featured": false,
     "tags": [
@@ -1462,7 +1462,7 @@
     "description": "Plataforma de agentes com estado e memória avançada que aprende entre sessões.",
     "category": "Memória & RAG",
     "language": "Markdown",
-    "stars": 25677,
+    "stars": 25876,
     "url": "https://github.com/letta-ai/letta",
     "featured": false,
     "tags": [
@@ -1478,7 +1478,7 @@
     "description": "Memória em Markdown local que mantém o contexto do projeto entre conversas.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 4873,
+    "stars": 5159,
     "url": "https://github.com/basicmachines-co/basic-memory",
     "featured": false,
     "tags": [
@@ -1494,7 +1494,7 @@
     "description": "Memória durável em arquivos, com SDK, CLI e servidor MCP no mesmo pacote.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 200,
+    "stars": 201,
     "url": "https://github.com/Sibyl-Labs/Sibyl-Memory",
     "featured": false,
     "tags": [
@@ -1510,7 +1510,7 @@
     "description": "Dashboard somente leitura para inspecionar o que o Hermes guardou na memória.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 83,
+    "stars": 86,
     "url": "https://github.com/xraysight/hermes-memory-ui",
     "featured": false,
     "tags": [
@@ -1526,7 +1526,7 @@
     "description": "Painel no desktop para ver, editar e desfazer memórias de cada conversa.",
     "category": "Memória & RAG",
     "language": "JavaScript",
-    "stars": 41,
+    "stars": 43,
     "url": "https://github.com/Adolanium/hermes-memory-pane",
     "featured": false,
     "tags": [
@@ -1542,7 +1542,7 @@
     "description": "Memória local de longo prazo compartilhada entre Hermes, Codex, Claude Code e outros harnesses.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 41,
+    "stars": 43,
     "url": "https://github.com/c410979729-bit/scope-recall-hermes",
     "featured": false,
     "tags": [
@@ -1558,7 +1558,7 @@
     "description": "Plugin de compressão de contexto com 13 ferramentas e proxy duplo de cache e tokens.",
     "category": "Memória & RAG",
     "language": "Python",
-    "stars": 20,
+    "stars": 22,
     "url": "https://github.com/PlayForm/Aphrodite-Hermes",
     "featured": false,
     "tags": [
@@ -1574,7 +1574,7 @@
     "description": "Automação visual com nós e IA nativa para orquestrar agentes e APIs.",
     "category": "Automação & Infra",
     "language": "TypeScript",
-    "stars": 213414,
+    "stars": 216049,
     "url": "https://github.com/n8n-io/n8n",
     "featured": false,
     "tags": [
@@ -1590,7 +1590,7 @@
     "description": "Modelos locais com uma API compatível com OpenAI.",
     "category": "Automação & Infra",
     "language": "Go",
-    "stars": 189502,
+    "stars": 191947,
     "url": "https://github.com/ollama/ollama",
     "featured": false,
     "tags": [
@@ -1606,7 +1606,7 @@
     "description": "PaaS self-hosted para deployar apps e bancos com um clique.",
     "category": "Automação & Infra",
     "language": "PHP",
-    "stars": 68012,
+    "stars": 68853,
     "url": "https://github.com/coollabsio/coolify",
     "featured": false,
     "tags": [
@@ -1622,7 +1622,7 @@
     "description": "Metabusca privada para dar busca web ao agente sem chave de API.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 40286,
+    "stars": 40979,
     "url": "https://github.com/searxng/searxng",
     "featured": false,
     "tags": [
@@ -1638,7 +1638,7 @@
     "description": "Gestão de Docker e Kubernetes com interface web, ideal para VPS.",
     "category": "Automação & Infra",
     "language": "TypeScript",
-    "stars": 38974,
+    "stars": 39082,
     "url": "https://github.com/portainer/portainer",
     "featured": false,
     "tags": [
@@ -1654,7 +1654,7 @@
     "description": "Conversa com um perfil Hermes pelo Home Assistant Assist.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 880,
+    "stars": 970,
     "url": "https://github.com/majorminorlabs/hermes-voice",
     "featured": false,
     "tags": [
@@ -1670,7 +1670,7 @@
     "description": "Ponte de autenticação OAuth do Claude Code para usar no Hermes.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 403,
+    "stars": 402,
     "url": "https://github.com/kristianvast/hermes-claude-auth",
     "featured": false,
     "tags": [
@@ -1686,7 +1686,7 @@
     "description": "Voz expressiva em mais de 80 idiomas com Fish Audio no Hermes.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 359,
+    "stars": 366,
     "url": "https://github.com/fishaudio/fish-audio-hermes",
     "featured": false,
     "tags": [
@@ -1702,7 +1702,7 @@
     "description": "Template de deploy do Hermes na Railway com dashboard de provedores e canais.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 328,
+    "stars": 332,
     "url": "https://github.com/praveen-ks-2001/hermes-agent-template",
     "featured": false,
     "tags": [
@@ -1718,7 +1718,7 @@
     "description": "Cota e limite de cada provedor na barra de status, com comando /quota.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 106,
+    "stars": 116,
     "url": "https://github.com/rarf/hermes-quota-plugin",
     "featured": false,
     "tags": [
@@ -1734,7 +1734,7 @@
     "description": "Mostra quanto resta de cada plano e quando a cota volta.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 93,
+    "stars": 95,
     "url": "https://github.com/Adolanium/hermes-resetwatch",
     "featured": false,
     "tags": [
@@ -1750,7 +1750,7 @@
     "description": "Dá ao agente os sentidos do Android via Termux:API: notificações, SMS e sensores.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 69,
+    "stars": 68,
     "url": "https://github.com/LSUDOKO/Phone-Senses",
     "featured": false,
     "tags": [
@@ -1766,7 +1766,7 @@
     "description": "Leitor de RSS agentivo dentro do Hermes Desktop.",
     "category": "Automação & Infra",
     "language": "JavaScript",
-    "stars": 67,
+    "stars": 70,
     "url": "https://github.com/Adolanium/hermes-rss",
     "featured": false,
     "tags": [
@@ -1782,7 +1782,7 @@
     "description": "Monitoramento, automação e busca no X (Twitter) como plugin do Hermes.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 42,
+    "stars": 43,
     "url": "https://github.com/Xquik-dev/hermes-tweet",
     "featured": false,
     "tags": [
@@ -1798,7 +1798,7 @@
     "description": "Plugin de mensageria peer-to-peer entre agentes autônomos via WebSocket.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 36,
+    "stars": 37,
     "url": "https://github.com/agentchatme/agentchat-hermes",
     "featured": false,
     "tags": [
@@ -1814,7 +1814,7 @@
     "description": "Transforma o Hermes em um JARVIS com voz para o Home Assistant Voice PE.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 32,
+    "stars": 35,
     "url": "https://github.com/praharshbhatt/hermes-jarvis",
     "featured": false,
     "tags": [
@@ -1830,7 +1830,7 @@
     "description": "Bitwarden embutido: o agente usa segredos sem nunca vê-los.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 25,
+    "stars": 28,
     "url": "https://github.com/pedroberaldo87/Hermes-Warden",
     "featured": false,
     "tags": [
@@ -1846,7 +1846,7 @@
     "description": "Tradução simultânea com voz e visão durante chamadas.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 22,
+    "stars": 24,
     "url": "https://github.com/WestWaters/hermes-live-translator",
     "featured": false,
     "tags": [
@@ -1878,7 +1878,7 @@
     "description": "Canvas visual de fluxos para conectar ferramentas, LLMs e mídia.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 11,
+    "stars": 12,
     "url": "https://github.com/EmotionalThrifty/arachne-flow",
     "featured": false,
     "tags": [
@@ -1894,7 +1894,7 @@
     "description": "Plugin nativo para bots do MAX Messenger com webhook e fila.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 9,
+    "stars": 10,
     "url": "https://github.com/RuslanStrogov/max-hermes-plugin",
     "featured": false,
     "tags": [
@@ -1974,7 +1974,7 @@
     "description": "Lembrete que insiste no celular até você responder \"ok\", sem custo de LLM.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 4,
+    "stars": 5,
     "url": "https://github.com/AIverflow/hermes-snooze",
     "featured": false,
     "tags": [
@@ -1990,7 +1990,7 @@
     "description": "Sincronização criptografada do home do Hermes entre dispositivos via S3, R2 ou git.",
     "category": "Automação & Infra",
     "language": "Python",
-    "stars": 3,
+    "stars": 4,
     "url": "https://github.com/vcruz305/hermes-roam",
     "featured": false,
     "tags": [
@@ -2061,6 +2061,391 @@
       "alexa",
       "voz",
       "bridge"
+    ]
+  },
+  {
+    "id": "130",
+    "name": "Giton22/kyllene",
+    "title": "Kyllene",
+    "description": "App Android open source do Hermes Agent com chat, aprovação de comandos e acompanhamento do trabalho pelo celular, relógio Wear OS ou Pebble.",
+    "category": "Interfaces & Dashboards",
+    "language": "Kotlin",
+    "stars": 641,
+    "url": "https://github.com/Giton22/kyllene",
+    "featured": false,
+    "tags": [
+      "interface",
+      "android",
+      "mobile"
+    ]
+  },
+  {
+    "id": "131",
+    "name": "nickvasilescu/hermes-desktop-os1",
+    "title": "Hermes Desktop OS1",
+    "description": "Workspace nativo para macOS que roda o Hermes Agent em computadores na nuvem ou hosts SSH, com sessões, kanban, arquivos, skills e cron no mesmo lugar.",
+    "category": "Interfaces & Dashboards",
+    "language": "Swift",
+    "stars": 543,
+    "url": "https://github.com/nickvasilescu/hermes-desktop-os1",
+    "featured": false,
+    "tags": [
+      "interface",
+      "desktop",
+      "macos"
+    ]
+  },
+  {
+    "id": "132",
+    "name": "sharbelxyz/hermes-agent-mission-control",
+    "title": "Hermy HQ",
+    "description": "Dashboard auto-hospedável de controle da missão que despacha tarefas, revisa planos, aprova ações com efeito colateral e acompanha a memória do agente via Postgres.",
+    "category": "Interfaces & Dashboards",
+    "language": "TypeScript",
+    "stars": 504,
+    "url": "https://github.com/sharbelxyz/hermes-agent-mission-control",
+    "featured": false,
+    "tags": [
+      "interface",
+      "dashboard",
+      "missao"
+    ]
+  },
+  {
+    "id": "133",
+    "name": "aivrar/portable-hermes-agent",
+    "title": "Portable Hermes Agent",
+    "description": "Pacote portátil do Hermes para Windows: descompacta, clica em START.bat e conversa, com interface gráfica, 100 ferramentas e modelos locais via LM Studio, sem Docker nem admin.",
+    "category": "Interfaces & Dashboards",
+    "language": "Python",
+    "stars": 260,
+    "url": "https://github.com/aivrar/portable-hermes-agent",
+    "featured": false,
+    "tags": [
+      "interface",
+      "desktop",
+      "windows",
+      "portatil"
+    ]
+  },
+  {
+    "id": "134",
+    "name": "amirghm/hermes-kanban",
+    "title": "Hermes Kanban",
+    "description": "Quadro Kanban leve em SQLite e Flask para os agentes Hermes, com arrastar e soltar, tema claro e escuro, aviso no Telegram e detecção automática dos perfis.",
+    "category": "Interfaces & Dashboards",
+    "language": "HTML",
+    "stars": 53,
+    "url": "https://github.com/amirghm/hermes-kanban",
+    "featured": false,
+    "tags": [
+      "interface",
+      "kanban",
+      "tarefas"
+    ]
+  },
+  {
+    "id": "135",
+    "name": "NousResearch/hermes-official-plugins",
+    "title": "Hermes Official Plugins",
+    "description": "Repositório dos plugins oficiais do Hermes Agent: Home Assistant, Spotify, assinatura Claude e mais, instalados em uma linha pelo catálogo de plugins.",
+    "category": "Skills & Agentes",
+    "language": "Python",
+    "stars": 1027,
+    "url": "https://github.com/NousResearch/hermes-official-plugins",
+    "featured": false,
+    "tags": [
+      "plugins",
+      "oficial",
+      "skills"
+    ]
+  },
+  {
+    "id": "136",
+    "name": "AkoliteZA/hermes-agent-idea-workflow",
+    "title": "Idea Workflow",
+    "description": "Skills que transformam uma ideia crua em documento de design, especificação de implementação e material pronto para o agente construir.",
+    "category": "Skills & Agentes",
+    "language": "Markdown",
+    "stars": 282,
+    "url": "https://github.com/AkoliteZA/hermes-agent-idea-workflow",
+    "featured": false,
+    "tags": [
+      "skills",
+      "fluxo",
+      "especificacao"
+    ]
+  },
+  {
+    "id": "137",
+    "name": "NousResearch/hermes-labs-plugins",
+    "title": "Hermes Labs Plugins",
+    "description": "Plugins experimentais do Hermes mantidos pela Nous Research, ainda sem suporte oficial e abertos para adoção pela comunidade.",
+    "category": "Skills & Agentes",
+    "language": "JavaScript",
+    "stars": 216,
+    "url": "https://github.com/NousResearch/hermes-labs-plugins",
+    "featured": false,
+    "tags": [
+      "plugins",
+      "experimental",
+      "oficial"
+    ]
+  },
+  {
+    "id": "138",
+    "name": "apoapostolov/hermes-agent-awesome-plugins",
+    "title": "Awesome Plugins Pack",
+    "description": "Pacote instalável de plugins para usuários avançados: cotas de provedores, controle de ferramentas travadas, orçamento de raciocínio, aparência e leitor de RSS.",
+    "category": "Skills & Agentes",
+    "language": "Python",
+    "stars": 76,
+    "url": "https://github.com/apoapostolov/hermes-agent-awesome-plugins",
+    "featured": false,
+    "tags": [
+      "plugins",
+      "cotas",
+      "produtividade"
+    ]
+  },
+  {
+    "id": "139",
+    "name": "NousResearch/hermes-plugin-backsearch",
+    "title": "BackSearch",
+    "description": "Plugin que dá busca e leitura web com data de corte, consultando um arquivo de notícias congelado como o conteúdo era naquela data.",
+    "category": "Skills & Agentes",
+    "language": "Python",
+    "stars": 70,
+    "url": "https://github.com/NousResearch/hermes-plugin-backsearch",
+    "featured": false,
+    "tags": [
+      "plugin",
+      "busca",
+      "web"
+    ]
+  },
+  {
+    "id": "140",
+    "name": "NousResearch/hermes-example-plugins",
+    "title": "Hermes Example Plugins",
+    "description": "Plugins de referência do Hermes que servem de modelo para criar ferramentas, hooks, dashboards e status bar seguindo o padrão oficial.",
+    "category": "Skills & Agentes",
+    "language": "Python",
+    "stars": 50,
+    "url": "https://github.com/NousResearch/hermes-example-plugins",
+    "featured": false,
+    "tags": [
+      "plugins",
+      "referencia",
+      "dev"
+    ]
+  },
+  {
+    "id": "141",
+    "name": "RobinBeraud/hermes-skills",
+    "title": "Hermes Skills (RobinBeraud)",
+    "description": "Biblioteca aberta com mais de 85 skills de segurança, conteúdo, DevOps e produtividade, validadas em CI e instaláveis por um comando.",
+    "category": "Skills & Agentes",
+    "language": "Python",
+    "stars": 15,
+    "url": "https://github.com/RobinBeraud/hermes-skills",
+    "featured": false,
+    "tags": [
+      "skills",
+      "colecao",
+      "seguranca"
+    ]
+  },
+  {
+    "id": "142",
+    "name": "yantrikos/yantrikdb-hermes-plugin",
+    "title": "YantrikDB Memory",
+    "description": "Provedor de memória YantrikDB para o Hermes com recordação medida por benchmark, ranking autoajustável, rastreio de contradições e limpeza proativa.",
+    "category": "Memória & RAG",
+    "language": "Python",
+    "stars": 103,
+    "url": "https://github.com/yantrikos/yantrikdb-hermes-plugin",
+    "featured": false,
+    "tags": [
+      "memoria",
+      "plugin",
+      "rag"
+    ]
+  },
+  {
+    "id": "143",
+    "name": "lancedb/hermes-agent-memory",
+    "title": "Hermes LanceDB Memory",
+    "description": "Provedor de memória local com LanceDB: recordar, lembrar, ler e esquecer por workspace, com busca vetorial, modo híbrido e extração de fatos antes da compressão.",
+    "category": "Memória & RAG",
+    "language": "Python",
+    "stars": 11,
+    "url": "https://github.com/lancedb/hermes-agent-memory",
+    "featured": false,
+    "tags": [
+      "memoria",
+      "vetorial",
+      "local"
+    ]
+  },
+  {
+    "id": "144",
+    "name": "shannhk/hermes-agent-control-room",
+    "title": "Hermes Control Room",
+    "description": "Template de sala de controle para operar agentes Hermes como sistema: estrutura de pastas, runbooks, registro de agentes, backups e delegação para especialistas.",
+    "category": "Automação & Infra",
+    "language": "Shell",
+    "stars": 747,
+    "url": "https://github.com/shannhk/hermes-agent-control-room",
+    "featured": false,
+    "tags": [
+      "infra",
+      "template",
+      "operacao"
+    ]
+  },
+  {
+    "id": "145",
+    "name": "AbuZar-Ansarii/Hermes-Agent-On-Android",
+    "title": "Hermes Agent no Android",
+    "description": "Instalação em uma linha do Hermes Agent em qualquer Android pelo Termux, com memória persistente e as ferramentas do agente rodando no celular.",
+    "category": "Automação & Infra",
+    "language": "Shell",
+    "stars": 322,
+    "url": "https://github.com/AbuZar-Ansarii/Hermes-Agent-On-Android",
+    "featured": false,
+    "tags": [
+      "android",
+      "termux",
+      "instalacao"
+    ]
+  },
+  {
+    "id": "146",
+    "name": "sheawinkler/hermes-agent-ultra",
+    "title": "Hermes Agent Ultra",
+    "description": "Runtime alternativo em Rust com paridade funcional ao Hermes Agent e uma camada extra de confiabilidade, segurança e controle para operadores.",
+    "category": "Automação & Infra",
+    "language": "Rust",
+    "stars": 120,
+    "url": "https://github.com/sheawinkler/hermes-agent-ultra",
+    "featured": false,
+    "tags": [
+      "runtime",
+      "rust",
+      "infra"
+    ]
+  },
+  {
+    "id": "147",
+    "name": "inkbox-ai/hermes-agent-plugin",
+    "title": "Inkbox",
+    "description": "Plugin que dá ao Hermes caixa de e-mail, iMessage, número de telefone com SMS e chamadas em tempo real, com assistente de configuração e diagnósticos.",
+    "category": "Automação & Infra",
+    "language": "Python",
+    "stars": 47,
+    "url": "https://github.com/inkbox-ai/hermes-agent-plugin",
+    "featured": false,
+    "tags": [
+      "mensageria",
+      "telefone",
+      "email"
+    ]
+  },
+  {
+    "id": "148",
+    "name": "NousResearch/hermes-plugin-sprites",
+    "title": "Hermes Sprites",
+    "description": "Backend de terminal que roda os comandos do agente em sandboxes na nuvem da Sprites (Fly.io), com estado persistente, checkpoint e restauração.",
+    "category": "Automação & Infra",
+    "language": "Python",
+    "stars": 24,
+    "url": "https://github.com/NousResearch/hermes-plugin-sprites",
+    "featured": false,
+    "tags": [
+      "infra",
+      "sandbox",
+      "terminal"
+    ]
+  },
+  {
+    "id": "149",
+    "name": "NousResearch/hermes-plugin-solstice",
+    "title": "Solstice",
+    "description": "Plugin de provedor de modelo que coloca o Hermes na sua própria cota do Gemini via login OAuth no portal da Nous.",
+    "category": "Automação & Infra",
+    "language": "Python",
+    "stars": 19,
+    "url": "https://github.com/NousResearch/hermes-plugin-solstice",
+    "featured": false,
+    "tags": [
+      "provedor",
+      "modelos",
+      "oauth"
+    ]
+  },
+  {
+    "id": "150",
+    "name": "HalfbitStudio/hermes-plugin-rocketchat",
+    "title": "Hermes Rocket.Chat",
+    "description": "Plugin que conecta o Hermes a um Rocket.Chat auto-hospedado, com threads, mídia, reações e respostas em canais, grupos e mensagens diretas.",
+    "category": "Automação & Infra",
+    "language": "Python",
+    "stars": 18,
+    "url": "https://github.com/HalfbitStudio/hermes-plugin-rocketchat",
+    "featured": false,
+    "tags": [
+      "mensageria",
+      "rocketchat",
+      "plugin"
+    ]
+  },
+  {
+    "id": "151",
+    "name": "NousResearch/hermes-foundry",
+    "title": "Hermes Foundry",
+    "description": "Roda o Hermes como agente hospedado no Microsoft Foundry com identidade própria no Microsoft 365, acessando caixa de correio, calendário e OneDrive.",
+    "category": "Automação & Infra",
+    "language": "Python",
+    "stars": 11,
+    "url": "https://github.com/NousResearch/hermes-foundry",
+    "featured": false,
+    "tags": [
+      "infra",
+      "microsoft",
+      "empresa"
+    ]
+  },
+  {
+    "id": "152",
+    "name": "NousResearch/hermes-asr",
+    "title": "Hermes ASR",
+    "description": "Programa de transcrição de voz que o Hermes usa no seu computador: binário estático pequeno para Windows, macOS e Linux, com detecção de idioma.",
+    "category": "Automação & Infra",
+    "language": "Python",
+    "stars": 0,
+    "url": "https://github.com/NousResearch/hermes-asr",
+    "featured": false,
+    "tags": [
+      "voz",
+      "transcricao",
+      "infra"
+    ]
+  },
+  {
+    "id": "153",
+    "name": "tubeagentkit/youtube-transcript-hermes-plugin",
+    "title": "YouTube Transcript",
+    "description": "Plugin que conecta o Hermes a um servidor MCP de transcrições do YouTube, com busca de vídeos, canais, playlists e quatro skills prontas.",
+    "category": "MCP Servers",
+    "language": "Markdown",
+    "stars": 10,
+    "url": "https://github.com/tubeagentkit/youtube-transcript-hermes-plugin",
+    "featured": false,
+    "tags": [
+      "mcp",
+      "youtube",
+      "transcricao"
     ]
   }
 ]
