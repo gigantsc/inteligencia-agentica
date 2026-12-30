@@ -1,0 +1,927 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
+  <!-- Google Consent Mode V2 Default -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){window.dataLayer.push(arguments);}
+    gtag('consent', 'default', {
+      'ad_storage': 'denied',
+      'ad_user_data': 'denied',
+      'ad_personalization': 'denied',
+      'analytics_storage': 'granted',
+      'functionality_storage': 'granted',
+      'personalization_storage': 'denied',
+      'security_storage': 'granted',
+      'wait_for_update': 500
+    });
+    gtag('set', 'ads_data_redaction', false);
+    gtag('set', 'url_passthrough', true);
+    window.__consentDefaultInitialized = true;
+  </script>
+  <!-- Google Tag Manager -->
+  <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+  new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+  j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+  'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+  })(window,document,'script','dataLayer','GTM-M5JDK6W4');</script>
+  <!-- End Google Tag Manager -->
+
+
+  <!-- Cookie Consent Banner & Mode V2 Controller -->
+  <link rel="stylesheet" href="/static/cookieconsent-v3.css">
+  <script>
+    window.cookieconsentConfig = {
+      gtmId: 'GTM-M5JDK6W4',
+      autoLoadGtm: false
+    };
+  </script>
+  <script defer src="/static/cookieconsent-v3.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade | Inteligência Agêntica</title>
+  <meta name="description" content="O x_search liga o Hermes ao índice do X (Twitter) pela API de Responses da xAI: o Grok faz a busca no servidor e devolve uma resposta sintetizada com citações dos posts originais. Este guia mostra quando usar x_search em vez de busca web, a diferença para o xurl (que escreve), as duas portas de credencial (assinatura SuperGrok/Premium+ ou chave XAI_API_KEY), o campo degraded que separa resultado com prova de resposta inventada, os seis filtros de pesquisa, a configuração no config.yaml e três rotinas de escuta que fazem sentido numa pequena empresa.">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <link rel="canonical" href="https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/">
+  <link rel="sitemap" type="application/xml" title="Sitemap" href="https://inteligenciaagentica.com.br/sitemap.xml">
+  <link rel="alternate" type="application/rss+xml" title="Blog Inteligência Agêntica RSS" href="https://inteligenciaagentica.com.br/feed.xml">
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/">
+  <meta property="og:title" content="x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade">
+  <meta property="og:description" content="O x_search liga o Hermes ao índice do X (Twitter) pela API de Responses da xAI: o Grok faz a busca no servidor e devolve uma resposta sintetizada com citações dos posts originais. Este guia mostra quando usar x_search em vez de busca web, a diferença para o xurl (que escreve), as duas portas de credencial (assinatura SuperGrok/Premium+ ou chave XAI_API_KEY), o campo degraded que separa resultado com prova de resposta inventada, os seis filtros de pesquisa, a configuração no config.yaml e três rotinas de escuta que fazem sentido numa pequena empresa.">
+  <meta property="og:image" content="https://inteligenciaagentica.com.br/static/images/x-search-hermes-monitorar-x-twitter-padrao-20261230.jpg">
+  <meta property="og:site_name" content="Inteligência Agêntica">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="article:published_time" content="2026-12-30">
+  <meta property="article:modified_time" content="2026-12-30">
+  <meta property="article:author" content="Jean Pierre Schramm">
+  <meta property="article:tag" content="Hermes Agent">
+  <meta property="article:tag" content="X Search">
+  <meta property="article:tag" content="X (Twitter)">
+  <meta property="article:tag" content="Inteligência Competitiva">
+  <meta property="article:tag" content="Operação">
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:url" content="https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/">
+  <meta name="twitter:title" content="x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade">
+  <meta name="twitter:description" content="O x_search liga o Hermes ao índice do X (Twitter) pela API de Responses da xAI: o Grok faz a busca no servidor e devolve uma resposta sintetizada com citações dos posts originais. Este guia mostra quando usar x_search em vez de busca web, a diferença para o xurl (que escreve), as duas portas de credencial (assinatura SuperGrok/Premium+ ou chave XAI_API_KEY), o campo degraded que separa resultado com prova de resposta inventada, os seis filtros de pesquisa, a configuração no config.yaml e três rotinas de escuta que fazem sentido numa pequena empresa.">
+  <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/x-search-hermes-monitorar-x-twitter-padrao-20261230.jpg">
+
+  <!-- Fonts & Tailwind -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.tailwindcss.com">
+  <link rel="preconnect" href="https://unpkg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#07070A',
+            'obsidian-light': '#0E0E14',
+            'obsidian-card': '#111118',
+            magenta: '#C000FF',
+            'magenta-dim': '#8B00B8',
+            ciano: '#00E5FF',
+            'ciano-dim': '#009DB8',
+            ouro: '#DFBA6B',
+            'ouro-light': '#F0D48A',
+            'ouro-dark': '#B8952E',
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    }
+  </script>
+  <script defer src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  
+  <!-- Prism Syntax Theme -->
+  <style>
+    * { box-sizing: border-box; }
+    body { background-color: #07070A; color: #E0E0E6; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+    ::selection { background: rgba(192, 0, 255, 0.35); color: #fff; }
+    .glass { background: rgba(17, 17, 24, 0.65); border: 1px solid rgba(255, 255, 255, 0.08); backdrop-filter: blur(16px); }
+    .glass-card { background: rgba(14, 14, 20, 0.7); border: 1px solid rgba(255, 255, 255, 0.06); backdrop-filter: blur(12px); transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1); }
+    .glass-card:hover { border-color: rgba(0, 229, 255, 0.3); transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0, 229, 255, 0.08); }
+    .gradient-text { background: linear-gradient(135deg, #C000FF 0%, #00E5FF 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .gradient-text-gold { background: linear-gradient(135deg, #DFBA6B 0%, #F0D48A 40%, #DFBA6B 70%, #B8952E 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .btn-gold { background: linear-gradient(135deg, #B8952E 0%, #DFBA6B 35%, #F0D48A 50%, #DFBA6B 65%, #B8952E 100%); color: #07070A; font-weight: 700; transition: all 0.2s ease; }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 4px 20px rgba(223, 186, 107, 0.35); }
+    .hero-glow { position: absolute; border-radius: 50%; filter: blur(140px); opacity: 0.16; pointer-events: none; }
+    
+    /* Article typography styling */
+    .prose-custom { font-size: 1.05rem; line-height: 1.8; color: #D1D5DB; }
+    .prose-custom p { margin-bottom: 1.5rem; }
+    .prose-custom h1 { font-size: 2.25rem; font-weight: 900; color: #fff; margin-top: 2.5rem; margin-bottom: 1.25rem; line-height: 1.2; }
+    .prose-custom h2 { font-size: 1.65rem; font-weight: 800; color: #fff; margin-top: 2.5rem; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 0.5rem; }
+    .prose-custom h3 { font-size: 1.25rem; font-weight: 700; color: #00E5FF; margin-top: 2rem; margin-bottom: 0.75rem; }
+    .prose-custom ul, .prose-custom ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+    .prose-custom ul { list-style-type: disc; }
+    .prose-custom ol { list-style-type: decimal; }
+    .prose-custom li { margin-bottom: 0.5rem; }
+    .prose-custom strong { color: #fff; font-weight: 700; }
+    .prose-custom a { color: #00E5FF; text-decoration: underline; text-underline-offset: 3px; }
+    .prose-custom a:hover { color: #F0D48A; }
+    .prose-custom blockquote { border-left: 4px solid #00E5FF; background: rgba(0, 229, 255, 0.05); padding: 1.25rem 1.5rem; margin: 1.75rem 0; border-radius: 0 0.75rem 0.75rem 0; color: #E5E7EB; }
+    .prose-custom blockquote p { margin-bottom: 0; }
+    .prose-custom code:not(pre code) { background: rgba(255, 255, 255, 0.08); color: #00E5FF; padding: 0.2rem 0.4rem; border-radius: 0.375rem; font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .prose-custom pre { background: #0A0A0F !important; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 0.75rem; padding: 1.25rem; margin: 1.75rem 0; overflow-x: auto; }
+    .prose-custom pre code { color: #E0E0E6; font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; line-height: 1.6; }
+    .prose-custom table { width: 100%; border-collapse: collapse; margin: 1.75rem 0; font-size: 0.95rem; }
+    .prose-custom th { background: rgba(255, 255, 255, 0.05); color: #fff; font-weight: 700; text-align: left; padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.1); }
+    .prose-custom td { padding: 0.75rem 1rem; border: 1px solid rgba(255, 255, 255, 0.08); }
+    .prose-custom tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
+    .prose-custom hr { border-color: rgba(255, 255, 255, 0.08); margin: 2.5rem 0; }
+  </style>
+
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade","description":"O x_search liga o Hermes ao índice do X (Twitter) pela API de Responses da xAI: o Grok faz a busca no servidor e devolve uma resposta sintetizada com citações dos posts originais. Este guia mostra quando usar x_search em vez de busca web, a diferença para o xurl (que escreve), as duas portas de credencial (assinatura SuperGrok/Premium+ ou chave XAI_API_KEY), o campo degraded que separa resultado com prova de resposta inventada, os seis filtros de pesquisa, a configuração no config.yaml e três rotinas de escuta que fazem sentido numa pequena empresa.","image":"https://inteligenciaagentica.com.br/static/images/x-search-hermes-monitorar-x-twitter-padrao-20261230.jpg","datePublished":"2026-12-30","dateModified":"2026-12-30","inLanguage":"pt-BR","author":{"@type":"Person","name":"Jean Pierre Schramm","url":"https://linkedin.com/in/jeanpierreschramm"},"publisher":{"@type":"Organization","name":"Inteligência Agêntica","url":"https://inteligenciaagentica.com.br/","logo":{"@type":"ImageObject","url":"https://inteligenciaagentica.com.br/static/images/logo.png"}},"mainEntityOfPage":{"@type":"WebPage","@id":"https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/"},"keywords":"hermes x_search, monitorar twitter com agente de ia, xai grok oauth, x premium plus agente, escuta social com ia, monitorar concorrentes no x, xurl hermes, citação de post x, agente de ia twitter, x_search degraded"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://inteligenciaagentica.com.br/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://inteligenciaagentica.com.br/blog/"},{"@type":"ListItem","position":3,"name":"x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade","item":"https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/"}]}</script>
+  <link rel="stylesheet" href="/static/site-shell.css?v=20261222a">
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between">
+  <!-- Google Tag Manager (noscript) -->
+  <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-M5JDK6W4"
+  height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+  <!-- End Google Tag Manager (noscript) -->
+  
+  <!-- TOP NAVBAR -->
+<!-- IA_SITE_HEADER_START -->
+<header class="ia-header" id="iaSiteHeader">
+  <div class="ia-header__inner">
+    <a class="ia-logo" href="/" aria-label="Inteligência Agêntica — Página inicial">
+      <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="eager" decoding="async">
+    </a>
+
+    <nav class="ia-nav" aria-label="Navegação principal">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas</a>
+      <a href="/cases/" data-ia-nav="cases">Cases</a>
+      <a href="/blog/" data-ia-nav="blog">Blog</a>
+      <a href="/curso-hermes-agent/" data-ia-nav="course">Curso</a>
+      <div class="ia-dropdown">
+        <button type="button" class="ia-dropdown__toggle" id="iaProductsBtn" aria-expanded="false" aria-haspopup="true" aria-controls="iaProductsMenu" data-ia-nav="products">
+          Produtos
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="ia-dropdown__menu" id="iaProductsMenu" role="menu">
+          <a href="/#oferta" role="menuitem">Comunidade</a>
+          <a href="/mediaflowmz/" role="menuitem">MediaFlowMZ</a>
+          <a href="/cinemaker/" role="menuitem">CineMaker</a>
+        </div>
+      </div>
+      <a href="/ao-vivo/" class="ia-live" data-ia-nav="live">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <a href="/#oferta" class="ia-cta" data-ia-cta="header">
+        <span>Assinar agora</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      </a>
+    </nav>
+
+    <div class="ia-actions">
+      <a href="/ao-vivo/" class="ia-live ia-live--mobile" aria-label="Encontros ao Vivo">
+        <span class="ia-live__dot" aria-hidden="true"></span>
+        AO VIVO
+      </a>
+      <button class="ia-menu-btn" id="iaMenuBtn" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="iaMobileMenu">
+        <svg class="ia-icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        <svg class="ia-icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <div class="ia-mobile" id="iaMobileMenu">
+    <nav aria-label="Menu mobile">
+      <a href="/" data-ia-nav="home">Início</a>
+      <a href="/ferramentas-hermes-agent" data-ia-nav="tools">Ferramentas Hermes</a>
+      <a href="/cases/" data-ia-nav="cases">Cases de Uso</a>
+      <a href="/blog/" data-ia-nav="blog">Blog &amp; Artigos</a>
+      <a href="/curso-hermes-agent/" data-ia-nav="course">Curso Hermes Agent (gratuito)</a>
+      <div class="ia-mobile__group">
+        <span class="ia-mobile__label">Produtos</span>
+        <a href="/#oferta">Comunidade</a>
+        <a href="/mediaflowmz/">MediaFlowMZ</a>
+        <a href="/cinemaker/">CineMaker</a>
+      </div>
+      <a href="/ao-vivo/" class="ia-mobile__live" data-ia-nav="live">
+        <span>Encontros ao Vivo</span>
+        <span>Toda quinta</span>
+      </a>
+      <a href="/#oferta" class="ia-mobile__cta" data-ia-cta="mobile">Assinar agora</a>
+    </nav>
+  </div>
+</header>
+<!-- IA_SITE_HEADER_END -->
+
+  <!-- MAIN BODY -->
+  <main class="pt-20 flex-grow">
+    
+  <div class="relative py-10 overflow-hidden">
+    <div class="hero-glow bg-magenta/40 -top-40 right-0 w-[500px] h-[500px] absolute"></div>
+    <div class="hero-glow bg-ciano/30 top-1/2 -left-40 w-[500px] h-[500px] absolute"></div>
+
+    <article class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <!-- Breadcrumb -->
+      <nav class="flex items-center gap-2 text-xs text-gray-400 mb-6" aria-label="Breadcrumb">
+        <a href="/" class="hover:text-white transition-colors">Início</a>
+        <span>&rsaquo;</span>
+        <a href="/blog/" class="hover:text-white transition-colors">Blog</a>
+        <span>&rsaquo;</span>
+        <span class="text-ciano truncate max-w-[200px] sm:max-w-none">x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade</span>
+      </nav>
+
+      <!-- Post Header -->
+      <header class="mb-10 text-center sm:text-left">
+        <div class="flex flex-wrap items-center gap-y-1 mb-5 text-[10px] font-semibold tracking-[0.18em] uppercase text-gray-500"><a href="/tags/hermes-agent/" data-track-tag="true" data-tag-slug="hermes-agent" data-tag-location="article_header" class="text-ciano hover:text-white transition-colors">#Hermes Agent</a><span class="text-white/15 px-1">/</span><a href="/tags/x-search/" data-track-tag="true" data-tag-slug="x-search" data-tag-location="article_header" class="hover:text-ciano transition-colors">#X Search</a><span class="text-white/15 px-1">/</span><a href="/tags/x-(twitter)/" data-track-tag="true" data-tag-slug="x-(twitter)" data-tag-location="article_header" class="hover:text-ciano transition-colors">#X (Twitter)</a><span class="text-white/15 px-1">/</span><a href="/tags/inteligencia-competitiva/" data-track-tag="true" data-tag-slug="inteligencia-competitiva" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Inteligência Competitiva</a><span class="text-white/15 px-1">/</span><a href="/tags/operacao/" data-track-tag="true" data-tag-slug="operacao" data-tag-location="article_header" class="hover:text-ciano transition-colors">#Operação</a></div>
+
+        <h1 class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight mb-6">
+          x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade
+        </h1>
+
+        <div class="flex flex-wrap items-center justify-between gap-4 py-4 border-y border-white/10 text-xs text-gray-400">
+          <div class="flex items-center gap-3">
+            <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-10 h-10 rounded-full border border-white/10">
+            <div>
+              <p class="font-bold text-white text-sm">Jean Pierre Schramm</p>
+              <p class="text-[11px] text-gray-400">Fundador da JePierre & Especialista em Agentes de IA</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 text-xs">
+            <span class="flex items-center gap-1"><i data-lucide="calendar" class="w-3.5 h-3.5 text-ciano"></i> 30/12/2026</span>
+            <span class="flex items-center gap-1"><i data-lucide="clock" class="w-3.5 h-3.5 text-ouro"></i> 15 min de leitura</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Featured Image -->
+      
+      <div class="mb-12 rounded-2xl overflow-hidden border border-white/10 glass shadow-2xl">
+        <img src="https://inteligenciaagentica.com.br/static/images/x-search-hermes-monitorar-x-twitter-padrao-20261230.jpg" alt="x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade" class="w-full h-auto max-h-[460px] object-cover">
+      </div>
+      
+
+      <!-- Table of Contents (collapsible for clean UX, preserves jump-links for SEO) -->
+      
+      <details data-track-toc="true" class="mb-8 glass rounded-xl border border-white/10 overflow-hidden group">
+        <summary class="px-5 py-3.5 text-xs font-bold uppercase tracking-wider text-gray-300 hover:text-white flex items-center justify-between cursor-pointer select-none transition-colors">
+          <span class="flex items-center gap-2 text-ouro">
+            <i data-lucide="list" class="w-4 h-4 text-ouro"></i>
+            <span>Tópicos do Artigo (13)</span>
+          </span>
+          <span class="text-[11px] text-gray-500 font-normal flex items-center gap-1 group-open:rotate-180 transition-transform duration-200">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </span>
+        </summary>
+        <div class="px-5 pb-5 pt-2 border-t border-white/5">
+          <ul class="space-y-2 text-xs sm:text-sm">
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-muda-quando-a-empresa-escuta-o-x" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que Muda Quando a Empresa Escuta o X
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-e-o-xsearch-e-o-que-ele-nao-e" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que É o x_search (e o Que Ele Não É)
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#xsearch-x-xurl-descobrir-no-x-e-agir-no-x" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> x_search x xurl: Descobrir no X e Agir no X
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#as-duas-portas-de-credencial" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> As Duas Portas de Credencial
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-detalhe-que-decide-a-confianca-citacao-x-resposta-degradada" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Detalhe Que Decide a Confiança: Citação x Resposta Degradada
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#os-seis-filtros-que-transformam-busca-em-pesquisa" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Os Seis Filtros Que Transformam Busca em Pesquisa
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#o-que-volta-na-resposta" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> O Que Volta na Resposta
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#como-configurar-no-configyaml" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Como Configurar no config.yaml
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#tres-rotinas-de-escuta-que-fazem-sentido-numa-pme" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Três Rotinas de Escuta Que Fazem Sentido numa PME
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#onde-os-erros-aparecem" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Onde os Erros Aparecem
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#faq" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> FAQ
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#veredito" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Veredito
+                </a>
+              </li>
+            
+              <li class="font-semibold text-gray-200">
+                <a href="#referencias" class="hover:text-ciano transition-colors flex items-center gap-1.5 py-0.5">
+                  <span class="text-ciano/60">&rsaquo;</span> Referências
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+      </details>
+      
+
+      <!-- Main Article Content -->
+      <div class="prose-custom">
+        <blockquote>
+<p><strong>Em resumo:</strong> o <code>x_search</code> é a ferramenta que dá ao seu agente o índice do X (Twitter): ele busca posts, perfis e threads e devolve uma resposta sintetizada pelo Grok com <strong>citações para os posts originais</strong>. Serve para ver o que está sendo dito <strong>agora</strong> sobre sua marca, seu concorrente ou o problema que você resolve — coisa que a busca web normal não entrega. Ele é somente leitura: não posta, não responde, não manda DM (isso é o <code>xurl</code>, com outra credencial e outras regras). E tem uma armadilha que todo gestor precisa conhecer: quando os filtros não acham nada, a resposta pode vir marcada como <code>degraded: true</code> — texto bem escrito, sem fonte nenhuma. Este guia mostra como configurar, como ler o resultado e como não confundir as duas coisas.</p>
+</blockquote>
+<hr>
+<h2 id="o-que-muda-quando-a-empresa-escuta-o-x" class="scroll-mt-24 group flex items-center justify-between">O Que Muda Quando a Empresa Escuta o X <a href="#o-que-muda-quando-a-empresa-escuta-o-x" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Existe uma diferença prática entre &quot;o que está escrito sobre a minha empresa&quot; e &quot;o que está sendo conversado sobre a minha empresa&quot;. A busca web tradicional varre páginas — artigos, blogs, sites institucionais, matérias. O X é conversa ao vivo: reclamação que ainda não virou matéria, gente pedindo indicação de fornecedor, concorrente fazendo anúncio, cliente elogiando (ou detonando) um atendimento nas últimas duas horas.[1]</p>
+<p>A documentação oficial do Hermes é explícita sobre isso: use <code>x_search</code> quando você quer especificamente <strong>discussão atual, reações ou afirmações no X</strong>, e continue usando <code>web_search</code> e <code>web_extract</code> para páginas em geral.[1] São ferramentas complementares, não concorrentes.</p>
+<p>Para quem opera uma pequena ou média empresa, isso se traduz em três perguntas que antes dependiam de alguém com o celular na mão: quem está reclamando publicamente do meu setor? quem está pedindo exatamente o que eu vendo? e o que o concorrente está prometendo esta semana? O <code>x_search</code> não responde essas perguntas por mágica — ele devolve material com link para você conferir. A diferença é que passa a ser possível perguntar isso <strong>de forma recorrente e auditável</strong>, em vez de depender de sorte no feed.</p>
+<h2 id="o-que-e-o-xsearch-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o <code>x_search</code> (e o Que Ele Não É) <a href="#o-que-e-o-xsearch-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Tecnicamente, o <code>x_search</code> não é um raspador de posts. Ele é uma chamada à API de Responses da xAI (<code>https://api.x.ai/v1/responses</code>), onde o <strong>próprio Grok executa a busca do lado do servidor</strong> e devolve uma resposta sintetizada acompanhada de citações que apontam para os posts de origem.[1] Ou seja: quem fala com o índice do X é a xAI, não o seu servidor.</p>
+<p>A ferramenta se registra automaticamente quando existe alguma credencial xAI configurada, e pode ser desligada em <code>hermes tools</code> → Search → <code>x_search</code>. Se você não quiser essa capacidade disponível, é ali que se desliga — não é preciso editar arquivo nenhum.[1]</p>
+<p>O que ela <strong>não</strong> faz, e isso vale sublinhar porque é onde nascem os acidentes: ela não posta, não responde, não dá like, não envia DM, não sobe mídia e não apaga nada. A documentação é categórica — qualquer ação que mude estado no X precisa ser confirmada por outra superfície, o <code>xurl</code>. E, textualmente: uma resposta do <code>x_search</code> <strong>nunca</strong> é evidência de que uma escrita aconteceu.[1]</p>
+<p>Existe ainda um detalhe de engenharia que explica comportamentos estranhos: a ferramenta só aparece para o modelo se a credencial xAI estiver resolvível naquele momento. O <code>check_fn</code> roda a cada reconstrução da lista de ferramentas; token revogado que falha no refresh simplesmente <strong>esconde</strong> a ferramenta do schema, e o modelo passa a se comportar como se ela não existisse.[1] Se o agente &quot;esqueceu&quot; que sabe buscar no X, o primeiro lugar a olhar é a credencial.</p>
+<h2 id="xsearch-x-xurl-descobrir-no-x-e-agir-no-x" class="scroll-mt-24 group flex items-center justify-between"><code>x_search</code> x <code>xurl</code>: Descobrir no X e Agir no X <a href="#xsearch-x-xurl-descobrir-no-x-e-agir-no-x" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Essa é a distinção que mais confunde quem está começando, e ela é estrutural — não é questão de gosto. O Hermes expõe duas superfícies diferentes para o X, cada uma com um propósito.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Superfície</th>
+<th>Serve para</th>
+<th>Não use para</th>
+<th>Credencial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>x_search</code></strong></td>
+<td>Descoberta pública somente leitura: discussão atual, reações, afirmações, perfis, threads e respostas sintetizadas com citações</td>
+<td>Postar, responder, curtir, DM, upload de mídia, apagar, provar que uma conta autenticada mudou algo</td>
+<td>OAuth SuperGrok/Premium+ ou <code>XAI_API_KEY</code></td>
+</tr>
+<tr>
+<td><strong><code>xurl</code></strong> (skill)</td>
+<td>Trabalho exato e autenticado na API do X: <code>post</code>, <code>reply</code>, <code>read</code>, <code>like</code>, <code>dm</code>, timelines, menções, upload, endpoints v2 crus</td>
+<td>Pesquisa ampla de opinião pública quando o <code>x_search</code> está disponível e não há contexto de conta</td>
+<td>Credenciais do app X (<code>~/.xurl</code>), configuradas fora da sessão do agente</td>
+</tr>
+<tr>
+<td><strong>Fluxo misto</strong></td>
+<td><code>x_search</code> para descobrir o post candidato; depois <code>xurl read</code> para ler o post exato antes de agir</td>
+<td>Trocar as duas de lugar: agir a partir de um resumo sintetizado</td>
+<td>As duas, em sequência</td>
+</tr>
+</tbody></table>
+<p>O fluxo misto é o que a documentação recomenda: você descobre com o <code>x_search</code>, mas <strong>confirma o alvo</strong> com o <code>xurl</code> antes de qualquer ação. E há uma regra de segurança que não é opcional: o arquivo <code>~/.xurl</code> com os segredos nunca deve ser lido, impresso, resumido ou enviado ao contexto do modelo; o usuário preenche esse arquivo manualmente, fora da sessão; e a única verificação permitida é <code>xurl auth status</code>. Flags que aceitam segredo inline — <code>--bearer-token</code>, <code>--consumer-secret</code>, <code>--access-token</code> e companhia — são proibidas dentro de comandos executados pelo agente.[3]</p>
+<p>Traduzindo para a rotina de uma empresa: o agente pode varrer o X, resumir o que encontrou e te entregar os links. Publicar em nome da empresa é outro processo, com outra credencial e outra responsabilidade.</p>
+<h2 id="as-duas-portas-de-credencial" class="scroll-mt-24 group flex items-center justify-between">As Duas Portas de Credencial <a href="#as-duas-portas-de-credencial" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <code>x_search</code> aceita dois caminhos de autenticação, e a escolha entre eles tem consequência direta sobre a <strong>qualidade do resultado</strong>.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Assinatura (OAuth)</th>
+<th>Chave de API</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Como se configura</td>
+<td><code>hermes auth add xai-oauth</code>, login no navegador em <code>accounts.x.ai</code></td>
+<td><code>XAI_API_KEY</code> no <code>~/.hermes/.env</code></td>
+</tr>
+<tr>
+<td>Produto</td>
+<td>SuperGrok ou X Premium+ (conta X vinculada)</td>
+<td>Chave paga da API xAI</td>
+</tr>
+<tr>
+<td>Cobrança</td>
+<td>Cota da assinatura</td>
+<td>Medida por uso</td>
+</tr>
+<tr>
+<td>Citações</td>
+<td>Pode responder em <strong>modo explicativo sem citações</strong></td>
+<td>Retorna os posts reais</td>
+</tr>
+<tr>
+<td>Preferência quando as duas existem</td>
+<td>—</td>
+<td><strong>A chave vence</strong></td>
+</tr>
+</tbody></table>
+<p>O ponto crítico está na última linha: quando as duas credenciais estão configuradas, a <code>XAI_API_KEY</code> prevalece. O motivo é técnico e a documentação explica — o token OAuth da assinatura autoriza o endpoint de Responses, mas responde o <code>x_search</code> em um <strong>modo explicativo degradado do Grok, sem citações</strong>, enquanto a chave de API devolve posts de verdade.[1] Para uma empresa, isso significa que &quot;ter assinatura&quot; e &quot;ter prova&quot; não são a mesma coisa.</p>
+<p>Há ainda uma economia que vale conhecer: o mesmo token OAuth da xAI é reaproveitado por outras superfícies do Hermes — TTS, geração de imagem, geração de vídeo e transcrição.[2] Um único login cobre as quatro. E a documentação avisa sobre uma restrição real: a xAI aplica sua própria allowlist na superfície OAuth e já rejeitou assinantes SuperGrok padrão com <code>HTTP 403</code>; se o login funciona no navegador mas a inferência devolve 403, o caminho é definir <code>XAI_API_KEY</code> e trocar para o provider <code>xai</code>.[2]</p>
+<h2 id="o-detalhe-que-decide-a-confianca-citacao-x-resposta-degradada" class="scroll-mt-24 group flex items-center justify-between">O Detalhe Que Decide a Confiança: Citação x Resposta Degradada <a href="#o-detalhe-que-decide-a-confianca-citacao-x-resposta-degradada" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Toda resposta do <code>x_search</code> é um JSON com uma resposta em texto e dois canais de citação: <code>citations</code>, devolvidas no nível superior pela API de Responses, e <code>inline_citations</code>, extraídas do corpo da mensagem como anotações <code>url_citation</code>, cada uma com <code>url</code>, <code>title</code>, <code>start_index</code> e <code>end_index</code>.[1]</p>
+<p>É isso que separa uma ferramenta de pesquisa de um gerador de opinião. Numa reunião comercial, &quot;o mercado está reclamando do prazo de entrega do setor&quot; é conversa. &quot;Aqui estão três posts das últimas 24 horas, com link, dizendo isso&quot; é argumento. O <code>x_search</code> entrega o segundo formato — desde que você leia um campo específico antes de acreditar no primeiro.</p>
+<p>Esse campo é o <code>degraded</code>. Ele vem <code>true</code> quando <strong>algum filtro de estreitamento</strong> foi usado (<code>allowed_x_handles</code>, <code>excluded_x_handles</code>, <code>from_date</code> ou <code>to_date</code>) e <strong>os dois canais de citação voltaram vazios</strong>. Nessa situação, o texto foi sintetizado a partir do conhecimento do próprio modelo, não do índice do X, e deve ser tratado como <strong>sem fonte</strong>. E existe uma sutileza importante: quando nenhum filtro foi aplicado, <code>degraded</code> vem <code>false</code> mesmo que a resposta seja ampla e sem link — porque, na lógica da ferramenta, uma resposta ampla sem fonte é só uma resposta, não uma falha de filtro.[1]</p>
+<p>A consequência operacional é uma regra simples: <strong>se você precisa de prova, use filtro e confira o <code>degraded</code></strong>. Pesquisa sem filtro, sem link e sem vergonha é conversa de modelo, não inteligência de mercado.</p>
+<h2 id="os-seis-filtros-que-transformam-busca-em-pesquisa" class="scroll-mt-24 group flex items-center justify-between">Os Seis Filtros Que Transformam Busca em Pesquisa <a href="#os-seis-filtros-que-transformam-busca-em-pesquisa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A ferramenta recebe poucos parâmetros, mas eles bastam para tirar o resultado do genérico.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Tipo</th>
+<th>Para que serve na prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>query</code></td>
+<td>texto (obrigatório)</td>
+<td>O que procurar no X</td>
+</tr>
+<tr>
+<td><code>allowed_x_handles</code></td>
+<td>lista (máx. 10)</td>
+<td>Restringir <strong>exclusivamente</strong> a esses perfis — o <code>@</code> é removido</td>
+</tr>
+<tr>
+<td><code>excluded_x_handles</code></td>
+<td>lista (máx. 10)</td>
+<td>Excluir perfis — <strong>mutuamente exclusivo</strong> com o anterior</td>
+</tr>
+<tr>
+<td><code>from_date</code></td>
+<td><code>AAAA-MM-DD</code></td>
+<td>Início da janela</td>
+</tr>
+<tr>
+<td><code>to_date</code></td>
+<td><code>AAAA-MM-DD</code></td>
+<td>Fim da janela</td>
+</tr>
+<tr>
+<td><code>enable_image_understanding</code></td>
+<td>booleano</td>
+<td>Pedir análise das imagens anexadas aos posts encontrados</td>
+</tr>
+<tr>
+<td><code>enable_video_understanding</code></td>
+<td>booleano</td>
+<td>Pedir análise dos vídeos anexados</td>
+</tr>
+</tbody></table>
+<p>As datas são validadas <strong>antes</strong> da chamada HTTP, no cliente: as duas precisam estar em <code>AAAA-MM-DD</code>, <code>from_date</code> não pode ser posterior a <code>to_date</code>, e <code>from_date</code> não pode estar no futuro em relação a hoje (UTC) — não existem posts em uma janela que ainda não começou. Já <code>to_date</code> pode estar no futuro, o que faz sentido para capturar posts que ainda vão aparecer.[1] Quando a validação falha, você recebe um erro estruturado e <strong>nenhuma chamada é feita à xAI</strong> — ou seja, erro de data não custa requisição.</p>
+<h2 id="o-que-volta-na-resposta" class="scroll-mt-24 group flex items-center justify-between">O Que Volta na Resposta <a href="#o-que-volta-na-resposta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>O que contém</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>answer</code></td>
+<td>Texto sintetizado pelo Grok</td>
+</tr>
+<tr>
+<td><code>citations</code></td>
+<td>Citações devolvidas pela API de Responses</td>
+</tr>
+<tr>
+<td><code>inline_citations</code></td>
+<td>Anotações extraídas do corpo da resposta (<code>url</code>, <code>title</code>, posições)</td>
+</tr>
+<tr>
+<td><code>degraded</code></td>
+<td><code>true</code> quando houve filtro e nenhuma citação voltou — resposta sem fonte</td>
+</tr>
+<tr>
+<td><code>degraded_reason</code></td>
+<td>Nomeia quais filtros estavam ativos (ou <code>null</code>)</td>
+</tr>
+<tr>
+<td><code>credential_source</code></td>
+<td><code>xai-oauth</code> ou <code>xai</code> — qual credencial respondeu</td>
+</tr>
+<tr>
+<td><code>model</code>, <code>query</code>, <code>provider</code>, <code>tool</code>, <code>success</code></td>
+<td>Metadados da chamada</td>
+</tr>
+</tbody></table>
+<p>O <code>credential_source</code> é mais útil do que parece. Numa empresa com mais de uma pessoa mexendo na configuração, ele responde na hora a pergunta &quot;por que este resultado veio sem link?&quot;: se aparecer <code>xai-oauth</code>, você está no caminho da assinatura, que a documentação descreve como propenso ao modo explicativo sem citações.[1]</p>
+<h2 id="como-configurar-no-configyaml" class="scroll-mt-24 group flex items-center justify-between">Como Configurar no <code>config.yaml</code> <a href="#como-configurar-no-configyaml" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A configuração vive em <code>~/.hermes/config.yaml</code>, na chave <code>x_search</code>.[1] O modelo recomendado como padrão é o <code>grok-4.5</code>, e qualquer modelo Grok com acesso à ferramenta <code>x_search</code> funciona. O <code>reasoning_effort</code> aceita <code>low</code>, <code>medium</code>, <code>high</code> ou <code>xhigh</code> — este último só em modelos que o documentam, como o <code>grok-4.20-multi-agent</code>; valores inválidos falham antes de qualquer requisição.[1]</p>
+<p>Dois parâmetros merecem atenção de quem opera: <code>timeout_seconds</code> tem padrão 180 e mínimo 30, porque consultas complexas podem levar de <strong>60 a 120 segundos</strong>; e <code>retries</code> (padrão 2) reexecuta em erro 5xx, <code>ReadTimeout</code> ou <code>ConnectionError</code>, com espera de 1,5x por tentativa, limitada a 5 segundos.[1]</p>
+<p>A implicação prática é de desenho de fluxo, não de código: o <code>x_search</code> <strong>não é</strong> ferramenta para resposta em tempo real dentro de um chatbot de atendimento. Ele é ferramenta de pesquisa. Colocá-lo no caminho crítico de uma conversa com cliente significa fazer o cliente esperar até dois minutos.</p>
+<h2 id="tres-rotinas-de-escuta-que-fazem-sentido-numa-pme" class="scroll-mt-24 group flex items-center justify-between">Três Rotinas de Escuta Que Fazem Sentido numa PME <a href="#tres-rotinas-de-escuta-que-fazem-sentido-numa-pme" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O uso que justifica a ferramenta não é &quot;monitorar o Twitter&quot;. É responder perguntas específicas, em horário fixo, com link para conferir. Três que funcionam bem:</p>
+<table>
+<thead>
+<tr>
+<th>Rotina</th>
+<th>Pergunta que responde</th>
+<th>Filtros que importam</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Radar de menções</strong></td>
+<td>O que estão dizendo da minha marca nas últimas 24h?</td>
+<td><code>from_date</code> = ontem</td>
+<td>Resumo no Telegram às 7h</td>
+</tr>
+<tr>
+<td><strong>Vigia de concorrente</strong></td>
+<td>O que o concorrente prometeu esta semana?</td>
+<td><code>allowed_x_handles</code> com os perfis dele</td>
+<td>Comparativo semanal</td>
+</tr>
+<tr>
+<td><strong>Garimpo de intenção</strong></td>
+<td>Quem pediu indicação do que eu vendo?</td>
+<td><code>query</code> com frases de compra + janela de 48h</td>
+<td>Lista de posts para abordagem humana</td>
+</tr>
+</tbody></table>
+<p>Nenhuma delas precisa de alguém olhando a tela: são tarefas agendadas no Hermes, que rodam sozinhas e entregam o resultado no mensageiro.[5] O que muda em relação ao &quot;monitoramento de redes&quot; tradicional é o custo de atenção — o agente varre, filtra e resume; você lê cinco linhas e decide. E, como toda entrega automática, o resumo precisa carregar os links; sem eles, você está lendo opinião de modelo com cara de relatório.</p>
+<h2 id="onde-os-erros-aparecem" class="scroll-mt-24 group flex items-center justify-between">Onde os Erros Aparecem <a href="#onde-os-erros-aparecem" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>O que significa</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>No xAI credentials available</code></td>
+<td>Nenhum dos dois caminhos de credencial resolveu</td>
+<td>Definir <code>XAI_API_KEY</code> ou rodar <code>hermes auth add xai-oauth</code> e reiniciar a sessão</td>
+</tr>
+<tr>
+<td><code>x_search is not enabled for this model</code></td>
+<td>O modelo configurado não tem acesso à ferramenta no lado da xAI</td>
+<td>Trocar para <code>grok-4.5</code> ou outro Grok compatível</td>
+</tr>
+<tr>
+<td>Ferramenta não aparece no schema</td>
+<td>Toolset desligado ou sem credencial</td>
+<td><code>hermes tools</code> e <code>hermes auth status</code></td>
+</tr>
+<tr>
+<td><code>degraded: true</code></td>
+<td>Filtro ativo e nenhuma citação retornada</td>
+<td>Conferir grafia do <code>@</code>, alargar datas, tentar de novo em minutos</td>
+</tr>
+<tr>
+<td>Handle válido não aparece</td>
+<td>Lacuna intermitente do índice da xAI</td>
+<td>Repetir depois, ou usar <code>xurl</code> para ler a timeline exata</td>
+</tr>
+</tbody></table>
+<p>O último caso é o mais traiçoeiro porque não parece erro: a conta existe, posta todo dia, e simplesmente não surge. A documentação reconhece que algumas contas ativas falham intermitentemente no <code>x_search</code> e recomenda retry ou leitura direta pela API do X quando você precisa da timeline exata de um perfil.[1]</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso de assinatura paga para usar o <code>x_search</code>?</strong><br>Precisa de alguma credencial xAI: ou um login OAuth com SuperGrok / X Premium+, ou uma <code>XAI_API_KEY</code> paga. Sem uma das duas, a ferramenta se esconde do modelo.[1]</p>
+<p><strong>Assinatura resolve, então não pago por uso?</strong><br>Resolve o acesso, mas a documentação avisa que, no caminho OAuth, o <code>x_search</code> pode responder em modo explicativo <strong>sem citações</strong>. Se você precisa de posts reais com link, o caminho é a chave de API — e aí a cobrança é por uso da API da xAI.[1] A documentação do Hermes não publica tabela de preços para o <code>x_search</code>; ela indica que as chamadas de Live Search são debitadas na mesma chave xAI usada para o chat.[1]</p>
+<p><strong>Ele consegue postar ou responder alguém no X?</strong><br>Não. O <code>x_search</code> é somente leitura. Escrita é o <code>xurl</code>, com credenciais do app X configuradas fora da sessão do agente, e qualquer ação de estado precisa ser confirmada pela saída do <code>xurl</code> ou pela resposta da API do X.[1][3]</p>
+<p><strong>Quanto tempo demora uma consulta?</strong><br>Consultas complexas levam de 60 a 120 segundos. O padrão de timeout é 180 segundos, com mínimo de 30 e duas retentativas automáticas.[1]</p>
+<p><strong>Posso rodar isso todo dia sozinho, sem abrir o computador?</strong><br>Sim — é o caso de uso natural: tarefa agendada no Hermes entregando o resumo no Telegram ou no WhatsApp.[5]</p>
+<p><strong>Por que a resposta veio sem nenhum link?</strong><br>Provavelmente <code>degraded: true</code>: houve filtro (perfis ou datas) e o índice não devolveu posts, então o texto foi sintetizado pelo modelo. Confira <code>degraded_reason</code> e o <code>credential_source</code> antes de usar o conteúdo.[1]</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <code>x_search</code> é uma das ferramentas mais subestimadas do Hermes para uso empresarial, justamente porque não tem brilho de demo: não gera imagem, não fala, não anima. Ele faz algo mais chato e mais valioso — transforma conversa pública em material citável, com link para conferir.</p>
+<p>O que decide se ele vai te servir ou te enganar são duas escolhas. A primeira é a credencial: assinatura é conveniente, chave de API é o que entrega citação. A segunda é o hábito de ler <code>degraded</code> antes de acreditar no texto. Quem configura as duas coisas direito ganha um vigia de mercado que roda às 7h da manhã, custa menos que um estagiário de social listening e nunca entrega um post sem link. Quem pula essas duas etapas ganha um gerador de parágrafos convincentes sobre o que &quot;o mercado está dizendo&quot; — que é exatamente o problema que a inteligência de mercado deveria resolver.</p>
+<p>Se a sua operação ainda descobre reclamação pública pelo print que um cliente manda no WhatsApp, essa é uma das automações com melhor retorno por hora investida. E ela conversa com o que você já tem: <a href="https://inteligenciaagentica.com.br/#oferta">na comunidade da Inteligência Agêntica</a> mostramos como encaixar esse tipo de rotina na mesma VPS que já atende, cobra e reporta.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ol>
+<li>Hermes Agent — X (Twitter) Search: <a href="https://hermesagent.com/docs/user-guide/features/x-search">https://hermesagent.com/docs/user-guide/features/x-search</a></li>
+<li>Hermes Agent — xAI Grok OAuth (SuperGrok / X Premium+): <a href="https://hermesagent.com/docs/guides/xai-grok-oauth">https://hermesagent.com/docs/guides/xai-grok-oauth</a></li>
+<li>Hermes Agent — Skill <code>xurl</code> (X API CLI): <a href="https://hermesagent.com/docs/user-guide/skills/bundled/social-media/social-media-xurl">https://hermesagent.com/docs/user-guide/skills/bundled/social-media/social-media-xurl</a></li>
+<li>Hermes Agent — Web Search &amp; Extract: <a href="https://hermesagent.com/docs/user-guide/features/web-search">https://hermesagent.com/docs/user-guide/features/web-search</a></li>
+<li>Hermes Agent — Scheduled Tasks (Cron): <a href="https://hermesagent.com/docs/user-guide/features/cron">https://hermesagent.com/docs/user-guide/features/cron</a></li>
+<li>Hermes Agent — Nous Portal: <a href="https://hermesagent.com/docs/integrations/nous-portal">https://hermesagent.com/docs/integrations/nous-portal</a></li>
+<li>Hermes Agent — Releases (GitHub): <a href="https://github.com/NousResearch/hermes-agent/releases">https://github.com/NousResearch/hermes-agent/releases</a></li>
+<li>xAI — Documentação oficial: <a href="https://docs.x.ai/">https://docs.x.ai/</a></li>
+</ol>
+
+      </div>
+
+      <!-- Social Share -->
+      <div class="mt-12 py-6 border-y border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-gray-300">Compartilhar este artigo:</span>
+        <div class="flex items-center gap-2">
+          <a href="https://api.whatsapp.com/send?text=x_search%20no%20Hermes%20Agent%3A%20como%20o%20agente%20escuta%20o%20X%20(Twitter)%20e%20transforma%20conversa%20em%20oportunidade%20-%20https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fx-search-hermes-monitorar-x-twitter-leads-concorrentes%2F" data-share-network="whatsapp" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-green-500/10 text-green-400 hover:bg-green-500/20 border border-green-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+          </a>
+          <a href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fx-search-hermes-monitorar-x-twitter-leads-concorrentes%2F" data-share-network="linkedin" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="linkedin" class="w-4 h-4"></i> LinkedIn
+          </a>
+          <a href="https://twitter.com/intent/tweet?text=x_search%20no%20Hermes%20Agent%3A%20como%20o%20agente%20escuta%20o%20X%20(Twitter)%20e%20transforma%20conversa%20em%20oportunidade&url=https%3A%2F%2Finteligenciaagentica.com.br%2Fblog%2Fx-search-hermes-monitorar-x-twitter-leads-concorrentes%2F" data-share-network="twitter" target="_blank" rel="noopener" class="p-2.5 rounded-lg bg-white/5 text-gray-200 hover:bg-white/10 border border-white/10 text-xs font-semibold inline-flex items-center gap-1.5 transition-colors">
+            <i data-lucide="twitter" class="w-4 h-4"></i> X / Twitter
+          </a>
+        </div>
+      </div>
+
+      <!-- Author Bio Box -->
+      <div class="mt-10 glass rounded-2xl p-6 sm:p-8 flex flex-col sm:flex-row items-center sm:items-start gap-5 border border-white/10">
+        <img src="https://inteligenciaagentica.com.br/static/images/jean-pierre-schramm.jpg" alt="Jean Pierre Schramm" class="w-16 h-16 rounded-full border-2 border-ouro">
+        <div class="text-center sm:text-left">
+          <h4 class="text-base font-bold text-white mb-1">Escrito por Jean Pierre Schramm</h4>
+          <p class="text-xs text-gray-400 leading-relaxed mb-3">
+            Especialista em automações autônomas, arquitetura de VPS com Docker Swarm e ecossistemas agênticos com Hermes OS.
+          </p>
+          <div class="flex items-center justify-center sm:justify-start gap-3 text-xs text-ciano">
+            <a href="https://github.com/gigantsc" target="_blank" class="hover:underline">GitHub</a> &bull;
+            <a href="https://linkedin.com/in/jeanpierreschramm" target="_blank" class="hover:underline">LinkedIn</a> &bull;
+            <a href="https://x.com/jepierresolucoes" target="_blank" class="hover:underline">X</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- In-Article Community Banner -->
+      <div class="mt-12 p-8 rounded-2xl glass border border-ouro/30 bg-gradient-to-r from-magenta/10 via-ciano/5 to-ouro/10 text-center">
+        <span class="inline-block px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-ouro bg-ouro/10 border border-ouro/20 mb-3">
+          Comunidade Inteligência Agêntica
+        </span>
+        <h3 class="text-xl sm:text-2xl font-bold text-white mb-2">Aprenda a aplicar tudo isso na prática</h3>
+        <p class="text-xs sm:text-sm text-gray-300 max-w-lg mx-auto mb-6">
+          Tenha acesso a 4 mentorias ao vivo por mês, biblioteca completa de skills e templates prontos para rodar no seu servidor.
+        </p>
+        <a href="/#oferta" data-cta="true" data-cta-name="article_comunidade" data-cta-location="article_callout" class="btn-gold px-8 py-3.5 rounded-xl text-sm font-bold tracking-wide inline-flex items-center gap-2">
+          Garantir Vaga na Comunidade <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <!-- Related Posts -->
+      
+      <div class="mt-16" data-track-related="true">
+        <h3 class="text-lg font-bold text-white mb-6">Artigos Relacionados</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          
+            <a href="/blog/o-que-e-agente-de-ia-para-empresas-guia-completo/" data-related-slug="o-que-e-agente-de-ia-para-empresas-guia-completo" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Agentes de IA</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">O que é um Agente de IA para Empresas? Guia Completo para Donos e Gestores</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">Agente de IA para empresas é um sistema que executa tarefas de verdade (com memória, ferramentas e rotina própria) em vez de só responder perguntas. Neste guia, sem tecnicês: o que é, como difere de chatbot e automação, onde aplicar, quanto custa e por onde começar sem saber programar.</p>
+            </a>
+          
+            <a href="/blog/voice-mode-agente-ouve-fala-voz-telegram-discord-terminal/" data-related-slug="voice-mode-agente-ouve-fala-voz-telegram-discord-terminal" class="glass-card rounded-xl p-5 border border-white/5 block group">
+              <span class="text-[10px] font-bold uppercase text-ciano mb-1 block">Hermes Agent</span>
+              <h4 class="text-sm font-bold text-white group-hover:text-ciano transition-colors leading-snug mb-2">Voice Mode: Como o Agente Ouve Áudio, Fala e Responde por Voz — no Telegram, no Discord e no Terminal</h4>
+              <p class="text-xs text-gray-400 line-clamp-2">O Hermes já ouve e fala: áudio recebido em Telegram, Discord, WhatsApp, Slack e Signal é transcrito automaticamente, e o Voice Mode permite conversar por voz no terminal, nos mensageiros e em canais de voz do Discord. Este guia mostra as três superfícies de voz, a diferença entre áudio de cliente e comando de operador, o custo real (transcrição local e Edge TTS são gratuitos), onde se ajusta o idioma para português, como funcionam barge-in e a palavra de parada, o wake word "Hey Hermes" e os cinco erros de quem liga voz pela primeira vez.</p>
+            </a>
+          
+        </div>
+      </div>
+      
+
+    </article>
+  </div>
+  
+  </main>
+
+  <!-- FOOTER -->
+<!-- IA_SITE_FOOTER_START -->
+<footer class="ia-footer" id="iaSiteFooter">
+  <div class="ia-footer__inner">
+    <div class="ia-footer__grid">
+      <div class="ia-footer__brand">
+        <a href="/" aria-label="Inteligência Agêntica — Página inicial">
+          <img src="/static/images/logo.png" alt="Inteligência Agêntica" loading="lazy" decoding="async">
+        </a>
+        <p>O ecossistema definitivo para empresários e profissionais que constroem, hospedam e lideram agentes autônomos de IA 24 horas por dia.</p>
+      </div>
+
+      <div>
+        <h4>Navegação</h4>
+        <ul>
+          <li><a href="/">Início</a></li>
+          <li><a href="/ferramentas-hermes-agent" data-ia-footer-nav="tools">Ferramentas Hermes</a></li>
+          <li><a href="/cases/">Cases de Uso</a></li>
+          <li><a href="/blog/">Blog &amp; Artigos</a></li>
+          <li><a href="/curso-hermes-agent/">Curso Hermes Agent (gratuito)</a></li>
+          <li><a href="/ao-vivo/">Encontros ao Vivo</a></li>
+          <li><a href="/#oferta" data-ia-cta="footer_plans">Comunidade</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Produtos</h4>
+        <ul>
+          <li><a href="/mediaflowmz/">MediaFlowMZ (Lives TikTok)</a></li>
+          <li><a href="/cinemaker/">CineMaker (Vídeos IA)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Recursos &amp; IA</h4>
+        <ul>
+          <li><a href="/sitemap.xml">Sitemap XML</a></li>
+          <li><a href="/robots.txt">Robots.txt (AI Friendly)</a></li>
+          <li><a href="/llms.txt">LLMs.txt (Índice IA)</a></li>
+          <li><a href="/feed.xml">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="ia-footer__bottom">
+      <p>&copy; 2026 Inteligência Agêntica &bull; JePierre Soluções. Todos os direitos reservados.</p>
+      <div>
+        <a href="/privacidade/">Política de Privacidade</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="cookie-consent-banner-open">Preferências de Cookies</button>
+        <span aria-hidden="true">&bull;</span>
+        <span class="ia-footer__note">Ecossistema Hermes OS &bull; Powered by Nous Research</span>
+      </div>
+    </div>
+  </div>
+</footer>
+<!-- IA_SITE_FOOTER_END -->
+
+  <script>
+    if (typeof lucide !== 'undefined') {
+      lucide.createIcons();
+    }
+
+    // Editorial & Funnel DataLayer Instrumentation
+    (() => {
+      const ctx = {"pageType":"article","slug":"x-search-hermes-monitorar-x-twitter-leads-concorrentes","title":"x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade","author":"Jean Pierre Schramm","tags":["Hermes Agent","X Search","X (Twitter)","Inteligência Competitiva","Operação"],"date":"2026-12-30","readingTime":"15 min de leitura"};
+      window.dataLayer = window.dataLayer || [];
+
+      if (ctx.pageType === 'article') {
+        window.dataLayer.push({
+          event: 'article_view',
+          article_slug: ctx.slug || '',
+          article_title: ctx.title || '',
+          article_author: ctx.author || '',
+          article_tags: ctx.tags || [],
+          article_published: ctx.date || '',
+          reading_time: ctx.readingTime || '',
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      } else if (ctx.pageType === 'blog_index' || ctx.pageType === 'tag_index') {
+        window.dataLayer.push({
+          event: 'blog_view',
+          page_type: ctx.pageType,
+          tag_slug: ctx.tagSlug || '',
+          post_count: ctx.postCount || 0,
+          page_path: window.location.pathname,
+          page_url: window.location.href
+        });
+      }
+
+      // Scroll Depth (25 / 50 / 75 / 90%)
+      const depthThresholds = [25, 50, 75, 90];
+      const firedDepths = new Set();
+      function checkScrollDepth() {
+        const docEl = document.documentElement;
+        const totalHeight = Math.max(docEl.scrollHeight, document.body.scrollHeight, 1);
+        const pct = Math.min(100, Math.round(((window.scrollY + window.innerHeight) / totalHeight) * 100));
+        depthThresholds.forEach((threshold) => {
+          if (pct >= threshold && !firedDepths.has(threshold)) {
+            firedDepths.add(threshold);
+            window.dataLayer = window.dataLayer || [];
+            window.dataLayer.push({
+              event: 'scroll_depth',
+              scroll_percent: threshold,
+              page_type: ctx.pageType || 'blog',
+              article_slug: ctx.slug || '',
+              article_title: ctx.title || '',
+              page_path: window.location.pathname
+            });
+          }
+        });
+      }
+      window.addEventListener('scroll', checkScrollDepth, { passive: true });
+
+      // Delegated Interaction & CTA Tracking
+      document.addEventListener('click', (ev) => {
+        const el = ev.target && ev.target.closest ? ev.target.closest('a, button') : null;
+        if (!el) return;
+        window.dataLayer = window.dataLayer || [];
+
+        const href = el.getAttribute('href') || '';
+        const label = (el.innerText || el.textContent || '').trim().replace(/\s+/g, ' ').substring(0, 80) || el.getAttribute('aria-label') || 'Element';
+
+        // 1. Table of Contents click
+        if (el.closest('[data-track-toc="true"]') && href.startsWith('#')) {
+          window.dataLayer.push({
+            event: 'article_toc_click',
+            article_slug: ctx.slug || '',
+            toc_heading: label,
+            toc_anchor: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 2. Social share click
+        const shareNetwork = el.getAttribute('data-share-network');
+        if (shareNetwork) {
+          window.dataLayer.push({
+            event: 'article_share_click',
+            share_network: shareNetwork,
+            article_slug: ctx.slug || '',
+            article_title: ctx.title || '',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 3. Related article click
+        if (el.closest('[data-track-related="true"]') && el.tagName === 'A') {
+          window.dataLayer.push({
+            event: 'article_related_click',
+            article_slug: ctx.slug || '',
+            related_slug: el.getAttribute('data-related-slug') || '',
+            related_title: label,
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 4. Tag click
+        if (href.startsWith('/tags/') || el.hasAttribute('data-track-tag')) {
+          const tagSlug = el.getAttribute('data-tag-slug') || (href.split('/tags/').pop() || '').split('/').filter(Boolean)[0] || '';
+          window.dataLayer.push({
+            event: 'tag_click',
+            tag_slug: tagSlug,
+            tag_name: label,
+            click_location: el.getAttribute('data-tag-location') || ctx.pageType || 'blog',
+            destination_url: href,
+            page_path: window.location.pathname
+          });
+          return;
+        }
+
+        // 5. Delegated CTA clicks
+        const isCta =
+          el.hasAttribute('data-cta') ||
+          el.classList.contains('btn-gold') ||
+          el.classList.contains('on-air-badge') ||
+          href.includes('#oferta') ||
+          href.startsWith('/ao-vivo') ||
+          href.startsWith('/cinemaker') ||
+          href.startsWith('/mediaflowmz') ||
+          href.startsWith('/videos-magicos');
+
+        if (isCta) {
+          const ctaLocation =
+            el.getAttribute('data-cta-location') ||
+            (el.closest('nav') ? 'navbar' : (el.closest('footer') ? 'footer' : (el.closest('article') ? 'article_body' : 'page_body')));
+          window.dataLayer.push({
+            event: 'cta_click',
+            event_category: 'CTA',
+            event_action: el.getAttribute('data-cta-action') || (href.includes('#oferta') ? 'Click Offer Anchor' : 'Click CTA'),
+            event_label: label,
+            cta_name: el.getAttribute('data-cta-name') || href || el.id || 'cta',
+            cta_location: ctaLocation,
+            destination_url: href,
+            article_slug: ctx.slug || '',
+            page_path: window.location.pathname
+          });
+        }
+      });
+    })();
+  </script>
+  <script src="/static/site-shell.js?v=20261222a" defer></script>
+</body>
+</html>

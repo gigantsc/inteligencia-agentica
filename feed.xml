@@ -4,7 +4,7 @@
         <title>Inteligência Agêntica — O Ecossistema Hermes OS</title>
         <link>https://inteligenciaagentica.com.br/</link>
         <description>Comunidade, treinamentos e artigos práticos sobre Agentes Autônomos de IA, VPS, DevOps, automação e GEO.</description>
-        <lastBuildDate>Thu, 24 Dec 2026 11:07:25 GMT</lastBuildDate>
+        <lastBuildDate>Wed, 30 Dec 2026 12:12:24 GMT</lastBuildDate>
         <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
         <generator>https://github.com/jpmonette/feed</generator>
         <language>pt-BR</language>
@@ -197,6 +197,282 @@
 ]]></content:encoded>
             <author>Jean Pierre Schramm</author>
             <enclosure url="https://inteligenciaagentica.com.br/static/images/o-que-e-agente-de-ia-para-empresas-padrao-20261217.jpg" length="0" type="image/jpg"/>
+        </item>
+        <item>
+            <title><![CDATA[x_search no Hermes Agent: como o agente escuta o X (Twitter) e transforma conversa em oportunidade]]></title>
+            <link>https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/</link>
+            <guid isPermaLink="false">https://inteligenciaagentica.com.br/blog/x-search-hermes-monitorar-x-twitter-leads-concorrentes/</guid>
+            <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[O x_search liga o Hermes ao índice do X (Twitter) pela API de Responses da xAI: o Grok faz a busca no servidor e devolve uma resposta sintetizada com citações dos posts originais. Este guia mostra quando usar x_search em vez de busca web, a diferença para o xurl (que escreve), as duas portas de credencial (assinatura SuperGrok/Premium+ ou chave XAI_API_KEY), o campo degraded que separa resultado com prova de resposta inventada, os seis filtros de pesquisa, a configuração no config.yaml e três rotinas de escuta que fazem sentido numa pequena empresa.]]></description>
+            <content:encoded><![CDATA[<blockquote>
+<p><strong>Em resumo:</strong> o <code>x_search</code> é a ferramenta que dá ao seu agente o índice do X (Twitter): ele busca posts, perfis e threads e devolve uma resposta sintetizada pelo Grok com <strong>citações para os posts originais</strong>. Serve para ver o que está sendo dito <strong>agora</strong> sobre sua marca, seu concorrente ou o problema que você resolve — coisa que a busca web normal não entrega. Ele é somente leitura: não posta, não responde, não manda DM (isso é o <code>xurl</code>, com outra credencial e outras regras). E tem uma armadilha que todo gestor precisa conhecer: quando os filtros não acham nada, a resposta pode vir marcada como <code>degraded: true</code> — texto bem escrito, sem fonte nenhuma. Este guia mostra como configurar, como ler o resultado e como não confundir as duas coisas.</p>
+</blockquote>
+<hr>
+<h2 id="o-que-muda-quando-a-empresa-escuta-o-x" class="scroll-mt-24 group flex items-center justify-between">O Que Muda Quando a Empresa Escuta o X <a href="#o-que-muda-quando-a-empresa-escuta-o-x" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Existe uma diferença prática entre &quot;o que está escrito sobre a minha empresa&quot; e &quot;o que está sendo conversado sobre a minha empresa&quot;. A busca web tradicional varre páginas — artigos, blogs, sites institucionais, matérias. O X é conversa ao vivo: reclamação que ainda não virou matéria, gente pedindo indicação de fornecedor, concorrente fazendo anúncio, cliente elogiando (ou detonando) um atendimento nas últimas duas horas.[1]</p>
+<p>A documentação oficial do Hermes é explícita sobre isso: use <code>x_search</code> quando você quer especificamente <strong>discussão atual, reações ou afirmações no X</strong>, e continue usando <code>web_search</code> e <code>web_extract</code> para páginas em geral.[1] São ferramentas complementares, não concorrentes.</p>
+<p>Para quem opera uma pequena ou média empresa, isso se traduz em três perguntas que antes dependiam de alguém com o celular na mão: quem está reclamando publicamente do meu setor? quem está pedindo exatamente o que eu vendo? e o que o concorrente está prometendo esta semana? O <code>x_search</code> não responde essas perguntas por mágica — ele devolve material com link para você conferir. A diferença é que passa a ser possível perguntar isso <strong>de forma recorrente e auditável</strong>, em vez de depender de sorte no feed.</p>
+<h2 id="o-que-e-o-xsearch-e-o-que-ele-nao-e" class="scroll-mt-24 group flex items-center justify-between">O Que É o <code>x_search</code> (e o Que Ele Não É) <a href="#o-que-e-o-xsearch-e-o-que-ele-nao-e" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Tecnicamente, o <code>x_search</code> não é um raspador de posts. Ele é uma chamada à API de Responses da xAI (<code>https://api.x.ai/v1/responses</code>), onde o <strong>próprio Grok executa a busca do lado do servidor</strong> e devolve uma resposta sintetizada acompanhada de citações que apontam para os posts de origem.[1] Ou seja: quem fala com o índice do X é a xAI, não o seu servidor.</p>
+<p>A ferramenta se registra automaticamente quando existe alguma credencial xAI configurada, e pode ser desligada em <code>hermes tools</code> → Search → <code>x_search</code>. Se você não quiser essa capacidade disponível, é ali que se desliga — não é preciso editar arquivo nenhum.[1]</p>
+<p>O que ela <strong>não</strong> faz, e isso vale sublinhar porque é onde nascem os acidentes: ela não posta, não responde, não dá like, não envia DM, não sobe mídia e não apaga nada. A documentação é categórica — qualquer ação que mude estado no X precisa ser confirmada por outra superfície, o <code>xurl</code>. E, textualmente: uma resposta do <code>x_search</code> <strong>nunca</strong> é evidência de que uma escrita aconteceu.[1]</p>
+<p>Existe ainda um detalhe de engenharia que explica comportamentos estranhos: a ferramenta só aparece para o modelo se a credencial xAI estiver resolvível naquele momento. O <code>check_fn</code> roda a cada reconstrução da lista de ferramentas; token revogado que falha no refresh simplesmente <strong>esconde</strong> a ferramenta do schema, e o modelo passa a se comportar como se ela não existisse.[1] Se o agente &quot;esqueceu&quot; que sabe buscar no X, o primeiro lugar a olhar é a credencial.</p>
+<h2 id="xsearch-x-xurl-descobrir-no-x-e-agir-no-x" class="scroll-mt-24 group flex items-center justify-between"><code>x_search</code> x <code>xurl</code>: Descobrir no X e Agir no X <a href="#xsearch-x-xurl-descobrir-no-x-e-agir-no-x" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Essa é a distinção que mais confunde quem está começando, e ela é estrutural — não é questão de gosto. O Hermes expõe duas superfícies diferentes para o X, cada uma com um propósito.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Superfície</th>
+<th>Serve para</th>
+<th>Não use para</th>
+<th>Credencial</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong><code>x_search</code></strong></td>
+<td>Descoberta pública somente leitura: discussão atual, reações, afirmações, perfis, threads e respostas sintetizadas com citações</td>
+<td>Postar, responder, curtir, DM, upload de mídia, apagar, provar que uma conta autenticada mudou algo</td>
+<td>OAuth SuperGrok/Premium+ ou <code>XAI_API_KEY</code></td>
+</tr>
+<tr>
+<td><strong><code>xurl</code></strong> (skill)</td>
+<td>Trabalho exato e autenticado na API do X: <code>post</code>, <code>reply</code>, <code>read</code>, <code>like</code>, <code>dm</code>, timelines, menções, upload, endpoints v2 crus</td>
+<td>Pesquisa ampla de opinião pública quando o <code>x_search</code> está disponível e não há contexto de conta</td>
+<td>Credenciais do app X (<code>~/.xurl</code>), configuradas fora da sessão do agente</td>
+</tr>
+<tr>
+<td><strong>Fluxo misto</strong></td>
+<td><code>x_search</code> para descobrir o post candidato; depois <code>xurl read</code> para ler o post exato antes de agir</td>
+<td>Trocar as duas de lugar: agir a partir de um resumo sintetizado</td>
+<td>As duas, em sequência</td>
+</tr>
+</tbody></table>
+<p>O fluxo misto é o que a documentação recomenda: você descobre com o <code>x_search</code>, mas <strong>confirma o alvo</strong> com o <code>xurl</code> antes de qualquer ação. E há uma regra de segurança que não é opcional: o arquivo <code>~/.xurl</code> com os segredos nunca deve ser lido, impresso, resumido ou enviado ao contexto do modelo; o usuário preenche esse arquivo manualmente, fora da sessão; e a única verificação permitida é <code>xurl auth status</code>. Flags que aceitam segredo inline — <code>--bearer-token</code>, <code>--consumer-secret</code>, <code>--access-token</code> e companhia — são proibidas dentro de comandos executados pelo agente.[3]</p>
+<p>Traduzindo para a rotina de uma empresa: o agente pode varrer o X, resumir o que encontrou e te entregar os links. Publicar em nome da empresa é outro processo, com outra credencial e outra responsabilidade.</p>
+<h2 id="as-duas-portas-de-credencial" class="scroll-mt-24 group flex items-center justify-between">As Duas Portas de Credencial <a href="#as-duas-portas-de-credencial" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <code>x_search</code> aceita dois caminhos de autenticação, e a escolha entre eles tem consequência direta sobre a <strong>qualidade do resultado</strong>.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Assinatura (OAuth)</th>
+<th>Chave de API</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Como se configura</td>
+<td><code>hermes auth add xai-oauth</code>, login no navegador em <code>accounts.x.ai</code></td>
+<td><code>XAI_API_KEY</code> no <code>~/.hermes/.env</code></td>
+</tr>
+<tr>
+<td>Produto</td>
+<td>SuperGrok ou X Premium+ (conta X vinculada)</td>
+<td>Chave paga da API xAI</td>
+</tr>
+<tr>
+<td>Cobrança</td>
+<td>Cota da assinatura</td>
+<td>Medida por uso</td>
+</tr>
+<tr>
+<td>Citações</td>
+<td>Pode responder em <strong>modo explicativo sem citações</strong></td>
+<td>Retorna os posts reais</td>
+</tr>
+<tr>
+<td>Preferência quando as duas existem</td>
+<td>—</td>
+<td><strong>A chave vence</strong></td>
+</tr>
+</tbody></table>
+<p>O ponto crítico está na última linha: quando as duas credenciais estão configuradas, a <code>XAI_API_KEY</code> prevalece. O motivo é técnico e a documentação explica — o token OAuth da assinatura autoriza o endpoint de Responses, mas responde o <code>x_search</code> em um <strong>modo explicativo degradado do Grok, sem citações</strong>, enquanto a chave de API devolve posts de verdade.[1] Para uma empresa, isso significa que &quot;ter assinatura&quot; e &quot;ter prova&quot; não são a mesma coisa.</p>
+<p>Há ainda uma economia que vale conhecer: o mesmo token OAuth da xAI é reaproveitado por outras superfícies do Hermes — TTS, geração de imagem, geração de vídeo e transcrição.[2] Um único login cobre as quatro. E a documentação avisa sobre uma restrição real: a xAI aplica sua própria allowlist na superfície OAuth e já rejeitou assinantes SuperGrok padrão com <code>HTTP 403</code>; se o login funciona no navegador mas a inferência devolve 403, o caminho é definir <code>XAI_API_KEY</code> e trocar para o provider <code>xai</code>.[2]</p>
+<h2 id="o-detalhe-que-decide-a-confianca-citacao-x-resposta-degradada" class="scroll-mt-24 group flex items-center justify-between">O Detalhe Que Decide a Confiança: Citação x Resposta Degradada <a href="#o-detalhe-que-decide-a-confianca-citacao-x-resposta-degradada" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>Toda resposta do <code>x_search</code> é um JSON com uma resposta em texto e dois canais de citação: <code>citations</code>, devolvidas no nível superior pela API de Responses, e <code>inline_citations</code>, extraídas do corpo da mensagem como anotações <code>url_citation</code>, cada uma com <code>url</code>, <code>title</code>, <code>start_index</code> e <code>end_index</code>.[1]</p>
+<p>É isso que separa uma ferramenta de pesquisa de um gerador de opinião. Numa reunião comercial, &quot;o mercado está reclamando do prazo de entrega do setor&quot; é conversa. &quot;Aqui estão três posts das últimas 24 horas, com link, dizendo isso&quot; é argumento. O <code>x_search</code> entrega o segundo formato — desde que você leia um campo específico antes de acreditar no primeiro.</p>
+<p>Esse campo é o <code>degraded</code>. Ele vem <code>true</code> quando <strong>algum filtro de estreitamento</strong> foi usado (<code>allowed_x_handles</code>, <code>excluded_x_handles</code>, <code>from_date</code> ou <code>to_date</code>) e <strong>os dois canais de citação voltaram vazios</strong>. Nessa situação, o texto foi sintetizado a partir do conhecimento do próprio modelo, não do índice do X, e deve ser tratado como <strong>sem fonte</strong>. E existe uma sutileza importante: quando nenhum filtro foi aplicado, <code>degraded</code> vem <code>false</code> mesmo que a resposta seja ampla e sem link — porque, na lógica da ferramenta, uma resposta ampla sem fonte é só uma resposta, não uma falha de filtro.[1]</p>
+<p>A consequência operacional é uma regra simples: <strong>se você precisa de prova, use filtro e confira o <code>degraded</code></strong>. Pesquisa sem filtro, sem link e sem vergonha é conversa de modelo, não inteligência de mercado.</p>
+<h2 id="os-seis-filtros-que-transformam-busca-em-pesquisa" class="scroll-mt-24 group flex items-center justify-between">Os Seis Filtros Que Transformam Busca em Pesquisa <a href="#os-seis-filtros-que-transformam-busca-em-pesquisa" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A ferramenta recebe poucos parâmetros, mas eles bastam para tirar o resultado do genérico.[1]</p>
+<table>
+<thead>
+<tr>
+<th>Parâmetro</th>
+<th>Tipo</th>
+<th>Para que serve na prática</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>query</code></td>
+<td>texto (obrigatório)</td>
+<td>O que procurar no X</td>
+</tr>
+<tr>
+<td><code>allowed_x_handles</code></td>
+<td>lista (máx. 10)</td>
+<td>Restringir <strong>exclusivamente</strong> a esses perfis — o <code>@</code> é removido</td>
+</tr>
+<tr>
+<td><code>excluded_x_handles</code></td>
+<td>lista (máx. 10)</td>
+<td>Excluir perfis — <strong>mutuamente exclusivo</strong> com o anterior</td>
+</tr>
+<tr>
+<td><code>from_date</code></td>
+<td><code>AAAA-MM-DD</code></td>
+<td>Início da janela</td>
+</tr>
+<tr>
+<td><code>to_date</code></td>
+<td><code>AAAA-MM-DD</code></td>
+<td>Fim da janela</td>
+</tr>
+<tr>
+<td><code>enable_image_understanding</code></td>
+<td>booleano</td>
+<td>Pedir análise das imagens anexadas aos posts encontrados</td>
+</tr>
+<tr>
+<td><code>enable_video_understanding</code></td>
+<td>booleano</td>
+<td>Pedir análise dos vídeos anexados</td>
+</tr>
+</tbody></table>
+<p>As datas são validadas <strong>antes</strong> da chamada HTTP, no cliente: as duas precisam estar em <code>AAAA-MM-DD</code>, <code>from_date</code> não pode ser posterior a <code>to_date</code>, e <code>from_date</code> não pode estar no futuro em relação a hoje (UTC) — não existem posts em uma janela que ainda não começou. Já <code>to_date</code> pode estar no futuro, o que faz sentido para capturar posts que ainda vão aparecer.[1] Quando a validação falha, você recebe um erro estruturado e <strong>nenhuma chamada é feita à xAI</strong> — ou seja, erro de data não custa requisição.</p>
+<h2 id="o-que-volta-na-resposta" class="scroll-mt-24 group flex items-center justify-between">O Que Volta na Resposta <a href="#o-que-volta-na-resposta" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Campo</th>
+<th>O que contém</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>answer</code></td>
+<td>Texto sintetizado pelo Grok</td>
+</tr>
+<tr>
+<td><code>citations</code></td>
+<td>Citações devolvidas pela API de Responses</td>
+</tr>
+<tr>
+<td><code>inline_citations</code></td>
+<td>Anotações extraídas do corpo da resposta (<code>url</code>, <code>title</code>, posições)</td>
+</tr>
+<tr>
+<td><code>degraded</code></td>
+<td><code>true</code> quando houve filtro e nenhuma citação voltou — resposta sem fonte</td>
+</tr>
+<tr>
+<td><code>degraded_reason</code></td>
+<td>Nomeia quais filtros estavam ativos (ou <code>null</code>)</td>
+</tr>
+<tr>
+<td><code>credential_source</code></td>
+<td><code>xai-oauth</code> ou <code>xai</code> — qual credencial respondeu</td>
+</tr>
+<tr>
+<td><code>model</code>, <code>query</code>, <code>provider</code>, <code>tool</code>, <code>success</code></td>
+<td>Metadados da chamada</td>
+</tr>
+</tbody></table>
+<p>O <code>credential_source</code> é mais útil do que parece. Numa empresa com mais de uma pessoa mexendo na configuração, ele responde na hora a pergunta &quot;por que este resultado veio sem link?&quot;: se aparecer <code>xai-oauth</code>, você está no caminho da assinatura, que a documentação descreve como propenso ao modo explicativo sem citações.[1]</p>
+<h2 id="como-configurar-no-configyaml" class="scroll-mt-24 group flex items-center justify-between">Como Configurar no <code>config.yaml</code> <a href="#como-configurar-no-configyaml" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>A configuração vive em <code>~/.hermes/config.yaml</code>, na chave <code>x_search</code>.[1] O modelo recomendado como padrão é o <code>grok-4.5</code>, e qualquer modelo Grok com acesso à ferramenta <code>x_search</code> funciona. O <code>reasoning_effort</code> aceita <code>low</code>, <code>medium</code>, <code>high</code> ou <code>xhigh</code> — este último só em modelos que o documentam, como o <code>grok-4.20-multi-agent</code>; valores inválidos falham antes de qualquer requisição.[1]</p>
+<p>Dois parâmetros merecem atenção de quem opera: <code>timeout_seconds</code> tem padrão 180 e mínimo 30, porque consultas complexas podem levar de <strong>60 a 120 segundos</strong>; e <code>retries</code> (padrão 2) reexecuta em erro 5xx, <code>ReadTimeout</code> ou <code>ConnectionError</code>, com espera de 1,5x por tentativa, limitada a 5 segundos.[1]</p>
+<p>A implicação prática é de desenho de fluxo, não de código: o <code>x_search</code> <strong>não é</strong> ferramenta para resposta em tempo real dentro de um chatbot de atendimento. Ele é ferramenta de pesquisa. Colocá-lo no caminho crítico de uma conversa com cliente significa fazer o cliente esperar até dois minutos.</p>
+<h2 id="tres-rotinas-de-escuta-que-fazem-sentido-numa-pme" class="scroll-mt-24 group flex items-center justify-between">Três Rotinas de Escuta Que Fazem Sentido numa PME <a href="#tres-rotinas-de-escuta-que-fazem-sentido-numa-pme" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O uso que justifica a ferramenta não é &quot;monitorar o Twitter&quot;. É responder perguntas específicas, em horário fixo, com link para conferir. Três que funcionam bem:</p>
+<table>
+<thead>
+<tr>
+<th>Rotina</th>
+<th>Pergunta que responde</th>
+<th>Filtros que importam</th>
+<th>Entrega</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Radar de menções</strong></td>
+<td>O que estão dizendo da minha marca nas últimas 24h?</td>
+<td><code>from_date</code> = ontem</td>
+<td>Resumo no Telegram às 7h</td>
+</tr>
+<tr>
+<td><strong>Vigia de concorrente</strong></td>
+<td>O que o concorrente prometeu esta semana?</td>
+<td><code>allowed_x_handles</code> com os perfis dele</td>
+<td>Comparativo semanal</td>
+</tr>
+<tr>
+<td><strong>Garimpo de intenção</strong></td>
+<td>Quem pediu indicação do que eu vendo?</td>
+<td><code>query</code> com frases de compra + janela de 48h</td>
+<td>Lista de posts para abordagem humana</td>
+</tr>
+</tbody></table>
+<p>Nenhuma delas precisa de alguém olhando a tela: são tarefas agendadas no Hermes, que rodam sozinhas e entregam o resultado no mensageiro.[5] O que muda em relação ao &quot;monitoramento de redes&quot; tradicional é o custo de atenção — o agente varre, filtra e resume; você lê cinco linhas e decide. E, como toda entrega automática, o resumo precisa carregar os links; sem eles, você está lendo opinião de modelo com cara de relatório.</p>
+<h2 id="onde-os-erros-aparecem" class="scroll-mt-24 group flex items-center justify-between">Onde os Erros Aparecem <a href="#onde-os-erros-aparecem" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<table>
+<thead>
+<tr>
+<th>Sintoma</th>
+<th>O que significa</th>
+<th>O que fazer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>No xAI credentials available</code></td>
+<td>Nenhum dos dois caminhos de credencial resolveu</td>
+<td>Definir <code>XAI_API_KEY</code> ou rodar <code>hermes auth add xai-oauth</code> e reiniciar a sessão</td>
+</tr>
+<tr>
+<td><code>x_search is not enabled for this model</code></td>
+<td>O modelo configurado não tem acesso à ferramenta no lado da xAI</td>
+<td>Trocar para <code>grok-4.5</code> ou outro Grok compatível</td>
+</tr>
+<tr>
+<td>Ferramenta não aparece no schema</td>
+<td>Toolset desligado ou sem credencial</td>
+<td><code>hermes tools</code> e <code>hermes auth status</code></td>
+</tr>
+<tr>
+<td><code>degraded: true</code></td>
+<td>Filtro ativo e nenhuma citação retornada</td>
+<td>Conferir grafia do <code>@</code>, alargar datas, tentar de novo em minutos</td>
+</tr>
+<tr>
+<td>Handle válido não aparece</td>
+<td>Lacuna intermitente do índice da xAI</td>
+<td>Repetir depois, ou usar <code>xurl</code> para ler a timeline exata</td>
+</tr>
+</tbody></table>
+<p>O último caso é o mais traiçoeiro porque não parece erro: a conta existe, posta todo dia, e simplesmente não surge. A documentação reconhece que algumas contas ativas falham intermitentemente no <code>x_search</code> e recomenda retry ou leitura direta pela API do X quando você precisa da timeline exata de um perfil.[1]</p>
+<h2 id="faq" class="scroll-mt-24 group flex items-center justify-between">FAQ <a href="#faq" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p><strong>Preciso de assinatura paga para usar o <code>x_search</code>?</strong><br>Precisa de alguma credencial xAI: ou um login OAuth com SuperGrok / X Premium+, ou uma <code>XAI_API_KEY</code> paga. Sem uma das duas, a ferramenta se esconde do modelo.[1]</p>
+<p><strong>Assinatura resolve, então não pago por uso?</strong><br>Resolve o acesso, mas a documentação avisa que, no caminho OAuth, o <code>x_search</code> pode responder em modo explicativo <strong>sem citações</strong>. Se você precisa de posts reais com link, o caminho é a chave de API — e aí a cobrança é por uso da API da xAI.[1] A documentação do Hermes não publica tabela de preços para o <code>x_search</code>; ela indica que as chamadas de Live Search são debitadas na mesma chave xAI usada para o chat.[1]</p>
+<p><strong>Ele consegue postar ou responder alguém no X?</strong><br>Não. O <code>x_search</code> é somente leitura. Escrita é o <code>xurl</code>, com credenciais do app X configuradas fora da sessão do agente, e qualquer ação de estado precisa ser confirmada pela saída do <code>xurl</code> ou pela resposta da API do X.[1][3]</p>
+<p><strong>Quanto tempo demora uma consulta?</strong><br>Consultas complexas levam de 60 a 120 segundos. O padrão de timeout é 180 segundos, com mínimo de 30 e duas retentativas automáticas.[1]</p>
+<p><strong>Posso rodar isso todo dia sozinho, sem abrir o computador?</strong><br>Sim — é o caso de uso natural: tarefa agendada no Hermes entregando o resumo no Telegram ou no WhatsApp.[5]</p>
+<p><strong>Por que a resposta veio sem nenhum link?</strong><br>Provavelmente <code>degraded: true</code>: houve filtro (perfis ou datas) e o índice não devolveu posts, então o texto foi sintetizado pelo modelo. Confira <code>degraded_reason</code> e o <code>credential_source</code> antes de usar o conteúdo.[1]</p>
+<h2 id="veredito" class="scroll-mt-24 group flex items-center justify-between">Veredito <a href="#veredito" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<p>O <code>x_search</code> é uma das ferramentas mais subestimadas do Hermes para uso empresarial, justamente porque não tem brilho de demo: não gera imagem, não fala, não anima. Ele faz algo mais chato e mais valioso — transforma conversa pública em material citável, com link para conferir.</p>
+<p>O que decide se ele vai te servir ou te enganar são duas escolhas. A primeira é a credencial: assinatura é conveniente, chave de API é o que entrega citação. A segunda é o hábito de ler <code>degraded</code> antes de acreditar no texto. Quem configura as duas coisas direito ganha um vigia de mercado que roda às 7h da manhã, custa menos que um estagiário de social listening e nunca entrega um post sem link. Quem pula essas duas etapas ganha um gerador de parágrafos convincentes sobre o que &quot;o mercado está dizendo&quot; — que é exatamente o problema que a inteligência de mercado deveria resolver.</p>
+<p>Se a sua operação ainda descobre reclamação pública pelo print que um cliente manda no WhatsApp, essa é uma das automações com melhor retorno por hora investida. E ela conversa com o que você já tem: <a href="https://inteligenciaagentica.com.br/#oferta">na comunidade da Inteligência Agêntica</a> mostramos como encaixar esse tipo de rotina na mesma VPS que já atende, cobra e reporta.</p>
+<h2 id="referencias" class="scroll-mt-24 group flex items-center justify-between">Referências <a href="#referencias" class="opacity-0 group-hover:opacity-100 text-gray-500 hover:text-cyan-400 text-sm ml-2 transition-opacity">#</a></h2>
+<ol>
+<li>Hermes Agent — X (Twitter) Search: <a href="https://hermesagent.com/docs/user-guide/features/x-search">https://hermesagent.com/docs/user-guide/features/x-search</a></li>
+<li>Hermes Agent — xAI Grok OAuth (SuperGrok / X Premium+): <a href="https://hermesagent.com/docs/guides/xai-grok-oauth">https://hermesagent.com/docs/guides/xai-grok-oauth</a></li>
+<li>Hermes Agent — Skill <code>xurl</code> (X API CLI): <a href="https://hermesagent.com/docs/user-guide/skills/bundled/social-media/social-media-xurl">https://hermesagent.com/docs/user-guide/skills/bundled/social-media/social-media-xurl</a></li>
+<li>Hermes Agent — Web Search &amp; Extract: <a href="https://hermesagent.com/docs/user-guide/features/web-search">https://hermesagent.com/docs/user-guide/features/web-search</a></li>
+<li>Hermes Agent — Scheduled Tasks (Cron): <a href="https://hermesagent.com/docs/user-guide/features/cron">https://hermesagent.com/docs/user-guide/features/cron</a></li>
+<li>Hermes Agent — Nous Portal: <a href="https://hermesagent.com/docs/integrations/nous-portal">https://hermesagent.com/docs/integrations/nous-portal</a></li>
+<li>Hermes Agent — Releases (GitHub): <a href="https://github.com/NousResearch/hermes-agent/releases">https://github.com/NousResearch/hermes-agent/releases</a></li>
+<li>xAI — Documentação oficial: <a href="https://docs.x.ai/">https://docs.x.ai/</a></li>
+</ol>
+]]></content:encoded>
+            <author>Jean Pierre Schramm</author>
+            <enclosure url="https://inteligenciaagentica.com.br/static/images/x-search-hermes-monitorar-x-twitter-padrao-20261230.jpg" length="0" type="image/jpg"/>
         </item>
         <item>
             <title><![CDATA[Voice Mode: Como o Agente Ouve Áudio, Fala e Responde por Voz — no Telegram, no Discord e no Terminal]]></title>
