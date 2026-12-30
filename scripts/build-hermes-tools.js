@@ -101,7 +101,6 @@ function renderCard(repo, locked) {
             </div>
             <div class="relative">
               <h3 class="text-base font-bold text-white leading-snug">${esc(repo.title)}</h3>
-              <p class="text-[11px] font-mono text-gray-500 mt-1 break-all">${esc(repo.name)}</p>
             </div>
             <p class="repo-desc text-xs text-gray-400 leading-relaxed${locked ? ' is-blurred' : ''}">${esc(repo.description)}</p>
             <div class="flex items-center gap-4 text-[11px] text-gray-400 mt-auto pt-1">
