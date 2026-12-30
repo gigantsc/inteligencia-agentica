@@ -1,0 +1,14 @@
+/*
+ * tailwind-input.css — entrada do Tailwind CLI.
+ *
+ * Só as três camadas: o Preflight (base) precisa ficar ligado porque o Play CDN que o site
+ * carregava até hoje também injetava Preflight. Desligar mudaria margin/padding/border de
+ * todos os elementos e quebraria a paridade visual com o site atual.
+ *
+ * NENHUM @layer components/utilities custom aqui: o site já tem seu CSS próprio inline em
+ * cada página (.glass, .btn-gold, .gradient-text-*, .prose-custom, .ia-header...) e movê-lo
+ * para cá mudaria a ordem da cascata. Este arquivo é só o Tailwind puro.
+ */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;

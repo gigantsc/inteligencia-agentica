@@ -5,10 +5,14 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "build": "node scripts/build-comandos.js && node scripts/build-hermes-tools.js && node scripts/build-blog.js && node scripts/build-site-shell.js",
+    "build": "node scripts/build-tailwind.js && node scripts/build-comandos.js && node scripts/build-hermes-tools.js && node scripts/build-blog.js && node scripts/build-site-shell.js && node scripts/build-minify.js",
     "build:commands": "node scripts/build-comandos.js",
     "build:tools": "node scripts/build-hermes-tools.js",
     "build:shell": "node scripts/build-site-shell.js",
+    "build:css": "node scripts/build-tailwind.js",
+    "build:fonts": "python scripts/build-fonts.py",
+    "build:favicon": "python scripts/build-favicon.py",
+    "build:minify": "node scripts/build-minify.js",
     "sync:tools": "node scripts/sync-hermes-repos.js",
     "indexnow": "node scripts/submit-indexnow.js"
   },

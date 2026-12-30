@@ -1,0 +1,11 @@
+{
+  "name": "ia-build-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Toolchain de build (Tailwind CLI + minificadores). Instalado separado porque node_modules da raiz usa layout pnpm e o npm Arborist falha no dedupe dos symlinks.",
+  "devDependencies": {
+    "csso": "^5.0.5",
+    "tailwindcss": "^3.4.17",
+    "terser": "^5.51.4"
+  }
+}

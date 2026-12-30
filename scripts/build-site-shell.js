@@ -13,6 +13,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { normalizeHead } from './lib/head-normalize.js';
+import { loadInlineMinifier, minifyInlineStyles } from './lib/minify-inline.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -21,7 +23,13 @@ const FOOTER_FILE = path.join(ROOT, 'partials', 'site-footer.html');
 const CHECK_ONLY = process.argv.includes('--check');
 // Muda a versão sempre que site-shell.css ou site-shell.js mudar: o Cloudflare
 // serve /static/* como immutable por 30 dias, então a query é o cache-buster.
-const SHELL_VERSION = '20261230a';
+// Muda a versão sempre que qualquer asset de /static mudar: o Cloudflare serve /static/*
+// como `immutable` por 30 dias, então a query é o cache-buster de tailwind.css, fonts.css,
+// site-shell.css/js e dos módulos de /static/js.
+// 20261230b = pré-compilação do Tailwind (substitui o CDN), fontes self-hosted, favicon
+// e minificação dos assets. A versão anterior (20261230a) foi publicada pelo card /comandos/,
+// por isso o bump em vez de reutilizar.
+const SHELL_VERSION = '20261230b';
 const SHELL_CSS = `/static/site-shell.css?v=${SHELL_VERSION}`;
 const SHELL_JS = `/static/site-shell.js?v=${SHELL_VERSION}`;
 const EXCLUDED_DIRS = new Set(['node_modules', '.git', 'static', 'content', 'partials', 'templates', 'scripts']);
@@ -91,6 +99,25 @@ function replaceFooter(html) {
   return `${html.slice(0, index)}${footer}${html.slice(end + '</footer>'.length)}`;
 }
 
+/**
+ * CSS do banner de cookies, minificado e inlinado no <head> (ver lib/head-normalize.js).
+ * Lido uma vez; é o mesmo para todas as páginas.
+ */
+function loadCookieconsentCss() {
+  const file = path.join(ROOT, 'static', 'cookieconsent-v3.css');
+  if (!fs.existsSync(file)) return null;
+  let css = fs.readFileSync(file, 'utf8');
+  // minificação conservadora: o CSS é curto e linear, não tem strings nem url() com
+  // espaços significativos — dá para tirar comentários e colapsar espaços com segurança.
+  css = css
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .replace(/\s+/g, ' ')
+    .replace(/\s*([{}:;,>])\s*/g, '$1')
+    .replace(/;}/g, '}')
+    .trim();
+  return css;
+}
+
 function ensureAssets(html) {
   let next = html;
   if (next.includes('/static/site-shell.css')) {
@@ -113,11 +140,15 @@ function injectShell(html) {
   return next;
 }
 
-export function runSiteShell() {
+export async function runSiteShell() {
   const files = walk(ROOT);
+  const cookieconsentCss = loadCookieconsentCss();
+  const csso = await loadInlineMinifier(ROOT);
   let updated = 0;
   let skipped = 0;
   let failures = 0;
+  let headNormalized = 0;
+  let inlineMinified = 0;
   const changed = [];
   const missingShell = [];
 
@@ -125,42 +156,48 @@ export function runSiteShell() {
     const rel = path.relative(ROOT, file);
     const relUnix = rel.split(path.sep).join('/');
     let html = fs.readFileSync(file, 'utf8');
+    let shellHtml = html;
 
     // Páginas sem o nav padrão: injeta o shell do zero (exceto as especiais).
     if (!html.includes('class="top-bar') && !html.includes(HEADER_START)) {
-      if (NO_SHELL.has(relUnix)) {
-        skipped++;
+      if (!NO_SHELL.has(relUnix)) {
+        const injected = injectShell(html);
+        if (injected) {
+          shellHtml = ensureAssets(injected);
+        } else {
+          missingShell.push(relUnix);
+        }
+      }
+    } else {
+      const withHeader = replaceHeader(html);
+      if (!withHeader) {
+        console.warn(`⚠️  nav padrão sem fechamento </nav>: ${rel}`);
+        failures++;
         continue;
       }
-      const injected = injectShell(html);
-      if (!injected) {
-        missingShell.push(relUnix);
-        skipped++;
+      const withFooter = replaceFooter(withHeader);
+      if (!withFooter) {
+        console.warn(`⚠️  footer não encontrado: ${rel}`);
+        failures++;
         continue;
       }
-      const finalHtml = ensureAssets(injected);
-      if (!CHECK_ONLY) fs.writeFileSync(file, finalHtml, 'utf8');
-      else console.log(`🔎 ${rel}`);
-      updated++;
-      changed.push(rel);
-      continue;
+      shellHtml = ensureAssets(withFooter);
     }
 
-    const withHeader = replaceHeader(html);
-    if (!withHeader) {
-      console.warn(`⚠️  nav padrão sem fechamento </nav>: ${rel}`);
-      failures++;
-      continue;
-    }
+    // Normalização do <head> vale para TODAS as páginas, inclusive as NO_SHELL:
+    // charset em 1º, sem CDN do Tailwind, fontes self-hosted e favicon.
+    let finalHtml = normalizeHead(shellHtml, {
+      version: SHELL_VERSION,
+      rel: relUnix,
+      cookieconsentCss,
+    });
+    if (finalHtml !== shellHtml) headNormalized++;
 
-    const withFooter = replaceFooter(withHeader);
-    if (!withFooter) {
-      console.warn(`⚠️  footer não encontrado: ${rel}`);
-      failures++;
-      continue;
-    }
+    // Minifica os <style> inline (o CSS pré-compilado que cada página já trazia).
+    const beforeInline = finalHtml;
+    finalHtml = await minifyInlineStyles(finalHtml, csso);
+    if (finalHtml !== beforeInline) inlineMinified++;
 
-    const finalHtml = ensureAssets(withFooter);
     if (finalHtml === html) {
       skipped++;
       continue;
@@ -175,7 +212,9 @@ export function runSiteShell() {
     changed.push(rel);
   }
 
-  console.log(`${CHECK_ONLY ? '🔎 Simulação' : '✅ Shell aplicado'}: ${updated} páginas | ${skipped} ignoradas | ${failures} falhas`);
+  console.log(
+    `${CHECK_ONLY ? '🔎 Simulação' : '✅ Shell aplicado'}: ${updated} páginas | ${skipped} ignoradas | ${failures} falhas | ${headNormalized} heads normalizados | ${inlineMinified} CSS inline minificado`,
+  );
   if (missingShell.length > 0) {
     console.warn(`⚠️  ${missingShell.length} página(s) sem shell e fora da lista NO_SHELL:`);
     missingShell.slice(0, 12).forEach((rel) => console.warn(`   - ${rel}`));
@@ -193,5 +232,5 @@ const isMain = (() => {
 })();
 
 if (isMain) {
-  runSiteShell();
+  await runSiteShell();
 }

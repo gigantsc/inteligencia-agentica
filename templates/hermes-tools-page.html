@@ -67,12 +67,10 @@
   <meta name="twitter:image" content="https://inteligenciaagentica.com.br/static/images/card-agentica-os.png">
 
   <!-- Fonts & Tailwind -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preconnect" href="https://cdn.tailwindcss.com">
-  <link rel="preconnect" href="https://unpkg.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Os <link> de /static/tailwind.css e /static/fonts.css, o favicon e os preloads de
+       fonte são injetados por scripts/build-site-shell.js (lib/head-normalize.js) logo
+       após o <meta charset>. Nada de CDN nem de Google Fonts: o CSS é pré-compilado por
+       scripts/build-tailwind.js e as woff2 são self-hosted em /static/fonts/. -->
   <script src="https://unpkg.com/lucide@latest"></script>
   <script>
     tailwind.config = {
