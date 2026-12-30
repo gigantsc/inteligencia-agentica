@@ -165,27 +165,17 @@
     }
     .btn-ghost:hover { border-color: rgba(0, 229, 255, 0.4); color: #A9F6FF; background: rgba(0, 229, 255, 0.06); }
 
-    /* Busca sticky: só o campo fica fixo. As linhas de chips e pills rolam com a
-       página para não comerem metade da tela do celular. */
-    .cmd-searchbar {
-      padding-top: .9rem;
-      padding-bottom: .6rem;
-    }
+    /* Busca sticky: só o campo fica fixo. Ele é filho direto do <main>, então tem
+       bloco de referência alto e continua visível com a lista rolando. As linhas de
+       chips e pills ficam fora do sticky para não comerem metade da tela no celular. */
     .cmd-search-sticky {
       position: sticky;
       top: var(--header-h);
       z-index: 30;
-    }
-    .cmd-search-sticky::before {
-      content: '';
-      position: absolute;
-      inset: -0.9rem -1rem -0.5rem;
       background: rgba(7, 7, 10, 0.94);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-      z-index: -1;
-      pointer-events: none;
     }
     .input-dark {
       width: 100%;
@@ -258,6 +248,15 @@
     }
     .filter-scroll::-webkit-scrollbar { display: none; }
     .stat-num { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    /* Foco visivel em tudo que e clicavel na busca (WCAG 2.4.7). */
+    .chip:focus-visible, .filter-pill:focus-visible, .copy-btn:focus-visible,
+    .input-dark:focus-visible, #cmdClear:focus-visible, #cmdReset:focus-visible,
+    #cmdFiltersToggle:focus-visible {
+      outline: 2px solid rgba(0, 229, 255, 0.85);
+      outline-offset: 2px;
+    }
+    /* Barra de busca no mobile: o campo ocupa a largura toda e o pr-28 do input
+       mantém espaço para o botão "Limpar busca" sem cobrir o texto digitado. */
 
     /* Cards de solução */
     .cmd-card {
@@ -426,7 +425,6 @@
     }
     @media (max-width: 640px) {
       .cmd-card { border-radius: 1rem; }
-      .cmd-searchbar { top: var(--header-h); }
     }
   </style>
 
@@ -2364,24 +2362,25 @@
       </div>
     </section>
 
-    <!-- BUSCA STICKY -->
-    <section id="busca" class="cmd-searchbar px-4 sm:px-6 lg:px-8">
-      <div class="max-w-4xl mx-auto">
-        <div class="cmd-search-sticky">
-          <div class="relative">
-            <i data-lucide="search" class="w-5 h-5 text-gray-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="cmdSearch" type="search" inputmode="search" autocomplete="off" spellcheck="false"
-                   class="input-dark pl-12 pr-28 py-3.5 text-base"
-                   placeholder="Escreva o que está acontecendo (ex.: ele esqueceu o que eu pedi antes)"
-                   aria-label="Buscar comando pelo problema"
-                   aria-describedby="cmdCount">
-            <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
-              <button id="cmdClear" type="button" class="hidden text-[11px] font-bold text-gray-400 hover:text-white px-2 py-1 rounded-md hover:bg-white/10 transition-colors">Limpar busca</button>
-              <kbd class="hidden sm:inline-block text-[10px] font-mono text-gray-500 border border-white/10 rounded px-1.5 py-0.5" title="Aperte / para buscar">/</kbd>
-            </div>
-          </div>
+    <!-- BUSCA STICKY: só o campo fica fixo. Ele é filho direto do <main> para ter
+         um bloco de referência alto e continuar visível enquanto a lista rola. -->
+    <div id="cmdSearchBar" class="cmd-search-sticky px-4 sm:px-6 lg:px-8 pt-3 pb-2.5" role="search" aria-label="Buscar comando do Hermes Agent">
+      <div class="relative max-w-4xl mx-auto">
+        <label for="cmdSearch" class="sr-only">Descreva o problema para encontrar o comando do Hermes Agent</label>
+        <i data-lucide="search" class="w-5 h-5 text-gray-500 absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+        <input id="cmdSearch" type="search" inputmode="search" autocomplete="off" spellcheck="false"
+               class="input-dark pl-12 pr-28 py-3.5 text-base"
+               placeholder="Escreva o que está acontecendo (ex.: ele esqueceu o que eu pedi antes)"
+               aria-describedby="cmdCount cmdSearchHint">
+        <div class="absolute right-3 top-1/2 -translate-y-1/2 flex items-center gap-1.5">
+          <button id="cmdClear" type="button" class="hidden text-[11px] font-bold text-gray-400 hover:text-white px-2 py-1 rounded-md hover:bg-white/10 transition-colors">Limpar busca</button>
+          <kbd class="hidden sm:inline-block text-[10px] font-mono text-gray-500 border border-white/10 rounded px-1.5 py-0.5" title="Aperte / para buscar">/</kbd>
         </div>
+      </div>
+    </div>
 
+    <section id="busca" class="px-4 sm:px-6 lg:px-8">
+      <div class="max-w-4xl mx-auto">
         <div class="flex items-center gap-2 mt-2.5">
           <span class="hidden sm:inline shrink-0 text-[10px] font-bold uppercase tracking-wider text-gray-400">Exemplos</span>
           <div class="filter-scroll flex items-center gap-2 overflow-x-auto pb-0.5 min-w-0" role="group" aria-label="Exemplos de busca">
@@ -2430,8 +2429,8 @@
         </div>
 
         <div class="flex items-center justify-between gap-3 mt-2.5">
-          <p id="cmdCount" class="text-[11px] text-gray-400" aria-live="polite" aria-atomic="true">Mostrando <span class="stat-num font-bold text-white">24</span> de <span class="stat-num font-bold text-white">24</span> soluções</p>
-          <p class="hidden sm:block text-[10px] text-gray-400">Atalho: aperte <kbd class="font-mono border border-white/10 rounded px-1">/</kbd> para buscar</p>
+          <p id="cmdCount" class="text-[11px] text-gray-400" aria-live="polite" aria-atomic="true"><span class="stat-num font-bold text-white">24</span> soluções</p>
+          <p id="cmdSearchHint" class="hidden sm:block text-[10px] text-gray-400">Atalho: aperte <kbd class="font-mono border border-white/10 rounded px-1">/</kbd> para buscar, <kbd class="font-mono border border-white/10 rounded px-1">Esc</kbd> para limpar</p>
         </div>
       </div>
     </section>
@@ -2459,7 +2458,8 @@
         <div class="cmd-grid grid gap-4 md:grid-cols-2">
 
           <article id="esqueci-detalhe-no-prompt" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="esqueci-detalhe-no-prompt" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="esqueci-detalhe-no-prompt" data-command-alias="undo"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="esqueci de um detalhe no pedido qual comando eu uso undo rewind retry esqueci de falar algo no prompt pedi errado quero reformular o pedido faltou um detalhe desfazer ultima pergunta como corrijo o que eu pedi undo nao funciona refazer pedido sessao volta um turno de conversa a sua ultima mensagem e a resposta saem do historico voce digita o pedido de novo agora completo e o agente responde so com o que voce mandou undo reescreva a proposta do cliente acme incluindo prazo de 15 dias e pagamento em 3 vezes undo 2">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2469,7 +2469,7 @@
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Esqueci de um detalhe no pedido, qual comando eu uso?</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /undo desfaz a última troca e devolve o seu pedido para você reescrever com o detalhe que faltou. A conversa continua a mesma, sem começar de novo.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /undo desfaz a última troca e devolve o seu pedido para você reescrever com o detalhe que faltou. A conversa continua a mesma, sem começar de novo.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/undo</code>
@@ -2521,7 +2521,8 @@ e pagamento em 3 vezes.</pre>
           </article>
 
           <article id="resposta-veio-errada-quero-tentar-de-novo" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="resposta-veio-errada-quero-tentar-de-novo" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="resposta-veio-errada-quero-tentar-de-novo" data-command-alias="retry"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="a resposta veio errada quero tentar de novo retry undo model resposta veio pela metade veio vazia respondeu errado tentar de novo repetir a pergunta retry gerar outra resposta nao gostei da resposta sessao repete a ultima mensagem ao agente serve quando a resposta saiu vazia cortada ou fora do que voce pediu mas o pedido em si estava certo retry undo reescreva so a parte do orcamento em reais">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2531,7 +2532,7 @@ e pagamento em 3 vezes.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">A resposta veio errada, quero tentar de novo</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /retry reenvia o seu último pedido e gera uma resposta nova. Você não precisa digitar tudo outra vez.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /retry reenvia o seu último pedido e gera uma resposta nova. Você não precisa digitar tudo outra vez.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/retry</code>
@@ -2581,7 +2582,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="ele-estava-indo-errado-e-nao-parava" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="ele-estava-indo-errado-e-nao-parava" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="ele-estava-indo-errado-e-nao-parava" data-command-alias="stop"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="ele esta indo na direcao errada e nao consigo parar stop hermes pause parar o agente agora cancelar a tarefa ele esta fazendo besteira segura que vai gastar como interrompo stop ele nao para de trabalhar abortar a execucao sessao corta o trabalho em execucao daquela sessao sem apagar o historico e o freio do turno atual diferente de hermes pause que para tambem os agendamentos e o atendimento stop status">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2591,7 +2593,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Ele está indo na direção errada e não consigo parar</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /stop interrompe o turno em andamento e encerra os processos que ele abriu. A conversa continua ali, pronta para a próxima instrução.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /stop interrompe o turno em andamento e encerra os processos que ele abriu. A conversa continua ali, pronta para a próxima instrução.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/stop</code>
@@ -2637,7 +2639,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="quero-trocar-de-modelo-nesta-conversa" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-trocar-de-modelo-nesta-conversa" data-cat="Modelos e providers" data-cat-slug="modelos-e-providers"
+                   data-command-id="quero-trocar-de-modelo-nesta-conversa" data-command-alias="model"
+                   data-cat="Modelos e providers" data-cat-slug="modelos-e-providers"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="quero trocar o modelo so nesta conversa model hermes model reasoning trocar de modelo usar outro modelo mudar de gpt para claude quero um modelo mais forte economizar trocando de modelo model qual modelo estou usando trocar de provedor modelos e providers alterna o modelo sem sair da sessao e sem mexer no padrao da maquina use model --global quando quiser que a escolha valha tambem para as proximas conversas model model --global hermes model">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2647,7 +2650,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero trocar o modelo só nesta conversa</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /model abre a lista dos provedores já configurados e troca o modelo da conversa atual. A próxima resposta já sai no modelo novo.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /model abre a lista dos provedores já configurados e troca o modelo da conversa atual. A próxima resposta já sai no modelo novo.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/model</code>
@@ -2716,7 +2719,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
         <div class="cmd-grid grid gap-4 md:grid-cols-2">
 
           <article id="ficou-lento-e-confuso-contexto-cheio" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="ficou-lento-e-confuso-contexto-cheio" data-cat="Contexto" data-cat-slug="contexto"
+                   data-command-id="ficou-lento-e-confuso-contexto-cheio" data-command-alias="context"
+                   data-cat="Contexto" data-cat-slug="contexto"
                    data-plat="cli desktop" data-risk="baixo"
                    data-search="ele ficou lento e confuso o contexto esta cheio context compress status ele ficou lento ficou burro de repente contexto cheio janela cheia por que esqueceu o comeco quanto do contexto ja usei context acabou o contexto contexto abre o medidor da janela de contexto com a quebra por categoria regras ferramentas memoria e conversa com o diagnostico na mao voce sabe se o problema e historico longo ou peso fixo context context all status">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2726,7 +2730,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Ele ficou lento e confuso, o contexto está cheio?</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">Provavelmente sim. O /context mostra quanto da janela do modelo está ocupada e por quê, antes de você decidir comprimir.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">Provavelmente sim. O /context mostra quanto da janela do modelo está ocupada e por quê, antes de você decidir comprimir.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/context</code>
@@ -2781,7 +2785,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="resposta-veio-pela-metade-ou-cortada" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="resposta-veio-pela-metade-ou-cortada" data-cat="Contexto" data-cat-slug="contexto"
+                   data-command-id="resposta-veio-pela-metade-ou-cortada" data-command-alias="compress"
+                   data-cat="Contexto" data-cat-slug="contexto"
                    data-plat="cli desktop telegram whatsapp" data-risk="medio"
                    data-search="a resposta veio pela metade ou cortada e agora compress context new resposta cortada veio pela metade parou de escrever no meio texto incompleto compress acabou o contexto no meio resposta truncada comprimir o historico contexto comprime a conversa guardando um resumo do que ja foi tratado com here n voce protege os ultimos turnos e resume so o resto sem perder o fio do trabalho compress here 5 compress --preview context">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2791,7 +2796,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">A resposta veio pela metade ou cortada, e agora?</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">Quase sempre é janela de contexto cheia. O /compress resume o histórico antigo e libera espaço para a resposta caber inteira.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">Quase sempre é janela de contexto cheia. O /compress resume o histórico antigo e libera espaço para a resposta caber inteira.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/compress</code>
@@ -2846,7 +2851,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="ele-esquece-o-que-falei-semana-passada" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="ele-esquece-o-que-falei-semana-passada" data-cat="Memória" data-cat-slug="memoria"
+                   data-command-id="ele-esquece-o-que-falei-semana-passada" data-command-alias="hermes-memory-setup memory-setup"
+                   data-cat="Memória" data-cat-slug="memoria"
                    data-plat="cli" data-risk="medio"
                    data-search="ele esqueceu o que eu falei semana passada hermes memory setup hermes memory status memory o agente esquece tudo memoria lembrar entre conversas nao lembra do cliente memoria de longo prazo perdeu o contexto do cliente como fazer ele lembrar memory setup memoria configura um provedor externo de memoria e passa a recuperar fatos entre conversas os arquivos memory md e user md continuam valendo por cima do provedor hermes memory setup hermes memory status memory">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2856,7 +2862,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Ele esqueceu o que eu falei semana passada</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">A memória embutida guarda pouco e envelhece. O hermes memory setup liga um provedor de memória de longo prazo, consultado em toda sessão nova.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">A memória embutida guarda pouco e envelhece. O hermes memory setup liga um provedor de memória de longo prazo, consultado em toda sessão nova.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes memory setup</code>
@@ -2911,7 +2917,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="instalei-um-mcp-e-a-ferramenta-nao-aparece" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="instalei-um-mcp-e-a-ferramenta-nao-aparece" data-cat="MCP" data-cat-slug="mcp"
+                   data-command-id="instalei-um-mcp-e-a-ferramenta-nao-aparece" data-command-alias="reload-mcp"
+                   data-cat="MCP" data-cat-slug="mcp"
                    data-plat="cli desktop" data-risk="baixo"
                    data-search="instalei um mcp e a ferramenta nao aparece reload mcp hermes mcp list tools mcp nao aparece ferramenta mcp sumiu instalei mcp e nada mcp com erro reload mcp conectar servidor mcp tools do mcp nao funcionam mcp desconectado mcp recarrega os servidores mcp e as ferramentas que eles expoem antes disso confirme se o servidor esta conectado e sem erro na lista reload mcp hermes mcp list hermes mcp test nome">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -2921,7 +2928,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Instalei um MCP e a ferramenta não aparece</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O Hermes lê os servidores MCP na abertura da sessão. O /reload mcp relê a configuração sem você fechar o chat e perder o fio.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O Hermes lê os servidores MCP na abertura da sessão. O /reload mcp relê a configuração sem você fechar o chat e perder o fio.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/reload mcp</code>
@@ -2990,7 +2997,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
         <div class="cmd-grid grid gap-4 md:grid-cols-2">
 
           <article id="nao-lembro-onde-paramos-ontem" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="nao-lembro-onde-paramos-ontem" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="nao-lembro-onde-paramos-ontem" data-command-alias="hermes-sessions-list sessions-list"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop" data-risk="baixo"
                    data-search="nao lembro onde paramos ontem como volto hermes sessions list hermes --resume id hermes -c voltar conversa de ontem onde paramos nao lembro o que pedi listar minhas conversas retomar sessao qual era o id da sessao sessions list recuperar conversa antiga sessao lista as sessoes guardadas na maquina e o caminho para retomar uma conversa quando voce nao lembra dela pelo nome nem pelo id hermes sessions list hermes --resume 3f2a91 hermes -c">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3000,7 +3008,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Não lembro onde paramos ontem, como volto?</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O hermes sessions list mostra as conversas salvas com data, título e identificador. Com o id na mão, hermes --resume &lt;id&gt; reabre a sessão inteira.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O hermes sessions list mostra as conversas salvas com data, título e identificador. Com o id na mão, hermes --resume &lt;id&gt; reabre a sessão inteira.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes sessions list</code>
@@ -3055,7 +3063,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="quero-voltar-pelo-nome-da-conversa" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-voltar-pelo-nome-da-conversa" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="quero-voltar-pelo-nome-da-conversa" data-command-alias="title"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="quero achar essa conversa pelo nome depois title hermes sessions rename id titulo hermes -c dar nome para achar depois salvar conversa com nome organizar as conversas retomar pelo nome title nomear sessao como acho aquela conversa apelido da conversa sessao grava um titulo na sessao atual o nome dado agora e o que aparece na lista depois e o atalho que voce usa para retomar title cliente acme hermes -c cliente acme hermes sessions rename 3f2a91 cliente acme agosto">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3065,7 +3074,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero achar essa conversa pelo nome depois</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /title dá nome à conversa atual. Depois você volta nela com hermes -c e o nome, sem procurar identificador nenhum.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /title dá nome à conversa atual. Depois você volta nela com hermes -c e o nome, sem procurar identificador nenhum.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/title</code>
@@ -3120,7 +3129,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="quero-mandar-a-conversa-para-o-cliente" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-mandar-a-conversa-para-o-cliente" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="quero-mandar-a-conversa-para-o-cliente" data-command-alias="save"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="quero mandar essa conversa para alguem save title exportar a conversa salvar o chat em arquivo mandar o historico por email salvar em markdown backup da conversa save copiar a conversa guardar o que foi discutido sessao grava a sessao em arquivo no diretorio atual com a opcao de esconder dados sensiveis e o jeito de tirar a conversa do chat e levar para o e-mail ou o drive save md proposta-acme md save json --redact">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3130,7 +3140,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero mandar essa conversa para alguém</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /save exporta a conversa atual em markdown, json ou html. Serve para guardar o histórico ou repassar o resultado sem print de tela.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /save exporta a conversa atual em markdown, json ou html. Serve para guardar o histórico ou repassar o resultado sem print de tela.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/save</code>
@@ -3176,7 +3186,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="quero-comecar-do-zero-sem-perder-a-conversa" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-comecar-do-zero-sem-perder-a-conversa" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="quero-comecar-do-zero-sem-perder-a-conversa" data-command-alias="new"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp dashboard" data-risk="baixo"
                    data-search="quero comecar do zero sem perder a conversa antiga new title save comecar do zero conversa nova limpar o historico misturou muito assunto recomecar o chat new nova sessao zerar a conversa sessao inicia uma conversa nova com identificador proprio mantendo perfil chaves e configuracao o historico antigo continua guardado e aparece em hermes sessions list title proposta acme agosto new hermes -c proposta acme agosto">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3186,7 +3197,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero começar do zero sem perder a conversa antiga</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /new abre uma sessão limpa, sem histórico pesando, e deixa a anterior salva. Dê um /title antes e você volta nela quando quiser.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /new abre uma sessão limpa, sem histórico pesando, e deixa a anterior salva. Dê um /title antes e você volta nela quando quiser.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/new</code>
@@ -3248,7 +3259,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
         <div class="cmd-grid grid gap-4 md:grid-cols-2">
 
           <article id="quero-isso-todo-dia-as-8h" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-isso-todo-dia-as-8h" data-cat="Cron e automação" data-cat-slug="cron-e-automacao"
+                   data-command-id="quero-isso-todo-dia-as-8h" data-command-alias="hermes-cron-create cron-create"
+                   data-cat="Cron e automação" data-cat-slug="cron-e-automacao"
                    data-plat="cli desktop dashboard" data-risk="baixo"
                    data-search="quero que ele faca isso todo dia as 8 da manha hermes cron create cron hermes cron list hermes cron run id rodar todo dia as 8 agendar tarefa automacao diaria relatorio automatico de manha tarefa recorrente cron agendar por horario todo dia no mesmo horario cron e automacao cria um agendamento que roda no horario definido com a instrucao que voce escreveu o gateway precisa estar ativo para o disparo acontecer hermes cron create hermes cron list hermes cron run id">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3258,7 +3270,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero que ele faça isso todo dia às 8 da manhã</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O hermes cron create agenda a tarefa com o pedido, o horário e o canal de entrega. O agente executa sozinho e manda o resultado onde você escolher.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O hermes cron create agenda a tarefa com o pedido, o horário e o canal de entrega. O agente executa sozinho e manda o resultado onde você escolher.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes cron create</code>
@@ -3313,7 +3325,8 @@ Reescreva só a parte do orçamento, em reais.</pre>
           </article>
 
           <article id="quero-que-ele-termine-sozinho" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-que-ele-termine-sozinho" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="quero-que-ele-termine-sozinho" data-command-alias="goal"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli desktop telegram whatsapp" data-risk="medio"
                    data-search="quero que ele termine sozinho sem pedir para continuar goal goal status goal pause stop terminar sem eu pedir objetivo ate concluir ele para no meio continuar ate acabar trabalho de varias etapas goal deixar rodando sozinho agente autonomo sessao mantem o objetivo vivo entre turnos voce define o que e terminar ele trabalha checa o proprio resultado e segue ate cumprir o criterio ou bater o limite de rodadas goal revisar as notas do mes e entregar uma planilha com uma linha por cliente e o total por categoria goal status goal pause">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3323,7 +3336,7 @@ Reescreva só a parte do orçamento, em reais.</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero que ele termine sozinho, sem pedir para continuar</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /goal declara um objetivo com critério de pronto. A cada rodada, o Hermes avalia se cumpriu e continua sozinho enquanto não cumpriu.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /goal declara um objetivo com critério de pronto. A cada rodada, o Hermes avalia se cumpriu e continua sozinho enquanto não cumpriu.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/goal</code>
@@ -3380,7 +3393,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="quero-rodar-sem-abrir-o-chat" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-rodar-sem-abrir-o-chat" data-cat="Sessão" data-cat-slug="sessao"
+                   data-command-id="quero-rodar-sem-abrir-o-chat" data-command-alias="oneshot-z"
+                   data-cat="Sessão" data-cat-slug="sessao"
                    data-plat="cli" data-risk="baixo"
                    data-search="quero rodar um pedido sem abrir o chat --oneshot -z hermes send --to plataforma rodar sem abrir o chat executar uma pergunta so automatizar pelo terminal script com hermes oneshot -z sem interface rodar em lote sessao executa o pedido em modo de tiro unico sem interface interativa e sem esperar voce digitar mais nada o resultado sai no terminal e pode ir para um arquivo hermes -z resumir o arquivo relatorio pdf em 5 linhas hermes -z liste os clientes sem telefone no arquivo clientes csv pendencias txt">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3390,7 +3404,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero rodar um pedido sem abrir o chat</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">A flag -z faz o Hermes responder uma pergunta única e devolver o texto no terminal. Bom para script, planilha de automação e tarefa agendada.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">A flag -z faz o Hermes responder uma pergunta única e devolver o texto no terminal. Bom para script, planilha de automação e tarefa agendada.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">--oneshot / -z</code>
@@ -3436,7 +3450,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="quero-aviso-no-telegram-quando-terminar" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="quero-aviso-no-telegram-quando-terminar" data-cat="Gateway e mensageria" data-cat-slug="gateway-e-mensageria"
+                   data-command-id="quero-aviso-no-telegram-quando-terminar" data-command-alias="hermes-send-to-plataforma send-to-plataforma"
+                   data-cat="Gateway e mensageria" data-cat-slug="gateway-e-mensageria"
                    data-plat="cli" data-risk="baixo"
                    data-search="quero um aviso no telegram quando a tarefa terminar hermes send --to plataforma hermes cron create avisar no telegram notificacao de cron mandar mensagem pelo terminal alerta no whatsapp send aviso quando terminar relatorio automatico no grupo mensagem automatica gateway e mensageria entrega texto arquivo ou saida de comando numa plataforma ja configurada nao conversa com o agente so leva o recado ate o destino hermes send --to telegram backup do fim do dia concluido hermes send --to telegram --file relatorio md">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3446,7 +3461,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Quero um aviso no Telegram quando a tarefa terminar</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O hermes send --to telegram manda a mensagem de dentro de qualquer script ou agendamento. Você recebe no celular sem abrir o terminal.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O hermes send --to telegram manda a mensagem de dentro de qualquer script ou agendamento. Você recebe no celular sem abrir o terminal.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes send --to &lt;plataforma&gt;</code>
@@ -3506,7 +3521,8 @@ com uma linha por cliente e o total por categoria</pre>
         <div class="cmd-grid grid gap-4 md:grid-cols-2">
 
           <article id="o-bot-parou-de-responder-no-telegram" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="o-bot-parou-de-responder-no-telegram" data-cat="Gateway e mensageria" data-cat-slug="gateway-e-mensageria"
+                   data-command-id="o-bot-parou-de-responder-no-telegram" data-command-alias="hermes-gateway-status gateway-status"
+                   data-cat="Gateway e mensageria" data-cat-slug="gateway-e-mensageria"
                    data-plat="cli" data-risk="baixo"
                    data-search="o bot parou de responder no telegram hermes gateway status hermes gateway start hermes logs gateway -f o bot nao responde telegram mudo gateway parado bot offline por que nao me responde no telegram gateway status bot caiu sumiu do telegram gateway e mensageria mostra o estado real do gateway ligado ou nao qual perfil atende identificador do processo e ultima atividade com isso voce separa problema de servico de credencial e de mensagem que nao chega hermes gateway status hermes gateway start hermes logs gateway -f">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3516,7 +3532,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">O bot parou de responder no Telegram</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">Antes de mexer em qualquer coisa, hermes gateway status mostra se o serviço está ativo, em que perfil e desde quando. Bot mudo quase sempre é serviço parado.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">Antes de mexer em qualquer coisa, hermes gateway status mostra se o serviço está ativo, em que perfil e desde quando. Bot mudo quase sempre é serviço parado.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes gateway status</code>
@@ -3571,7 +3587,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="o-bot-pediu-codigo-e-nao-me-liberou" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="o-bot-pediu-codigo-e-nao-me-liberou" data-cat="Gateway e mensageria" data-cat-slug="gateway-e-mensageria"
+                   data-command-id="o-bot-pediu-codigo-e-nao-me-liberou" data-command-alias="hermes-pairing-approve-codigo pairing-approve-codigo"
+                   data-cat="Gateway e mensageria" data-cat-slug="gateway-e-mensageria"
                    data-plat="cli" data-risk="alto"
                    data-search="o bot pediu um codigo e nao me liberou o acesso hermes pairing approve codigo hermes gateway status o bot pediu codigo nao consigo falar com o bot usuario nao autorizado liberar meu telegram bot ignora minha mensagem pairing codigo de acesso autorizar usuario gateway e mensageria aprova o pareamento de um usuario novo que mandou mensagem direta ao bot do outro lado a pessoa continua de onde estava com o mesmo historico hermes pairing list hermes pairing approve abc123">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3581,7 +3598,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">O bot pediu um código e não me liberou o acesso</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O gateway só conversa com quem está autorizado. O hermes pairing approve &lt;codigo&gt; libera o seu acesso, depois de conferir na lista que o pedido é mesmo seu.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O gateway só conversa com quem está autorizado. O hermes pairing approve &lt;codigo&gt; libera o seu acesso, depois de conferir na lista que o pedido é mesmo seu.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes pairing approve &lt;codigo&gt;</code>
@@ -3631,7 +3648,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="parou-de-funcionar-depois-de-atualizar" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="parou-de-funcionar-depois-de-atualizar" data-cat="Instalação e diagnóstico" data-cat-slug="instalacao-e-diagnostico"
+                   data-command-id="parou-de-funcionar-depois-de-atualizar" data-command-alias="hermes-doctor-fix doctor-fix"
+                   data-cat="Instalação e diagnóstico" data-cat-slug="instalacao-e-diagnostico"
                    data-plat="cli" data-risk="medio"
                    data-search="parou de funcionar depois que eu atualizei hermes doctor --fix hermes config check hermes logs errors --since 1h parou depois de atualizar atualizei e deu erro comando nao existe mais mudou de nome a atualizacao quebrou doctor config desatualizada erro depois do update instalacao e diagnostico passa pela bateria de verificacao do hermes e tenta reparar o que esta ao alcance dele apontando o resto com a sugestao de correcao o relatorio tambem mostra comando que mudou de nome entre versoes hermes doctor --fix hermes config check hermes logs errors --since 1h">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3641,7 +3659,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Parou de funcionar depois que eu atualizei</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O hermes doctor --fix roda as checagens de instalação, configuração e dependências e corrige o que for corrigível. É o primeiro passo depois de uma atualização que deu errado.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O hermes doctor --fix roda as checagens de instalação, configuração e dependências e corrige o que for corrigível. É o primeiro passo depois de uma atualização que deu errado.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes doctor --fix</code>
@@ -3696,7 +3714,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="ele-mexeu-num-arquivo-que-eu-nao-queria" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="ele-mexeu-num-arquivo-que-eu-nao-queria" data-cat="Segurança e permissões" data-cat-slug="seguranca-e-permissoes"
+                   data-command-id="ele-mexeu-num-arquivo-que-eu-nao-queria" data-command-alias="hermes-checkpoints checkpoints"
+                   data-cat="Segurança e permissões" data-cat-slug="seguranca-e-permissoes"
                    data-plat="cli" data-risk="alto"
                    data-search="ele mexeu num arquivo que eu nao queria hermes checkpoints rollback o agente estragou meu arquivo desfazer alteracao voltar versao anterior recuperar arquivo sobrescrito ele apagou meu arquivo rollback checkpoints arquivo mudou sozinho seguranca e permissoes mostra os pontos salvos antes das operacoes de escrita e o caminho para recuperar um arquivo sobrescrito pelo agente sem depender de backup externo hermes checkpoints rollback 3 hermes --checkpoints">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3706,7 +3725,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Ele mexeu num arquivo que eu não queria</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">Com proteção ligada, cada alteração de arquivo tem uma cópia guardada. O hermes checkpoints lista esses pontos e, dentro da sessão, o /rollback restaura o estado anterior.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">Com proteção ligada, cada alteração de arquivo tem uma cópia guardada. O hermes checkpoints lista esses pontos e, dentro da sessão, o /rollback restaura o estado anterior.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes checkpoints</code>
@@ -3779,7 +3798,8 @@ com uma linha por cliente e o total por categoria</pre>
         <div class="cmd-grid grid gap-4 md:grid-cols-2">
 
           <article id="estou-gastando-muito-este-mes" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="estou-gastando-muito-este-mes" data-cat="Modelos e providers" data-cat-slug="modelos-e-providers"
+                   data-command-id="estou-gastando-muito-este-mes" data-command-alias="usage"
+                   data-cat="Modelos e providers" data-cat-slug="modelos-e-providers"
                    data-plat="cli desktop telegram whatsapp" data-risk="baixo"
                    data-search="estou gastando muito como vejo o consumo usage hermes usage hermes auth reset provider estou gastando muito quanto gastei limite da conta quota usage quanto de cota resta vou estourar o limite custo do mes modelos e providers exibe quanto ja foi usado e quanto resta nas janelas de limite do provedor fora da sessao hermes usage mostra a mesma informacao no terminal usage hermes usage">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3789,7 +3809,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Estou gastando muito, como vejo o consumo?</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O /usage mostra o consumo da sessão e as janelas de limite da conta. É a leitura rápida antes de mandar uma tarefa grande.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O /usage mostra o consumo da sessão e as janelas de limite da conta. É a leitura rápida antes de mandar uma tarefa grande.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">/usage</code>
@@ -3835,7 +3855,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="onde-foi-meu-dinheiro-este-mes" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="onde-foi-meu-dinheiro-este-mes" data-cat="Instalação e diagnóstico" data-cat-slug="instalacao-e-diagnostico"
+                   data-command-id="onde-foi-meu-dinheiro-este-mes" data-command-alias="hermes-insights-days-30 insights-days-30"
+                   data-cat="Instalação e diagnóstico" data-cat-slug="instalacao-e-diagnostico"
                    data-plat="cli dashboard" data-risk="baixo"
                    data-search="onde foi meu dinheiro esse mes hermes insights --days 30 hermes insights --days 7 hermes prompt-size onde foi meu dinheiro relatorio de custo gasto por sessao quanto gastei esse mes insights token gasto custo por provedor quais conversas gastam mais instalacao e diagnostico analisa tokens e custo estimado no periodo escolhido com atividade por origem serve para achar a tarefa cara que voce nem lembrava que rodava hermes insights --days 30 hermes insights --days 7">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3845,7 +3866,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Onde foi meu dinheiro esse mês?</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O hermes insights --days 30 quebra o gasto por dia, sessão e provedor. É o relatório que mostra qual conversa ou automação está puxando o custo.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O hermes insights --days 30 quebra o gasto por dia, sessão e provedor. É o relatório que mostra qual conversa ou automação está puxando o custo.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes insights --days 30</code>
@@ -3891,7 +3912,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="algo-esta-disparando-tarefas-sozinho" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="algo-esta-disparando-tarefas-sozinho" data-cat="Segurança e permissões" data-cat-slug="seguranca-e-permissoes"
+                   data-command-id="algo-esta-disparando-tarefas-sozinho" data-command-alias="hermes-pause pause"
+                   data-cat="Segurança e permissões" data-cat-slug="seguranca-e-permissoes"
                    data-plat="cli desktop telegram" data-risk="medio"
                    data-search="tem coisa rodando sozinha e eu quero parar tudo hermes pause hermes resume stop gastando sozinho tarefa rodando sem eu pedir parar tudo freio de emergencia pause algo disparou varias vezes conter o gasto desligar automacoes seguranca e permissoes interrompe a origem das execucoes automaticas nao so uma conversa o que ja esta rodando termina o que ainda ia comecar fica parado ate voce liberar hermes pause hermes cron list hermes resume">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3901,7 +3923,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Tem coisa rodando sozinha e eu quero parar tudo</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">O hermes pause é o freio de emergência: suspende agendamentos, fila de tarefas e novos turnos do atendimento de uma vez. Para voltar, hermes resume.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">O hermes pause é o freio de emergência: suspende agendamentos, fila de tarefas e novos turnos do atendimento de uma vez. Para voltar, hermes resume.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes pause</code>
@@ -3956,7 +3978,8 @@ com uma linha por cliente e o total por categoria</pre>
           </article>
 
           <article id="diz-que-estourei-o-limite-mas-tenho-credito" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="diz-que-estourei-o-limite-mas-tenho-credito" data-cat="Modelos e providers" data-cat-slug="modelos-e-providers"
+                   data-command-id="diz-que-estourei-o-limite-mas-tenho-credito" data-command-alias="hermes-auth-reset-provider auth-reset-provider"
+                   data-cat="Modelos e providers" data-cat-slug="modelos-e-providers"
                    data-plat="cli" data-risk="baixo"
                    data-search="diz que estourei o limite mas eu tenho credito hermes auth reset provider hermes auth list usage hermes fallback add erro 429 estourei o limite rate limit quota exceeded diz que acabou mas tenho credito auth reset credencial presa parou por limite no meio da tarefa modelos e providers zera o estado de esgotamento ou de espera de um provedor antes de resetar vale conferir qual credencial esta marcada e se o saldo existe mesmo hermes auth list hermes auth reset openrouter usage">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -3966,7 +3989,7 @@ com uma linha por cliente e o total por categoria</pre>
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">Diz que estourei o limite, mas eu tenho crédito</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">Isso costuma ser status preso na credencial. O hermes auth reset &lt;provider&gt; limpa o bloqueio e a próxima chamada tenta de novo.</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">Isso costuma ser status preso na credencial. O hermes auth reset &lt;provider&gt; limpa o bloqueio e a próxima chamada tenta de novo.</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">hermes auth reset &lt;provider&gt;</code>
@@ -4858,217 +4881,7 @@ com uma linha por cliente e o total por categoria</pre>
 
   <div id="toast" class="toast glass rounded-xl px-4 py-2.5 text-xs font-semibold text-white" role="status" aria-live="polite"></div>
 
-  <script>
-  /* Busca baseline da v1: filtra por token sobre data-search, com filtro de categoria
-     e copiar comando. A camada de acessibilidade, deep-link e tracking evolui no card
-     seguinte; o HTML acima ja carrega todos os cards para crawler e para quem esta sem JS. */
-  (function () {
-    'use strict';
-
-    var CONFIG = {
-      total: 24,
-      totalIndice: 118,
-      vazioTitulo: 'Ainda não temos esse caso mapeado por aqui.'
-    };
-
-    var input = document.getElementById('cmdSearch');
-    var clearBtn = document.getElementById('cmdClear');
-    var resetBtn = document.getElementById('cmdReset');
-    var countEl = document.getElementById('cmdCount');
-    var emptyEl = document.getElementById('emptyState');
-    var grid = document.getElementById('solucoes');
-    var cards = Array.prototype.slice.call(document.querySelectorAll('.cmd-card'));
-    var groups = Array.prototype.slice.call(document.querySelectorAll('[data-group-block]'));
-    var catPills = Array.prototype.slice.call(document.querySelectorAll('[data-cat-filter]'));
-    var platPills = Array.prototype.slice.call(document.querySelectorAll('[data-plat-filter]'));
-    var toast = document.getElementById('toast');
-    var toastTimer = null;
-    var state = { q: '', cat: 'all', plat: 'all' };
-
-    if (!input || !cards.length) return;
-
-    function normalize(value) {
-      return String(value || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9\s-]/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-    }
-
-    function tokens(q) {
-      return normalize(q).split(' ').filter(function (t) { return t.length > 1; });
-    }
-
-    function matches(card, list) {
-      if (!list.length) return true;
-      var hay = card.getAttribute('data-search') || '';
-      for (var i = 0; i < list.length; i++) {
-        if (hay.indexOf(list[i]) === -1) return false;
-      }
-      return true;
-    }
-
-    function apply() {
-      var list = tokens(state.q);
-      var shown = 0;
-      cards.forEach(function (card) {
-        var okCat = state.cat === 'all' || card.getAttribute('data-cat-slug') === state.cat;
-        var okPlat = state.plat === 'all' || (' ' + (card.getAttribute('data-plat') || '') + ' ').indexOf(' ' + state.plat + ' ') !== -1;
-        var okText = matches(card, list);
-        var visible = okCat && okPlat && okText;
-        card.hidden = !visible;
-        if (visible) shown++;
-      });
-
-      groups.forEach(function (block) {
-        var has = block.querySelector('.cmd-card:not([hidden])');
-        block.hidden = !has;
-      });
-
-      if (countEl) {
-        countEl.innerHTML = 'Mostrando <span class="stat-num font-bold text-white">' + shown + '</span> de <span class="stat-num font-bold text-white">' + CONFIG.total + '</span> soluções';
-      }
-      if (emptyEl) emptyEl.classList.toggle('hidden', shown > 0);
-      if (clearBtn) clearBtn.classList.toggle('hidden', !state.q && state.cat === 'all' && state.plat === 'all');
-
-      catPills.forEach(function (pill) {
-        var on = pill.getAttribute('data-cat-filter') === state.cat;
-        pill.classList.toggle('is-active', on);
-        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-      platPills.forEach(function (pill) {
-        var on = pill.getAttribute('data-plat-filter') === state.plat;
-        pill.classList.toggle('is-active', on);
-        pill.setAttribute('aria-pressed', on ? 'true' : 'false');
-      });
-    }
-
-    function setQuery(value) {
-      state.q = value || '';
-      input.value = state.q;
-      apply();
-    }
-
-    var timer = null;
-    input.addEventListener('input', function () {
-      clearTimeout(timer);
-      timer = setTimeout(function () { setQuery(input.value); }, 120);
-    });
-
-    input.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape') { setQuery(''); input.blur(); }
-    });
-
-    catPills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        state.cat = pill.getAttribute('data-cat-filter');
-        apply();
-      });
-    });
-
-    platPills.forEach(function (pill) {
-      pill.addEventListener('click', function () {
-        state.plat = pill.getAttribute('data-plat-filter');
-        apply();
-      });
-    });
-
-    Array.prototype.slice.call(document.querySelectorAll('[data-chip]')).forEach(function (chip) {
-      chip.addEventListener('click', function () {
-        state.cat = 'all';
-        state.plat = 'all';
-        setQuery(chip.getAttribute('data-chip'));
-        input.focus();
-      });
-    });
-
-    function clearAll() {
-      state.cat = 'all';
-      state.plat = 'all';
-      setQuery('');
-      input.focus();
-    }
-    if (clearBtn) clearBtn.addEventListener('click', clearAll);
-    if (resetBtn) resetBtn.addEventListener('click', clearAll);
-
-    var filtersToggle = document.getElementById('cmdFiltersToggle');
-    var filtersPanel = document.getElementById('cmdFilters');
-    if (filtersToggle && filtersPanel) {
-      filtersToggle.addEventListener('click', function () {
-        var open = filtersToggle.getAttribute('aria-expanded') === 'true';
-        filtersToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
-        filtersPanel.classList.toggle('hidden', open);
-      });
-    }
-
-    document.addEventListener('keydown', function (event) {
-      if (event.key !== '/') return;
-      var el = document.activeElement;
-      var tag = el ? el.tagName : '';
-      if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT' || (el && el.isContentEditable)) return;
-      event.preventDefault();
-      input.focus();
-      input.select();
-    });
-
-    function showToast(text) {
-      if (!toast) return;
-      toast.textContent = text;
-      toast.classList.add('show');
-      clearTimeout(toastTimer);
-      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2000);
-    }
-
-    document.addEventListener('click', function (event) {
-      var btn = event.target.closest('[data-copy]');
-      if (!btn) return;
-      var text = btn.getAttribute('data-copy');
-      var done = function () {
-        btn.classList.add('is-done');
-        var label = btn.querySelector('[data-copy-label]');
-        var previous = label ? label.textContent : '';
-        if (label) label.textContent = 'Copiado';
-        showToast('Copiado');
-        setTimeout(function () {
-          btn.classList.remove('is-done');
-          if (label) label.textContent = previous;
-        }, 2000);
-      };
-      var fail = function () { showToast('Selecione o comando e copie'); };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(done).catch(fail);
-      } else {
-        try {
-          var ta = document.createElement('textarea');
-          ta.value = text;
-          ta.setAttribute('readonly', '');
-          ta.style.position = 'absolute';
-          ta.style.left = '-9999px';
-          document.body.appendChild(ta);
-          ta.select();
-          document.execCommand('copy');
-          document.body.removeChild(ta);
-          done();
-        } catch (err) { fail(); }
-      }
-    });
-
-    // Âncora direta (#id de card ou de comando do índice): destaca e abre o grupo.
-    if (location.hash.length > 1) {
-      var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-      if (target) {
-        var block = target.closest('[data-group-block]');
-        if (block) block.hidden = false;
-        target.classList.add('is-target');
-        setTimeout(function () { target.classList.remove('is-target'); }, 2200);
-      }
-    }
-
-    apply();
-  })();
-  </script>
+  <script src="/static/comandos-search.js?v=20261230" defer></script>
   <script src="/static/site-shell.js?v=20261230a" defer></script>
 </body>
 </html>

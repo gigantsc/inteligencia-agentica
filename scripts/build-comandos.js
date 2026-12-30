@@ -77,6 +77,15 @@ const slugify = (value) =>
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
 
+/** Apelidos aceitos na ancora (#compress, #gateway-status): comando sem barra e sem "hermes". */
+function commandAliases(comando) {
+  const base = slugify(comando);
+  const semHermes = base.replace(/^hermes-/, '');
+  const aliases = new Set([base, semHermes]);
+  aliases.delete('');
+  return [...aliases].join(' ');
+}
+
 const nf = new Intl.NumberFormat('pt-BR');
 
 /** Destaca `trechos entre crases` como <code> inline, sem innerHTML. */
@@ -247,7 +256,8 @@ function renderCard(card) {
 
   return `
           <article id="${esc(card.id)}" class="cmd-card rounded-2xl p-5 flex flex-col gap-3.5"
-                   data-command-id="${esc(card.id)}" data-cat="${esc(card.categoria)}" data-cat-slug="${esc(slugify(card.categoria))}"
+                   data-command-id="${esc(card.id)}" data-command-alias="${esc(commandAliases(card.comando))}"
+                   data-cat="${esc(card.categoria)}" data-cat-slug="${esc(slugify(card.categoria))}"
                    data-plat="${esc((card.disponivel_em || []).join(' '))}" data-risk="${esc(card.risco)}"
                    data-search="${search}">
             <div class="flex items-start justify-between gap-2 flex-wrap">
@@ -257,7 +267,7 @@ function renderCard(card) {
 
             <h3 class="cmd-title text-base sm:text-lg font-bold leading-snug">${inlineCode(card.titulo)}</h3>
 
-            <p class="text-[13px] text-gray-300 leading-relaxed">${inlineCode(card.resposta_curta)}</p>
+            <p class="cmd-symptom text-[13px] text-gray-300 leading-relaxed">${inlineCode(card.resposta_curta)}</p>
 
             <div class="flex flex-wrap items-center gap-1.5">
               <code class="cmd-code-inline">${esc(card.comando)}</code>
