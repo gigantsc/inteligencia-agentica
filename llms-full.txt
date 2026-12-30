@@ -6,6 +6,7 @@
 - **Website:** https://inteligenciaagentica.com.br/
 - **Casos Reais de Agentes de IA:** https://inteligenciaagentica.com.br/cases/ (326 casos práticos divididos por setores empresariais)
 - **Ferramentas Hermes (Curadoria):** https://inteligenciaagentica.com.br/ferramentas-hermes-agent/ (153 repositórios: MCPs, skills, interfaces, memória e automação)
+- **Comandos do Hermes Agent (cheatsheet pesquisável):** https://inteligenciaagentica.com.br/comandos/ (118 comandos filtráveis por sintoma, categoria e plataforma, com exemplos de uso)
 - **Curso Hermes Agent em Português (gratuito):** https://inteligenciaagentica.com.br/curso-hermes-agent/ (curso gratuito com 10 módulos e 40 aulas em texto sobre Hermes Agent)
 - **Encontros ao Vivo:** https://inteligenciaagentica.com.br/ao-vivo/ (Mentorias e plantões semanais gratuitos toda quinta-feira)
 - **CineMaker (Vídeos Longos IA):** https://inteligenciaagentica.com.br/cinemaker/ (Produtora completa de vídeos com IA)
@@ -994,6 +995,341 @@
 - **Tags:** Agentes de IA, Automação, Negócios, CMO, DevOps
 - **Resumo:** Descubra como empresas estão substituindo tarefas repetitivas por agentes especializados em DevOps, CMO, SEO e Business Intelligence.
 - **URL:** https://inteligenciaagentica.com.br/blog/equipe-de-agentes-autonomos-para-empresas/
+
+
+---
+
+# Comandos do Hermes Agent
+
+Página de referência: https://inteligenciaagentica.com.br/comandos/ | Conferido em 2026-12-30, Hermes v1.1.2.
+
+24 dores comuns de quem usa o Hermes Agent, com o comando que resolve e um exemplo. Depois vem a lista completa de comandos por categoria.
+
+## A conversa deu errado
+
+### Esqueci de um detalhe no pedido, qual comando eu uso?
+Comando: /undo
+O /undo desfaz a última troca e devolve o seu pedido para você reescrever com o detalhe que faltou. A conversa continua a mesma, sem começar de novo.
+Exemplo (Desfazer a última troca e reescrever o pedido): /undo Reescreva a proposta do cliente Acme incluindo prazo de 15 dias e pagamento em 3 vezes.
+
+### A resposta veio errada, quero tentar de novo
+Comando: /retry
+O /retry reenvia o seu último pedido e gera uma resposta nova. Você não precisa digitar tudo outra vez.
+Exemplo (Repetir o último pedido): /retry
+
+### Ele está indo na direção errada e não consigo parar
+Comando: /stop
+O /stop interrompe o turno em andamento e encerra os processos que ele abriu. A conversa continua ali, pronta para a próxima instrução.
+Exemplo (Interromper o que está rodando agora): /stop
+
+### Quero trocar o modelo só nesta conversa
+Comando: /model
+O /model abre a lista dos provedores já configurados e troca o modelo da conversa atual. A próxima resposta já sai no modelo novo.
+Exemplo (Ver os modelos disponíveis e escolher): /model
+
+## Ele ficou confuso, sem memória ou sem ferramenta
+
+### Ele ficou lento e confuso, o contexto está cheio?
+Comando: /context
+Provavelmente sim. O /context mostra quanto da janela do modelo está ocupada e por quê, antes de você decidir comprimir.
+Exemplo (Ver o uso da janela agora): /context
+
+### A resposta veio pela metade ou cortada, e agora?
+Comando: /compress
+Quase sempre é janela de contexto cheia. O /compress resume o histórico antigo e libera espaço para a resposta caber inteira.
+Exemplo (Comprimir e manter as últimas 5 trocas): /compress here 5
+
+### Ele esqueceu o que eu falei semana passada
+Comando: hermes memory setup
+A memória embutida guarda pouco e envelhece. O hermes memory setup liga um provedor de memória de longo prazo, consultado em toda sessão nova.
+Exemplo (Ligar a memória de longo prazo): hermes memory setup
+
+### Instalei um MCP e a ferramenta não aparece
+Comando: /reload mcp
+O Hermes lê os servidores MCP na abertura da sessão. O /reload mcp relê a configuração sem você fechar o chat e perder o fio.
+Exemplo (Recarregar os servidores na sessão atual): /reload mcp
+
+## Não lembro onde paramos
+
+### Não lembro onde paramos ontem, como volto?
+Comando: hermes sessions list
+O hermes sessions list mostra as conversas salvas com data, título e identificador. Com o id na mão, hermes --resume <id> reabre a sessão inteira.
+Exemplo (Ver as conversas salvas): hermes sessions list
+
+### Quero achar essa conversa pelo nome depois
+Comando: /title
+O /title dá nome à conversa atual. Depois você volta nela com hermes -c e o nome, sem procurar identificador nenhum.
+Exemplo (Nomear antes de sair): /title cliente acme
+
+### Quero mandar essa conversa para alguém
+Comando: /save
+O /save exporta a conversa atual em markdown, json ou html. Serve para guardar o histórico ou repassar o resultado sem print de tela.
+Exemplo (Exportar em markdown com nome): /save md proposta-acme.md
+
+### Quero começar do zero sem perder a conversa antiga
+Comando: /new
+O /new abre uma sessão limpa, sem histórico pesando, e deixa a anterior salva. Dê um /title antes e você volta nela quando quiser.
+Exemplo (Nomear a atual e abrir uma nova): /title proposta acme agosto /new
+
+## Quero que ele trabalhe sozinho
+
+### Quero que ele faça isso todo dia às 8 da manhã
+Comando: hermes cron create
+O hermes cron create agenda a tarefa com o pedido, o horário e o canal de entrega. O agente executa sozinho e manda o resultado onde você escolher.
+Exemplo (Criar o agendamento pelo assistente): hermes cron create
+
+### Quero que ele termine sozinho, sem pedir para continuar
+Comando: /goal
+O /goal declara um objetivo com critério de pronto. A cada rodada, o Hermes avalia se cumpriu e continua sozinho enquanto não cumpriu.
+Exemplo (Declarar o objetivo com critério claro): /goal revisar as notas do mes e entregar uma planilha com uma linha por cliente e o total por categoria
+
+### Quero rodar um pedido sem abrir o chat
+Comando: --oneshot / -z
+A flag -z faz o Hermes responder uma pergunta única e devolver o texto no terminal. Bom para script, planilha de automação e tarefa agendada.
+Exemplo (Pergunta única no terminal): hermes -z "resumir o arquivo relatorio.pdf em 5 linhas"
+
+### Quero um aviso no Telegram quando a tarefa terminar
+Comando: hermes send --to <plataforma>
+O hermes send --to telegram manda a mensagem de dentro de qualquer script ou agendamento. Você recebe no celular sem abrir o terminal.
+Exemplo (Aviso simples no fim do script): hermes send --to telegram "backup do fim do dia concluido"
+
+## O bot caiu ou algo quebrou
+
+### O bot parou de responder no Telegram
+Comando: hermes gateway status
+Antes de mexer em qualquer coisa, hermes gateway status mostra se o serviço está ativo, em que perfil e desde quando. Bot mudo quase sempre é serviço parado.
+Exemplo (Ver se o serviço está no ar): hermes gateway status
+
+### O bot pediu um código e não me liberou o acesso
+Comando: hermes pairing approve <codigo>
+O gateway só conversa com quem está autorizado. O hermes pairing approve <codigo> libera o seu acesso, depois de conferir na lista que o pedido é mesmo seu.
+Exemplo (Ver os pedidos pendentes): hermes pairing list
+Aviso: Aprovar sem conferir quem pediu libera o seu agente, com as suas chaves e os seus arquivos, para a pessoa errada. Confira o nome e o identificador na lista antes de rodar o comando.
+
+### Parou de funcionar depois que eu atualizei
+Comando: hermes doctor --fix
+O hermes doctor --fix roda as checagens de instalação, configuração e dependências e corrige o que for corrigível. É o primeiro passo depois de uma atualização que deu errado.
+Exemplo (Diagnosticar e corrigir): hermes doctor --fix
+
+### Ele mexeu num arquivo que eu não queria
+Comando: hermes checkpoints
+Com proteção ligada, cada alteração de arquivo tem uma cópia guardada. O hermes checkpoints lista esses pontos e, dentro da sessão, o /rollback restaura o estado anterior.
+Exemplo (Ver os pontos salvos): hermes checkpoints
+Aviso: Restaurar um checkpoint sobrescreve os arquivos como estavam naquele momento. Tudo que foi editado depois dele se perde, inclusive mudanças suas. Confira o ponto antes de restaurar.
+
+## Estou gastando demais
+
+### Estou gastando muito, como vejo o consumo?
+Comando: /usage
+O /usage mostra o consumo da sessão e as janelas de limite da conta. É a leitura rápida antes de mandar uma tarefa grande.
+Exemplo (Ver consumo e limites): /usage
+
+### Onde foi meu dinheiro esse mês?
+Comando: hermes insights --days 30
+O hermes insights --days 30 quebra o gasto por dia, sessão e provedor. É o relatório que mostra qual conversa ou automação está puxando o custo.
+Exemplo (Últimos 30 dias): hermes insights --days 30
+
+### Tem coisa rodando sozinha e eu quero parar tudo
+Comando: hermes pause
+O hermes pause é o freio de emergência: suspende agendamentos, fila de tarefas e novos turnos do atendimento de uma vez. Para voltar, hermes resume.
+Exemplo (Parar tudo agora): hermes pause
+
+### Diz que estourei o limite, mas eu tenho crédito
+Comando: hermes auth reset <provider>
+Isso costuma ser status preso na credencial. O hermes auth reset <provider> limpa o bloqueio e a próxima chamada tenta de novo.
+Exemplo (Ver o estado das credenciais): hermes auth list
+
+## Lista completa de comandos por categoria
+
+### Configuração
+- `AGENTS.md`: Injetar instruções do projeto em toda sessão, junto com memória e skills pré-carregadas.
+- `hermes config check`: Detectar configurações ausentes ou desatualizadas depois de uma atualização.
+- `hermes config edit`: Abrir o config.yaml no editor definido na variável EDITOR.
+- `hermes config set <chave> <valor>`: Gravar um valor de configuração, encaminhando segredos para o .env.
+- `hermes config show`: Mostrar a configuração efetiva que o Hermes está usando agora.
+- `HERMES_HOME (~/.hermes)`: Guardar config, chaves, sessões, skills, memória e logs em um único diretório por perfil.
+
+### Contexto
+- `/compress`: Comprimir o histórico da conversa, opcionalmente mantendo os últimos turnos ou focando em um tema.
+- `/compress here 5`: Corrigir resposta incompleta causada por janela de contexto cheia, comprimindo ou abrindo sessão nova.
+- `/context`: Mostrar a janela de contexto em detalhe, com medidor, quebra por categoria e estatísticas de compressão.
+- `janela de contexto`: Limitar quanto texto o modelo consegue considerar por vez, entre regras, memória, histórico e ferramentas.
+
+### Cron e automação
+- `/cron`: Gerenciar tarefas agendadas a partir da conversa.
+- `hermes cron create`: Criar uma tarefa agendada com prompt, horário e canal de entrega.
+- `hermes cron list`: Listar as tarefas agendadas com horário, estado e último resultado.
+- `hermes cron run <id>`: Disparar uma tarefa agendada imediatamente, sem esperar o horário.
+- `hermes cron runs <id>`: Mostrar o histórico de execuções de uma tarefa agendada.
+
+### Ferramentas e toolsets
+- `-t / --toolsets`: Habilitar apenas os toolsets informados naquela execução.
+- `/reload`: Recarregar o .env, os servidores MCP ou a lista de skills sem reiniciar o Hermes.
+- `/tools`: Gerenciar as ferramentas da sessão: listar, desligar e ligar.
+- `hermes tools list`: Listar todas as ferramentas e toolsets com o estado ligado ou desligado.
+
+### Gateway e mensageria
+- `hermes gateway install`: Instalar o gateway como serviço do usuário para subir sozinho com o sistema.
+- `hermes gateway list`: Listar os gateways configurados por perfil nesta máquina.
+- `hermes gateway run`: Rodar o gateway no terminal atual, com log visível, em vez de como serviço.
+- `hermes gateway setup`: Abrir a configuração interativa das plataformas de mensagem (Telegram, Discord, Slack, WhatsApp).
+- `hermes gateway start`: Iniciar o serviço do gateway em segundo plano para receber mensagens das plataformas.
+- `hermes gateway status`: Mostrar se o serviço do gateway está ativo, em que perfil e desde quando.
+- `hermes gateway status && hermes logs gateway -f`: Diagnosticar bot que não responde em sequência: serviço, gateway duplicado, pareamento e log.
+- `hermes gateway stop`: Parar o serviço do gateway, interrompendo o atendimento pelas plataformas.
+- `hermes pairing approve <codigo>`: Aprovar o pareamento de um usuário novo que pediu acesso ao bot por mensagem direta.
+- `hermes send --to <plataforma>`: Enviar uma mensagem para uma plataforma configurada a partir de script, cron ou terminal.
+- `hermes whatsapp`: Iniciar o fluxo de pareamento da ponte de WhatsApp lendo o QR code.
+
+### Instalação e diagnóstico
+- `--safe-mode`: Iniciar sem config do usuário, regras, memória, plugins e MCP, para isolar problema.
+- `hermes backup`: Gerar um zip com o diretório do Hermes (config, sessões, skills, memória).
+- `hermes completion`: Imprimir o script de autocompletar para bash, zsh ou fish.
+- `hermes debug share`: Montar e enviar um pacote de depuração com logs e informação do sistema para suporte.
+- `hermes doctor`: Rodar a bateria de checagens de instalação, dependências, rede, config e chaves.
+- `hermes doctor --fix`: Restaurar o funcionamento após atualização, checando config, dependências e compatibilidade de estado.
+- `hermes dump`: Gerar um resumo da configuração pronto para colar em um pedido de ajuda.
+- `hermes import <arquivo.zip>`: Restaurar um backup zip gerado pelo hermes backup.
+- `hermes insights`: Mostrar análise de tokens, custo e atividade por período e por origem.
+- `hermes logs`: Ler as últimas linhas de um arquivo de log (agent, errors, gateway, gui e outros).
+- `hermes plugins list`: Listar os plugins instalados no perfil e o estado de cada um.
+- `hermes prompt-size`: Mostrar o detalhamento em bytes do prompt de sistema e dos esquemas de ferramentas.
+- `hermes status`: Mostrar em uma tela o estado dos componentes, do gateway e da autenticação.
+- `hermes uninstall`: Remover a instalação do Hermes, com opção de apagar ou manter os dados.
+- `hermes update`: Baixar a versão mais recente, reinstalar dependências e reiniciar os serviços.
+- `hermes update --check`: Verificar se existe versão nova sem instalar nada.
+- `hermes: command not found`: Resolver o erro de comando inexistente, que costuma ser PATH não atualizado ou subcomando removido.
+
+### Kanban e multi-agente
+- `-w / --worktree`: Executar a sessão em um worktree de git isolado.
+- `/kanban`: Acessar o quadro de tarefas multi-perfil dentro da conversa.
+- `hermes kanban`: Gerenciar o quadro de tarefas compartilhado entre perfis, com criação, dispensa e acompanhamento.
+- `hermes kanban create`: Criar uma tarefa no quadro com responsável, pais e critérios de aceite.
+- `hermes kanban dispatch`: Executar uma passagem manual do dispatcher, promovendo tarefas e acionando trabalhadores.
+- `hermes kanban stats`: Mostrar contagem por estado e por responsável, com a idade da tarefa pronta mais antiga.
+- `hermes worktree prune`: Remover worktrees de git já mesclados e sem trabalho pendente.
+
+### MCP
+- `/mcp`: Gerenciar servidores e ferramentas MCP de forma interativa dentro da sessão.
+- `hermes mcp add`: Adicionar um servidor MCP para dar ferramentas novas ao agente.
+- `hermes mcp list`: Listar os servidores MCP configurados e o estado de cada um.
+- `hermes mcp login <nome>`: Fazer login OAuth em um servidor MCP que exige autenticação.
+
+### Memória
+- `/memory`: Revisar gravações de memória pendentes e ligar ou desligar o portão de aprovação.
+- `hermes memory setup`: Configurar um provedor externo de memória de longo prazo.
+- `hermes memory status`: Mostrar qual provedor de memória está ativo e como está configurado.
+
+### Modelos e providers
+- `--reasoning <nivel>`: Definir o esforço de raciocínio da execução, de none até ultra.
+- `-m / --model`: Sobrescrever o modelo apenas para aquela execução, sem mudar a configuração.
+- `/model`: Alternar o modelo da conversa atual, com opção de tornar o escolhido global.
+- `/reasoning`: Ajustar o esforço de raciocínio e como ele aparece na conversa.
+- `/usage`: Mostrar consumo de tokens e as janelas de limite da conta.
+- `hermes auth add <provider>`: Adicionar uma credencial ao pool do provedor, por chave ou OAuth.
+- `hermes auth list`: Listar as credenciais em pool por provedor, com status e prioridade.
+- `hermes auth reset <provider>`: Limpar o status de esgotamento de um provedor ou de uma credencial específica.
+- `hermes auth reset <provider>`: Destravar erro 429 ou de cota esgotada, limpando status e alternando credencial ou reserva.
+- `hermes fallback add`: Adicionar um provedor à cadeia de reserva usada quando o principal falha.
+- `hermes fallback check --live`: Verificar se cada entrada da cadeia de reserva responde de verdade.
+- `hermes model`: Abrir o seletor interativo de provedores e modelos, incluindo chaves, OAuth e endpoints próprios.
+- `hermes model --refresh`: Limpar o cache do seletor e buscar de novo a lista de modelos de cada provedor.
+- `hermes portal`: Consultar e gerenciar a conta Nous Portal, incluindo o Tool Gateway.
+- `hermes usage`: Mostrar as janelas de limite de uso da conta sem abrir uma sessão.
+
+### Perfis
+- `hermes profile create <nome>`: Criar um perfil novo, com diretório e configuração próprios.
+- `hermes profile export <nome>`: Empacotar um perfil em tarball para levar a outra máquina.
+- `hermes profile list`: Listar os perfis do Hermes com home próprio, config e sessões isoladas.
+- `perfis (-p)`: Manter instâncias independentes com config, chaves, sessões e skills separadas.
+
+### Primeiros passos
+- `hermes`: Abrir a sessão interativa do agente no terminal, com memória, regras e ferramentas carregadas.
+- `hermes dashboard`: Subir o painel web local para acompanhar sessões, custos e configuração.
+- `hermes desktop`: Compilar e abrir o aplicativo Hermes Desktop nativo.
+- `hermes setup`: Abrir o assistente interativo para configurar provedor, chave de API e demais seções.
+- `hermes setup --portal`: Fazer o login único no Nous Portal e configurar a Nous como provedor de inferência com Tool Gateway.
+
+### Segurança e permissões
+- `--checkpoints`: Salvar checkpoint dos arquivos antes de operação destrutiva, para poder usar /rollback.
+- `--yolo`: Desligar todos os pedidos de aprovação de comando perigoso.
+- `/yolo`: Ligar ou desligar o modo que pula todas as aprovações de comando perigoso.
+- `hermes approvals`: Minerar o histórico e propor uma lista de comandos aprovados automaticamente.
+- `hermes checkpoints`: Inspecionar, podar ou limpar os checkpoints de arquivos gravados antes de operações destrutivas.
+- `hermes console`: Abrir o console de comandos do Hermes, que permite testar comandos com proteção.
+- `hermes pause`: Pausar cron, dispatch do kanban e novos turnos do gateway de uma vez.
+- `hermes security audit`: Checar vulnerabilidades conhecidas no ambiente, plugins e servidores MCP via OSV.dev.
+
+### Sessão
+- `--continue / -c`: Retomar a sessão mais recente, ou a sessão com o nome informado.
+- `--in <diretorio>`: Entrar no diretório informado antes de iniciar ou retomar uma sessão.
+- `--oneshot / -z`: Enviar um prompt, imprimir só a resposta final e sair, sem banner nem ruído de sessão.
+- `--resume / -r`: Retomar uma sessão específica por id ou título, ou usar latest para a mais recente.
+- `/goal`: Definir um objetivo que o Hermes persegue entre turnos até cumprir os critérios.
+- `/help`: Listar os comandos disponíveis e filtrar por texto.
+- `/new`: Iniciar uma sessão nova, com id e histórico limpos, mantendo perfil e config.
+- `/quit`: Encerrar a sessão do CLI, com opção de apagar também o histórico.
+- `/retry`: Reenviar a última mensagem ao agente, gerando nova resposta.
+- `/rewind`: Voltar a um prompt anterior para editá-lo e reenviar, ou abrir um ramo a partir dele.
+- `/save`: Exportar a conversa atual em json, md ou html, com opção de ocultar dados sensíveis.
+- `/status`: Mostrar sessão, modelo, tokens e informação de contexto sem chamar o modelo.
+- `/stop`: Interromper o turno em execução e parar subagentes e processos daquela sessão.
+- `/title`: Definir um título para a sessão atual, para achá-la depois.
+- `/undo`: Voltar N turnos de usuário e refazer o pedido.
+- `hermes sessions list`: Listar as sessões salvas com data, título e identificador.
+- `hermes sessions prune`: Apagar sessões antigas de acordo com um critério de tempo ou quantidade.
+- `hermes sessions rename <id> <titulo>`: Dar um título legível a uma sessão salva para encontrá-la depois.
+
+### Skills
+- `-s / --skills`: Carregar uma ou mais skills já no início da sessão.
+- `/skills`: Buscar, instalar, inspecionar e gerenciar skills sem sair da conversa.
+- `hermes skills audit`: Revisar as skills instaladas procurando riscos e conteúdo suspeito.
+- `hermes skills install <nome>`: Instalar uma skill do catálogo ou de uma URL no perfil atual.
+- `hermes skills list`: Listar as skills instaladas no perfil com estado e origem.
+- `hermes skills search <termo>`: Pesquisar skills nos registros disponíveis pelo nome ou assunto.
+- `hermes skills update`: Atualizar as skills instaladas para as versões mais recentes dos registros.
+
+## Perguntas frequentes
+
+**Qual comando do Hermes Agent comprime o contexto?**
+
+O /compress resume o histórico antigo e devolve espaço na janela do modelo. Para proteger os últimos turnos, use /compress here 5, e para ver o que seria resumido antes de resumir, /compress --preview.
+
+**Por que o bot do Telegram parou de responder?**
+
+Na maioria dos casos o serviço do gateway está parado, e hermes gateway status mostra isso em uma linha. Se ele estiver ativo, hermes logs gateway --since 1h indica se a mensagem chegou. Se o bot pedir um código, libere o acesso com hermes pairing approve <codigo>.
+
+**Como trocar o modelo no Hermes Agent?**
+
+Dentro da conversa, /model lista os provedores já configurados e troca o modelo só daquela sessão. Para a escolha valer também nas próximas conversas, use /model --global. Para adicionar um provedor novo, saia do chat e rode hermes model.
+
+**Como fazer o Hermes Agent lembrar de tudo?**
+
+O hermes memory setup liga um provedor de memória de longo prazo, consultado em toda sessão nova. O que é regra fixa do projeto entra no AGENTS.md, e o que ele guardou sobre você aparece em /memory.
+
+**Qual comando do Hermes Agent volta uma conversa de ontem?**
+
+hermes sessions list mostra as conversas salvas com data e título, e com o identificador na mão hermes --resume <id> reabre a sessão inteira. Se você lembra o nome que deu, hermes -c "cliente acme" vai direto nela.
+
+**Como agendar uma tarefa no Hermes Agent todo dia?**
+
+hermes cron create pede o pedido, o horário e o canal de entrega, e a tarefa passa a rodar sozinha. Teste antes com hermes cron run <id> e confira o agendamento em hermes cron list. Sem o gateway ativo, o disparo não acontece.
+
+**Onde eu digito um comando com barra?**
+
+No mesmo campo em que você escreve a mensagem, seja no terminal, no desktop, no Telegram ou no WhatsApp. Digite a barra e o nome do comando, como /compress, e envie. O caminho completo, do zero, está no curso gratuito em /curso-hermes-agent/.
+
+**Por que um comando mudou de nome?**
+
+O Hermes renomeia e agrupa comandos entre versões, e o nome antigo deixa de responder. Casos recentes: mcp serve virou mcp-serve e as ferramentas browser_* viraram browser_exec. Se um comando desta página não responder, rode hermes --help e compare com a sua versão.
+
+**O que é o /goal?**
+
+É um objetivo persistente: você descreve o resultado e o critério de pronto, e o Hermes segue trabalhando entre turnos até cumprir. /goal status mostra o andamento e /goal pause segura o trabalho quando você precisar parar.
+
+**Como ver o custo do que eu gastei?**
+
+Dentro da conversa, /usage mostra o consumo e as janelas de limite da conta. Para o relatório por dia, sessão e provedor, use hermes insights --days 30. Para saber o que ocupa o prompt fixo antes de você falar, hermes prompt-size.
 
 
 ---

@@ -8,3 +8,8 @@
 /blog/hermes-agent-vs-muse-ai-video-ou-operacao /blog/hermes-agent-vs-muse-agente-da-meta-ou-o-seu/ 301
 /blog/hermes-agent-vs-muse-ai-video-ou-operacao/ /blog/hermes-agent-vs-muse-agente-da-meta-ou-o-seu/ 301
 /blog/hermes-agent-vs-muse-ai-video-ou-operacao/* /blog/hermes-agent-vs-muse-agente-da-meta-ou-o-seu/ 301
+
+# /comandos/ é a rota canônica do cheatsheet. A pasta comandos-hermes-agent/ não existe de propósito:
+# a regra 301 só é honrada pelo nginx quando não há diretório com o mesmo nome.
+/comandos-hermes-agent   /comandos/  301
+/comandos-hermes-agent/  /comandos/  301

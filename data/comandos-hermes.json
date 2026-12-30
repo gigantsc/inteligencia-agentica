@@ -1,0 +1,3105 @@
+{
+  "version": 1,
+  "atualizado_em": "2026-12-30",
+  "versao_hermes": "1.1.2",
+  "fonte": "hermes --help e hermes <comando> --help executados localmente em 30/12/2026, mais o registro de slash commands do build",
+  "grupos": [
+    {
+      "slug": "conversa",
+      "label": "A conversa deu errado",
+      "apoio": "O pedido saiu errado, a resposta veio torta ou ele não para.",
+      "icone": "message-square-x"
+    },
+    {
+      "slug": "contexto",
+      "label": "Ele ficou confuso, sem memória ou sem ferramenta",
+      "apoio": "O agente esquece, se perde no meio ou não enxerga o que deveria.",
+      "icone": "brain"
+    },
+    {
+      "slug": "sessoes",
+      "label": "Não lembro onde paramos",
+      "apoio": "Voltar numa conversa, dar nome, exportar e começar de novo sem perder a antiga.",
+      "icone": "history"
+    },
+    {
+      "slug": "automacao",
+      "label": "Quero que ele trabalhe sozinho",
+      "apoio": "Agendar, persistir num objetivo e avisar quando terminar.",
+      "icone": "clock"
+    },
+    {
+      "slug": "infra",
+      "label": "O bot caiu ou algo quebrou",
+      "apoio": "Serviço parado, acesso bloqueado, atualização que deu errado, arquivo mexido.",
+      "icone": "server-crash"
+    },
+    {
+      "slug": "custos",
+      "label": "Estou gastando demais",
+      "apoio": "Quanto já foi, para onde foi, o que está disparando e por que o limite travou.",
+      "icone": "wallet"
+    }
+  ],
+  "chips": [
+    "esqueci um detalhe no pedido",
+    "o bot parou no telegram",
+    "estou gastando muito",
+    "ele esqueceu o que falei",
+    "quero rodar todo dia",
+    "ele mexeu no meu arquivo"
+  ],
+  "plataformas": [
+    {
+      "slug": "cli",
+      "label": "Terminal"
+    },
+    {
+      "slug": "desktop",
+      "label": "Desktop"
+    },
+    {
+      "slug": "dashboard",
+      "label": "Dashboard"
+    },
+    {
+      "slug": "telegram",
+      "label": "Telegram"
+    },
+    {
+      "slug": "whatsapp",
+      "label": "WhatsApp"
+    }
+  ],
+  "categorias": [
+    "Configuração",
+    "Contexto",
+    "Cron e automação",
+    "Ferramentas e toolsets",
+    "Gateway e mensageria",
+    "Instalação e diagnóstico",
+    "Kanban e multi-agente",
+    "MCP",
+    "Memória",
+    "Modelos e providers",
+    "Perfis",
+    "Primeiros passos",
+    "Segurança e permissões",
+    "Sessão",
+    "Skills"
+  ],
+  "tipos": [
+    {
+      "slug": "cli",
+      "label": "Comando de terminal"
+    },
+    {
+      "slug": "slash",
+      "label": "Comando com barra"
+    },
+    {
+      "slug": "flag",
+      "label": "Flag"
+    },
+    {
+      "slug": "conceito",
+      "label": "Conceito"
+    },
+    {
+      "slug": "troubleshooting",
+      "label": "Solução de problema"
+    }
+  ],
+  "cards": [
+    {
+      "id": "esqueci-detalhe-no-prompt",
+      "titulo": "Esqueci de um detalhe no pedido, qual comando eu uso?",
+      "grupo": "conversa",
+      "categoria": "Sessão",
+      "comando": "/undo",
+      "comandos_alternativos": [
+        "/rewind",
+        "/retry"
+      ],
+      "resposta_curta": "O /undo desfaz a última troca e devolve o seu pedido para você reescrever com o detalhe que faltou. A conversa continua a mesma, sem começar de novo.",
+      "o_que_faz": "Volta um turno de conversa: a sua última mensagem e a resposta saem do histórico. Você digita o pedido de novo, agora completo, e o agente responde só com o que você mandou.",
+      "exemplos": [
+        {
+          "descricao": "Desfazer a última troca e reescrever o pedido",
+          "codigo": "/undo\n\nReescreva a proposta do cliente Acme incluindo prazo de 15 dias\ne pagamento em 3 vezes."
+        },
+        {
+          "descricao": "Voltar dois turnos de uma vez",
+          "codigo": "/undo 2"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o detalhe era de um pedido antigo, use /rewind no desktop ou no terminal: ele abre a lista das suas mensagens, você escolhe uma e edita.",
+        "Se a resposta veio boa e você só quer acrescentar algo, mande o detalhe como mensagem nova, sem comando nenhum.",
+        "Se a resposta veio cortada, o problema é contexto e não o pedido: veja /compress."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "esqueci de falar algo no prompt",
+        "pedi errado",
+        "quero reformular o pedido",
+        "faltou um detalhe",
+        "desfazer ultima pergunta",
+        "como corrijo o que eu pedi",
+        "undo nao funciona",
+        "refazer pedido"
+      ],
+      "relacionados": [
+        "resposta-veio-errada-quero-tentar-de-novo",
+        "quero-comecar-do-zero-sem-perder-a-conversa"
+      ],
+      "links": [
+        {
+          "titulo": "Como escrever um pedido completo, no curso gratuito",
+          "url": "/curso-hermes-agent/"
+        },
+        {
+          "titulo": "30 respostas essenciais sobre o Hermes Agent",
+          "url": "/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "resposta-veio-errada-quero-tentar-de-novo",
+      "titulo": "A resposta veio errada, quero tentar de novo",
+      "grupo": "conversa",
+      "categoria": "Sessão",
+      "comando": "/retry",
+      "comandos_alternativos": [
+        "/undo",
+        "/model"
+      ],
+      "resposta_curta": "O /retry reenvia o seu último pedido e gera uma resposta nova. Você não precisa digitar tudo outra vez.",
+      "o_que_faz": "Repete a última mensagem ao agente. Serve quando a resposta saiu vazia, cortada ou fora do que você pediu, mas o pedido em si estava certo.",
+      "exemplos": [
+        {
+          "descricao": "Repetir o último pedido",
+          "codigo": "/retry"
+        },
+        {
+          "descricao": "Se o pedido é que estava errado, volte antes e corrija",
+          "codigo": "/undo\n\nReescreva só a parte do orçamento, em reais."
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se a resposta continua cortada, o contexto está cheio: confira com /context e depois use /compress.",
+        "Se o modelo escolhido não dá conta da tarefa, troque só nesta conversa com /model.",
+        "Se o problema é o pedido e não a resposta, use /undo em vez de repetir."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "resposta veio pela metade",
+        "veio vazia",
+        "respondeu errado",
+        "tentar de novo",
+        "repetir a pergunta",
+        "retry",
+        "gerar outra resposta",
+        "nao gostei da resposta"
+      ],
+      "relacionados": [
+        "esqueci-detalhe-no-prompt",
+        "ficou-lento-e-confuso-contexto-cheio",
+        "quero-trocar-de-modelo-nesta-conversa"
+      ],
+      "links": [
+        {
+          "titulo": "Como escrever um pedido completo, no curso gratuito",
+          "url": "/curso-hermes-agent/"
+        },
+        {
+          "titulo": "30 respostas essenciais sobre o Hermes Agent",
+          "url": "/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "ele-estava-indo-errado-e-nao-parava",
+      "titulo": "Ele está indo na direção errada e não consigo parar",
+      "grupo": "conversa",
+      "categoria": "Sessão",
+      "comando": "/stop",
+      "comandos_alternativos": [
+        "hermes pause"
+      ],
+      "resposta_curta": "O /stop interrompe o turno em andamento e encerra os processos que ele abriu. A conversa continua ali, pronta para a próxima instrução.",
+      "o_que_faz": "Corta o trabalho em execução daquela sessão, sem apagar o histórico. É o freio do turno atual, diferente de hermes pause, que para também os agendamentos e o atendimento.",
+      "exemplos": [
+        {
+          "descricao": "Interromper o que está rodando agora",
+          "codigo": "/stop"
+        },
+        {
+          "descricao": "Conferir o estado antes de dar a próxima instrução",
+          "codigo": "/status"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se algo continua disparando tarefas sozinho, use hermes pause para parar cron, fila e novos turnos do gateway.",
+        "Se o erro se repete toda vez, o pedido está vago: dê um critério de pronto com /goal antes de deixar rodar.",
+        "Se o terminal travou junto, Ctrl+C encerra a execução local."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "parar o agente agora",
+        "cancelar a tarefa",
+        "ele esta fazendo besteira",
+        "segura que vai gastar",
+        "como interrompo",
+        "stop",
+        "ele nao para de trabalhar",
+        "abortar a execucao"
+      ],
+      "relacionados": [
+        "algo-esta-disparando-tarefas-sozinho",
+        "quero-que-ele-termine-sozinho"
+      ],
+      "links": [
+        {
+          "titulo": "Autonomia proativa e loops recorrentes no Hermes Agent",
+          "url": "/blog/autonomia-proativa-loops-recorrentes-heartbeats-hermes/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-trocar-de-modelo-nesta-conversa",
+      "titulo": "Quero trocar o modelo só nesta conversa",
+      "grupo": "conversa",
+      "categoria": "Modelos e providers",
+      "comando": "/model",
+      "comandos_alternativos": [
+        "hermes model",
+        "/reasoning"
+      ],
+      "resposta_curta": "O /model abre a lista dos provedores já configurados e troca o modelo da conversa atual. A próxima resposta já sai no modelo novo.",
+      "o_que_faz": "Alterna o modelo sem sair da sessão e sem mexer no padrão da máquina. Use /model --global quando quiser que a escolha valha também para as próximas conversas.",
+      "exemplos": [
+        {
+          "descricao": "Ver os modelos disponíveis e escolher",
+          "codigo": "/model"
+        },
+        {
+          "descricao": "Fixar a escolha para as próximas conversas",
+          "codigo": "/model --global"
+        },
+        {
+          "descricao": "Adicionar um provedor que ainda não aparece na lista",
+          "codigo": "hermes model"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o provedor não aparece na lista, ele ainda não está configurado: saia e rode hermes model para adicionar a chave.",
+        "Se a conta estourou o limite, confira com /usage e destrave com hermes auth reset <provider>.",
+        "Se o problema é resposta rasa e não o modelo, ajuste a profundidade com /reasoning high."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "trocar de modelo",
+        "usar outro modelo",
+        "mudar de gpt para claude",
+        "quero um modelo mais forte",
+        "economizar trocando de modelo",
+        "model",
+        "qual modelo estou usando",
+        "trocar de provedor"
+      ],
+      "relacionados": [
+        "estou-gastando-muito-este-mes",
+        "diz-que-estourei-o-limite-mas-tenho-credito"
+      ],
+      "links": [
+        {
+          "titulo": "Pools de credencial e provedor reserva",
+          "url": "/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/"
+        },
+        {
+          "titulo": "Curso gratuito de Hermes Agent",
+          "url": "/curso-hermes-agent/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "ficou-lento-e-confuso-contexto-cheio",
+      "titulo": "Ele ficou lento e confuso, o contexto está cheio?",
+      "grupo": "contexto",
+      "categoria": "Contexto",
+      "comando": "/context",
+      "comandos_alternativos": [
+        "/compress",
+        "/status"
+      ],
+      "resposta_curta": "Provavelmente sim. O /context mostra quanto da janela do modelo está ocupada e por quê, antes de você decidir comprimir.",
+      "o_que_faz": "Abre o medidor da janela de contexto com a quebra por categoria: regras, ferramentas, memória e conversa. Com o diagnóstico na mão, você sabe se o problema é histórico longo ou peso fixo.",
+      "exemplos": [
+        {
+          "descricao": "Ver o uso da janela agora",
+          "codigo": "/context"
+        },
+        {
+          "descricao": "Ver o custo de cada conjunto de ferramentas",
+          "codigo": "/context all"
+        },
+        {
+          "descricao": "Resumo rápido, sem chamar o modelo",
+          "codigo": "/status"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se a conversa é que ocupa espaço, use /compress here 5 para resumir o antigo e manter as últimas 5 trocas.",
+        "Se o peso vem de ferramentas e skills carregadas, /tools mostra o que está ligado nesta sessão.",
+        "Se o /context mostra folga e a resposta continua lenta, o gargalo é o provedor: veja /usage."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "sintomas": [
+        "ele ficou lento",
+        "ficou burro de repente",
+        "contexto cheio",
+        "janela cheia",
+        "por que esqueceu o comeco",
+        "quanto do contexto ja usei",
+        "context",
+        "acabou o contexto"
+      ],
+      "relacionados": [
+        "resposta-veio-pela-metade-ou-cortada",
+        "ele-esquece-o-que-falei-semana-passada",
+        "onde-foi-meu-dinheiro-este-mes"
+      ],
+      "links": [
+        {
+          "titulo": "Por que o agente de IA fica mais burro com o contexto cheio",
+          "url": "/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "resposta-veio-pela-metade-ou-cortada",
+      "titulo": "A resposta veio pela metade ou cortada, e agora?",
+      "grupo": "contexto",
+      "categoria": "Contexto",
+      "comando": "/compress",
+      "comandos_alternativos": [
+        "/context",
+        "/new"
+      ],
+      "resposta_curta": "Quase sempre é janela de contexto cheia. O /compress resume o histórico antigo e libera espaço para a resposta caber inteira.",
+      "o_que_faz": "Comprime a conversa guardando um resumo do que já foi tratado. Com here N, você protege os últimos turnos e resume só o resto, sem perder o fio do trabalho.",
+      "exemplos": [
+        {
+          "descricao": "Comprimir e manter as últimas 5 trocas",
+          "codigo": "/compress here 5"
+        },
+        {
+          "descricao": "Ver o que seria resumido antes de resumir",
+          "codigo": "/compress --preview"
+        },
+        {
+          "descricao": "Conferir o alívio depois",
+          "codigo": "/context"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o texto continua cortado, veja o log do provedor: hermes logs errors --since 1h mostra se a conta está limitando.",
+        "Se o assunto mudou de vez, abra uma conversa limpa com /new, depois de um /title para achar a antiga.",
+        "Se o detalhe fino importa (números, nomes), exporte antes com /save md e comprima depois."
+      ],
+      "aviso": null,
+      "risco": "medio",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "resposta cortada",
+        "veio pela metade",
+        "parou de escrever no meio",
+        "texto incompleto",
+        "compress",
+        "acabou o contexto no meio",
+        "resposta truncada",
+        "comprimir o historico"
+      ],
+      "relacionados": [
+        "ficou-lento-e-confuso-contexto-cheio",
+        "quero-comecar-do-zero-sem-perder-a-conversa"
+      ],
+      "links": [
+        {
+          "titulo": "Compressão de contexto, prompt caching e o agente que fica burro",
+          "url": "/blog/por-que-agente-ia-fica-mais-burro-compressao-contexto-prompt-caching-hermes/"
+        },
+        {
+          "titulo": "Curso gratuito de Hermes Agent",
+          "url": "/curso-hermes-agent/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "ele-esquece-o-que-falei-semana-passada",
+      "titulo": "Ele esqueceu o que eu falei semana passada",
+      "grupo": "contexto",
+      "categoria": "Memória",
+      "comando": "hermes memory setup",
+      "comandos_alternativos": [
+        "hermes memory status",
+        "/memory"
+      ],
+      "resposta_curta": "A memória embutida guarda pouco e envelhece. O hermes memory setup liga um provedor de memória de longo prazo, consultado em toda sessão nova.",
+      "o_que_faz": "Configura um provedor externo de memória e passa a recuperar fatos entre conversas. Os arquivos MEMORY.md e USER.md continuam valendo por cima do provedor.",
+      "exemplos": [
+        {
+          "descricao": "Ligar a memória de longo prazo",
+          "codigo": "hermes memory setup"
+        },
+        {
+          "descricao": "Conferir se ficou ativa",
+          "codigo": "hermes memory status"
+        },
+        {
+          "descricao": "Revisar o que ele guardou e aprovar",
+          "codigo": "/memory"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o que faltou foi uma regra do projeto e não um fato, escreva no AGENTS.md: ele lê em toda sessão.",
+        "Se você não quer dado saindo da máquina, fique na memória embutida: /memory mostra o que está gravado.",
+        "Se ele esqueceu o começo da conversa atual, o problema é contexto: use /compress here 5."
+      ],
+      "aviso": null,
+      "risco": "medio",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "o agente esquece tudo",
+        "memoria",
+        "lembrar entre conversas",
+        "nao lembra do cliente",
+        "memoria de longo prazo",
+        "perdeu o contexto do cliente",
+        "como fazer ele lembrar",
+        "memory setup"
+      ],
+      "relacionados": [
+        "ficou-lento-e-confuso-contexto-cheio",
+        "nao-lembro-onde-paramos-ontem"
+      ],
+      "links": [
+        {
+          "titulo": "Os 9 tipos de memória do Hermes Agent",
+          "url": "/blog/como-o-hermes-agent-lembra-de-tudo-os-9-tipos-de-memoria-ia/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "instalei-um-mcp-e-a-ferramenta-nao-aparece",
+      "titulo": "Instalei um MCP e a ferramenta não aparece",
+      "grupo": "contexto",
+      "categoria": "MCP",
+      "comando": "/reload mcp",
+      "comandos_alternativos": [
+        "hermes mcp list",
+        "/tools"
+      ],
+      "resposta_curta": "O Hermes lê os servidores MCP na abertura da sessão. O /reload mcp relê a configuração sem você fechar o chat e perder o fio.",
+      "o_que_faz": "Recarrega os servidores MCP e as ferramentas que eles expõem. Antes disso, confirme se o servidor está conectado e sem erro na lista.",
+      "exemplos": [
+        {
+          "descricao": "Recarregar os servidores na sessão atual",
+          "codigo": "/reload mcp"
+        },
+        {
+          "descricao": "Ver o estado de cada servidor",
+          "codigo": "hermes mcp list"
+        },
+        {
+          "descricao": "Testar um servidor específico",
+          "codigo": "hermes mcp test <nome>"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o servidor aparece com erro, confira a chave e a inicialização com hermes mcp list e hermes mcp login <nome>.",
+        "Se a ferramenta existe mas o agente não vê, veja o que está ligado nesta sessão com /tools.",
+        "Se você acabou de mudar uma variável de ambiente, /reload terminal recarrega as variáveis também."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "sintomas": [
+        "mcp nao aparece",
+        "ferramenta mcp sumiu",
+        "instalei mcp e nada",
+        "mcp com erro",
+        "reload mcp",
+        "conectar servidor mcp",
+        "tools do mcp nao funcionam",
+        "mcp desconectado"
+      ],
+      "relacionados": [
+        "ficou-lento-e-confuso-contexto-cheio"
+      ],
+      "links": [
+        {
+          "titulo": "Integração do Hermes Agent com MCP",
+          "url": "/blog/hermes-mcp-integration/"
+        },
+        {
+          "titulo": "MCP e bancos de dados nos agentes de IA",
+          "url": "/blog/mcp-model-context-protocol-agentes-banco-de-dados/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "nao-lembro-onde-paramos-ontem",
+      "titulo": "Não lembro onde paramos ontem, como volto?",
+      "grupo": "sessoes",
+      "categoria": "Sessão",
+      "comando": "hermes sessions list",
+      "comandos_alternativos": [
+        "hermes --resume <id>",
+        "hermes -c"
+      ],
+      "resposta_curta": "O hermes sessions list mostra as conversas salvas com data, título e identificador. Com o id na mão, hermes --resume <id> reabre a sessão inteira.",
+      "o_que_faz": "Lista as sessões guardadas na máquina. É o caminho para retomar uma conversa quando você não lembra dela pelo nome nem pelo id.",
+      "exemplos": [
+        {
+          "descricao": "Ver as conversas salvas",
+          "codigo": "hermes sessions list"
+        },
+        {
+          "descricao": "Abrir a sessão pelo id",
+          "codigo": "hermes --resume 3f2a91"
+        },
+        {
+          "descricao": "Voltar direto na mais recente",
+          "codigo": "hermes -c"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se você lembra o nome da conversa, hermes -c \"cliente acme\" abre direto nela.",
+        "Se a conversa aconteceu no Telegram ou no WhatsApp, ela ficou no gateway daquele perfil, não no seu terminal.",
+        "Se a sessão sumiu da lista, veja o artigo sobre recuperar conversas pelo banco antes de desistir."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "sintomas": [
+        "voltar conversa de ontem",
+        "onde paramos",
+        "nao lembro o que pedi",
+        "listar minhas conversas",
+        "retomar sessao",
+        "qual era o id da sessao",
+        "sessions list",
+        "recuperar conversa antiga"
+      ],
+      "relacionados": [
+        "quero-voltar-pelo-nome-da-conversa",
+        "quero-comecar-do-zero-sem-perder-a-conversa"
+      ],
+      "links": [
+        {
+          "titulo": "Recuperar conversas quando o agente para de responder",
+          "url": "/blog/agente-parou-de-responder-state-db-wal-recuperar-conversas/"
+        },
+        {
+          "titulo": "Curso gratuito de Hermes Agent",
+          "url": "/curso-hermes-agent/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-voltar-pelo-nome-da-conversa",
+      "titulo": "Quero achar essa conversa pelo nome depois",
+      "grupo": "sessoes",
+      "categoria": "Sessão",
+      "comando": "/title",
+      "comandos_alternativos": [
+        "hermes sessions rename <id> <titulo>",
+        "hermes -c"
+      ],
+      "resposta_curta": "O /title dá nome à conversa atual. Depois você volta nela com hermes -c e o nome, sem procurar identificador nenhum.",
+      "o_que_faz": "Grava um título na sessão atual. O nome dado agora é o que aparece na lista depois e o atalho que você usa para retomar.",
+      "exemplos": [
+        {
+          "descricao": "Nomear antes de sair",
+          "codigo": "/title cliente acme"
+        },
+        {
+          "descricao": "Voltar nela pelo nome",
+          "codigo": "hermes -c \"cliente acme\""
+        },
+        {
+          "descricao": "Renomear uma sessão antiga",
+          "codigo": "hermes sessions rename 3f2a91 cliente acme agosto"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se você esqueceu o nome exato, hermes sessions list mostra os títulos salvos.",
+        "Se a sessão foi criada antes de você nomear, ela está sem título: use hermes sessions rename <id> <titulo>.",
+        "Se são muitas conversas do mesmo cliente, numere: cliente acme 01, cliente acme 02."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "dar nome para achar depois",
+        "salvar conversa com nome",
+        "organizar as conversas",
+        "retomar pelo nome",
+        "title",
+        "nomear sessao",
+        "como acho aquela conversa",
+        "apelido da conversa"
+      ],
+      "relacionados": [
+        "nao-lembro-onde-paramos-ontem",
+        "quero-mandar-a-conversa-para-o-cliente"
+      ],
+      "links": [
+        {
+          "titulo": "Curso gratuito de Hermes Agent",
+          "url": "/curso-hermes-agent/"
+        },
+        {
+          "titulo": "30 respostas essenciais sobre o Hermes Agent",
+          "url": "/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-mandar-a-conversa-para-o-cliente",
+      "titulo": "Quero mandar essa conversa para alguém",
+      "grupo": "sessoes",
+      "categoria": "Sessão",
+      "comando": "/save",
+      "comandos_alternativos": [
+        "/title"
+      ],
+      "resposta_curta": "O /save exporta a conversa atual em markdown, json ou html. Serve para guardar o histórico ou repassar o resultado sem print de tela.",
+      "o_que_faz": "Grava a sessão em arquivo no diretório atual, com a opção de esconder dados sensíveis. É o jeito de tirar a conversa do chat e levar para o e-mail ou o drive.",
+      "exemplos": [
+        {
+          "descricao": "Exportar em markdown com nome",
+          "codigo": "/save md proposta-acme.md"
+        },
+        {
+          "descricao": "Exportar em json escondendo segredos",
+          "codigo": "/save json --redact"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se você quer só o texto final e não a conversa inteira, copie a resposta e salve você mesmo.",
+        "Se o arquivo vai sair da empresa, revise antes: pode ter nome de cliente e telefone.",
+        "Se precisa de tudo, de todas as sessões, hermes backup gera um zip do diretório inteiro."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "exportar a conversa",
+        "salvar o chat em arquivo",
+        "mandar o historico por email",
+        "salvar em markdown",
+        "backup da conversa",
+        "save",
+        "copiar a conversa",
+        "guardar o que foi discutido"
+      ],
+      "relacionados": [
+        "quero-voltar-pelo-nome-da-conversa",
+        "quero-comecar-do-zero-sem-perder-a-conversa"
+      ],
+      "links": [
+        {
+          "titulo": "Artefatos e entregáveis no chat",
+          "url": "/blog/deliverable-mode-artefatos-chat-planilhas-excel-pdf-telegram-whatsapp/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-comecar-do-zero-sem-perder-a-conversa",
+      "titulo": "Quero começar do zero sem perder a conversa antiga",
+      "grupo": "sessoes",
+      "categoria": "Sessão",
+      "comando": "/new",
+      "comandos_alternativos": [
+        "/title",
+        "/save"
+      ],
+      "resposta_curta": "O /new abre uma sessão limpa, sem histórico pesando, e deixa a anterior salva. Dê um /title antes e você volta nela quando quiser.",
+      "o_que_faz": "Inicia uma conversa nova com identificador próprio, mantendo perfil, chaves e configuração. O histórico antigo continua guardado e aparece em hermes sessions list.",
+      "exemplos": [
+        {
+          "descricao": "Nomear a atual e abrir uma nova",
+          "codigo": "/title proposta acme agosto\n/new"
+        },
+        {
+          "descricao": "Voltar na anterior depois",
+          "codigo": "hermes -c \"proposta acme agosto\""
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se você quer continuar a mesma conversa com menos peso, /compress here 5 é melhor que começar de novo.",
+        "Se abriu sem nomear, ache a antiga com hermes sessions list.",
+        "Se o assunto é o mesmo projeto e você só quer separar por etapa, use /title com numeração."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp",
+        "dashboard"
+      ],
+      "sintomas": [
+        "comecar do zero",
+        "conversa nova",
+        "limpar o historico",
+        "misturou muito assunto",
+        "recomecar o chat",
+        "new",
+        "nova sessao",
+        "zerar a conversa"
+      ],
+      "relacionados": [
+        "quero-voltar-pelo-nome-da-conversa",
+        "resposta-veio-pela-metade-ou-cortada"
+      ],
+      "links": [
+        {
+          "titulo": "Curso gratuito de Hermes Agent",
+          "url": "/curso-hermes-agent/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-isso-todo-dia-as-8h",
+      "titulo": "Quero que ele faça isso todo dia às 8 da manhã",
+      "grupo": "automacao",
+      "categoria": "Cron e automação",
+      "comando": "hermes cron create",
+      "comandos_alternativos": [
+        "/cron",
+        "hermes cron list",
+        "hermes cron run <id>"
+      ],
+      "resposta_curta": "O hermes cron create agenda a tarefa com o pedido, o horário e o canal de entrega. O agente executa sozinho e manda o resultado onde você escolher.",
+      "o_que_faz": "Cria um agendamento que roda no horário definido com a instrução que você escreveu. O gateway precisa estar ativo para o disparo acontecer.",
+      "exemplos": [
+        {
+          "descricao": "Criar o agendamento pelo assistente",
+          "codigo": "hermes cron create"
+        },
+        {
+          "descricao": "Conferir o que está agendado",
+          "codigo": "hermes cron list"
+        },
+        {
+          "descricao": "Testar sem esperar o horário",
+          "codigo": "hermes cron run <id>"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se não dispara no horário, confira se o serviço está no ar com hermes gateway status.",
+        "Se a tarefa rodou com erro, hermes cron runs <id> mostra o histórico de execuções.",
+        "Se o custo subiu depois de agendar, veja o gasto por dia com hermes insights --days 7."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "sintomas": [
+        "rodar todo dia as 8",
+        "agendar tarefa",
+        "automacao diaria",
+        "relatorio automatico de manha",
+        "tarefa recorrente",
+        "cron",
+        "agendar por horario",
+        "todo dia no mesmo horario"
+      ],
+      "relacionados": [
+        "quero-aviso-no-telegram-quando-terminar",
+        "algo-esta-disparando-tarefas-sozinho"
+      ],
+      "links": [
+        {
+          "titulo": "Cron jobs com memória no Hermes Agent",
+          "url": "/blog/cron-jobs-inteligentes-automacao-com-memoria-hermes-agent/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-que-ele-termine-sozinho",
+      "titulo": "Quero que ele termine sozinho, sem pedir para continuar",
+      "grupo": "automacao",
+      "categoria": "Sessão",
+      "comando": "/goal",
+      "comandos_alternativos": [
+        "/goal status",
+        "/goal pause",
+        "/stop"
+      ],
+      "resposta_curta": "O /goal declara um objetivo com critério de pronto. A cada rodada, o Hermes avalia se cumpriu e continua sozinho enquanto não cumpriu.",
+      "o_que_faz": "Mantém o objetivo vivo entre turnos. Você define o que é terminar, ele trabalha, checa o próprio resultado e segue até cumprir o critério ou bater o limite de rodadas.",
+      "exemplos": [
+        {
+          "descricao": "Declarar o objetivo com critério claro",
+          "codigo": "/goal revisar as notas do mes e entregar uma planilha\ncom uma linha por cliente e o total por categoria"
+        },
+        {
+          "descricao": "Ver como está o andamento",
+          "codigo": "/goal status"
+        },
+        {
+          "descricao": "Pausar quando precisar parar",
+          "codigo": "/goal pause"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se ele fica em círculo, o objetivo está vago: escreva o critério de pronto com um resultado verificável.",
+        "Se já existe um objetivo ativo e você quer outro, pare antes com /stop.",
+        "Se a tarefa é de cinco minutos, uma mensagem normal resolve melhor que um objetivo persistente."
+      ],
+      "aviso": null,
+      "risco": "medio",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "terminar sem eu pedir",
+        "objetivo ate concluir",
+        "ele para no meio",
+        "continuar ate acabar",
+        "trabalho de varias etapas",
+        "goal",
+        "deixar rodando sozinho",
+        "agente autonomo"
+      ],
+      "relacionados": [
+        "ele-estava-indo-errado-e-nao-parava",
+        "quero-isso-todo-dia-as-8h"
+      ],
+      "links": [
+        {
+          "titulo": "Persistent goals e o loop autônomo do Hermes Agent",
+          "url": "/blog/persistent-goals-ralph-loop-autonomia-agentes-ia/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-rodar-sem-abrir-o-chat",
+      "titulo": "Quero rodar um pedido sem abrir o chat",
+      "grupo": "automacao",
+      "categoria": "Sessão",
+      "comando": "--oneshot / -z",
+      "comandos_alternativos": [
+        "hermes send --to <plataforma>"
+      ],
+      "resposta_curta": "A flag -z faz o Hermes responder uma pergunta única e devolver o texto no terminal. Bom para script, planilha de automação e tarefa agendada.",
+      "o_que_faz": "Executa o pedido em modo de tiro único: sem interface interativa e sem esperar você digitar mais nada. O resultado sai no terminal e pode ir para um arquivo.",
+      "exemplos": [
+        {
+          "descricao": "Pergunta única no terminal",
+          "codigo": "hermes -z \"resumir o arquivo relatorio.pdf em 5 linhas\""
+        },
+        {
+          "descricao": "Guardar a saída em arquivo",
+          "codigo": "hermes -z \"liste os clientes sem telefone no arquivo clientes.csv\" > pendencias.txt"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se precisa de várias rodadas com memória, abra a sessão normal com hermes.",
+        "Se é para avisar alguém no fim do script, use hermes send --to telegram \"...\".",
+        "Se o pedido é longo e você erra ao digitar no terminal, salve o texto num arquivo e passe o caminho para ele ler."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "rodar sem abrir o chat",
+        "executar uma pergunta so",
+        "automatizar pelo terminal",
+        "script com hermes",
+        "oneshot",
+        "-z",
+        "sem interface",
+        "rodar em lote"
+      ],
+      "relacionados": [
+        "quero-aviso-no-telegram-quando-terminar",
+        "quero-isso-todo-dia-as-8h"
+      ],
+      "links": [
+        {
+          "titulo": "API server do Hermes Agent para chamadas programáticas",
+          "url": "/blog/api-server-hermes-agent-backend-openai-ferramentas-reais/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "quero-aviso-no-telegram-quando-terminar",
+      "titulo": "Quero um aviso no Telegram quando a tarefa terminar",
+      "grupo": "automacao",
+      "categoria": "Gateway e mensageria",
+      "comando": "hermes send --to <plataforma>",
+      "comandos_alternativos": [
+        "hermes cron create"
+      ],
+      "resposta_curta": "O hermes send --to telegram manda a mensagem de dentro de qualquer script ou agendamento. Você recebe no celular sem abrir o terminal.",
+      "o_que_faz": "Entrega texto, arquivo ou saída de comando numa plataforma já configurada. Não conversa com o agente, só leva o recado até o destino.",
+      "exemplos": [
+        {
+          "descricao": "Aviso simples no fim do script",
+          "codigo": "hermes send --to telegram \"backup do fim do dia concluido\""
+        },
+        {
+          "descricao": "Aviso com o relatório em anexo",
+          "codigo": "hermes send --to telegram --file ./relatorio.md"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o envio falha, confira o serviço com hermes gateway status.",
+        "Se não sabe o destino certo, hermes send --list mostra os canais e conversas disponíveis.",
+        "Se quer isso em toda execução agendada, peça a entrega dentro do próprio pedido do hermes cron create."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "avisar no telegram",
+        "notificacao de cron",
+        "mandar mensagem pelo terminal",
+        "alerta no whatsapp",
+        "send",
+        "aviso quando terminar",
+        "relatorio automatico no grupo",
+        "mensagem automatica"
+      ],
+      "relacionados": [
+        "quero-isso-todo-dia-as-8h",
+        "quero-rodar-sem-abrir-o-chat"
+      ],
+      "links": [
+        {
+          "titulo": "Script only e watchdog com hermes send",
+          "url": "/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "o-bot-parou-de-responder-no-telegram",
+      "titulo": "O bot parou de responder no Telegram",
+      "grupo": "infra",
+      "categoria": "Gateway e mensageria",
+      "comando": "hermes gateway status",
+      "comandos_alternativos": [
+        "hermes gateway start",
+        "hermes logs gateway -f"
+      ],
+      "resposta_curta": "Antes de mexer em qualquer coisa, hermes gateway status mostra se o serviço está ativo, em que perfil e desde quando. Bot mudo quase sempre é serviço parado.",
+      "o_que_faz": "Mostra o estado real do gateway: ligado ou não, qual perfil atende, identificador do processo e última atividade. Com isso você separa problema de serviço, de credencial e de mensagem que não chega.",
+      "exemplos": [
+        {
+          "descricao": "Ver se o serviço está no ar",
+          "codigo": "hermes gateway status"
+        },
+        {
+          "descricao": "Se estiver parado, subir de novo",
+          "codigo": "hermes gateway start"
+        },
+        {
+          "descricao": "Acompanhar o que chega, ao vivo",
+          "codigo": "hermes logs gateway -f"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se está ativo e ninguém recebe resposta, o log diz se a mensagem chegou: hermes logs gateway --since 1h.",
+        "Se ele pede autorização para conversar, libere o usuário com hermes pairing approve <codigo>.",
+        "Se a resposta sai duplicada, pode haver dois gateways no ar: veja hermes gateway list."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "o bot nao responde",
+        "telegram mudo",
+        "gateway parado",
+        "bot offline",
+        "por que nao me responde no telegram",
+        "gateway status",
+        "bot caiu",
+        "sumiu do telegram"
+      ],
+      "relacionados": [
+        "o-bot-pediu-codigo-e-nao-me-liberou",
+        "algo-esta-disparando-tarefas-sozinho"
+      ],
+      "links": [
+        {
+          "titulo": "Dashboard web como central de comando dos agentes",
+          "url": "/blog/hermes-web-dashboard-central-comando-agentes-ia/"
+        },
+        {
+          "titulo": "Um gateway para toda a equipe de agentes",
+          "url": "/blog/multiplexing-gateway-uma-unica-vps-para-toda-a-equipe-de-agentes-ia/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "o-bot-pediu-codigo-e-nao-me-liberou",
+      "titulo": "O bot pediu um código e não me liberou o acesso",
+      "grupo": "infra",
+      "categoria": "Gateway e mensageria",
+      "comando": "hermes pairing approve <codigo>",
+      "comandos_alternativos": [
+        "hermes gateway status"
+      ],
+      "resposta_curta": "O gateway só conversa com quem está autorizado. O hermes pairing approve <codigo> libera o seu acesso, depois de conferir na lista que o pedido é mesmo seu.",
+      "o_que_faz": "Aprova o pareamento de um usuário novo que mandou mensagem direta ao bot. Do outro lado, a pessoa continua de onde estava, com o mesmo histórico.",
+      "exemplos": [
+        {
+          "descricao": "Ver os pedidos pendentes",
+          "codigo": "hermes pairing list"
+        },
+        {
+          "descricao": "Liberar o acesso",
+          "codigo": "hermes pairing approve ABC123"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o código expirou, mande uma mensagem nova no chat e veja a lista outra vez.",
+        "Se o bot continua ignorando, confira se o serviço está ativo com hermes gateway status.",
+        "Se você quer tirar o acesso de alguém, use hermes pairing revoke <user>."
+      ],
+      "aviso": "Aprovar sem conferir quem pediu libera o seu agente, com as suas chaves e os seus arquivos, para a pessoa errada. Confira o nome e o identificador na lista antes de rodar o comando.",
+      "risco": "alto",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "o bot pediu codigo",
+        "nao consigo falar com o bot",
+        "usuario nao autorizado",
+        "liberar meu telegram",
+        "bot ignora minha mensagem",
+        "pairing",
+        "codigo de acesso",
+        "autorizar usuario"
+      ],
+      "relacionados": [
+        "o-bot-parou-de-responder-no-telegram"
+      ],
+      "links": [
+        {
+          "titulo": "Agente no Telegram com voz, o caso Jarvis corporativo",
+          "url": "/blog/jarvis-corporativo-telegram-agentes-ia-voz/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "parou-de-funcionar-depois-de-atualizar",
+      "titulo": "Parou de funcionar depois que eu atualizei",
+      "grupo": "infra",
+      "categoria": "Instalação e diagnóstico",
+      "comando": "hermes doctor --fix",
+      "comandos_alternativos": [
+        "hermes config check",
+        "hermes logs errors --since 1h"
+      ],
+      "resposta_curta": "O hermes doctor --fix roda as checagens de instalação, configuração e dependências e corrige o que for corrigível. É o primeiro passo depois de uma atualização que deu errado.",
+      "o_que_faz": "Passa pela bateria de verificação do Hermes e tenta reparar o que está ao alcance dele, apontando o resto com a sugestão de correção. O relatório também mostra comando que mudou de nome entre versões.",
+      "exemplos": [
+        {
+          "descricao": "Diagnosticar e corrigir",
+          "codigo": "hermes doctor --fix"
+        },
+        {
+          "descricao": "Conferir configuração desatualizada",
+          "codigo": "hermes config check"
+        },
+        {
+          "descricao": "Ver o erro real no log",
+          "codigo": "hermes logs errors --since 1h"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se um comando mudou de nome, hermes --help mostra a lista atual: mcp serve virou mcp-serve e as ferramentas browser_* viraram browser_exec.",
+        "Se o problema aparece no atendimento, reinicie o serviço com hermes gateway stop e hermes gateway start.",
+        "Se nada resolve, gere o resumo para suporte com hermes dump e peça ajuda no grupo."
+      ],
+      "aviso": null,
+      "risco": "medio",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "parou depois de atualizar",
+        "atualizei e deu erro",
+        "comando nao existe mais",
+        "mudou de nome",
+        "a atualizacao quebrou",
+        "doctor",
+        "config desatualizada",
+        "erro depois do update"
+      ],
+      "relacionados": [
+        "o-bot-parou-de-responder-no-telegram",
+        "diz-que-estourei-o-limite-mas-tenho-credito"
+      ],
+      "links": [
+        {
+          "titulo": "30 respostas essenciais sobre o Hermes Agent",
+          "url": "/blog/guia-definitivo-hermes-agent-faq-30-respostas-essenciais/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "ele-mexeu-num-arquivo-que-eu-nao-queria",
+      "titulo": "Ele mexeu num arquivo que eu não queria",
+      "grupo": "infra",
+      "categoria": "Segurança e permissões",
+      "comando": "hermes checkpoints",
+      "comandos_alternativos": [
+        "/rollback"
+      ],
+      "resposta_curta": "Com proteção ligada, cada alteração de arquivo tem uma cópia guardada. O hermes checkpoints lista esses pontos e, dentro da sessão, o /rollback restaura o estado anterior.",
+      "o_que_faz": "Mostra os pontos salvos antes das operações de escrita. É o caminho para recuperar um arquivo sobrescrito pelo agente sem depender de backup externo.",
+      "exemplos": [
+        {
+          "descricao": "Ver os pontos salvos",
+          "codigo": "hermes checkpoints"
+        },
+        {
+          "descricao": "Na sessão, restaurar um ponto específico",
+          "codigo": "/rollback 3"
+        },
+        {
+          "descricao": "Começar a próxima sessão já protegendo arquivos",
+          "codigo": "hermes --checkpoints"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se a lista está vazia, aquela sessão rodou sem proteção: comece a próxima com hermes --checkpoints.",
+        "Se o arquivo está num worktree de git, o histórico do próprio repositório resolve: hermes worktree list mostra as árvores.",
+        "Se a edição foi fora do projeto, procure a cópia em ~/.hermes/checkpoints."
+      ],
+      "aviso": "Restaurar um checkpoint sobrescreve os arquivos como estavam naquele momento. Tudo que foi editado depois dele se perde, inclusive mudanças suas. Confira o ponto antes de restaurar.",
+      "risco": "alto",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "o agente estragou meu arquivo",
+        "desfazer alteracao",
+        "voltar versao anterior",
+        "recuperar arquivo sobrescrito",
+        "ele apagou meu arquivo",
+        "rollback",
+        "checkpoints",
+        "arquivo mudou sozinho"
+      ],
+      "relacionados": [
+        "nao-lembro-onde-paramos-ontem"
+      ],
+      "links": [
+        {
+          "titulo": "Checkpoints e rollback contra alucinação do agente",
+          "url": "/blog/checkpoints-rollback-seguranca-anti-alucinacao-agentes-ia/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "estou-gastando-muito-este-mes",
+      "titulo": "Estou gastando muito, como vejo o consumo?",
+      "grupo": "custos",
+      "categoria": "Modelos e providers",
+      "comando": "/usage",
+      "comandos_alternativos": [
+        "hermes usage",
+        "hermes auth reset <provider>"
+      ],
+      "resposta_curta": "O /usage mostra o consumo da sessão e as janelas de limite da conta. É a leitura rápida antes de mandar uma tarefa grande.",
+      "o_que_faz": "Exibe quanto já foi usado e quanto resta nas janelas de limite do provedor. Fora da sessão, hermes usage mostra a mesma informação no terminal.",
+      "exemplos": [
+        {
+          "descricao": "Ver consumo e limites",
+          "codigo": "/usage"
+        },
+        {
+          "descricao": "Mesma leitura no terminal",
+          "codigo": "hermes usage"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se a conta diz que estourou mas você tem crédito, hermes auth reset <provider> limpa o status preso.",
+        "Se quer saber onde o dinheiro foi, hermes insights --days 7 quebra o gasto por sessão e provedor.",
+        "Se o gasto cresce sem você usar, veja se algo dispara sozinho e use hermes pause."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "sintomas": [
+        "estou gastando muito",
+        "quanto gastei",
+        "limite da conta",
+        "quota",
+        "usage",
+        "quanto de cota resta",
+        "vou estourar o limite",
+        "custo do mes"
+      ],
+      "relacionados": [
+        "onde-foi-meu-dinheiro-este-mes",
+        "diz-que-estourei-o-limite-mas-tenho-credito"
+      ],
+      "links": [
+        {
+          "titulo": "Como economizar tokens no Hermes Agent",
+          "url": "/blog/como-economizar-tokens-hermes-agent-guia-pratico/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "onde-foi-meu-dinheiro-este-mes",
+      "titulo": "Onde foi meu dinheiro esse mês?",
+      "grupo": "custos",
+      "categoria": "Instalação e diagnóstico",
+      "comando": "hermes insights --days 30",
+      "comandos_alternativos": [
+        "hermes insights --days 7",
+        "hermes prompt-size"
+      ],
+      "resposta_curta": "O hermes insights --days 30 quebra o gasto por dia, sessão e provedor. É o relatório que mostra qual conversa ou automação está puxando o custo.",
+      "o_que_faz": "Analisa tokens e custo estimado no período escolhido, com atividade por origem. Serve para achar a tarefa cara que você nem lembrava que rodava.",
+      "exemplos": [
+        {
+          "descricao": "Últimos 30 dias",
+          "codigo": "hermes insights --days 30"
+        },
+        {
+          "descricao": "Últimos 7 dias",
+          "codigo": "hermes insights --days 7"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se uma sessão específica aparece no topo, comprima a conversa com /compress antes de continuar nela.",
+        "Se o gasto começa antes de você falar, hermes prompt-size mostra o que ocupa o prompt fixo.",
+        "Se houver automação disparando, veja a lista com hermes cron list e pause com hermes pause."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "sintomas": [
+        "onde foi meu dinheiro",
+        "relatorio de custo",
+        "gasto por sessao",
+        "quanto gastei esse mes",
+        "insights",
+        "token gasto",
+        "custo por provedor",
+        "quais conversas gastam mais"
+      ],
+      "relacionados": [
+        "estou-gastando-muito-este-mes",
+        "algo-esta-disparando-tarefas-sozinho"
+      ],
+      "links": [
+        {
+          "titulo": "Como economizar tokens no Hermes Agent",
+          "url": "/blog/como-economizar-tokens-hermes-agent-guia-pratico/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "algo-esta-disparando-tarefas-sozinho",
+      "titulo": "Tem coisa rodando sozinha e eu quero parar tudo",
+      "grupo": "custos",
+      "categoria": "Segurança e permissões",
+      "comando": "hermes pause",
+      "comandos_alternativos": [
+        "hermes resume",
+        "/stop"
+      ],
+      "resposta_curta": "O hermes pause é o freio de emergência: suspende agendamentos, fila de tarefas e novos turnos do atendimento de uma vez. Para voltar, hermes resume.",
+      "o_que_faz": "Interrompe a origem das execuções automáticas, não só uma conversa. O que já está rodando termina; o que ainda ia começar fica parado até você liberar.",
+      "exemplos": [
+        {
+          "descricao": "Parar tudo agora",
+          "codigo": "hermes pause"
+        },
+        {
+          "descricao": "Ver o que estava agendado enquanto está parado",
+          "codigo": "hermes cron list"
+        },
+        {
+          "descricao": "Liberar de novo",
+          "codigo": "hermes resume"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o que incomoda é só uma conversa, /stop resolve sem parar o resto.",
+        "Se a origem é uma tarefa agendada, ajuste ou remova com hermes cron list.",
+        "Se o atendimento ficou mudo depois, confira hermes gateway status e suba com hermes gateway start."
+      ],
+      "aviso": null,
+      "risco": "medio",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram"
+      ],
+      "sintomas": [
+        "gastando sozinho",
+        "tarefa rodando sem eu pedir",
+        "parar tudo",
+        "freio de emergencia",
+        "pause",
+        "algo disparou varias vezes",
+        "conter o gasto",
+        "desligar automacoes"
+      ],
+      "relacionados": [
+        "estou-gastando-muito-este-mes",
+        "ele-estava-indo-errado-e-nao-parava",
+        "quero-isso-todo-dia-as-8h"
+      ],
+      "links": [
+        {
+          "titulo": "Script only e watchdog com custo zero",
+          "url": "/blog/script-only-cron-jobs-hermes-send-watchdogs-custo-zero/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    },
+    {
+      "id": "diz-que-estourei-o-limite-mas-tenho-credito",
+      "titulo": "Diz que estourei o limite, mas eu tenho crédito",
+      "grupo": "custos",
+      "categoria": "Modelos e providers",
+      "comando": "hermes auth reset <provider>",
+      "comandos_alternativos": [
+        "hermes auth list",
+        "/usage",
+        "hermes fallback add"
+      ],
+      "resposta_curta": "Isso costuma ser status preso na credencial. O hermes auth reset <provider> limpa o bloqueio e a próxima chamada tenta de novo.",
+      "o_que_faz": "Zera o estado de esgotamento ou de espera de um provedor. Antes de resetar, vale conferir qual credencial está marcada e se o saldo existe mesmo.",
+      "exemplos": [
+        {
+          "descricao": "Ver o estado das credenciais",
+          "codigo": "hermes auth list"
+        },
+        {
+          "descricao": "Limpar o bloqueio do provedor",
+          "codigo": "hermes auth reset openrouter"
+        },
+        {
+          "descricao": "Confirmar o saldo depois",
+          "codigo": "/usage"
+        }
+      ],
+      "se_nao_funcionar": [
+        "Se o erro volta na hora, o limite é real: espere a janela virar ou configure reserva com hermes fallback add.",
+        "Se a chave é de login e o token venceu, use hermes auth refresh <provider>.",
+        "Se o provedor reserva existe e nunca foi testado, hermes fallback check --live confirma que ele responde."
+      ],
+      "aviso": null,
+      "risco": "baixo",
+      "disponivel_em": [
+        "cli"
+      ],
+      "sintomas": [
+        "erro 429",
+        "estourei o limite",
+        "rate limit",
+        "quota exceeded",
+        "diz que acabou mas tenho credito",
+        "auth reset",
+        "credencial presa",
+        "parou por limite no meio da tarefa"
+      ],
+      "relacionados": [
+        "estou-gastando-muito-este-mes",
+        "quero-trocar-de-modelo-nesta-conversa"
+      ],
+      "links": [
+        {
+          "titulo": "Pools de credencial e provedor reserva",
+          "url": "/blog/credential-pools-fallback-providers-alta-disponibilidade-agentes-ia/"
+        }
+      ],
+      "verificado_em": "2026-12-30"
+    }
+  ],
+  "indice": [
+    {
+      "id": "cmd-flag-checkpoints",
+      "comando": "--checkpoints",
+      "nome_curto": "Proteger arquivos",
+      "categoria": "Segurança e permissões",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Salvar checkpoint dos arquivos antes de operação destrutiva, para poder usar /rollback.",
+      "quando_usar": "Quando o agente vai editar ou apagar arquivos do projeto."
+    },
+    {
+      "id": "cmd-flag-continue",
+      "comando": "--continue / -c",
+      "nome_curto": "Continuar sessão",
+      "categoria": "Sessão",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Retomar a sessão mais recente, ou a sessão com o nome informado.",
+      "quando_usar": "Quando você fechou o terminal e quer voltar exatamente de onde parou."
+    },
+    {
+      "id": "cmd-flag-in",
+      "comando": "--in <diretorio>",
+      "nome_curto": "Trocar de diretório",
+      "categoria": "Sessão",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Entrar no diretório informado antes de iniciar ou retomar uma sessão.",
+      "quando_usar": "Quando quer retomar a conversa de um projeto específico de qualquer lugar."
+    },
+    {
+      "id": "cmd-flag-oneshot",
+      "comando": "--oneshot / -z",
+      "nome_curto": "Pergunta única",
+      "categoria": "Sessão",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Enviar um prompt, imprimir só a resposta final e sair, sem banner nem ruído de sessão.",
+      "quando_usar": "Quando quer usar o Hermes dentro de script, cron ou pipe."
+    },
+    {
+      "id": "cmd-flag-reasoning",
+      "comando": "--reasoning <nivel>",
+      "nome_curto": "Esforço de raciocínio",
+      "categoria": "Modelos e providers",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Definir o esforço de raciocínio da execução, de none até ultra.",
+      "quando_usar": "Quando a tarefa exige mais análise, ou quando quer economizar em tarefa simples."
+    },
+    {
+      "id": "cmd-flag-resume",
+      "comando": "--resume / -r",
+      "nome_curto": "Retomar por id",
+      "categoria": "Sessão",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Retomar uma sessão específica por id ou título, ou usar latest para a mais recente.",
+      "quando_usar": "Quando você anotou o id da sessão ou ela não é a mais recente."
+    },
+    {
+      "id": "cmd-flag-safe-mode",
+      "comando": "--safe-mode",
+      "nome_curto": "Modo diagnóstico limpo",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Iniciar sem config do usuário, regras, memória, plugins e MCP, para isolar problema.",
+      "quando_usar": "Quando o Hermes quebrou e você quer saber se a causa é a sua configuração."
+    },
+    {
+      "id": "cmd-flag-yolo",
+      "comando": "--yolo",
+      "nome_curto": "Pular aprovações",
+      "categoria": "Segurança e permissões",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Desligar todos os pedidos de aprovação de comando perigoso.",
+      "quando_usar": "Quando você confia no ambiente e quer fluxo sem interrupção em automação isolada."
+    },
+    {
+      "id": "cmd-flag-model",
+      "comando": "-m / --model",
+      "nome_curto": "Modelo só nesta execução",
+      "categoria": "Modelos e providers",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Sobrescrever o modelo apenas para aquela execução, sem mudar a configuração.",
+      "quando_usar": "Quando quer testar um modelo diferente sem alterar o padrão."
+    },
+    {
+      "id": "cmd-flag-skills",
+      "comando": "-s / --skills",
+      "nome_curto": "Pré-carregar skills",
+      "categoria": "Skills",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Carregar uma ou mais skills já no início da sessão.",
+      "quando_usar": "Quando você já sabe qual habilidade a tarefa exige."
+    },
+    {
+      "id": "cmd-flag-toolsets",
+      "comando": "-t / --toolsets",
+      "nome_curto": "Escolher toolsets",
+      "categoria": "Ferramentas e toolsets",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Habilitar apenas os toolsets informados naquela execução.",
+      "quando_usar": "Quando quer um agente enxuto, sem navegador nem terminal, por exemplo."
+    },
+    {
+      "id": "cmd-flag-worktree",
+      "comando": "-w / --worktree",
+      "nome_curto": "Rodar em worktree",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "flag",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Executar a sessão em um worktree de git isolado.",
+      "quando_usar": "Quando vai rodar vários agentes no mesmo repositório ao mesmo tempo."
+    },
+    {
+      "id": "cmd-slash-compress",
+      "comando": "/compress",
+      "nome_curto": "Comprimir contexto",
+      "categoria": "Contexto",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Comprimir o histórico da conversa, opcionalmente mantendo os últimos turnos ou focando em um tema.",
+      "quando_usar": "Quando o agente começa a esquecer o começo ou o custo por mensagem sobe."
+    },
+    {
+      "id": "cmd-ts-resposta-pela-metade",
+      "comando": "/compress here 5",
+      "nome_curto": "Resposta cortada ou vaga",
+      "categoria": "Contexto",
+      "tipo": "troubleshooting",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Corrigir resposta incompleta causada por janela de contexto cheia, comprimindo ou abrindo sessão nova.",
+      "quando_usar": "Quando a resposta para no meio, volta vazia ou ignora o começo da conversa."
+    },
+    {
+      "id": "cmd-slash-context",
+      "comando": "/context",
+      "nome_curto": "Ver uso do contexto",
+      "categoria": "Contexto",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Mostrar a janela de contexto em detalhe, com medidor, quebra por categoria e estatísticas de compressão.",
+      "quando_usar": "Quando quer saber o que está ocupando espaço antes de comprimir."
+    },
+    {
+      "id": "cmd-slash-cron",
+      "comando": "/cron",
+      "nome_curto": "Agendamentos no chat",
+      "categoria": "Cron e automação",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Gerenciar tarefas agendadas a partir da conversa.",
+      "quando_usar": "Quando decide no meio da conversa que aquilo deve repetir todo dia."
+    },
+    {
+      "id": "cmd-slash-goal",
+      "comando": "/goal",
+      "nome_curto": "Objetivo persistente",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Definir um objetivo que o Hermes persegue entre turnos até cumprir os critérios.",
+      "quando_usar": "Quando a tarefa é longa e você quer que ele continue até terminar."
+    },
+    {
+      "id": "cmd-slash-help",
+      "comando": "/help",
+      "nome_curto": "Ajuda dos comandos",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Listar os comandos disponíveis e filtrar por texto.",
+      "quando_usar": "Quando não lembra o nome do comando."
+    },
+    {
+      "id": "cmd-slash-kanban",
+      "comando": "/kanban",
+      "nome_curto": "Kanban no chat",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram"
+      ],
+      "o_que_faz": "Acessar o quadro de tarefas multi-perfil dentro da conversa.",
+      "quando_usar": "Quando quer ver ou criar tarefas para outros perfis sem sair da sessão."
+    },
+    {
+      "id": "cmd-slash-mcp",
+      "comando": "/mcp",
+      "nome_curto": "MCP no chat",
+      "categoria": "MCP",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Gerenciar servidores e ferramentas MCP de forma interativa dentro da sessão.",
+      "quando_usar": "Quando uma ferramenta MCP caiu ou você quer plugar um servidor agora."
+    },
+    {
+      "id": "cmd-slash-memory",
+      "comando": "/memory",
+      "nome_curto": "Memória no chat",
+      "categoria": "Memória",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Revisar gravações de memória pendentes e ligar ou desligar o portão de aprovação.",
+      "quando_usar": "Quando não quer que o agente grave algo sem você ver."
+    },
+    {
+      "id": "cmd-slash-model",
+      "comando": "/model",
+      "nome_curto": "Trocar modelo na hora",
+      "categoria": "Modelos e providers",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Alternar o modelo da conversa atual, com opção de tornar o escolhido global.",
+      "quando_usar": "Quando a tarefa pede outro modelo sem sair da sessão."
+    },
+    {
+      "id": "cmd-slash-new",
+      "comando": "/new",
+      "nome_curto": "Nova conversa",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp",
+        "dashboard"
+      ],
+      "o_que_faz": "Iniciar uma sessão nova, com id e histórico limpos, mantendo perfil e config.",
+      "quando_usar": "Quando a conversa já está longa ou misturando assuntos demais."
+    },
+    {
+      "id": "cmd-slash-quit",
+      "comando": "/quit",
+      "nome_curto": "Sair",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Encerrar a sessão do CLI, com opção de apagar também o histórico.",
+      "quando_usar": "Quando terminou e quer fechar sem deixar processo aberto."
+    },
+    {
+      "id": "cmd-slash-reasoning",
+      "comando": "/reasoning",
+      "nome_curto": "Esforço de raciocínio",
+      "categoria": "Modelos e providers",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Ajustar o esforço de raciocínio e como ele aparece na conversa.",
+      "quando_usar": "Quando precisa de análise mais profunda, ou de resposta mais rápida e barata."
+    },
+    {
+      "id": "cmd-slash-reload",
+      "comando": "/reload",
+      "nome_curto": "Recarregar sem reiniciar",
+      "categoria": "Ferramentas e toolsets",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Recarregar o .env, os servidores MCP ou a lista de skills sem reiniciar o Hermes.",
+      "quando_usar": "Quando você mudou chave, MCP ou skill e não quer perder a sessão."
+    },
+    {
+      "id": "cmd-slash-retry",
+      "comando": "/retry",
+      "nome_curto": "Repetir a última",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Reenviar a última mensagem ao agente, gerando nova resposta.",
+      "quando_usar": "Quando a resposta veio vazia, cortada ou claramente errada."
+    },
+    {
+      "id": "cmd-slash-rewind",
+      "comando": "/rewind",
+      "nome_curto": "Voltar e editar",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Voltar a um prompt anterior para editá-lo e reenviar, ou abrir um ramo a partir dele.",
+      "quando_usar": "Quando quer corrigir a instrução original e seguir outro caminho."
+    },
+    {
+      "id": "cmd-slash-save",
+      "comando": "/save",
+      "nome_curto": "Exportar a conversa",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Exportar a conversa atual em json, md ou html, com opção de ocultar dados sensíveis.",
+      "quando_usar": "Quando quer guardar ou mandar o histórico para alguém."
+    },
+    {
+      "id": "cmd-slash-skills",
+      "comando": "/skills",
+      "nome_curto": "Skills no chat",
+      "categoria": "Skills",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Buscar, instalar, inspecionar e gerenciar skills sem sair da conversa.",
+      "quando_usar": "Quando percebe que falta uma habilidade específica no meio do trabalho."
+    },
+    {
+      "id": "cmd-slash-status",
+      "comando": "/status",
+      "nome_curto": "Status da sessão",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Mostrar sessão, modelo, tokens e informação de contexto sem chamar o modelo.",
+      "quando_usar": "Quando quer conferir em que modelo e sessão está antes de seguir."
+    },
+    {
+      "id": "cmd-slash-stop",
+      "comando": "/stop",
+      "nome_curto": "Interromper o turno",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Interromper o turno em execução e parar subagentes e processos daquela sessão.",
+      "quando_usar": "Quando o agente está indo na direção errada ou demorando demais."
+    },
+    {
+      "id": "cmd-slash-title",
+      "comando": "/title",
+      "nome_curto": "Dar nome à conversa",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Definir um título para a sessão atual, para achá-la depois.",
+      "quando_usar": "Quando quer retomar essa conversa depois pelo nome."
+    },
+    {
+      "id": "cmd-slash-tools",
+      "comando": "/tools",
+      "nome_curto": "Ligar e desligar ferramentas",
+      "categoria": "Ferramentas e toolsets",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Gerenciar as ferramentas da sessão: listar, desligar e ligar.",
+      "quando_usar": "Quando o agente usa uma ferramenta que você não quer ou falta uma que deveria ter."
+    },
+    {
+      "id": "cmd-slash-undo",
+      "comando": "/undo",
+      "nome_curto": "Desfazer um turno",
+      "categoria": "Sessão",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Voltar N turnos de usuário e refazer o pedido.",
+      "quando_usar": "Quando percebeu que pediu errado ou faltou informação."
+    },
+    {
+      "id": "cmd-slash-usage",
+      "comando": "/usage",
+      "nome_curto": "Uso e limites",
+      "categoria": "Modelos e providers",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram",
+        "whatsapp"
+      ],
+      "o_que_faz": "Mostrar consumo de tokens e as janelas de limite da conta.",
+      "quando_usar": "Quando quer saber se ainda dá para mandar uma tarefa grande."
+    },
+    {
+      "id": "cmd-slash-yolo",
+      "comando": "/yolo",
+      "nome_curto": "Alternar yolo no chat",
+      "categoria": "Segurança e permissões",
+      "tipo": "slash",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Ligar ou desligar o modo que pula todas as aprovações de comando perigoso.",
+      "quando_usar": "Quando está em ambiente isolado e quer fluxo contínuo."
+    },
+    {
+      "id": "cmd-conceito-agents-md",
+      "comando": "AGENTS.md",
+      "nome_curto": "Regras do projeto",
+      "categoria": "Configuração",
+      "tipo": "conceito",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Injetar instruções do projeto em toda sessão, junto com memória e skills pré-carregadas.",
+      "quando_usar": "Quando o agente precisa seguir convenções fixas naquele repositório."
+    },
+    {
+      "id": "cmd-cli-chat-interativo",
+      "comando": "hermes",
+      "nome_curto": "Abrir o chat",
+      "categoria": "Primeiros passos",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Abrir a sessão interativa do agente no terminal, com memória, regras e ferramentas carregadas.",
+      "quando_usar": "Quando você quer conversar com o agente e não sabe por onde começar."
+    },
+    {
+      "id": "cmd-cli-approvals",
+      "comando": "hermes approvals",
+      "nome_curto": "Regras de aprovação",
+      "categoria": "Segurança e permissões",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Minerar o histórico e propor uma lista de comandos aprovados automaticamente.",
+      "quando_usar": "Quando o agente pede aprovação toda hora para o mesmo comando seguro."
+    },
+    {
+      "id": "cmd-cli-auth-add",
+      "comando": "hermes auth add <provider>",
+      "nome_curto": "Adicionar credencial",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Adicionar uma credencial ao pool do provedor, por chave ou OAuth.",
+      "quando_usar": "Quando quer várias chaves do mesmo provedor ou precisa renovar o acesso."
+    },
+    {
+      "id": "cmd-cli-auth-list",
+      "comando": "hermes auth list",
+      "nome_curto": "Ver credenciais do pool",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Listar as credenciais em pool por provedor, com status e prioridade.",
+      "quando_usar": "Quando quer saber quais chaves existem antes de adicionar ou remover."
+    },
+    {
+      "id": "cmd-cli-auth-reset",
+      "comando": "hermes auth reset <provider>",
+      "nome_curto": "Limpar bloqueio de cota",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Limpar o status de esgotamento de um provedor ou de uma credencial específica.",
+      "quando_usar": "Quando o provedor voltou a funcionar mas o Hermes continua dizendo que está esgotado."
+    },
+    {
+      "id": "cmd-ts-rate-limit",
+      "comando": "hermes auth reset <provider>",
+      "nome_curto": "Erro de limite do provedor",
+      "categoria": "Modelos e providers",
+      "tipo": "troubleshooting",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Destravar erro 429 ou de cota esgotada, limpando status e alternando credencial ou reserva.",
+      "quando_usar": "Quando aparece rate limit, 429 ou mensagem de cota mesmo com crédito."
+    },
+    {
+      "id": "cmd-cli-backup",
+      "comando": "hermes backup",
+      "nome_curto": "Backup do home",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Gerar um zip com o diretório do Hermes (config, sessões, skills, memória).",
+      "quando_usar": "Antes de atualizar, migrar de máquina ou testar mudanças arriscadas."
+    },
+    {
+      "id": "cmd-cli-checkpoints",
+      "comando": "hermes checkpoints",
+      "nome_curto": "Checkpoints de arquivos",
+      "categoria": "Segurança e permissões",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Inspecionar, podar ou limpar os checkpoints de arquivos gravados antes de operações destrutivas.",
+      "quando_usar": "Quando precisa desfazer uma edição que o agente fez em arquivos."
+    },
+    {
+      "id": "cmd-cli-completion",
+      "comando": "hermes completion",
+      "nome_curto": "Autocompletar do shell",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Imprimir o script de autocompletar para bash, zsh ou fish.",
+      "quando_usar": "Quando quer tab para completar comandos do Hermes no terminal."
+    },
+    {
+      "id": "cmd-cli-config-check",
+      "comando": "hermes config check",
+      "nome_curto": "Checar config",
+      "categoria": "Configuração",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Detectar configurações ausentes ou desatualizadas depois de uma atualização.",
+      "quando_usar": "Quando o comportamento mudou sozinho após atualizar o Hermes."
+    },
+    {
+      "id": "cmd-cli-config-edit",
+      "comando": "hermes config edit",
+      "nome_curto": "Editar config.yaml",
+      "categoria": "Configuração",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Abrir o config.yaml no editor definido na variável EDITOR.",
+      "quando_usar": "Quando quer ver ou mudar várias opções de uma vez."
+    },
+    {
+      "id": "cmd-cli-config-set",
+      "comando": "hermes config set <chave> <valor>",
+      "nome_curto": "Mudar um valor",
+      "categoria": "Configuração",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Gravar um valor de configuração, encaminhando segredos para o .env.",
+      "quando_usar": "Quando quer mudar um comportamento sem abrir o arquivo."
+    },
+    {
+      "id": "cmd-cli-config-show",
+      "comando": "hermes config show",
+      "nome_curto": "Ver configuração efetiva",
+      "categoria": "Configuração",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar a configuração efetiva que o Hermes está usando agora.",
+      "quando_usar": "Quando algo está diferente do que você configurou ou quer conferir um valor."
+    },
+    {
+      "id": "cmd-cli-console",
+      "comando": "hermes console",
+      "nome_curto": "Console seguro",
+      "categoria": "Segurança e permissões",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Abrir o console de comandos do Hermes, que permite testar comandos com proteção.",
+      "quando_usar": "Quando quer experimentar comandos sem risco de quebrar a configuração."
+    },
+    {
+      "id": "cmd-cli-cron-create",
+      "comando": "hermes cron create",
+      "nome_curto": "Agendar tarefa",
+      "categoria": "Cron e automação",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "o_que_faz": "Criar uma tarefa agendada com prompt, horário e canal de entrega.",
+      "quando_usar": "Quando quer que o agente faça algo sozinho todo dia ou toda semana."
+    },
+    {
+      "id": "cmd-cli-cron-list",
+      "comando": "hermes cron list",
+      "nome_curto": "Tarefas agendadas",
+      "categoria": "Cron e automação",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "o_que_faz": "Listar as tarefas agendadas com horário, estado e último resultado.",
+      "quando_usar": "Quando quer saber o que está agendado ou por que algo não rodou."
+    },
+    {
+      "id": "cmd-cli-cron-run",
+      "comando": "hermes cron run <id>",
+      "nome_curto": "Rodar agora",
+      "categoria": "Cron e automação",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Disparar uma tarefa agendada imediatamente, sem esperar o horário.",
+      "quando_usar": "Quando você acabou de criar a tarefa e quer testar antes de confiar."
+    },
+    {
+      "id": "cmd-cli-cron-runs",
+      "comando": "hermes cron runs <id>",
+      "nome_curto": "Histórico da tarefa",
+      "categoria": "Cron e automação",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar o histórico de execuções de uma tarefa agendada.",
+      "quando_usar": "Quando a tarefa deveria ter entregado algo e você não recebeu."
+    },
+    {
+      "id": "cmd-cli-dashboard",
+      "comando": "hermes dashboard",
+      "nome_curto": "Dashboard web",
+      "categoria": "Primeiros passos",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Subir o painel web local para acompanhar sessões, custos e configuração.",
+      "quando_usar": "Quando quer um painel visual de uso em vez de comandos."
+    },
+    {
+      "id": "cmd-cli-debug-share",
+      "comando": "hermes debug share",
+      "nome_curto": "Enviar pacote de debug",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Montar e enviar um pacote de depuração com logs e informação do sistema para suporte.",
+      "quando_usar": "Quando foi pedido um relatório completo de depuração."
+    },
+    {
+      "id": "cmd-cli-desktop",
+      "comando": "hermes desktop",
+      "nome_curto": "Abrir o Desktop",
+      "categoria": "Primeiros passos",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Compilar e abrir o aplicativo Hermes Desktop nativo.",
+      "quando_usar": "Quando prefere interface gráfica em vez de terminal."
+    },
+    {
+      "id": "cmd-cli-doctor",
+      "comando": "hermes doctor",
+      "nome_curto": "Diagnóstico",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Rodar a bateria de checagens de instalação, dependências, rede, config e chaves.",
+      "quando_usar": "Quando algo quebrou e você quer o diagnóstico em vez de adivinhar."
+    },
+    {
+      "id": "cmd-ts-atualizacao-quebrou",
+      "comando": "hermes doctor --fix",
+      "nome_curto": "Quebrou depois de atualizar",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "troubleshooting",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Restaurar o funcionamento após atualização, checando config, dependências e compatibilidade de estado.",
+      "quando_usar": "Quando o Hermes passou a dar erro logo depois de um update."
+    },
+    {
+      "id": "cmd-cli-dump",
+      "comando": "hermes dump",
+      "nome_curto": "Resumo para suporte",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Gerar um resumo da configuração pronto para colar em um pedido de ajuda.",
+      "quando_usar": "Quando precisa mostrar sua configuração sem expor segredos."
+    },
+    {
+      "id": "cmd-cli-fallback-add",
+      "comando": "hermes fallback add",
+      "nome_curto": "Criar provedor reserva",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Adicionar um provedor à cadeia de reserva usada quando o principal falha.",
+      "quando_usar": "Quando o agente para no meio do trabalho por erro ou limite do provedor principal."
+    },
+    {
+      "id": "cmd-cli-fallback-check",
+      "comando": "hermes fallback check --live",
+      "nome_curto": "Testar provedores reserva",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Verificar se cada entrada da cadeia de reserva responde de verdade.",
+      "quando_usar": "Quando você configurou reservas e quer saber se elas funcionam antes de precisar."
+    },
+    {
+      "id": "cmd-cli-gateway-install",
+      "comando": "hermes gateway install",
+      "nome_curto": "Instalar como serviço",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Instalar o gateway como serviço do usuário para subir sozinho com o sistema.",
+      "quando_usar": "Quando o bot precisa ficar no ar sem você abrir o terminal."
+    },
+    {
+      "id": "cmd-cli-gateway-list",
+      "comando": "hermes gateway list",
+      "nome_curto": "Gateways existentes",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Listar os gateways configurados por perfil nesta máquina.",
+      "quando_usar": "Quando há mais de um perfil e você não sabe qual gateway está atendendo."
+    },
+    {
+      "id": "cmd-cli-gateway-run",
+      "comando": "hermes gateway run",
+      "nome_curto": "Gateway em primeiro plano",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Rodar o gateway no terminal atual, com log visível, em vez de como serviço.",
+      "quando_usar": "Quando precisa ver o que acontece em tempo real durante um problema."
+    },
+    {
+      "id": "cmd-cli-gateway-setup",
+      "comando": "hermes gateway setup",
+      "nome_curto": "Configurar canal",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Abrir a configuração interativa das plataformas de mensagem (Telegram, Discord, Slack, WhatsApp).",
+      "quando_usar": "Quando quer que o agente responda no celular em vez de só no terminal."
+    },
+    {
+      "id": "cmd-cli-gateway-start",
+      "comando": "hermes gateway start",
+      "nome_curto": "Ligar o gateway",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Iniciar o serviço do gateway em segundo plano para receber mensagens das plataformas.",
+      "quando_usar": "Quando o bot existe mas não responde porque o serviço está parado."
+    },
+    {
+      "id": "cmd-cli-gateway-status",
+      "comando": "hermes gateway status",
+      "nome_curto": "Estado do gateway",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar se o serviço do gateway está ativo, em que perfil e desde quando.",
+      "quando_usar": "Quando suspeita que o bot caiu mas não tem certeza."
+    },
+    {
+      "id": "cmd-ts-bot-nao-responde",
+      "comando": "hermes gateway status && hermes logs gateway -f",
+      "nome_curto": "Bot mudo no Telegram",
+      "categoria": "Gateway e mensageria",
+      "tipo": "troubleshooting",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Diagnosticar bot que não responde em sequência: serviço, gateway duplicado, pareamento e log.",
+      "quando_usar": "Quando a mensagem chega no celular e o agente não responde."
+    },
+    {
+      "id": "cmd-cli-gateway-stop",
+      "comando": "hermes gateway stop",
+      "nome_curto": "Desligar o gateway",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Parar o serviço do gateway, interrompendo o atendimento pelas plataformas.",
+      "quando_usar": "Quando precisa fazer manutenção, trocar token ou atualizar."
+    },
+    {
+      "id": "cmd-cli-import",
+      "comando": "hermes import <arquivo.zip>",
+      "nome_curto": "Restaurar backup",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Restaurar um backup zip gerado pelo hermes backup.",
+      "quando_usar": "Quando trocou de máquina, reinstalou ou perdeu o ambiente."
+    },
+    {
+      "id": "cmd-cli-insights",
+      "comando": "hermes insights",
+      "nome_curto": "Análise de uso e custo",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Mostrar análise de tokens, custo e atividade por período e por origem.",
+      "quando_usar": "Quando quer entender para onde o gasto está indo."
+    },
+    {
+      "id": "cmd-cli-kanban",
+      "comando": "hermes kanban",
+      "nome_curto": "Quadro de tarefas",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "o_que_faz": "Gerenciar o quadro de tarefas compartilhado entre perfis, com criação, dispensa e acompanhamento.",
+      "quando_usar": "Quando quer que vários perfis trabalhem em fila em cima do mesmo objetivo."
+    },
+    {
+      "id": "cmd-cli-kanban-create",
+      "comando": "hermes kanban create",
+      "nome_curto": "Criar tarefa no quadro",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "o_que_faz": "Criar uma tarefa no quadro com responsável, pais e critérios de aceite.",
+      "quando_usar": "Quando quer delegar trabalho para um perfil específico e acompanhar o andamento."
+    },
+    {
+      "id": "cmd-cli-kanban-dispatch",
+      "comando": "hermes kanban dispatch",
+      "nome_curto": "Rodar o dispatcher",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Executar uma passagem manual do dispatcher, promovendo tarefas e acionando trabalhadores.",
+      "quando_usar": "Quando há tarefa pronta parada e o gateway não está ativo."
+    },
+    {
+      "id": "cmd-cli-kanban-stats",
+      "comando": "hermes kanban stats",
+      "nome_curto": "Resumo do quadro",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Mostrar contagem por estado e por responsável, com a idade da tarefa pronta mais antiga.",
+      "quando_usar": "Quando quer ver se a fila está travada ou desbalanceada."
+    },
+    {
+      "id": "cmd-cli-logs",
+      "comando": "hermes logs",
+      "nome_curto": "Ver logs",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Ler as últimas linhas de um arquivo de log (agent, errors, gateway, gui e outros).",
+      "quando_usar": "Quando precisa da mensagem exata do erro."
+    },
+    {
+      "id": "cmd-cli-mcp-add",
+      "comando": "hermes mcp add",
+      "nome_curto": "Conectar servidor MCP",
+      "categoria": "MCP",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Adicionar um servidor MCP para dar ferramentas novas ao agente.",
+      "quando_usar": "Quando quer que o agente acesse um sistema que só tem integração via MCP."
+    },
+    {
+      "id": "cmd-cli-mcp-list",
+      "comando": "hermes mcp list",
+      "nome_curto": "Servidores MCP",
+      "categoria": "MCP",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Listar os servidores MCP configurados e o estado de cada um.",
+      "quando_usar": "Quando uma ferramenta que deveria existir não aparece para o agente."
+    },
+    {
+      "id": "cmd-cli-mcp-login",
+      "comando": "hermes mcp login <nome>",
+      "nome_curto": "Autenticar MCP",
+      "categoria": "MCP",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Fazer login OAuth em um servidor MCP que exige autenticação.",
+      "quando_usar": "Quando o servidor MCP responde pedindo autorização."
+    },
+    {
+      "id": "cmd-cli-memory-setup",
+      "comando": "hermes memory setup",
+      "nome_curto": "Provedor de memória",
+      "categoria": "Memória",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Configurar um provedor externo de memória de longo prazo.",
+      "quando_usar": "Quando o agente esquece detalhes entre sessões e você quer recall maior."
+    },
+    {
+      "id": "cmd-cli-memory-status",
+      "comando": "hermes memory status",
+      "nome_curto": "Estado da memória",
+      "categoria": "Memória",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar qual provedor de memória está ativo e como está configurado.",
+      "quando_usar": "Quando quer confirmar se a memória externa está mesmo ligada."
+    },
+    {
+      "id": "cmd-cli-model",
+      "comando": "hermes model",
+      "nome_curto": "Escolher modelo padrão",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Abrir o seletor interativo de provedores e modelos, incluindo chaves, OAuth e endpoints próprios.",
+      "quando_usar": "Quando o modelo atual está caro, lento ou não aparece na lista dentro da sessão."
+    },
+    {
+      "id": "cmd-cli-model-refresh",
+      "comando": "hermes model --refresh",
+      "nome_curto": "Atualizar lista de modelos",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Limpar o cache do seletor e buscar de novo a lista de modelos de cada provedor.",
+      "quando_usar": "Quando um modelo novo não aparece no seletor ou aparece um modelo descontinuado."
+    },
+    {
+      "id": "cmd-cli-pairing-approve",
+      "comando": "hermes pairing approve <codigo>",
+      "nome_curto": "Autorizar usuário",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Aprovar o pareamento de um usuário novo que pediu acesso ao bot por mensagem direta.",
+      "quando_usar": "Quando você mandou mensagem no Telegram e o bot pediu um código de autorização."
+    },
+    {
+      "id": "cmd-cli-pause",
+      "comando": "hermes pause",
+      "nome_curto": "Parada de emergência",
+      "categoria": "Segurança e permissões",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "telegram"
+      ],
+      "o_que_faz": "Pausar cron, dispatch do kanban e novos turnos do gateway de uma vez.",
+      "quando_usar": "Quando algo está disparando tarefas sem parar e você precisa conter o gasto."
+    },
+    {
+      "id": "cmd-cli-plugins-list",
+      "comando": "hermes plugins list",
+      "nome_curto": "Plugins instalados",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Listar os plugins instalados no perfil e o estado de cada um.",
+      "quando_usar": "Quando um comando documentado não existe no seu ambiente."
+    },
+    {
+      "id": "cmd-cli-portal",
+      "comando": "hermes portal",
+      "nome_curto": "Nous Portal",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Consultar e gerenciar a conta Nous Portal, incluindo o Tool Gateway.",
+      "quando_usar": "Quando usa conta Nous e quer ver estado de login, crédito e ferramentas liberadas."
+    },
+    {
+      "id": "cmd-cli-profile-create",
+      "comando": "hermes profile create <nome>",
+      "nome_curto": "Criar perfil",
+      "categoria": "Perfis",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Criar um perfil novo, com diretório e configuração próprios.",
+      "quando_usar": "Quando vai atender um cliente ou projeto que precisa de isolamento total."
+    },
+    {
+      "id": "cmd-cli-profile-export",
+      "comando": "hermes profile export <nome>",
+      "nome_curto": "Exportar perfil",
+      "categoria": "Perfis",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Empacotar um perfil em tarball para levar a outra máquina.",
+      "quando_usar": "Quando vai replicar o mesmo agente em outro servidor."
+    },
+    {
+      "id": "cmd-cli-profile-list",
+      "comando": "hermes profile list",
+      "nome_curto": "Listar perfis",
+      "categoria": "Perfis",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "o_que_faz": "Listar os perfis do Hermes com home próprio, config e sessões isoladas.",
+      "quando_usar": "Quando quer separar trabalho, cliente A e cliente B sem misturar histórico."
+    },
+    {
+      "id": "cmd-cli-prompt-size",
+      "comando": "hermes prompt-size",
+      "nome_curto": "Tamanho do prompt",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar o detalhamento em bytes do prompt de sistema e dos esquemas de ferramentas.",
+      "quando_usar": "Quando o custo por mensagem subiu e você quer saber o que ocupa o contexto."
+    },
+    {
+      "id": "cmd-cli-security-audit",
+      "comando": "hermes security audit",
+      "nome_curto": "Auditoria de cadeia",
+      "categoria": "Segurança e permissões",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Checar vulnerabilidades conhecidas no ambiente, plugins e servidores MCP via OSV.dev.",
+      "quando_usar": "Quando quer saber se algo instalado tem falha conhecida."
+    },
+    {
+      "id": "cmd-cli-send",
+      "comando": "hermes send --to <plataforma>",
+      "nome_curto": "Enviar mensagem",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Enviar uma mensagem para uma plataforma configurada a partir de script, cron ou terminal.",
+      "quando_usar": "Quando quer que uma automação avise alguém no Telegram ou WhatsApp."
+    },
+    {
+      "id": "cmd-cli-sessions-list",
+      "comando": "hermes sessions list",
+      "nome_curto": "Listar sessões",
+      "categoria": "Sessão",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Listar as sessões salvas com data, título e identificador.",
+      "quando_usar": "Quando quer voltar a uma conversa de ontem e não lembra o nome."
+    },
+    {
+      "id": "cmd-cli-sessions-prune",
+      "comando": "hermes sessions prune",
+      "nome_curto": "Podar sessões antigas",
+      "categoria": "Sessão",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Apagar sessões antigas de acordo com um critério de tempo ou quantidade.",
+      "quando_usar": "Quando o disco encheu ou o banco de sessões ficou lento."
+    },
+    {
+      "id": "cmd-cli-sessions-rename",
+      "comando": "hermes sessions rename <id> <titulo>",
+      "nome_curto": "Renomear sessão",
+      "categoria": "Sessão",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Dar um título legível a uma sessão salva para encontrá-la depois.",
+      "quando_usar": "Quando as sessões aparecem só com id e você não sabe qual é qual."
+    },
+    {
+      "id": "cmd-cli-setup",
+      "comando": "hermes setup",
+      "nome_curto": "Assistente de configuração",
+      "categoria": "Primeiros passos",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Abrir o assistente interativo para configurar provedor, chave de API e demais seções.",
+      "quando_usar": "Quando é a primeira vez, ou quando trocou de provedor e nada responde."
+    },
+    {
+      "id": "cmd-cli-setup-portal",
+      "comando": "hermes setup --portal",
+      "nome_curto": "Login no Nous Portal",
+      "categoria": "Primeiros passos",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Fazer o login único no Nous Portal e configurar a Nous como provedor de inferência com Tool Gateway.",
+      "quando_usar": "Quando você tem conta Nous e quer tudo funcionando com um login só."
+    },
+    {
+      "id": "cmd-cli-skills-audit",
+      "comando": "hermes skills audit",
+      "nome_curto": "Auditar skills",
+      "categoria": "Skills",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Revisar as skills instaladas procurando riscos e conteúdo suspeito.",
+      "quando_usar": "Quando instalou skills de terceiros e quer dormir tranquilo."
+    },
+    {
+      "id": "cmd-cli-skills-install",
+      "comando": "hermes skills install <nome>",
+      "nome_curto": "Instalar skill",
+      "categoria": "Skills",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Instalar uma skill do catálogo ou de uma URL no perfil atual.",
+      "quando_usar": "Quando encontrou a habilidade que resolve o seu tipo de tarefa."
+    },
+    {
+      "id": "cmd-cli-skills-list",
+      "comando": "hermes skills list",
+      "nome_curto": "Skills instaladas",
+      "categoria": "Skills",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli",
+        "dashboard"
+      ],
+      "o_que_faz": "Listar as skills instaladas no perfil com estado e origem.",
+      "quando_usar": "Quando quer saber o que o agente já sabe fazer de fábrica aqui."
+    },
+    {
+      "id": "cmd-cli-skills-search",
+      "comando": "hermes skills search <termo>",
+      "nome_curto": "Buscar skill",
+      "categoria": "Skills",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Pesquisar skills nos registros disponíveis pelo nome ou assunto.",
+      "quando_usar": "Quando você quer uma habilidade pronta em vez de explicar tudo do zero."
+    },
+    {
+      "id": "cmd-cli-skills-update",
+      "comando": "hermes skills update",
+      "nome_curto": "Atualizar skills",
+      "categoria": "Skills",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Atualizar as skills instaladas para as versões mais recentes dos registros.",
+      "quando_usar": "Quando uma skill começou a falhar ou você viu que saiu versão nova."
+    },
+    {
+      "id": "cmd-cli-status",
+      "comando": "hermes status",
+      "nome_curto": "Status geral",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar em uma tela o estado dos componentes, do gateway e da autenticação.",
+      "quando_usar": "Quando quer saber se está tudo no ar antes de pedir ajuda."
+    },
+    {
+      "id": "cmd-cli-tools-list",
+      "comando": "hermes tools list",
+      "nome_curto": "Listar ferramentas",
+      "categoria": "Ferramentas e toolsets",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Listar todas as ferramentas e toolsets com o estado ligado ou desligado.",
+      "quando_usar": "Quando o agente diz que não tem uma capacidade que você acha que existe."
+    },
+    {
+      "id": "cmd-cli-uninstall",
+      "comando": "hermes uninstall",
+      "nome_curto": "Desinstalar",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Remover a instalação do Hermes, com opção de apagar ou manter os dados.",
+      "quando_usar": "Quando vai parar de usar ou reinstalar do zero."
+    },
+    {
+      "id": "cmd-cli-update",
+      "comando": "hermes update",
+      "nome_curto": "Atualizar o Hermes",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Baixar a versão mais recente, reinstalar dependências e reiniciar os serviços.",
+      "quando_usar": "Quando quer recursos novos e correções, com backup automático antes."
+    },
+    {
+      "id": "cmd-cli-update-check",
+      "comando": "hermes update --check",
+      "nome_curto": "Ver se há atualização",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Verificar se existe versão nova sem instalar nada.",
+      "quando_usar": "Quando um recurso novo não aparece ou o suporte pediu para conferir a versão."
+    },
+    {
+      "id": "cmd-cli-usage",
+      "comando": "hermes usage",
+      "nome_curto": "Limites da conta",
+      "categoria": "Modelos e providers",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Mostrar as janelas de limite de uso da conta sem abrir uma sessão.",
+      "quando_usar": "Quando quer saber quanto ainda resta antes de mandar uma tarefa grande."
+    },
+    {
+      "id": "cmd-cli-whatsapp",
+      "comando": "hermes whatsapp",
+      "nome_curto": "Configurar WhatsApp",
+      "categoria": "Gateway e mensageria",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Iniciar o fluxo de pareamento da ponte de WhatsApp lendo o QR code.",
+      "quando_usar": "Quando quer o agente atendendo no WhatsApp pessoal ou de número dedicado."
+    },
+    {
+      "id": "cmd-cli-worktree-prune",
+      "comando": "hermes worktree prune",
+      "nome_curto": "Limpar worktrees",
+      "categoria": "Kanban e multi-agente",
+      "tipo": "cli",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Remover worktrees de git já mesclados e sem trabalho pendente.",
+      "quando_usar": "Quando rodou vários agentes em paralelo e o disco encheu de pastas temporárias."
+    },
+    {
+      "id": "cmd-conceito-hermes-home",
+      "comando": "HERMES_HOME (~/.hermes)",
+      "nome_curto": "Onde tudo fica guardado",
+      "categoria": "Configuração",
+      "tipo": "conceito",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Guardar config, chaves, sessões, skills, memória e logs em um único diretório por perfil.",
+      "quando_usar": "Quando precisa achar, copiar ou fazer backup dos seus dados."
+    },
+    {
+      "id": "cmd-ts-comando-nao-encontrado",
+      "comando": "hermes: command not found",
+      "nome_curto": "Comando não encontrado",
+      "categoria": "Instalação e diagnóstico",
+      "tipo": "troubleshooting",
+      "disponivel_em": [
+        "cli"
+      ],
+      "o_que_faz": "Resolver o erro de comando inexistente, que costuma ser PATH não atualizado ou subcomando removido.",
+      "quando_usar": "Quando o terminal diz que hermes não existe ou que o subcomando não é válido."
+    },
+    {
+      "id": "cmd-conceito-janela-contexto",
+      "comando": "janela de contexto",
+      "nome_curto": "Janela de contexto",
+      "categoria": "Contexto",
+      "tipo": "conceito",
+      "disponivel_em": [
+        "cli",
+        "desktop"
+      ],
+      "o_que_faz": "Limitar quanto texto o modelo consegue considerar por vez, entre regras, memória, histórico e ferramentas.",
+      "quando_usar": "Quando entender por que a resposta piora conforme a conversa cresce."
+    },
+    {
+      "id": "cmd-conceito-perfil",
+      "comando": "perfis (-p)",
+      "nome_curto": "Perfis isolados",
+      "categoria": "Perfis",
+      "tipo": "conceito",
+      "disponivel_em": [
+        "cli",
+        "desktop",
+        "dashboard"
+      ],
+      "o_que_faz": "Manter instâncias independentes com config, chaves, sessões e skills separadas.",
+      "quando_usar": "Quando você atende mais de um cliente ou separa pessoal de trabalho."
+    }
+  ],
+  "textos": {
+    "h1": "Comandos do Hermes Agent: digite o problema e veja o comando",
+    "subtitulo": "Você não precisa saber o nome de nada: escreva do seu jeito o que está acontecendo e a resposta vem com o comando exato, o lugar de digitar e um exemplo pronto para copiar.",
+    "placeholder": "Escreva o que está acontecendo (ex.: ele esqueceu o que eu pedi antes)",
+    "contadorPrefixo": "Mostrando",
+    "contadorSufixo": "soluções",
+    "limparBusca": "Limpar busca",
+    "atalho": "Aperte / para buscar",
+    "carimbo": "Comandos conferidos em 30/12/2026 no Hermes v1.1.2",
+    "vazioTitulo": "Ainda não temos esse caso mapeado por aqui.",
+    "vazioFrase": "Tente dizer de outro jeito, procure pelo nome do comando no índice do fim da página, ou traga o seu caso no encontro ao vivo de quinta.",
+    "vazioChips": [
+      "ele esqueceu o que falei",
+      "quero rodar todo dia",
+      "erro 429"
+    ],
+    "avisoRisco": "Atenção: este comando desfaz o que já foi feito. Leia o exemplo inteiro antes de rodar.",
+    "indiceTitulo": "Prefere procurar pelo nome do comando?",
+    "indiceLegenda": "Todos os comandos do inventário, de A a Z, com o selo de onde cada um funciona. O que não tem card nesta página resolve uma dor mais rara, mas continua valendo.",
+    "noscript": "A busca e o filtro usam JavaScript. Todos os 24 cards estão nesta mesma página, agrupados por tipo de problema, então você consegue ler e copiar os comandos mesmo sem o filtro funcionar.",
+    "ctaTitulo": "Isso aqui é o atalho. O caminho inteiro está no curso gratuito.",
+    "ctaTexto": "Dez módulos em português, sem instalar nada, para entender por que o comando funciona e não só qual digitar.",
+    "comunidade": "Travou em algo que não está aqui? A comunidade resolve no grupo e no encontro ao vivo de quinta, às 19h30."
+  },
+  "faq": [
+    {
+      "pergunta": "Qual comando do Hermes Agent comprime o contexto?",
+      "resposta": "O `/compress` resume o histórico antigo e devolve espaço na janela do modelo. Para proteger os últimos turnos, use `/compress here 5`, e para ver o que seria resumido antes de resumir, `/compress --preview`."
+    },
+    {
+      "pergunta": "Por que o bot do Telegram parou de responder?",
+      "resposta": "Na maioria dos casos o serviço do gateway está parado, e `hermes gateway status` mostra isso em uma linha. Se ele estiver ativo, `hermes logs gateway --since 1h` indica se a mensagem chegou. Se o bot pedir um código, libere o acesso com `hermes pairing approve <codigo>`."
+    },
+    {
+      "pergunta": "Como trocar o modelo no Hermes Agent?",
+      "resposta": "Dentro da conversa, `/model` lista os provedores já configurados e troca o modelo só daquela sessão. Para a escolha valer também nas próximas conversas, use `/model --global`. Para adicionar um provedor novo, saia do chat e rode `hermes model`."
+    },
+    {
+      "pergunta": "Como fazer o Hermes Agent lembrar de tudo?",
+      "resposta": "O `hermes memory setup` liga um provedor de memória de longo prazo, consultado em toda sessão nova. O que é regra fixa do projeto entra no `AGENTS.md`, e o que ele guardou sobre você aparece em `/memory`."
+    },
+    {
+      "pergunta": "Qual comando do Hermes Agent volta uma conversa de ontem?",
+      "resposta": "`hermes sessions list` mostra as conversas salvas com data e título, e com o identificador na mão `hermes --resume <id>` reabre a sessão inteira. Se você lembra o nome que deu, `hermes -c \"cliente acme\"` vai direto nela."
+    },
+    {
+      "pergunta": "Como agendar uma tarefa no Hermes Agent todo dia?",
+      "resposta": "`hermes cron create` pede o pedido, o horário e o canal de entrega, e a tarefa passa a rodar sozinha. Teste antes com `hermes cron run <id>` e confira o agendamento em `hermes cron list`. Sem o gateway ativo, o disparo não acontece."
+    },
+    {
+      "pergunta": "Onde eu digito um comando com barra?",
+      "resposta": "No mesmo campo em que você escreve a mensagem, seja no terminal, no desktop, no Telegram ou no WhatsApp. Digite a barra e o nome do comando, como `/compress`, e envie. O caminho completo, do zero, está no curso gratuito em `/curso-hermes-agent/`."
+    },
+    {
+      "pergunta": "Por que um comando mudou de nome?",
+      "resposta": "O Hermes renomeia e agrupa comandos entre versões, e o nome antigo deixa de responder. Casos recentes: `mcp serve` virou `mcp-serve` e as ferramentas `browser_*` viraram `browser_exec`. Se um comando desta página não responder, rode `hermes --help` e compare com a sua versão."
+    },
+    {
+      "pergunta": "O que é o /goal?",
+      "resposta": "É um objetivo persistente: você descreve o resultado e o critério de pronto, e o Hermes segue trabalhando entre turnos até cumprir. `/goal status` mostra o andamento e `/goal pause` segura o trabalho quando você precisar parar."
+    },
+    {
+      "pergunta": "Como ver o custo do que eu gastei?",
+      "resposta": "Dentro da conversa, `/usage` mostra o consumo e as janelas de limite da conta. Para o relatório por dia, sessão e provedor, use `hermes insights --days 30`. Para saber o que ocupa o prompt fixo antes de você falar, `hermes prompt-size`."
+    }
+  ]
+}

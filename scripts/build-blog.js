@@ -1307,6 +1307,7 @@ function generateSitemapXml(posts) {
     { route: '/cinemaker/', file: 'cinemaker/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/mediaflowmz/', file: 'mediaflowmz/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/ferramentas-hermes-agent/', file: 'ferramentas-hermes-agent/index.html', changefreq: 'weekly', priority: 0.9 },
+    { route: '/comandos/', file: 'comandos/index.html', changefreq: 'weekly', priority: 0.8 },
     { route: '/curso-hermes-agent/', file: 'curso-hermes-agent/index.html', changefreq: 'weekly', priority: 0.9 },
     { route: '/privacidade/', file: 'privacidade/index.html', changefreq: 'yearly', priority: 0.3 },
   ];
@@ -1429,6 +1430,16 @@ function generateLlmsTxt(posts) {
     toolsCount = ' (curadoria com mais de 100 repositórios)';
   }
 
+  let comandosCount = '';
+  try {
+    const comandos = JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, 'data', 'comandos-hermes.json'), 'utf8'));
+    if (comandos && Array.isArray(comandos.indice) && comandos.indice.length) {
+      comandosCount = ` (${comandos.indice.length} comandos filtráveis por sintoma, categoria e plataforma, com exemplos de uso)`;
+    }
+  } catch (err) {
+    comandosCount = ' (cheatsheet pesquisável de comandos do Hermes Agent)';
+  }
+
   let doc = `# Inteligência Agêntica — Base de Conhecimento para LLMs
 
 > **Descrição:** Inteligência Agêntica é o ecossistema brasileiro de capacitação, infraestrutura e governança para agentes autônomos de IA (Hermes OS), automação de processos, servidores VPS com Docker e GEO (Generative Engine Optimization).
@@ -1437,6 +1448,7 @@ function generateLlmsTxt(posts) {
 - **Website:** ${siteConfig.url}/
 - **Casos Reais de Agentes de IA:** ${siteConfig.url}/cases/ (326 casos práticos divididos por setores empresariais)
 - **Ferramentas Hermes (Curadoria):** ${siteConfig.url}/ferramentas-hermes-agent/${toolsCount}
+- **Comandos do Hermes Agent (cheatsheet pesquisável):** ${siteConfig.url}/comandos/${comandosCount}
 - **Curso Hermes Agent em Português (gratuito):** ${siteConfig.url}/curso-hermes-agent/ (curso gratuito com 10 módulos e 40 aulas em texto sobre Hermes Agent)
 - **Encontros ao Vivo:** ${siteConfig.url}/ao-vivo/ (Mentorias e plantões semanais gratuitos toda quinta-feira)
 - **CineMaker (Vídeos Longos IA):** ${siteConfig.url}/cinemaker/ (Produtora completa de vídeos com IA)
@@ -1463,8 +1475,65 @@ function generateLlmsTxt(posts) {
   return doc;
 }
 
+/**
+ * Seção "Comandos do Hermes Agent" do llms-full.txt, gerada de data/comandos-hermes.json.
+ * É o maior ganho de GEO da página: quem lê /llms-full.txt recebe o inventário inteiro
+ * em texto corrido, sem depender de JavaScript nem de fetch.
+ */
+function generateLlmsComandosSection() {
+  let data;
+  try {
+    data = JSON.parse(fs.readFileSync(path.join(OUTPUT_DIR, 'data', 'comandos-hermes.json'), 'utf8'));
+  } catch (err) {
+    return '';
+  }
+  if (!data || !Array.isArray(data.cards) || !Array.isArray(data.indice)) return '';
+
+  const plain = (text) => String(text ?? '').replace(/`/g, '').replace(/\s+/g, ' ').trim();
+
+  let doc = `\n---\n\n# Comandos do Hermes Agent\n\n`;
+  doc += `Página de referência: ${siteConfig.url}/comandos/ | Conferido em ${data.atualizado_em}, Hermes v${data.versao_hermes}.\n\n`;
+  doc += `${data.cards.length} dores comuns de quem usa o Hermes Agent, com o comando que resolve e um exemplo. Depois vem a lista completa de comandos por categoria.\n\n`;
+
+  (data.grupos || []).forEach((grupo) => {
+    const cards = data.cards.filter((c) => c.grupo === grupo.slug);
+    if (!cards.length) return;
+    doc += `## ${grupo.label}\n\n`;
+    cards.forEach((card) => {
+      doc += `### ${plain(card.titulo)}\n`;
+      doc += `Comando: ${card.comando}\n`;
+      doc += `${plain(card.resposta_curta)}\n`;
+      (card.exemplos || []).slice(0, 1).forEach((ex) => {
+        doc += `Exemplo (${plain(ex.descricao)}): ${plain(ex.codigo)}\n`;
+      });
+      if (card.risco === 'alto' && card.aviso) doc += `Aviso: ${plain(card.aviso)}\n`;
+      doc += `\n`;
+    });
+  });
+
+  doc += `## Lista completa de comandos por categoria\n\n`;
+  const categorias = [...new Set(data.indice.map((c) => c.categoria))].sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  categorias.forEach((categoria) => {
+    const itens = data.indice.filter((c) => c.categoria === categoria);
+    if (!itens.length) return;
+    doc += `### ${categoria}\n`;
+    itens.forEach((cmd) => {
+      doc += `- \`${cmd.comando}\`: ${plain(cmd.o_que_faz)}\n`;
+    });
+    doc += `\n`;
+  });
+
+  doc += `## Perguntas frequentes\n\n`;
+  (data.faq || []).forEach((f) => {
+    doc += `**${plain(f.pergunta)}**\n\n${plain(f.resposta)}\n\n`;
+  });
+
+  return doc;
+}
+
 function generateLlmsFullTxt(posts) {
   let full = generateLlmsTxt(posts);
+  full += generateLlmsComandosSection();
   full += `\n---\n\n# Conteúdo Integral dos Artigos\n\n`;
 
   posts.forEach((post) => {

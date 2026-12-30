@@ -79,6 +79,7 @@
   var active = '';
   if (pathname === '/') active = 'home';
   else if (pathname.indexOf('/ferramentas-hermes-agent') === 0) active = 'tools';
+  else if (pathname.indexOf('/comandos') === 0) active = 'commands';
   else if (pathname.indexOf('/cases') === 0) active = 'cases';
   else if (pathname.indexOf('/blog') === 0 || pathname.indexOf('/tags/') === 0) active = 'blog';
   else if (pathname.indexOf('/curso-hermes-agent') === 0) active = 'course';
