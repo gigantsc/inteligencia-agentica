@@ -15,6 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeHead } from './lib/head-normalize.js';
 import { loadInlineMinifier, minifyInlineStyles } from './lib/minify-inline.js';
+import { loadGlobalIndex, dedupeInlineCss } from './lib/dedupe-inline-css.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -144,11 +145,13 @@ export async function runSiteShell() {
   const files = walk(ROOT);
   const cookieconsentCss = loadCookieconsentCss();
   const csso = await loadInlineMinifier(ROOT);
+  const globalCssIndex = loadGlobalIndex(ROOT);
   let updated = 0;
   let skipped = 0;
   let failures = 0;
   let headNormalized = 0;
   let inlineMinified = 0;
+  let dedupedBytes = 0;
   const changed = [];
   const missingShell = [];
 
@@ -198,6 +201,12 @@ export async function runSiteShell() {
     finalHtml = await minifyInlineStyles(finalHtml, csso);
     if (finalHtml !== beforeInline) inlineMinified++;
 
+    // Remove do CSS inline as regras que o /static/tailwind.css já entrega com declaração
+    // idêntica. Só roda depois da minificação, para comparar declarações já normalizadas.
+    const deduped = dedupeInlineCss(finalHtml, globalCssIndex);
+    finalHtml = deduped.html;
+    dedupedBytes += deduped.bytesSaved;
+
     if (finalHtml === html) {
       skipped++;
       continue;
@@ -213,7 +222,7 @@ export async function runSiteShell() {
   }
 
   console.log(
-    `${CHECK_ONLY ? '🔎 Simulação' : '✅ Shell aplicado'}: ${updated} páginas | ${skipped} ignoradas | ${failures} falhas | ${headNormalized} heads normalizados | ${inlineMinified} CSS inline minificado`,
+    `${CHECK_ONLY ? '🔎 Simulação' : '✅ Shell aplicado'}: ${updated} páginas | ${skipped} ignoradas | ${failures} falhas | ${headNormalized} heads normalizados | ${inlineMinified} CSS inline minificado | ${(dedupedBytes/1024).toFixed(0)} KiB de CSS duplicado removido`,
   );
   if (missingShell.length > 0) {
     console.warn(`⚠️  ${missingShell.length} página(s) sem shell e fora da lista NO_SHELL:`);
