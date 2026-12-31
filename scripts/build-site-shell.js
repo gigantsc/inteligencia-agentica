@@ -30,7 +30,10 @@ const CHECK_ONLY = process.argv.includes('--check');
 // 20261230b = pré-compilação do Tailwind (substitui o CDN), fontes self-hosted, favicon
 // e minificação dos assets. A versão anterior (20261230a) foi publicada pelo card /comandos/,
 // por isso o bump em vez de reutilizar.
-const SHELL_VERSION = '20261230b';
+// 20261230c = home sem CLS (mouse-swarm com transform), imagens WebP, vídeo preload=none
+// e contraste/tokens de acessibilidade (card t_12511915). Precisa de bump porque
+// /static/tailwind.css ganhou a utility bg-[var(--orange-bg)] e é servido como immutable.
+const SHELL_VERSION = '20261230c';
 const SHELL_CSS = `/static/site-shell.css?v=${SHELL_VERSION}`;
 const SHELL_JS = `/static/site-shell.js?v=${SHELL_VERSION}`;
 const EXCLUDED_DIRS = new Set(['node_modules', '.git', 'static', 'content', 'partials', 'templates', 'scripts']);

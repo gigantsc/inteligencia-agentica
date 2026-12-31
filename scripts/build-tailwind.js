@@ -156,20 +156,53 @@ async function main() {
 
   const outBase = path.join(ROOT, 'static', 'tailwind.css');
   const outCases = path.join(ROOT, 'static', 'tailwind-cases.css');
+  const outHome = path.join(ROOT, 'static', 'tailwind-home.css');
 
   // Config base e config de cases moram no mesmo arquivo (export default + named export),
-  // então geramos dois arquivos temporários de config a partir dele.
-  const cfgModule = path.join(ROOT, 'tailwind.config.mjs');
+  // então geramos arquivos temporários de config a partir dele.
   const baseCfgPath = path.join(ROOT, '.tw.base.config.mjs');
   const casesCfgPath = path.join(ROOT, '.tw.cases.config.mjs');
+  const homeCfgPath = path.join(ROOT, '.tw.home.config.mjs');
   fs.writeFileSync(baseCfgPath, `import cfg, { baseConfig } from './tailwind.config.mjs';\nexport default baseConfig;\n`);
   fs.writeFileSync(casesCfgPath, `import { casesConfig } from './tailwind.config.mjs';\nexport default casesConfig;\n`);
+  fs.writeFileSync(homeCfgPath, `import { homeConfig } from './tailwind.config.mjs';\nexport default homeConfig;\n`);
   try {
     await buildOne({ configPath: baseCfgPath, outFile: outBase, label: 'base' });
     await buildOne({ configPath: casesCfgPath, outFile: outCases, label: 'cases' });
+    await buildOne({ configPath: homeCfgPath, outFile: outHome, label: 'home' });
   } finally {
     fs.unlinkSync(baseCfgPath);
     fs.unlinkSync(casesCfgPath);
+    fs.unlinkSync(homeCfgPath);
+  }
+
+  // A home tem CSS próprio: qualquer utility que exista no CSS global e seja usada em
+  // index.html/partials precisa existir também no CSS da home, senão a página muda de
+  // aparência por falta de regra. Roda antes da validação de classes dinâmicas.
+  if (!CHECK_ONLY) {
+    const cssGlobal = fs.readFileSync(outBase, 'utf8');
+    const cssHome = fs.readFileSync(outHome, 'utf8');
+    const fonts = [path.join(ROOT, 'index.html'), path.join(ROOT, 'partials', 'site-header.html'), path.join(ROOT, 'partials', 'site-footer.html')];
+    const classes = new Set();
+    for (const file of fonts) {
+      const html = fs.readFileSync(file, 'utf8');
+      for (const m of html.matchAll(/class="([^"]*)"/g)) {
+        // classes interpoladas/geradas por JS ficam de fora (o safelist cobre as demais)
+        for (const tok of m[1].split(/\s+/)) if (tok && !/[$<>{]/.test(tok)) classes.add(tok);
+      }
+    }
+    const escapeSelector = (cls) => cls.replace(/[^A-Za-z0-9_-]/g, (c) => `\\${c}`);
+    const missingHome = [...classes].filter((cls) => {
+      const sel = `.${escapeSelector(cls)}`;
+      return cssGlobal.includes(sel) && !cssHome.includes(sel);
+    });
+    if (missingHome.length) {
+      console.error(`\n❌ ${missingHome.length} classe(s) da home ausentes em /static/tailwind-home.css:`);
+      missingHome.slice(0, 40).forEach((m) => console.error(`     ${m}`));
+      process.exitCode = 1;
+    } else {
+      console.log(`✅ tailwind-home.css cobre as ${classes.size} classes usadas em index.html + partials.`);
+    }
   }
 
   if (CHECK_ONLY) return;

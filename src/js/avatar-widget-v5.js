@@ -680,7 +680,7 @@ export function initAvatarWidget(customConfig = {}) {
 
     <div id="iaAvatarSpriteWrap" hidden>
       <button type="button" id="iaAvatarBtn" aria-label="Falar com assistente da Inteligência Agêntica">
-        <img id="iaAvatarImg" alt="Assistente Inteligência Agêntica" width="260" height="301">
+        <img id="iaAvatarImg" alt="Assistente Inteligência Agêntica" width="260" height="301" decoding="async">
       </button>
       <button type="button" id="iaAvatarHideBtn" aria-label="Ocultar assistente" title="Ocultar assistente">&times;</button>
     </div>
@@ -796,14 +796,17 @@ export function initAvatarWidget(customConfig = {}) {
     elMiniCallout.dataset.mode = miniMode;
     elMiniCallout.classList.toggle('ia-av-offer', miniMode === 'offer');
     elMiniCallout.classList.toggle('ia-av-channel', miniMode === 'channel');
-    const ariaLabel =
+    const ariaAction =
       miniMode === 'offer'
         ? 'Aproveitar oferta e ir para a seção de compra'
         : miniMode === 'channel'
           ? 'Participar do canal oficial da comunidade no WhatsApp'
           : 'Abrir atendimento';
-    elMiniCallout.setAttribute('aria-label', ariaLabel);
     elMiniText.textContent = text;
+    // O texto visível muda (Oi!, Precisa de ajuda?, oferta, canal). O aria-label tem de
+    // CONTER o texto visível, senão o axe acusa label-content-name-mismatch — por isso
+    // ele é composto a partir do texto atual em vez de ser fixo.
+    elMiniCallout.setAttribute('aria-label', `${text} — ${ariaAction}`);
     elMiniCallout.hidden = false;
     positionMiniCallout();
   };

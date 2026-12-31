@@ -4,15 +4,19 @@ const DEFAULT_COLORS = ['#cef575','#70c9f9','#c9acff','#ffb37a','#ed81ba','#8ee6
 const css = `
 [data-ms-item]{transition:opacity .35s ease,transform .4s ease,filter .35s ease}
 [data-ms-item][data-ms-hidden]{opacity:0;transform:translateY(7px);filter:blur(2px)}
-.ms-overlay{position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden}
-.ms-cursor{position:absolute;left:50%;top:50%;opacity:0;transition:left var(--ms-speed,.7s) ease,top var(--ms-speed,.7s) ease,opacity .3s ease;filter:drop-shadow(0 2px 3px #0009)}
+/* CLS: TODO movimento de posição/tamanho é feito com transform (compositor) em uma
+   camada position:fixed com contain:layout paint. Animar left/top/width/height em
+   cada frame gerava dezenas de layout-shifts (CLS 0,46 no card t_12511915). */
+.ms-overlay{position:fixed;inset:0;z-index:2147483646;pointer-events:none;overflow:hidden;contain:layout paint}
+.ms-cursor{position:absolute;left:0;top:0;opacity:0;transform:translate3d(-200px,-200px,0);will-change:transform;transition:transform var(--ms-speed,.7s) ease,opacity .3s ease;filter:drop-shadow(0 2px 3px #0009)}
 .ms-cursor svg{display:block;width:var(--ms-size,15px);height:auto}.ms-cursor.bot svg{filter:drop-shadow(0 0 4px #259ef2)}
 .ms-label{display:inline-block;margin:0 0 0 9px;padding:2px 5px;border-radius:3px;background:currentColor;font:10px system-ui,sans-serif}
 .ms-label span{color:#101510}
-.ms-selection{position:absolute;border:1px solid #70bdff;background:#80baff10;box-shadow:0 0 12px #68b6ff22;opacity:0;transition:left .18s,top .18s,width .18s,height .18s,opacity .18s}
-.ms-role{position:absolute;opacity:0;padding:3px 6px;border-radius:3px;background:#c9f578;color:#101510;font:11px system-ui,sans-serif;white-space:nowrap}.ms-role[data-active]{opacity:1}
-.ms-ghost{position:absolute;opacity:0;border:1px dashed #a1d8ff;background:#80baff18;border-radius:4px;box-shadow:0 0 14px #68b6ff33}.ms-ghost[data-active]{animation:ms-drag .55s ease-out both}
-@keyframes ms-drag{from{opacity:.1;transform:translate(-80px,-30px)}60%{opacity:.9}to{opacity:0;transform:translate(0,0)}}
+.ms-selection{position:absolute;left:0;top:0;width:0;height:0;transform:translate3d(-200px,-200px,0);will-change:transform;contain:layout paint;border:1px solid #70bdff;background:#80baff10;box-shadow:0 0 12px #68b6ff22;opacity:0;transition:transform .18s,width .18s,height .18s,opacity .18s}
+.ms-role{position:absolute;left:0;top:0;transform:translate3d(-200px,-200px,0);will-change:transform;opacity:0;padding:3px 6px;border-radius:3px;background:#c9f578;color:#101510;font:11px system-ui,sans-serif;white-space:nowrap}.ms-role[data-active]{opacity:1}
+.ms-ghost{position:absolute;left:0;top:0;width:0;height:0;transform:translate3d(-200px,-200px,0);will-change:transform;contain:layout paint;opacity:0;border:1px dashed #a1d8ff;background:#80baff18;border-radius:4px;box-shadow:0 0 14px #68b6ff33}.ms-ghost[data-active]{animation:ms-drag .55s ease-out both}
+/* A propriedade independente "translate" compõe com o transform de posicionamento. */
+@keyframes ms-drag{from{opacity:.1;translate:-80px -30px}60%{opacity:.9}to{opacity:0;translate:0 0}}
 .ms-selection[data-active]{opacity:1}.ms-selection::before,.ms-selection::after{content:'';position:absolute;width:6px;height:6px;background:#b5e7ff;border:1px solid #3180b1}.ms-selection::before{left:-4px;top:-4px}.ms-selection::after{right:-4px;bottom:-4px}
 `;
 const arrow = '<svg viewBox="0 0 24 28" aria-hidden="true"><path d="M2 2 L2 21 L7 17 L11 25 L15 23 L11 15 L19 15 Z" fill="currentColor" stroke="#10151b" stroke-width="1.5"/></svg>';
@@ -91,11 +95,13 @@ export function createSwarmReveal({
     const x = Math.max(8,Math.min(w-30,r.left+Math.min(r.width,220)*.6));
     const y = Math.max(8,Math.min(h-30,r.top+Math.min(r.height,50)*.5));
     const box=boxes[groupIndex],roleTag=roleTags[groupIndex];
-    if (selection) { Object.assign(box.style,{left:`${Math.max(0,r.left)}px`,top:`${Math.max(0,r.top)}px`,width:`${Math.min(Math.max(r.width,25),w*.7,520)}px`,height:`${Math.min(Math.max(r.height,18),200)}px`}); box.setAttribute('data-active',''); }
-    if(role){roleTag.textContent=role;roleTag.style.left=`${x}px`;roleTag.style.top=`${Math.max(4,y-25)}px`;roleTag.setAttribute('data-active','')}else roleTag.removeAttribute('data-active');
+    // Posição SEMPRE por transform (translate3d) e nunca por left/top: o compositor
+    // desloca o nó sem reflow, então nada entra no cálculo de layout shift.
+    if (selection) { const bw=Math.min(Math.max(r.width,25),w*.7,520), bh=Math.min(Math.max(r.height,18),200); box.style.transform=`translate3d(${Math.max(0,r.left)}px,${Math.max(0,r.top)}px,0)`; box.style.width=`${bw}px`; box.style.height=`${bh}px`; box.setAttribute('data-active',''); }
+    if(role){roleTag.textContent=role;roleTag.style.transform=`translate3d(${x}px,${Math.max(4,y-25)}px,0)`;roleTag.setAttribute('data-active','')}else roleTag.removeAttribute('data-active');
     const ghost=ghosts[groupIndex];
-    if(drag){Object.assign(ghost.style,{left:`${Math.max(0,r.left)}px`,top:`${Math.max(0,r.top)}px`,width:`${Math.min(Math.max(r.width,25),w*.7,520)}px`,height:`${Math.min(Math.max(r.height,18),200)}px`});void ghost.offsetWidth;ghost.setAttribute('data-active','')}
-    agents.forEach((c,i)=>{if(i%groupSize!==groupIndex)return;const near = i%3 !== 0; c.style.opacity='1'; c.style.left=`${Math.max(4,Math.min(w-20,near?x+(Math.random()-.5)*170:Math.random()*w))}px`; c.style.top=`${Math.max(4,Math.min(h-20,near?y+(Math.random()-.5)*110:Math.random()*h))}px`; });
+    if(drag){const gw=Math.min(Math.max(r.width,25),w*.7,520), gh=Math.min(Math.max(r.height,18),200); ghost.style.transform=`translate3d(${Math.max(0,r.left)}px,${Math.max(0,r.top)}px,0)`; ghost.style.width=`${gw}px`; ghost.style.height=`${gh}px`;void ghost.offsetWidth;ghost.setAttribute('data-active','')}
+    agents.forEach((c,i)=>{if(i%groupSize!==groupIndex)return;const near = i%3 !== 0; c.style.opacity='1'; const cx=Math.max(4,Math.min(w-20,near?x+(Math.random()-.5)*170:Math.random()*w)), cy=Math.max(4,Math.min(h-20,near?y+(Math.random()-.5)*110:Math.random()*h)); c.style.transform=`translate3d(${cx}px,${cy}px,0)`; });
   }
   function restore() { snapshots.forEach(({el,text,hidden,inert})=>{ if(hidden) el.setAttribute('data-ms-hidden',''); else el.removeAttribute('data-ms-hidden'); if(inert) el.setAttribute('inert',''); else el.removeAttribute('inert'); if(text !== null) el.textContent=text; }); boxes.forEach(element=>element.removeAttribute('data-active'));roleTags.forEach(tag=>tag.removeAttribute('data-active'));ghosts.forEach(ghost=>ghost.removeAttribute('data-active')); agents.forEach(c=>c.style.opacity='0'); }
   function report(error) { if (onError) onError(error); else win.console?.error('Mouse Swarm callback or animation failed:',error); }

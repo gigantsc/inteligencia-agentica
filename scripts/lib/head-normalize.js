@@ -91,7 +91,11 @@ export function buildHeadAssets({ version, hasSora = false }) {
  */
 export function tailwindLink({ version, rel = '' }) {
   const usesCasesPalette = /(^|\/)cases\/index\.html$/.test(rel);
-  const file = usesCasesPalette ? 'tailwind-cases.css' : 'tailwind.css';
+  // A home carrega um CSS compilado só para ela (mesma paleta, `content` restrito ao
+  // index.html + partials): ~70% do tailwind.css global não era usado ali e o arquivo é
+  // render-blocking no caminho crítico do LCP.
+  const isHome = rel === 'index.html';
+  const file = usesCasesPalette ? 'tailwind-cases.css' : isHome ? 'tailwind-home.css' : 'tailwind.css';
   return `  <link rel="stylesheet" href="/static/${file}?v=${version}">`;
 }
 
@@ -186,7 +190,7 @@ export function normalizeHead(html, { version, rel = '', cookieconsentCss = null
   const twLink = tailwindLink({ version, rel });
   // Remove qualquer cópia anterior do <link> do Tailwind (idempotência / troca de versão).
   const headBodySemTw = headBody.replace(
-    /[ \t]*<link\b[^>]*\bhref=["']\/static\/tailwind(?:-cases)?\.css[^"']*["'][^>]*>[ \t]*\r?\n?/gi,
+    /[ \t]*<link\b[^>]*\bhref=["']\/static\/tailwind(?:-cases|-home)?\.css[^"']*["'][^>]*>[ \t]*\r?\n?/gi,
     '',
   );
   const newHead = `\n${charset}\n${assets}\n${headBodySemTw.replace(/\s+$/, '')}\n${twLink}\n`;

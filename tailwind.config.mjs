@@ -128,6 +128,25 @@ export const baseConfig = {
 };
 
 /**
+ * Config exclusivo da HOME (index.html): mesma paleta do site, mas `content` restrito ao que
+ * a home realmente usa (index.html + partials do header/footer + os JS que montam classes).
+ *
+ * Por quê: /static/tailwind.css cobre 543 páginas e ~70% dele era código morto na home
+ * (67,8 KiB de 96,7 KiB apontados pelo `unused-css-rules`). Como o CSS é render-blocking,
+ * esses bytes entravam no caminho crítico do LCP. O CSS da home sai em
+ * /static/tailwind-home.css e é carregado só por ela.
+ */
+export const homeConfig = {
+  content: [
+    path.join(ROOT, 'index.html').replace(/\\/g, '/'),
+    path.join(ROOT, 'partials/**/*.html').replace(/\\/g, '/'),
+    path.join(ROOT, 'static/**/*.js').replace(/\\/g, '/'),
+  ],
+  safelist: SAFELIST,
+  theme: baseConfig.theme,
+};
+
+/**
  * Config exclusivo de cases/index.html: mesma paleta de nomes com OUTROS valores.
  * O Tailwind CLI resolve `ciano/10` a partir de `ciano.DEFAULT`, então aqui ciano precisa
  * ser objeto. Nada mais no site usa esses valores, por isso o CSS extra é carregado só
