@@ -57,6 +57,9 @@ const JS_FILES = [
   ['src/js/scroll-choreography-v1.js', 'static/js/scroll-choreography-v1.js'],
   ['src/js/avatar-widget-v5.js', 'static/js/avatar-widget-v5.js'],
   ['src/js/page-swarm-v1.js', 'static/js/page-swarm-v1.js'],
+  // Home: JS que antes era inline em index.html (~35 KB, extraído no card de LCP para
+  // tirar o documento de 195 KB do caminho crítico). Script clássico, carregado com defer.
+  ['src/js/home-inline-v1.js', 'static/js/home-inline-v1.js'],
 ];
 
 // Arquivos JS que nunca devem ser tocados (documentação da decisão):
