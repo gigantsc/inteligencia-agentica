@@ -627,7 +627,12 @@ export function initAvatarWidget(customConfig = {}) {
     document.head.appendChild(style);
   }
 
-  const root = document.createElement('div');
+  // O index.html já traz um `#iaAvatarRoot` mínimo no HTML inicial (com o <img> do sprite,
+  // width/height e fetchpriority="high"), para o navegador descobrir/baixar o frame do
+  // avatar durante o parse em vez de esperar este módulo. Aqui o root existente é
+  // reaproveitado e o innerHTML completo substitui o markup semente — como ele está
+  // `hidden`, nada é pintado antes da hora e a sequência de queda continua idêntica.
+  const root = document.getElementById(ROOT_ID) || document.createElement('div');
   root.id = ROOT_ID;
   root.setAttribute('aria-live', 'polite');
   root.innerHTML = `
@@ -687,7 +692,7 @@ export function initAvatarWidget(customConfig = {}) {
 
     <button type="button" id="iaAvatarRestore" hidden>💬 Assistente IA</button>
   `;
-  document.body.appendChild(root);
+  if (!root.isConnected) document.body.appendChild(root);
 
   const elBubble = root.querySelector('#iaAvatarBubble');
   const elBubbleText = root.querySelector('#iaAvatarBubbleText');

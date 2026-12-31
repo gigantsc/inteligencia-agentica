@@ -10,6 +10,9 @@
   <link rel="icon" type="image/png" href="/favicon-32.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <!-- IA_HEAD_ASSETS_END -->
+<!-- Frame inicial do avatar: descoberto antes do parse do body (o <img> também está no
+       HTML inicial do widget), com prioridade alta para não competir com o CSS. -->
+  <link rel="preload" as="image" href="/static/images/avatar/fall-drop.webp" fetchpriority="high">
 <script>if(location.protocol==='http:'&&(location.hostname==='inteligenciaagentica.com.br'||location.hostname==='www.inteligenciaagentica.com.br')){location.replace('https://inteligenciaagentica.com.br'+location.pathname+location.search+location.hash);}</script>
   <!-- Google Consent Mode V2 Default -->
   <script>
@@ -1817,6 +1820,18 @@
       });
     });
   </script>
+  <!-- Avatar (markup semente): existe no HTML inicial para o navegador descobrir o frame
+       do sprite durante o parse, com width/height reais e fetchpriority="high". Fica
+       `hidden` até o widget montar o markup completo (que substitui este bloco), então a
+       entrada do avatar (queda/aterrissagem) continua exatamente igual. -->
+  <div id="iaAvatarRoot">
+    <div id="iaAvatarSpriteWrap" hidden>
+      <button type="button" id="iaAvatarBtn" aria-label="Falar com assistente da Inteligência Agêntica">
+        <img id="iaAvatarImg" alt="Assistente Inteligência Agêntica" src="/static/images/avatar/fall-drop.webp" width="260" height="301" decoding="async" fetchpriority="high">
+      </button>
+    </div>
+  </div>
+
   <!-- Avatar Interativo (Hermes Assistant) — carregamento aditivo pós-load -->
   <script>
     window.iaAvatarConfig = {
